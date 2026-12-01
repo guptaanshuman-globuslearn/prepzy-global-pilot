@@ -1,0 +1,2448 @@
+{
+ "families": [
+  {
+   "params": {
+    "r": {
+     "int": [
+      4,
+      20
+     ]
+    },
+    "c": {
+     "int": [
+      5,
+      40
+     ]
+    }
+   },
+   "derived": {
+    "twor": "2*r",
+    "r2": "r**2"
+   },
+   "constraints": [],
+   "words": {
+    "unit": [
+     "batch",
+     "sample",
+     "shipment",
+     "run",
+     "lot"
+    ]
+   },
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x > r/2"
+   ],
+   "stem": "A production report uses a control setting x that is greater than half a reference setting {r}. Each scoring rule adds the same offset {c} for a {unit}.",
+   "quantity_a": {
+    "text": "(x − {r})² + {c}",
+    "expr": "(x-r)**2+c"
+   },
+   "quantity_b": {
+    "text": "x² + {c}",
+    "expr": "x**2+c"
+   },
+   "answer": "B",
+   "solution": [
+    "Quantity A expands to x² − {twor}x + {r2} + {c}.",
+    "The two quantities are equal at the boundary x = {r}/2, but the given requires x > {r}/2.",
+    "At the allowed setting x = {r}, Quantity A is {c}, while Quantity B is {r2} + {c}.",
+    "In general, Quantity B − Quantity A = {r}(2x − {r}).",
+    "Both factors are positive under the given, so Quantity B is greater."
+   ],
+   "faster": "Factor Quantity B − Quantity A as {r}(2x − {r}); both factors are positive under the given.",
+   "traps": [
+    {
+     "misconception": "gen.algebraic_comparison.included_excluded_boundary",
+     "wrong_a": "(x-r)**2+c",
+     "wrong_b": "x**2+c",
+     "at": {
+      "x": "r/2"
+     },
+     "why": "The student treats the excluded boundary as an allowed setting and concludes the quantities are equal.",
+     "corrected": "The given is strict: x > r/2, so the equality point is not allowed; factor Quantity B − Quantity A to establish the comparison."
+    },
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "wrong_a": "x**2+r**2+c",
+     "wrong_b": "x**2+c",
+     "at": {
+      "x": "r"
+     },
+     "why": "The student expands the square but omits the middle term −2rx.",
+     "corrected": "Use (x − r)² = x² − 2rx + r² before comparing."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.uncombined_forms_look_undetermined",
+     "letter": "D",
+     "why": "The student sees two different algebraic forms involving the variable x and assumes the comparison cannot be determined because x can vary.",
+     "corrected": "Subtract the quantities: Quantity B − Quantity A = x² + c − [(x − r)² + c] = r(2x − r), which is positive because r > 0 and x > r/2; therefore Quantity B is always greater."
+    }
+   ],
+   "name": "g_xgre_s271fb_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-001",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "64a514b3641ff13f7844d935c34b6cb74291d8bb1fd90420e4974c242acb999b",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "m": {
+     "choice": [
+      2,
+      3,
+      4
+     ]
+    },
+    "c": {
+     "int": [
+      8,
+      14
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [
+    "c > m"
+   ],
+   "vars": [
+    "t"
+   ],
+   "given_checks": [
+    "t > 0",
+    "m*t < c"
+   ],
+   "stem": "A positive control setting t satisfies {m}t < {c}. A calibration process assigns two signed scores using this setting. Compare the scores below.",
+   "quantity_a": {
+    "text": "({m}t - {c})^5",
+    "expr": "(m*t-c)**5"
+   },
+   "quantity_b": {
+    "text": "({c} - {m}t)^4",
+    "expr": "(c-m*t)**4"
+   },
+   "answer": "B",
+   "solution": [
+    "Since t > 0 and {m}t < {c}, we have {m}t - {c} < 0 and {c} - {m}t > 0.",
+    "Raising the negative base {m}t - {c} to the odd power 5 gives a negative value.",
+    "Raising the positive base {c} - {m}t to the even power 4 gives a positive value.",
+    "Every negative number is less than every positive number, so Quantity B is greater."
+   ],
+   "faster": "The given inequality makes Quantity A negative and Quantity B positive, so B is greater.",
+   "traps": [
+    {
+     "misconception": "gen.algebraic_comparison.ignores_odd_power_sign",
+     "wrong_a": "(c-m*t)**5",
+     "wrong_b": "(c-m*t)**4",
+     "at": {
+      "t": "c/(2*m)"
+     },
+     "why": "The student drops the negative sign of the base before evaluating its odd power.",
+     "corrected": "Because the base of Quantity A is negative and the exponent is odd, Quantity A must be negative."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student assumes the comparison cannot be determined because t is not specified as a particular number.",
+     "corrected": "Use the given inequalities to determine the signs of both expressions; their signs settle the comparison for every allowed t."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.included_excluded_boundary",
+     "wrong_a": "(m*t-c)**5",
+     "wrong_b": "(c-m*t)**4",
+     "at": {
+      "t": "c/m"
+     },
+     "why": "The student treats the strict inequality mt < c as if the boundary mt = c were allowed, making both bases equal to 0.",
+     "corrected": "Because mt < c is strict, mt = c is not allowed; the first base is always negative and the second is always positive, so the quantities are not equal."
+    }
+   ],
+   "name": "g_xgre_s2a7bb_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "2": 200
+    },
+    "seed_id": "gre-seed-002",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "de872d0d9d1ddb9973781b43a71d0646d1b27a4b18affec85843d3948c147763",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      1,
+      3
+     ]
+    },
+    "b": {
+     "int": [
+      1,
+      3
+     ]
+    },
+    "h": {
+     "int": [
+      1,
+      4
+     ]
+    }
+   },
+   "derived": {
+    "s": "a + b",
+    "p": "a*b",
+    "n": "3*(a + b) + h",
+    "l": "2*(a + b) + h"
+   },
+   "constraints": [],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x > 0"
+   ],
+   "var_values": [
+    "1/(3*(a + b) + h)",
+    "(2*(a + b) + h)/2",
+    "1"
+   ],
+   "stem": "x is a positive number.",
+   "quantity_a": {
+    "text": "{n}x",
+    "expr": "(3*(a + b) + h)*x"
+   },
+   "quantity_b": {
+    "text": "(x + {a})(x + {b})",
+    "expr": "(x + a)*(x + b)"
+   },
+   "answer": "D",
+   "solution": [
+    "Expand Quantity B: (x + {a})(x + {b}) = x^2 + {s}x + {p}.",
+    "Quantity B - Quantity A = x^2 + ({s} - {n})x + {p} = x^2 - {l}x + {p}.",
+    "If x = 1/{n}, then Quantity A = 1, while Quantity B = ({a} + 1/{n})({b} + 1/{n}) > {p} >= 1, so Quantity B is greater.",
+    "If x = {l}/2, then Quantity B - Quantity A = {p} - {l}^2/4.",
+    "Since {l}/2 = {s} + {h}/2 > {s} and {s}^2 >= 4·{p}, we have {l}^2/4 > {p}, so at this value Quantity A is greater.",
+    "Both tested values satisfy x > 0, so the comparison is not fixed."
+   ],
+   "faster": "Use two positive test values: a very small x makes the product close to {p}, while x = {l}/2 makes the linear quantity larger.",
+   "traps": [
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "wrong_a": "(3*(a + b) + h)*x",
+     "wrong_b": "x**2 + a*b",
+     "at": {
+      "x": "1"
+     },
+     "why": "The student multiplies only the first and last terms of (x + {a})(x + {b}), getting x^2 + {p}, and concludes from x = 1 that Quantity A is greater.",
+     "corrected": "Include the middle terms {a}x and {b}x when expanding, and check whether the comparison is forced for every positive x."
+    },
+    {
+     "misconception": "gen.qc.single_value_proof",
+     "wrong_a": "(3*(a + b) + h)*x",
+     "wrong_b": "(x + a)*(x + b)",
+     "at": {
+      "x": "1/(3*(a + b) + h)"
+     },
+     "why": "The student checks only one small positive value of x and treats the resulting comparison as universal.",
+     "corrected": "One admissible value is not enough in quantitative comparison; another positive value can give the opposite relation."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.ignores_added_constant",
+     "wrong_a": "(3*(a + b) + h)*x",
+     "wrong_b": "x**2 + (a + b)*x",
+     "at": {
+      "x": "2*(a + b) + h"
+     },
+     "why": "The student expands (x + {a})(x + {b}) but drops the constant term {p}, treating Quantity B as x^2 + {s}x; at x = {l}, this mistaken expression equals Quantity A, so the student concludes the quantities are equal.",
+     "corrected": "When multiplying the binomials, include the constant product {a}{b}; the full expression is x^2 + {s}x + {p}, and the comparison can change for different positive values of x."
+    }
+   ],
+   "name": "g_xgre_sd3df8_b1",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 1,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-004",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "5d0b4986e2c7e0ea294cdc01b6e4a22613d5f78079205b838871482e834475fe",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      3,
+      7
+     ]
+    },
+    "b": {
+     "int": [
+      4,
+      8
+     ]
+    },
+    "n": {
+     "int": [
+      9,
+      15
+     ]
+    },
+    "h": {
+     "int": [
+      2,
+      6
+     ]
+    },
+    "r": {
+     "int": [
+      1,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "c": "2*b*n - a**2 - b**2",
+    "fourhn": "4*h*n",
+    "bval": "4*h*n + r"
+   },
+   "constraints": [
+    "c > 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "(x - a)*(x + a) == (x - b)**2 + c"
+   ],
+   "stem": "The real number x satisfies (x - {a})(x + {a}) = (x - {b})^2 + {c}.",
+   "quantity_a": {
+    "text": "(x + {h})^2 - (x - {h})^2",
+    "expr": "(x + h)**2 - (x - h)**2"
+   },
+   "quantity_b": {
+    "text": "{bval}",
+    "expr": "4*h*n + r"
+   },
+   "answer": "B",
+   "solution": [
+    "Expand the given equation: x^2 - {a}^2 = x^2 - 2({b})x + {b}^2 + {c}.",
+    "Cancel x^2 from both sides and rearrange: 2({b})x = {a}^2 + {b}^2 + {c}.",
+    "Since {c} = 2({b})({n}) - {a}^2 - {b}^2, the right side is 2({b})({n}), so x = {n}.",
+    "Quantity A = (x + {h})^2 - (x - {h})^2 = 4({h})x = 4({h})({n}) = {fourhn}.",
+    "Quantity B = {fourhn} + {r}, and {r} is positive."
+   ],
+   "faster": "The setup makes the squared terms cancel to force x = {n}, and the difference of squares in Quantity A is exactly 4{h}x.",
+   "traps": [
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "letter": "D",
+     "why": "The student expands (x - {b})^2 as x^2 + {b}^2, causing the useful linear term to disappear and making the comparison seem undetermined.",
+     "corrected": "Expand (x - {b})^2 as x^2 - 2({b})x + {b}^2; the cross term determines x."
+    },
+    {
+     "misconception": "gen.algebra.minus_between_squares_read_as_plus",
+     "wrong_a": "2*n**2 + 2*h**2",
+     "wrong_b": "4*h*n + r",
+     "why": "The student treats the subtraction in Quantity A as addition, computing (x + {h})^2 + (x - {h})^2 instead.",
+     "corrected": "Keep the minus sign: (x + {h})^2 - (x - {h})^2 = 4{h}x."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.ignores_added_constant",
+     "wrong_a": "4*h*n",
+     "wrong_b": "4*h*n",
+     "why": "The student correctly simplifies Quantity A but overlooks the extra +{r} in Quantity B.",
+     "corrected": "After finding Quantity A = {fourhn}, compare it with Quantity B = {fourhn} + {r}."
+    }
+   ],
+   "name": "g_xgre_s2817e_b3",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-012",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "88388b7a9e29db2aa8c52048ed1f9f8062f0e73ddd28ea9e679d952459cef3cd"
+   }
+  },
+  {
+   "params": {
+    "h": {
+     "int": [
+      1,
+      6
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [],
+   "words": {
+    "system": [
+     "calibration rig",
+     "metering station",
+     "sorting unit",
+     "inspection device",
+     "packaging line",
+     "flow monitor"
+    ],
+    "unit": [
+     "pulse",
+     "signal",
+     "marker",
+     "reading",
+     "token"
+    ]
+   },
+   "vars": [
+    "m",
+    "n"
+   ],
+   "given_checks": [
+    "m == floor(m)",
+    "0 <= m <= 2",
+    "n == floor(n)",
+    "-3 <= n <= -1"
+   ],
+   "stem": "On a {system} calibration sheet, m and n are integers with 0 <= m <= 2 and -3 <= n <= -1. Each of three identical batches has an index recorded in {unit}s. Compare their combined index with a reference index adjusted by n.",
+   "quantity_a": {
+    "text": "3^(m + {h}) + 3^(m + {h}) + 3^(m + {h}) {unit}s",
+    "expr": "3**(m + h) + 3**(m + h) + 3**(m + h)"
+   },
+   "quantity_b": {
+    "text": "3^(m + {h} + 1) / 3^(-n) {unit}s",
+    "expr": "3**(m + h + 1) / (3**(-n))"
+   },
+   "answer": "A",
+   "solution": [
+    "The three equal terms in Quantity A combine to 3 * 3^(m + {h}).",
+    "Thus Quantity A is 3^(m + {h}) * 3^1.",
+    "Using the quotient rule, Quantity B is 3^(m + {h}) * 3^(n + 1).",
+    "After factoring out the positive common power 3^(m + {h}), compare 3^1 with 3^(n + 1).",
+    "Since n <= -1, n + 1 <= 0 < 1; powers of 3 increase with their exponents."
+   ],
+   "faster": "Combine the three equal terms, then cancel the common power of 3; the remaining comparison is 3^1 versus 3^(n + 1).",
+   "traps": [
+    {
+     "misconception": "gen.exponents.adds_exponents_in_quotient",
+     "wrong_a": "3**(m + h + 1)",
+     "wrong_b": "(3**(m + h + 1)) * (3**(-n))",
+     "at": {
+      "m": "0",
+      "n": "-1"
+     },
+     "why": "The student treats the denominator as a factor and adds its exponent instead of subtracting it.",
+     "corrected": "For a quotient with the same base, subtract the denominator exponent: a^u/a^v = a^(u-v)."
+    },
+    {
+     "misconception": "gen.exponents.omits_repeated_addends",
+     "wrong_a": "3**(m + h)",
+     "wrong_b": "3**(m + h + 1) / (3**(-n))",
+     "at": {
+      "m": "0",
+      "n": "-1"
+     },
+     "why": "The student replaces three equal addends with only one of them.",
+     "corrected": "Three equal addends x + x + x equal 3x."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.uncombined_forms_look_undetermined",
+     "letter": "D",
+     "why": "The student sees different-looking expressions with variables m and n and concludes that the relationship may vary with the chosen values.",
+     "corrected": "Simplify first: Quantity A is 3 * 3^(m+h) = 3^(m+h+1), while Quantity B is 3^(m+h+1)/3^(-n) = 3^(m+h+n+1); since n <= -1, Quantity B has a strictly smaller exponent than Quantity A."
+    }
+   ],
+   "name": "g_xgre_s1dd02_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-014",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "a1fec237b18829f4708c071d4ecd604f98691df781b290a6ee264fca5ba877a3",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      2,
+      5
+     ]
+    },
+    "k": {
+     "int": [
+      5,
+      9
+     ]
+    },
+    "d": {
+     "choice": [
+      1,
+      2
+     ]
+    },
+    "s": {
+     "int": [
+      2,
+      4
+     ]
+    }
+   },
+   "derived": {
+    "num": "a + k - d",
+    "atop": "a + k"
+   },
+   "constraints": [
+    "k > d",
+    "s + a > d + 1"
+   ],
+   "vars": [
+    "t"
+   ],
+   "given_checks": [
+    "t > s"
+   ],
+   "compare": "squares",
+   "stem": "t is a real number greater than {s}.",
+   "quantity_a": {
+    "text": "sqrt(1 + {k}/(t + {a}))",
+    "expr": "1 + k/(t + a)"
+   },
+   "quantity_b": {
+    "text": "sqrt((t + {num})/(t + {a}))",
+    "expr": "(t + num)/(t + a)"
+   },
+   "answer": "A",
+   "solution": [
+    "Both quantities are positive, so compare their squares.",
+    "Quantity A squared is 1 + {k}/(t + {a}).",
+    "Rewrite it with denominator t + {a}: 1 + {k}/(t + {a}) = (t + {atop})/(t + {a}).",
+    "Quantity B squared is (t + {num})/(t + {a}).",
+    "Since {atop} is {d} greater than {num} and t + {a} > 0, Quantity A's square is larger.",
+    "Therefore Quantity A is greater."
+   ],
+   "faster": "After squaring, put the first radicand over the denominator t + {a}; its numerator is exactly {d} larger.",
+   "traps": [
+    {
+     "misconception": "gen.fractions.whole_number_not_rewritten",
+     "wrong_a": "(1 + k)/(t + a)",
+     "wrong_b": "(t + num)/(t + a)",
+     "why": "The student treats 1 + {k}/(t + {a}) as if the 1 were already over t + {a}.",
+     "corrected": "Rewrite 1 as (t + {a})/(t + {a}), giving (t + {atop})/(t + {a})."
+    },
+    {
+     "misconception": "gen.radicals.ignores_offset_in_radicand",
+     "wrong_a": "(t + atop)/(t + a)",
+     "wrong_b": "(t + atop)/(t + a)",
+     "why": "The student overlooks the {d} subtracted in Quantity B's numerator and reads it as t + {atop}.",
+     "corrected": "Quantity B's numerator is t + {num}, which is {d} less than t + {atop}."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.uncombined_forms_look_undetermined",
+     "letter": "D",
+     "why": "The student sees radicals with a variable and assumes the comparison changes with t.",
+     "corrected": "Squaring and using the common denominator t + {a} shows a fixed numerator difference of {d}."
+    }
+   ],
+   "name": "g_xgre_sc53c1_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-016",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "903e45a4c65fcff39a00c4388f2d86c049405a107ca8415f03ed5744404d2eb4"
+   }
+  },
+  {
+   "params": {
+    "r": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "c": {
+     "int": [
+      1,
+      8
+     ]
+    }
+   },
+   "derived": {
+    "rr": "r**2"
+   },
+   "constraints": [
+    "r > 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "(x + c)**2 == rr"
+   ],
+   "var_values": [
+    "-c + r",
+    "-c - r"
+   ],
+   "compare": "squares",
+   "stem": "x is a real number such that (x + {c})^2 = {rr}.",
+   "quantity_a": {
+    "text": "√((2(x + {c} − {r}))^2) + √((3·{r})^2)",
+    "expr": "(abs(2*(x + c - r)) + abs(3*r))**2"
+   },
+   "quantity_b": {
+    "text": "√((2(x + {c} − {r}))^2 + (3·{r})^2)",
+    "expr": "(2*(x + c - r))**2 + (3*r)**2"
+   },
+   "answer": "D",
+   "solution": [
+    "From (x + {c})^2 = {rr}, x + {c} = {r} or x + {c} = -{r}.",
+    "If x + {c} = {r}, then 2(x + {c} − {r}) = 0, so Quantity A = 0 + 3{r} = 3{r}.",
+    "For that same value, Quantity B = √(0^2 + (3{r})^2) = 3{r}, so the quantities are equal.",
+    "If x + {c} = -{r}, then 2(x + {c} − {r}) = -4{r}.",
+    "Then Quantity A = 4{r} + 3{r} = 7{r}, while Quantity B = √((4{r})^2 + (3{r})^2) = 5{r}.",
+    "One allowed value makes the quantities equal, and another allowed value makes Quantity A greater."
+   ],
+   "faster": "Let y = x + {c}; the given says y = ±{r}, and the two branches give equality for y = {r} but a 3-4-5 comparison for y = -{r}.",
+   "traps": [
+    {
+     "misconception": "gen.roots.splits_over_addition",
+     "wrong_a": "abs(2*(x + c - r)) + abs(3*r)",
+     "wrong_b": "abs(2*(x + c - r)) + abs(3*r)",
+     "why": "The student treats the square root of a sum as the sum of the square roots, making the two quantities appear identical.",
+     "corrected": "√(a^2 + b^2) is not generally equal to √(a^2) + √(b^2)."
+    },
+    {
+     "misconception": "gen.equations.uses_one_square_root_branch",
+     "wrong_a": "7*r",
+     "wrong_b": "5*r",
+     "at": {
+      "x": "-c-r"
+     },
+     "why": "The student checks only the negative branch of the squared equation and concludes Quantity A is always greater.",
+     "corrected": "A squared equation can give two branches; here the positive branch gives equality."
+    }
+   ],
+   "name": "g_xgre_sabb6f_b3",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-019",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "1279b8d1293378e1bf33e4e32a9a0cda5cdfc57764b74add443a7e2316c07c99"
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      2,
+      8
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "a2": "a**2",
+    "b2": "b**2",
+    "twab": "2*a*b",
+    "total": "(a+b)**2"
+   },
+   "constraints": [
+    "a != b"
+   ],
+   "vars": [],
+   "given_checks": [],
+   "stem": "No additional information is given.",
+   "quantity_a": {
+    "text": "({a} + {b})^2",
+    "expr": "(a + b)**2"
+   },
+   "quantity_b": {
+    "text": "{a}^2 + 2({a})({b}) + {b}^2",
+    "expr": "a**2 + 2*a*b + b**2"
+   },
+   "answer": "C",
+   "solution": [
+    "Expand Quantity A using (x + y)^2 = x^2 + 2xy + y^2.",
+    "({a} + {b})^2 = {a}^2 + 2({a})({b}) + {b}^2.",
+    "That expression is exactly Quantity B.",
+    "Therefore the two quantities are equal."
+   ],
+   "faster": "Recognize Quantity B as the expansion of the square of a sum.",
+   "traps": [
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "wrong_a": "a**2 + b**2",
+     "wrong_b": "a**2 + 2*a*b + b**2",
+     "why": "The student squares {a} and {b} separately and omits the middle term.",
+     "corrected": "When squaring a sum, include the cross term 2({a})({b})."
+    },
+    {
+     "misconception": "gen.order_operations.dropped_factor_in_product",
+     "wrong_a": "(a + b)**2",
+     "wrong_b": "a**2 + 2*a + b**2",
+     "why": "The student drops the factor {b} from 2({a})({b}) in Quantity B.",
+     "corrected": "The product 2({a})({b}) means 2 times {a} times {b}, so all three factors must be included."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.uncombined_forms_look_undetermined",
+     "letter": "D",
+     "why": "The student sees Quantity A in factored form and Quantity B in expanded form, so they assume the relationship could change with different values of {a} and {b}.",
+     "corrected": "Rewrite one quantity to match the other: ({a}+{b})^2 expands to {a}^2+2({a})({b})+{b}^2, so the quantities are always equal."
+    }
+   ],
+   "name": "g_xgre_s61d66_b1",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 1,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "2": 200
+    },
+    "seed_id": "gre-seed-020",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "96c329284459c3a74338202d212249898a1741ec13d651a72b7e42ae0ddeb0b2",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "p": {
+     "int": [
+      60,
+      80
+     ]
+    },
+    "d": {
+     "choice": [
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "derived": {
+    "q": "p // d"
+   },
+   "constraints": [
+    "p % d == 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x > 0"
+   ],
+   "stem": "A batch contains x kilograms of material. {p}% of the batch is assigned to a processing zone, and 1/{d} of that portion is routed by rail.",
+   "quantity_a": {
+    "text": "1/{d} of {p}% of the batch",
+    "expr": "(1/d)*(p/100)*x"
+   },
+   "quantity_b": {
+    "text": "{q}% of the batch",
+    "expr": "(q/100)*x"
+   },
+   "answer": "C",
+   "solution": [
+    "The mass assigned to the zone is (p/100)x kilograms.",
+    "The mass routed by rail is (1/d)(p/100)x = (p/d)(x/100).",
+    "Since p is divisible by d, p/d = q, so Quantity A is (q/100)x.",
+    "Quantity B is also (q/100)x; therefore the quantities are equal."
+   ],
+   "faster": "Combine the fraction and percent in Quantity A: (1/d)·p% = (p/d)% = q%, the percent in Quantity B.",
+   "traps": [
+    {
+     "misconception": "gen.fractions_percents.wrong_base_return",
+     "wrong_a": "(1/d)*(p/100)*x",
+     "wrong_b": "(q/100)*(p/100)*x",
+     "at": {
+      "x": "100"
+     },
+     "why": "The student incorrectly applies the benchmark percentage to the zone-assigned portion instead of to the whole batch.",
+     "corrected": "Quantity B is q% of the entire batch, so use (q/100)x."
+    },
+    {
+     "misconception": "gen.fracpct.complement_percent_used",
+     "wrong_a": "(1/d)*((100-p)/100)*x",
+     "wrong_b": "(q/100)*x",
+     "at": {
+      "x": "100"
+     },
+     "why": "The student uses the percentage left over after the zone assignment instead of the percentage assigned to the zone.",
+     "corrected": "The routed material comes from the p% assigned portion, so use p/100 before taking 1/d of it."
+    }
+   ],
+   "name": "g_xgre_s9a706_b2",
+   "skill": "fractions_percents",
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "2": 200
+    },
+    "seed_id": "gre-seed-021",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "db4faf41ff298f6f68d6259bc7502519fe46027ea87ede601cdca43dd1912575"
+   }
+  },
+  {
+   "params": {
+    "cap": {
+     "choice": [
+      1600,
+      2400,
+      3200,
+      4000
+     ]
+    },
+    "num": {
+     "choice": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "den": {
+     "choice": [
+      5,
+      8,
+      10
+     ]
+    },
+    "finalpct": {
+     "choice": [
+      55,
+      60,
+      65,
+      70,
+      75
+     ]
+    },
+    "qapct": {
+     "choice": [
+      12,
+      15,
+      18,
+      22,
+      25,
+      30
+     ]
+    },
+    "gap": {
+     "choice": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      42
+     ]
+    }
+   },
+   "derived": {
+    "diffnum": "finalpct*den - 100*num",
+    "incden": "100*den",
+    "added": "cap*(finalpct*den - 100*num)//(100*den)",
+    "qaval": "qapct*cap//100",
+    "bval": "qapct*cap//100 - gap"
+   },
+   "constraints": [
+    "num < den",
+    "gcd(num, den) == 1",
+    "finalpct*den > 100*num",
+    "(cap*(finalpct*den - 100*num)) % (100*den) == 0",
+    "(qapct*cap) % 100 == 0",
+    "qapct*cap//100 > gap",
+    "qapct*cap/1000 < qapct*cap/100 - gap"
+   ],
+   "vars": [],
+   "given_checks": [],
+   "stem": "On an external data drive, the used storage was {num}/{den} of the drive's capacity. After {added} gigabytes of files were added, the used storage was {finalpct}% of the drive's capacity.",
+   "quantity_a": {
+    "text": "{qapct}% of the drive's capacity",
+    "expr": "qapct*cap/100"
+   },
+   "quantity_b": {
+    "text": "{bval} gigabytes",
+    "expr": "qapct*cap/100 - gap"
+   },
+   "answer": "A",
+   "solution": [
+    "The added files represent {finalpct}% - {num}/{den} of the drive's capacity.",
+    "As a fraction of capacity, that increase is {diffnum}/{incden}.",
+    "So the drive's capacity is {added} / ({diffnum}/{incden}) = {cap} gigabytes.",
+    "Quantity A is {qapct}% of {cap}, or {qaval} gigabytes.",
+    "Quantity B is {bval} gigabytes.",
+    "{qaval} is {gap} gigabytes greater than {bval}."
+   ],
+   "faster": "Use the percent increase to recover total capacity, then note that Quantity B is built to be {gap} gigabytes less than the same {qapct}% amount.",
+   "traps": [
+    {
+     "misconception": "gen.fractions_percents.decimal_point_one_extra_left",
+     "wrong_a": "qapct*cap/1000",
+     "wrong_b": "qapct*cap/100 - gap",
+     "why": "The student converts {qapct}% to a decimal by moving the decimal point three places instead of two.",
+     "corrected": "Convert {qapct}% to {qapct}/100, not {qapct}/1000."
+    },
+    {
+     "misconception": "gen.fractions_percents.capacity_not_fixed_from_fill_levels",
+     "letter": "D",
+     "why": "The student thinks the drive's capacity could vary because it is not stated directly.",
+     "corrected": "The change from {num}/{den} full to {finalpct}% full is tied to {added} gigabytes, which fixes the capacity."
+    }
+   ],
+   "name": "g_xgre_se0b07_b3",
+   "skill": "fractions_percents",
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-023",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "73fd308e495261c357e8b02cc2f034b525430b31ee6b6e99ac358bc83bbd6fad"
+   }
+  },
+  {
+   "params": {
+    "b": {
+     "int": [
+      14,
+      28
+     ]
+    },
+    "d": {
+     "int": [
+      3,
+      8
+     ]
+    },
+    "s": {
+     "int": [
+      -3,
+      3
+     ]
+    }
+   },
+   "derived": {
+    "c": "b + d",
+    "h": "b + s",
+    "p": "b + 6*d - s",
+    "sixd": "6*d",
+    "fived": "5*d"
+   },
+   "constraints": [
+    "b > 0",
+    "d > 0",
+    "c > 0",
+    "h > 0",
+    "p > 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x > 1",
+    "x == floor(x)",
+    "((x - 1)*b + h + p)/(x + 1) == c"
+   ],
+   "var_values": [
+    "5"
+   ],
+   "stem": "A wildlife center recorded the number of animals released each day. For the first x days, the first x - 1 days averaged {b} releases per day, and the xth day had {h} releases. On the next day, {p} animals were released, making the average over all x + 1 days equal to {c} releases per day. Also, x > 1.",
+   "quantity_a": {
+    "text": "x",
+    "expr": "x"
+   },
+   "quantity_b": {
+    "text": "5",
+    "expr": "5"
+   },
+   "answer": "C",
+   "solution": [
+    "The first x - 1 days account for a total of {b}(x - 1) releases.",
+    "Including the xth day and the next day, the total is {b}(x - 1) + {h} + {p}.",
+    "The average over x + 1 days is {c}, so {b}(x - 1) + {h} + {p} = {c}(x + 1).",
+    "Substituting the chosen values gives a left side that simplifies to {b}x + {b} + {sixd}.",
+    "The right side is ({b} + {d})(x + 1) = {b}x + {b} + {d}x + {d}.",
+    "After cancellation, {sixd} = {d}x + {d}, so {fived} = {d}x.",
+    "Since {d} > 0, x = 5."
+   ],
+   "faster": "Relative to {b} releases per day, the two named days contribute {sixd} extra releases, while the final average is {d} extra over each of x + 1 days, so x + 1 = 6.",
+   "traps": [
+    {
+     "misconception": "avg.old_count",
+     "wrong_a": "(b + 6*d)/d",
+     "wrong_b": "5",
+     "why": "The student uses x days instead of x + 1 days when rebuilding the total from the final average.",
+     "corrected": "The final average is over all x + 1 days, so the right side must be {c}(x + 1)."
+    },
+    {
+     "misconception": "gen.averages.averages_as_totals",
+     "wrong_a": "(b + h + p)/c - 1",
+     "wrong_b": "5",
+     "why": "The student treats the average of {b} for the first x - 1 days as if it were a total of {b} releases.",
+     "corrected": "An average of {b} over x - 1 days contributes {b}(x - 1) releases."
+    },
+    {
+     "misconception": "gen.averages.unweighted_group_averages",
+     "letter": "D",
+     "why": "The student averages {b}, {h}, and {p} as three equally weighted entries, which removes the dependence on x.",
+     "corrected": "The block with average {b} represents x - 1 days, so it must be weighted by x - 1."
+    }
+   ],
+   "name": "g_xgre_sc5044_b3",
+   "skill": "averages",
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-028",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "fc5ef137f92e639e4026db560981fd616eca884378b774c7ead266b61ab5ed07"
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      48,
+      60
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x > 0",
+    "x < 180 - a"
+   ],
+   "var_values": [
+    "(180 - a)/6",
+    "(180 - a)/3",
+    "2*(180 - a)/3"
+   ],
+   "stem": "A triangular display frame has angle P measuring {a}°. Angle R is x° greater than angle Q, where x is positive. Compare angle Q with x°.",
+   "quantity_a": {
+    "text": "The measure of angle Q, in degrees",
+    "expr": "(180 - a - x)/2"
+   },
+   "quantity_b": {
+    "text": "x",
+    "expr": "x"
+   },
+   "answer": "D",
+   "solution": [
+    "Let the measure of angle Q be q; then angle R measures q + x.",
+    "The triangle angle sum gives a + q + (q + x) = 180.",
+    "Thus 2q = 180 - a - x, so q = (180 - a - x)/2.",
+    "Subtract x: q - x = (180 - a - 3x)/2.",
+    "The allowed range 0 < x < 180 - a includes values below, equal to, and above (180 - a)/3, so the comparison is not fixed."
+   ],
+   "faster": "Solve q = (180 - a - x)/2; q - x changes sign at x = (180 - a)/3, which is inside the allowed range.",
+   "traps": [
+    {
+     "misconception": "angle.sum_360",
+     "wrong_a": "(360 - a - x)/2",
+     "wrong_b": "x",
+     "at": {
+      "x": "(360 - a)/4"
+     },
+     "why": "The student uses 360° instead of 180° for a triangle's angle sum.",
+     "corrected": "Use a + q + (q + x) = 180°."
+    },
+    {
+     "misconception": "gen.triangles.omitted_known_angle",
+     "wrong_a": "(180 - x)/2",
+     "wrong_b": "x",
+     "at": {
+      "x": "3*(180 - a)/4"
+     },
+     "why": "The student omits the known angle P when setting up the triangle angle sum.",
+     "corrected": "Include angle P: a + q + (q + x) = 180°."
+    },
+    {
+     "misconception": "gen.algebra.dropped_coefficient_in_angle",
+     "wrong_a": "180 - a - x",
+     "wrong_b": "x",
+     "at": {
+      "x": "(180 - a)/2"
+     },
+     "why": "The student forgets to divide by 2 when isolating q from 2q = 180 - a - x.",
+     "corrected": "Divide both sides by 2 to obtain q = (180 - a - x)/2."
+    }
+   ],
+   "name": "g_xgre_s9017e_b2",
+   "skill": "triangles",
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-030",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "2dc7293d8b6d2261154287e5b22e0a5faaf0a493010a676cb5b449d65e1ba327"
+   }
+  },
+  {
+   "params": {
+    "t": {
+     "int": [
+      1,
+      25
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [],
+   "words": {
+    "setting": [
+     "robotics club",
+     "community theater group",
+     "coastal survey crew",
+     "language course",
+     "community garden team",
+     "astronomy club",
+     "design workshop",
+     "rowing club",
+     "music program",
+     "science camp"
+    ],
+    "younger": [
+     "Ari",
+     "Blake",
+     "Casey",
+     "Devon",
+     "Ellis",
+     "Finley",
+     "Gray",
+     "Harper"
+    ],
+    "older": [
+     "Jordan",
+     "Kai",
+     "Logan",
+     "Morgan",
+     "Parker",
+     "Quinn",
+     "Reese",
+     "Skyler"
+    ]
+   },
+   "vars": [
+    "x",
+    "y"
+   ],
+   "given_checks": [
+    "x > 0",
+    "y > x"
+   ],
+   "stem": "In a {setting}, {younger} is younger than {older}. Compare their ages in {t} years.",
+   "quantity_a": {
+    "text": "Twice {younger}'s age in {t} years",
+    "expr": "2*(x+t)"
+   },
+   "quantity_b": {
+    "text": "{older}'s age in {t} years",
+    "expr": "y+t"
+   },
+   "answer": "D",
+   "solution": [
+    "Let {younger}'s current age be x and {older}'s be y; the given information is x > 0 and y > x.",
+    "Quantity A is 2(x + {t}) = 2x + 2{t}, while Quantity B is y + {t}.",
+    "Their difference, Quantity A minus Quantity B, is 2x + {t} - y; the condition y > x does not fix its sign.",
+    "If x = 10 and y = 20, the difference is {t}, which is positive.",
+    "If x = 10 and y = 21 + {t}, the difference is -1, which is negative, and both choices satisfy y > x."
+   ],
+   "faster": "The sign of 2x + {t} - y is not fixed by y > x: y can be just above x or greater than 2x + {t}.",
+   "traps": [
+    {
+     "misconception": "gen.word.assumes_older_exactly_twice_younger",
+     "wrong_a": "2*(17+t)",
+     "wrong_b": "34+t",
+     "at": {
+      "x": 17,
+      "y": 34
+     },
+     "why": "The student assumes the older person's current age must be exactly twice the younger person's age.",
+     "corrected": "Use only y > x; it does not establish y = 2x."
+    },
+    {
+     "misconception": "gen.word.advances_only_one_age",
+     "wrong_a": "2*(1+t)",
+     "wrong_b": "100",
+     "at": {
+      "x": 1,
+      "y": 100
+     },
+     "why": "The student adds {t} years to the younger person's age but forgets to advance the older person's age.",
+     "corrected": "Because both ages are measured in {t} years, add {t} to each person's current age."
+    },
+    {
+     "misconception": "gen.word.assumes_older_exactly_twice_younger",
+     "wrong_a": "2*(10+t)",
+     "wrong_b": "2*(10+t)",
+     "at": {
+      "x": 10,
+      "y": 30
+     },
+     "why": "The student assumes that the older person's age in {t} years must be exactly twice the younger person's age in {t} years, so the two quantities are treated as the same.",
+     "corrected": "The statement says only that {younger} is younger than {older}; it does not say that {older}'s future age equals twice {younger}'s future age."
+    }
+   ],
+   "name": "g_xgre_sce795_b2",
+   "skill": "word_problems_arithmetic",
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "2": 200
+    },
+    "seed_id": "gre-seed-034",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "e213f6fa102eadfc57cfba307d7fbe36297e4498335e1ff0a748bb5c64f0b50e",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "d": {
+     "int": [
+      5,
+      80
+     ]
+    }
+   },
+   "derived": {
+    "rad": "d/2",
+    "circ_coeff": "2*rad",
+    "area_coeff": "rad**2"
+   },
+   "constraints": [
+    "d > 4"
+   ],
+   "words": {
+    "object": [
+     "sensor dish",
+     "round planter",
+     "water basin",
+     "observation platform"
+    ],
+    "unit": [
+     "centimeters",
+     "meters",
+     "inches",
+     "feet"
+    ]
+   },
+   "vars": [],
+   "given_checks": [],
+   "stem": "A circular {object} has diameter {d} {unit}. Compare the coefficients of π when its circumference and area are each written as a multiple of π.",
+   "quantity_a": {
+    "text": "The coefficient of π in the circumference",
+    "expr": "circ_coeff"
+   },
+   "quantity_b": {
+    "text": "The coefficient of π in the area",
+    "expr": "area_coeff"
+   },
+   "answer": "B",
+   "solution": [
+    "The radius is half the diameter: r = {d}/2 = {rad}.",
+    "The circumference is 2πr, so its coefficient of π is 2r = {circ_coeff}.",
+    "The area is πr², so its coefficient of π is r² = {area_coeff}.",
+    "Since {d} > 4, r > 2, and therefore r² > 2r.",
+    "Thus the area coefficient is greater than the circumference coefficient."
+   ],
+   "faster": "Cancel the common positive factor π and compare r² with 2r; since r > 2, r² is greater.",
+   "traps": [
+    {
+     "misconception": "gen.circles.swaps_area_and_circumference_formulas",
+     "wrong_a": "rad**2",
+     "wrong_b": "2*rad",
+     "why": "The student assigns the area formula to Quantity A and the circumference formula to Quantity B.",
+     "corrected": "Use 2r for the circumference coefficient and r² for the area coefficient."
+    },
+    {
+     "misconception": "gen.circles.reuses_circumference_formula_for_area",
+     "wrong_a": "2*rad",
+     "wrong_b": "2*rad",
+     "why": "The student calculates the circumference coefficient correctly but incorrectly uses that same formula for the area coefficient.",
+     "corrected": "The area coefficient is r², not 2r."
+    }
+   ],
+   "name": "g_xgre_s708f1_b2",
+   "skill": "circles",
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "2": 200
+    },
+    "seed_id": "gre-seed-035",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "73808b0d5a3797533799c265deafcb3a709f71ef9d139345ded11f79b53c90fb"
+   }
+  },
+  {
+   "params": {
+    "u": {
+     "int": [
+      30,
+      80
+     ]
+    },
+    "d": {
+     "int": [
+      2,
+      8
+     ]
+    },
+    "s": {
+     "int": [
+      6,
+      25
+     ]
+    }
+   },
+   "derived": {
+    "a1": "u - 2*d",
+    "a2": "u - d",
+    "a3": "u",
+    "a4": "u + d",
+    "a5": "u + 2*d",
+    "b1": "u + s - 2*d",
+    "b2": "u + s - d",
+    "b3": "u + s + d",
+    "b4": "u + s + 2*d",
+    "b5": "u + s + 5*d"
+   },
+   "constraints": [
+    "u > 2*d",
+    "s > 0"
+   ],
+   "vars": [],
+   "given_checks": [],
+   "compare": "squares",
+   "stem": "Two data sets of five readings are shown in the quantities. The order of readings within a data set is not meaningful.",
+   "quantity_a": {
+    "text": "The standard deviation of the data set {a4}, {a1}, {a5}, {a2}, {a3}",
+    "expr": "2*d**2"
+   },
+   "quantity_b": {
+    "text": "The standard deviation of the data set {b4}, {b1}, {b5}, {b2}, {b3}",
+    "expr": "6*d**2"
+   },
+   "answer": "B",
+   "solution": [
+    "For Quantity A, the mean is {u}, and the deviations are d, -2d, 2d, -d, and 0.",
+    "The sum of the squared deviations for Quantity A is d^2 + 4d^2 + 4d^2 + d^2 = 10d^2, so its variance is 2d^2.",
+    "For Quantity B, subtracting the common shift {u} + {s} does not change the standard deviation.",
+    "After that shift, the data are 2d, -2d, 5d, -d, and d, whose mean is d.",
+    "The deviations from that mean are d, -3d, 4d, -2d, and 0.",
+    "The sum of the squared deviations for Quantity B is d^2 + 9d^2 + 16d^2 + 4d^2 = 30d^2, so its variance is 6d^2.",
+    "Since 6d^2 is greater than 2d^2 and d > 0, Quantity B has the greater standard deviation."
+   ],
+   "faster": "Ignore the common shifts and compare the squared deviations: Quantity B has one value pulled much farther from its mean.",
+   "traps": [
+    {
+     "misconception": "gen.statistics_sets.reversed_comparison",
+     "wrong_a": "6*d**2",
+     "wrong_b": "2*d**2",
+     "why": "The student correctly finds the two variances but assigns the larger one to Quantity A.",
+     "corrected": "Keep the computed variances with their original data sets: Quantity A has 2d^2 and Quantity B has 6d^2."
+    },
+    {
+     "misconception": "gen.statistics_sets.missed_altered_entry_shift",
+     "wrong_a": "2*d**2",
+     "wrong_b": "2*d**2",
+     "why": "The student treats Quantity B as only a shifted copy of Quantity A and overlooks the value {b5}.",
+     "corrected": "A common shift does not change spread, but the last value in Quantity B changes the deviations and the mean."
+    }
+   ],
+   "name": "g_xgre_seda27_b3",
+   "skill": "statistics_sets",
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-036",
+    "kind": "qc",
+    "created": "2026-11-17",
+    "spec_sha256": "6a38210ffd2ce69352c20da39b242f1645aad445d7b9c6544a579a011ca75f92"
+   }
+  },
+  {
+   "params": {
+    "d": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "k": {
+     "int": [
+      2,
+      15
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [],
+   "vars": [
+    "y"
+   ],
+   "given_checks": [
+    "y > 0",
+    "y < 1/d"
+   ],
+   "stem": "The real number y satisfies 0 < y < 1/{d}.",
+   "quantity_a": {
+    "text": "{k}|1/y^2 - 1/y|",
+    "expr": "k*abs(1/y**2 - 1/y)"
+   },
+   "quantity_b": {
+    "text": "{k}(y - y^2)/y^3",
+    "expr": "k*(y - y**2)/y**3"
+   },
+   "answer": "C",
+   "solution": [
+    "Since 0 < y < 1/{d} and {d} > 1, it follows that 0 < y < 1.",
+    "For 0 < y < 1, y^2 < y.",
+    "Taking reciprocals reverses the inequality, so 1/y^2 > 1/y.",
+    "Thus Quantity A is {k}(1/y^2 - 1/y) = {k}(1 - y)/y^2.",
+    "Quantity B is {k}(y - y^2)/y^3 = {k}y(1 - y)/y^3 = {k}(1 - y)/y^2.",
+    "The two quantities are equal."
+   ],
+   "faster": "Because 0 < y < 1, the absolute value is the positive reciprocal gap, and both quantities simplify to {k}(1 - y)/y^2.",
+   "traps": [
+    {
+     "misconception": "gen.algebraic_comparison.reciprocals_do_not_reverse",
+     "wrong_a": "k*(1/y - 1/y**2)",
+     "wrong_b": "k*(y - y**2)/y**3",
+     "why": "The student keeps the same order after taking reciprocals and removes the absolute value with the terms reversed.",
+     "corrected": "Since reciprocals of positive numbers reverse the order, 1/y^2 is greater than 1/y."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student sees a range of possible y-values and assumes the comparison could change.",
+     "corrected": "Simplify both expressions using 0 < y < 1; each becomes {k}(1 - y)/y^2."
+    }
+   ],
+   "name": "g_xgre_se8e03_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-003",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "2d2296253f31b76d70a2c552bc75f5d432e902f1622fbdbad51cd2ddfa5099d0"
+   }
+  },
+  {
+   "params": {
+    "c": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "d": {
+     "int": [
+      1,
+      12
+     ]
+    }
+   },
+   "derived": {
+    "csq": "c**2",
+    "twoc": "2*c"
+   },
+   "constraints": [],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x < 0"
+   ],
+   "stem": "x is a negative number. In a calibration formula, a fixed offset is {c} and the same baseline correction {d} is applied in two calculations.",
+   "quantity_a": {
+    "text": "(x + {c})^2 - {d}",
+    "expr": "(x + c)**2 - d"
+   },
+   "quantity_b": {
+    "text": "x^2 + {csq} - {d}",
+    "expr": "x**2 + c**2 - d"
+   },
+   "answer": "B",
+   "solution": [
+    "Expand Quantity A: (x + {c})^2 - {d} = x^2 + {twoc}x + {csq} - {d}.",
+    "Quantity B is x^2 + {csq} - {d}.",
+    "Subtract Quantity B from Quantity A: {twoc}x.",
+    "Since {twoc} is positive and x < 0, {twoc}x < 0.",
+    "So Quantity A is less than Quantity B."
+   ],
+   "faster": "The two quantities differ only by the cross term {twoc}x, which is negative because x is negative.",
+   "traps": [
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "wrong_a": "x**2 + c**2 - d",
+     "wrong_b": "x**2 + c**2 - d",
+     "why": "The student expands (x + {c})^2 as x^2 + {csq}, dropping the cross term.",
+     "corrected": "Include the cross term: (x + {c})^2 = x^2 + {twoc}x + {csq}."
+    },
+    {
+     "misconception": "qc.assumed_positive",
+     "wrong_a": "x**2 + 2*c*abs(x) + c**2 - d",
+     "wrong_b": "x**2 + c**2 - d",
+     "why": "The student treats the x term as positive and concludes that the cross term increases Quantity A.",
+     "corrected": "Use the given sign: x < 0, so {twoc}x is negative."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student sees a variable in the expressions and assumes the comparison can change.",
+     "corrected": "After subtracting, the sign is fixed because {twoc}x is always negative."
+    }
+   ],
+   "name": "g_xgre_s52537_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-008",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "7e903a6407c4a189c1d731982708f33a79965ca31a85afef5ee05687d9161750"
+   }
+  },
+  {
+   "params": {
+    "q": {
+     "int": [
+      12,
+      99
+     ]
+    },
+    "r": {
+     "choice": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "m": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "n": {
+     "int": [
+      -30,
+      30
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [],
+   "words": {
+    "device": [
+     "controller",
+     "meter",
+     "scanner",
+     "monitor",
+     "sensor"
+    ],
+    "unit": [
+     "credits",
+     "ticks",
+     "points",
+     "units",
+     "marks"
+    ]
+   },
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x == floor(x)",
+    "7*q + r - 7*x < 7",
+    "x < q + 1"
+   ],
+   "stem": "A {device} uses an integer setting x. For the displayed values q = {q} and r = {r}, its residual, measured in {unit}, satisfies 7q + r - 7x < 7, and the setting is less than q + 1.",
+   "quantity_a": {
+    "text": "{m}x + ({n}) {unit}",
+    "expr": "m*x+n"
+   },
+   "quantity_b": {
+    "text": "{m}q + ({n}) {unit}",
+    "expr": "m*q+n"
+   },
+   "answer": "C",
+   "solution": [
+    "Rearranging 7q + r - 7x < 7 gives -7x < 7 - 7q - r.",
+    "Dividing by -7 reverses the inequality: x > q + (r - 7)/7.",
+    "Because 1 ≤ r ≤ 6, the lower bound lies strictly between q - 1 and q, so integer x ≥ q.",
+    "The given x < q + 1 and integrality imply x ≤ q; hence x = q.",
+    "Substituting x = q gives m x + n = m q + n."
+   ],
+   "faster": "The residual inequality gives x > q - 1, while x < q + 1; integrality forces x = q, so the quantities match.",
+   "traps": [
+    {
+     "misconception": "gen.inequalities.negative_division_direction",
+     "wrong_a": "m*(q-1)+n",
+     "wrong_b": "m*q+n",
+     "why": "The student divides by the negative coefficient without reversing the inequality, concluding x ≤ q - 1 and that Quantity B is greater.",
+     "corrected": "When dividing -7x < 7 - 7q - r by -7, reverse the inequality to obtain x > q + (r - 7)/7."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.included_excluded_boundary",
+     "wrong_a": "m*(q+1)+n",
+     "wrong_b": "m*q+n",
+     "why": "The student treats the excluded upper boundary x < q + 1 as allowed and substitutes x = q + 1.",
+     "corrected": "Since x is an integer and x < q + 1, the upper bound is x ≤ q; combine this with the lower bound to get x = q."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student finds the bounds x > q + (r - 7)/7 and x < q + 1 but overlooks that x is restricted to be an integer, so they think several x-values may be possible and the comparison cannot be determined.",
+     "corrected": "Use the integrality condition: since 1 ≤ r ≤ 6, the lower bound is strictly between q - 1 and q, so x ≥ q, and x < q + 1 gives x ≤ q; therefore x = q and the quantities are equal."
+    }
+   ],
+   "name": "g_xgre_s7df66_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-011",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "ba2a338af78048e7783db4fa44d752c934039e3e6a3a2cfc1e372a90b886edff",
+    "topup": {
+     "trap_drafter": "gpt-5.5-2026-04-23",
+     "trap_drafter_snapshot": "gpt-5.5-2026-04-23",
+     "confirmer": "gpt-5.4-2026-03-05",
+     "confirmer_snapshot": "gpt-5.4-2026-03-05",
+     "prompt_version": "seed-gre-2026-11-17.1-topup"
+    }
+   }
+  },
+  {
+   "params": {
+    "r": {
+     "int": [
+      1,
+      12
+     ]
+    },
+    "s": {
+     "int": [
+      2,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "l": "r + 2*s",
+    "mid": "r + s",
+    "ss": "s**2"
+   },
+   "constraints": [
+    "l > r",
+    "ss > 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "5*(x - r)*(x - l) > 4*ss"
+   ],
+   "var_values": [
+    "r - s",
+    "l + s"
+   ],
+   "stem": "x is a real number such that 5(x - {r})(x - {l}) > 4({ss}).",
+   "quantity_a": {
+    "text": "((x - {mid})^2)/{ss}",
+    "expr": "(x - mid)**2/ss"
+   },
+   "quantity_b": {
+    "text": "9/5",
+    "expr": "9/5"
+   },
+   "answer": "A",
+   "solution": [
+    "Let y = x - {mid}. Then x - {r} = y + {s} and x - {l} = y - {s}.",
+    "So (x - {r})(x - {l}) = (y + {s})(y - {s}) = y^2 - {ss}.",
+    "The given inequality becomes 5(y^2 - {ss}) > 4({ss}).",
+    "Thus 5y^2 > 9({ss}), so y^2/{ss} > 9/5.",
+    "Quantity A is y^2/{ss}, and Quantity B is 9/5."
+   ],
+   "faster": "Complete the square around the midpoint {mid}: the product is exactly (x - {mid})^2 - {ss}.",
+   "traps": [
+    {
+     "misconception": "gen.algebraic_comparison.ignores_added_constant",
+     "wrong_a": "4/5",
+     "wrong_b": "9/5",
+     "why": "The student treats the given inequality as if it directly says the normalized square is greater than 4/5, ignoring the added {ss} after completing the square.",
+     "corrected": "Rewrite (x - {r})(x - {l}) as (x - {mid})^2 - {ss} before dividing by {ss}."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.included_excluded_boundary",
+     "wrong_a": "9/5",
+     "wrong_b": "9/5",
+     "why": "The student treats the strict lower bound as if equality could occur.",
+     "corrected": "Because the given inequality is strict, the completed-square expression is greater than 9/5, not equal to it."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student sees that x can lie on either side of the interval and assumes the comparison can change.",
+     "corrected": "Both allowed regions give the same lower bound on the centered square, so the comparison is fixed."
+    }
+   ],
+   "name": "g_xgre_s0d0d0_b3",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-013",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "19d7c18d26bbd6e81a4947e827496c946c695b831dbad7940d0bde89d4ed1f26"
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "c": {
+     "int": [
+      2,
+      7
+     ]
+    }
+   },
+   "derived": {
+    "s": "a + b",
+    "twos": "2*(a + b)"
+   },
+   "constraints": [
+    "a > 0",
+    "b > 0",
+    "c > 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x - a > b"
+   ],
+   "var_values": [
+    "a + b + 1",
+    "a + b + 3"
+   ],
+   "stem": "x is a number such that x - {a} > {b}.",
+   "quantity_a": {
+    "text": "({c}(x - {s}))/(x^2 - {s}^2)",
+    "expr": "c*(x - (a + b))/(x**2 - (a + b)**2)"
+   },
+   "quantity_b": {
+    "text": "{c}/{twos}",
+    "expr": "c/(2*(a + b))"
+   },
+   "answer": "B",
+   "solution": [
+    "From x - {a} > {b}, x > {s}, so x - {s} > 0.",
+    "Factor the denominator: x^2 - {s}^2 = (x - {s})(x + {s}).",
+    "Quantity A = {c}(x - {s})/[(x - {s})(x + {s})] = {c}/(x + {s}).",
+    "Quantity B = {c}/{twos}.",
+    "Since x > {s}, x + {s} > {twos}; all denominators here are positive.",
+    "With the same positive numerator {c}, the fraction with the larger denominator is smaller."
+   ],
+   "faster": "Cancel the nonzero factor x - {s}; then Quantity A has denominator x + {s}, which is greater than Quantity B's denominator {twos}.",
+   "traps": [
+    {
+     "misconception": "gen.algebraic_comparison.reciprocals_do_not_reverse",
+     "wrong_a": "x + (a + b)",
+     "wrong_b": "2*(a + b)",
+     "why": "The student compares the positive denominators in the same direction as the fractions.",
+     "corrected": "For positive fractions with the same numerator, the larger denominator gives the smaller fraction."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.included_excluded_boundary",
+     "wrong_a": "c/(2*(a + b))",
+     "wrong_b": "c/(2*(a + b))",
+     "at": {
+      "x": "a + b"
+     },
+     "why": "The student tests the boundary value where the simplified forms would be equal.",
+     "corrected": "The inequality is strict, and at x = {s} the original denominator is 0, so that value is not allowed."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student sees that x is not fixed and stops before using the inequality to order the denominators.",
+     "corrected": "The condition forces x + {s} to be greater than {twos}, which determines the comparison."
+    }
+   ],
+   "name": "g_xgre_s825d6_b3",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-007",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "0e0bfc072c14499e6d9f27c2775a783a41813978fab443050400335b08980047"
+   }
+  },
+  {
+   "params": {
+    "m": {
+     "int": [
+      2,
+      6
+     ]
+    },
+    "k": {
+     "int": [
+      2,
+      8
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [
+    "m > 0"
+   ],
+   "vars": [
+    "x"
+   ],
+   "given_checks": [
+    "x < -m"
+   ],
+   "stem": "During a calibration, the signed offset x is less than -{m}. The two reported scores use the same parameter {k}.",
+   "quantity_a": {
+    "text": "2({k})x + ({k})^2 + ({m})^2",
+    "expr": "2*k*x + k**2 + m**2"
+   },
+   "quantity_b": {
+    "text": "x^2 + 2({k})x + ({k})^2",
+    "expr": "x**2 + 2*k*x + k**2"
+   },
+   "answer": "B",
+   "solution": [
+    "Quantity B factors as x^2 + 2({k})x + ({k})^2 = (x + {k})^2.",
+    "Subtract Quantity A from Quantity B: x^2 + 2({k})x + ({k})^2 - (2({k})x + ({k})^2 + ({m})^2) = x^2 - ({m})^2.",
+    "Factor the difference: x^2 - ({m})^2 = (x - {m})(x + {m}).",
+    "Since x < -{m}, both x - {m} and x + {m} are negative, so their product is positive.",
+    "Therefore Quantity B is greater."
+   ],
+   "faster": "Cancel the shared terms: B - A = x^2 - {m}^2 = (x - {m})(x + {m}) > 0 because x < -{m}.",
+   "traps": [
+    {
+     "misconception": "gen.algebraic_comparison.square_negative",
+     "wrong_a": "2*k*x + k**2 + m**2",
+     "wrong_b": "-x**2 + 2*k*x + k**2",
+     "at": {
+      "x": "-m-1"
+     },
+     "why": "The student treats x squared as negative because x is negative.",
+     "corrected": "A square is nonnegative even when its base is negative; compare B - A = x^2 - m^2."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.included_excluded_boundary",
+     "wrong_a": "2*k*x + k**2 + m**2",
+     "wrong_b": "x**2 + 2*k*x + k**2",
+     "at": {
+      "x": "-m"
+     },
+     "why": "The student uses the excluded boundary x = -m, where the two expressions are equal.",
+     "corrected": "The given condition is strict, so x = -m is not allowed; for every allowed x, x^2 > m^2."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.assumes_undetermined",
+     "letter": "D",
+     "why": "The student assumes that the comparison cannot be determined because the expressions contain a variable.",
+     "corrected": "Subtract the expressions; the difference is x^2 - m^2, which is positive under the given condition."
+    }
+   ],
+   "name": "g_xgre_s22832_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-010",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "9e1c8baf5026d223803fddfc231ad4f1f712f47e3fb27d2979169c704e4f9481"
+   }
+  },
+  {
+   "params": {
+    "k": {
+     "int": [
+      1,
+      20
+     ]
+    },
+    "c": {
+     "int": [
+      1,
+      16
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [],
+   "words": {
+    "device": [
+     "flow meter",
+     "weighing platform",
+     "thermal probe",
+     "light sensor",
+     "pressure gauge",
+     "motion detector"
+    ]
+   },
+   "vars": [
+    "r"
+   ],
+   "given_checks": [
+    "r >= 0",
+    "r <= 30"
+   ],
+   "stem": "A {device} is being calibrated. Its setting r can be any real number from 0 through 30, and the whole-number offset k is between 1 and 20 inclusive. The signed calibration deviation is 2r − k.",
+   "quantity_a": {
+    "text": "(−(2r − {k}))² − {c}",
+    "expr": "(-(2*r-k))**2-c"
+   },
+   "quantity_b": {
+    "text": "−(2r − {k})² + {c}",
+    "expr": "-((2*r-k)**2)+c"
+   },
+   "answer": "D",
+   "solution": [
+    "Let u = 2r − {k}, so the deviation is u.",
+    "In Quantity A, the negative sign is inside the square: (−u)² − {c} = u² − {c}.",
+    "In Quantity B, the negative sign is outside the square: −u² + {c}.",
+    "Their difference, A − B, is 2u² − 2{c}.",
+    "At r = {k}/2, u = 0 and B is greater; at r = 30, u = 60 − {k} ≥ 40 and A is greater.",
+    "Both settings are allowed, so the comparison is not fixed."
+   ],
+   "faster": "Rewrite the quantities as u² − {c} and −u² + {c}; their difference changes sign as u² moves from below to above {c}.",
+   "traps": [
+    {
+     "misconception": "gen.exponents.scope_of_negative_sign",
+     "wrong_a": "(-(2*r-k))**2-c",
+     "wrong_b": "(-(2*r-k))**2+c",
+     "at": {
+      "r": "k/2"
+     },
+     "why": "The student moves the negative sign outside Quantity B’s square so it is included in the base.",
+     "corrected": "Only the base is squared in Quantity A; in Quantity B the entire square is negated."
+    },
+    {
+     "misconception": "gen.qc.single_value_proof",
+     "wrong_a": "(-(2*r-k))**2-c",
+     "wrong_b": "-((2*r-k)**2)+c",
+     "at": {
+      "r": "30"
+     },
+     "why": "The student checks one allowed setting where Quantity A is greater and assumes that settles the comparison for every setting.",
+     "corrected": "Test another allowed setting, such as r = k/2, before deciding whether the relation is fixed."
+    },
+    {
+     "misconception": "gen.algebraic_comparison.ignores_added_constant",
+     "wrong_a": "(-(2*r-k))**2",
+     "wrong_b": "-((2*r-k)**2)",
+     "at": {
+      "r": "k/2"
+     },
+     "why": "The student drops the fixed adjustments from both quantities, making them equal at the selected setting.",
+     "corrected": "Keep the −c and +c adjustments when evaluating the quantities."
+    }
+   ],
+   "name": "g_xgre_sdcedb_b2",
+   "skill": "algebraic_comparison",
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 2,
+    "drafter": "gpt-6-luna",
+    "drafter_snapshot": "gpt-6-luna",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-018",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "4384ceac475097702c232d0b05e358776da52c1484f5385e2d2503fab7c96221"
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "int": [
+      3,
+      9
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      6
+     ]
+    }
+   },
+   "derived": {
+    "c": "2*a",
+    "d": "25*b"
+   },
+   "constraints": [
+    "a > 0",
+    "b > 0"
+   ],
+   "vars": [],
+   "given_checks": [],
+   "stem": "Two solid right circular cylinders, Rod R and Rod S, are measured as follows. Rod R has radius {a} centimeters and height {b} meters. Rod S has diameter {c} centimeters and height {d} centimeters. For each rod, its volume in cubic centimeters can be written as nπ.",
+   "quantity_a": {
+    "text": "n for Rod R",
+    "expr": "a**2*100*b"
+   },
+   "quantity_b": {
+    "text": "n for Rod S",
+    "expr": "c**2*d/4"
+   },
+   "answer": "A",
+   "solution": [
+    "Convert the height of Rod R: {b} meters = 100·{b} centimeters.",
+    "For Rod R, n = {a}^2(100·{b}).",
+    "For Rod S, the radius is {c}/2 = {a} centimeters.",
+    "For Rod S, n = {a}^2({d}).",
+    "Since {d} = 25·{b}, compare {a}^2(100·{b}) with {a}^2(25·{b}).",
+    "Because {a}^2 and {b} are positive, 100·{b} > 25·{b}, so the value for Rod R is greater."
+   ],
+   "faster": "Rod S has the same radius as Rod R, but after converting meters to centimeters, Rod R is 4 times as tall.",
+   "traps": [
+    {
+     "misconception": "gen.solids.failed_unit_conversion",
+     "wrong_a": "a**2*b",
+     "wrong_b": "c**2*d/4",
+     "why": "The student leaves the height of Rod R in meters while computing a cubic-centimeter volume coefficient.",
+     "corrected": "Convert {b} meters to 100·{b} centimeters before using the cylinder volume formula."
+    },
+    {
+     "misconception": "vol.diameter_as_radius",
+     "wrong_a": "a**2*100*b",
+     "wrong_b": "c**2*d",
+     "why": "The student uses the diameter of Rod S as though it were the radius.",
+     "corrected": "Use radius = diameter/2, so the coefficient for Rod S is ({c}/2)^2·{d}, not {c}^2·{d}."
+    },
+    {
+     "misconception": "gen.solids.pi_units_thinks_undetermined",
+     "letter": "D",
+     "why": "The student thinks the presence of π and mixed units prevents a definite comparison.",
+     "corrected": "Both volumes are multiples of π, and converting meters to centimeters gives exact coefficients to compare."
+    }
+   ],
+   "name": "g_xgre_s1ca3a_b3",
+   "skill": "solids",
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "role": "bank",
+    "exam": "gre_quant",
+    "band": 3,
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-5.4-2026-03-05",
+    "confirmer_snapshot": "gpt-5.4-2026-03-05",
+    "confirmation_independent": true,
+    "prompt_version": "seed-gre-2026-11-17.1",
+    "confirm_version": "seed-gre-confirm-2026-11-17.1",
+    "verified_seeds": 200,
+    "measured_bands": {
+     "3": 200
+    },
+    "seed_id": "gre-seed-032",
+    "kind": "qc",
+    "created": "2026-11-18",
+    "spec_sha256": "df43413f0075b9f78edab7414b958939dfc4452e5a32dfda56bdf06b8055f741"
+   }
+  }
+ ],
+ "note": "GRE quantitative comparison families transformed from abstract seed specs (seed_gen_gre): model-generated, code-verified; key and traps re-derived by code on a grid of values. Data, never code. Edit only by re-running prepzy_check.seed_gen_gre."
+}

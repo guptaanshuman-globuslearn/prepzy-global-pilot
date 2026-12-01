@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-254c4e9e",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step factoring and matching coefficients; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-a4006203",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct Pythagorean theorem calculation; single-step drill, below SAT exam level."
+ },
+ {
+  "id": "Q-308d94b5",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step integer inequality; straightforward drill below SAT exam level."
+ },
+ {
+  "id": "Q-8c940610",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single right-triangle Pythagorean theorem with a 3-4-5 triple; too direct for exam level."
+ },
+ {
+  "id": "Q-41fe7008",
+  "my_answer": "17",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean calculation; easier than exam level."
+ },
+ {
+  "id": "Q-cb6a4e64",
+  "my_answer": "29",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable mean/median setup; straightforward arithmetic, easier than typical SAT Math."
+ },
+ {
+  "id": "Q-3275e177",
+  "my_answer": "131",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear-rate calculation and extrapolation; easy drill-level SAT item."
+ },
+ {
+  "id": "Q-8de20261",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step percent increase/decrease drill; below real SAT Math level."
+ },
+ {
+  "id": "Q-8a2e34b7",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear equation; one-step-to-two-step drill, easier than typical SAT Math."
+ },
+ {
+  "id": "Q-3a05bd79",
+  "my_answer": "12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step quadratic factoring; straightforward drill-style SAT item, below exam level."
+ },
+ {
+  "id": "Q-85284cc2",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Set last month total to T; 0.45T weekday and 0.55T weekend, then 1.2(0.45T)+0.7(0.55T)=10360, giving T=11200 and weekday revenue 5040."
+ },
+ {
+  "id": "Q-7f42f488",
+  "my_answer": "70/7",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires a standard two-equation mixture setup; SAT-appropriate and not under-specified."
+ },
+ {
+  "id": "Q-73ed34a5",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-step exponential substitution; also notation is sloppy: E0 should be E_0 and the stem says initial energy output rather than initial value."
+ },
+ {
+  "id": "Q-0d57aa3d",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality; easier than typical SAT Math item."
+ },
+ {
+  "id": "Q-2e05b81d",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponential equation; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-ab8610ae",
+  "my_answer": "26",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean setup and subtraction; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-13b0e622",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single right-triangle sine ratio using 72-210-? gives hypotenuse 222, so s=72/222=12/37; this is a straightforward one-step SAT item."
+ },
+ {
+  "id": "Q-ad419232",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Diameter length is 116, so radius 58 and area 3364π; standard SAT geometry."
+ },
+ {
+  "id": "Q-0bf3725b",
+  "my_answer": "12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable equation with one straightforward step of algebra; below SAT exam level."
+ },
+ {
+  "id": "Q-cd2eb388",
+  "my_answer": "5/12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step probability from counts; easier than real SAT Math."
+ },
+ {
+  "id": "Q-833022db",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single right-triangle application after adding mast heights; very short drill-style item."
+ },
+ {
+  "id": "Q-0b3144a8",
+  "my_answer": "7",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step rectangle area/perimeter solve; well below SAT exam level."
+ },
+ {
+  "id": "Q-490d01b9",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step radical equation; trivial drill-style SAT item."
+ },
+ {
+  "id": "Q-d39e1734",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation setup; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-bc8d4304",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality; below exam level by the provided standard."
+ }
+]

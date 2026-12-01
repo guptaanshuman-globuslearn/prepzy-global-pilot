@@ -1,0 +1,1 @@
+{"payload": {"work": "From the averages: a+b=152, b+c=176, and a+b+c=246. Adding the first two gives a+2b+c=328. Subtract the total a+b+c=246 to get b=82.", "answer": "82"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 88, "output_tokens": 62, "usd": "0.00115", "at": "2026-11-19T08:05:52+00:00"}}

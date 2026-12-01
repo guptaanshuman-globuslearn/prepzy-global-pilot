@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-ccf4fff9",
+  "my_answer": "385",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "rectangle minus trapezoid"
+ },
+ {
+  "id": "Q-109c6561",
+  "my_answer": "10",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "annular sector system"
+ },
+ {
+  "id": "Q-26dc6ac3",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-24e1aefd",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "conditional probability"
+ },
+ {
+  "id": "Q-86a3c253",
+  "my_answer": "19",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-1adb2f56",
+  "my_answer": "2",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "composite area"
+ },
+ {
+  "id": "Q-27f3942d",
+  "my_answer": "52",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "isosceles triangle angle chase"
+ },
+ {
+  "id": "Q-73f5b16b",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "median mode range"
+ },
+ {
+  "id": "Q-4cbc7fb2",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-47c65449",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-de3f3451",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exterior angle theorem"
+ },
+ {
+  "id": "Q-0f8a2306",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "loss/gain percent; item vs plot mismatch"
+ },
+ {
+  "id": "Q-f2591318",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-d5efa3ad",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-ad80ab08",
+  "my_answer": "121",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "inscribed circle radius 11; '1 feet'"
+ },
+ {
+  "id": "Q-23c4b3f2",
+  "my_answer": "13",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sum of roots drill"
+ },
+ {
+  "id": "Q-047edc1d",
+  "my_answer": "19",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "difference of squares"
+ },
+ {
+  "id": "Q-61526170",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-01cd568e",
+  "my_answer": "13",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare range drill"
+ },
+ {
+  "id": "Q-38902dd9",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "probability without replacement"
+ },
+ {
+  "id": "Q-dfa7fd10",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-adb40a87",
+  "my_answer": "26",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-408f77d5",
+  "my_answer": "286",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "successive fractions backward"
+ },
+ {
+  "id": "Q-cadedd23",
+  "my_answer": "-1",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "successive percent change"
+ },
+ {
+  "id": "Q-cadb9a9f",
+  "my_answer": "24",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ }
+]

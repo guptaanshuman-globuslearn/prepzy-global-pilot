@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Original = 100", "Increased = 120", "Target = 98", "Decrease = (120 - 98) / 120 \u00d7 100%", "Answer: 18\u2153%"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 118, "output_tokens": 155, "usd": "0.000786", "at": "2026-11-19T08:11:55+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["First, find the total number of beads: 5 + 7 + 8 = 20", "The number of green beads is 8, so the probability is: 8/20 = 2/5", "Answer: 2/5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 124, "output_tokens": 151, "usd": "0.0007725", "at": "2026-11-19T08:08:18+00:00"}}

@@ -1,0 +1,112 @@
+{
+ "targets": 63,
+ "already_saved": 0,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "35",
+ "accepted": 49,
+ "rejected": 14,
+ "spend_usd": "26.9604",
+ "rejections": [
+  {
+   "slug": "g_xgma_e6ce34_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgma_5d8247_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgma_be09dd_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: corrected: unfilled or stray brace (x200)"
+   ]
+  },
+  {
+   "slug": "g_xgma_53e1d6_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "27 of 200 seeds failed: SpecError: the trap for gen.exponents_roots.subtracted_product_exponents does not grade to it (x27)"
+   ]
+  },
+  {
+   "slug": "g_xgma_ba5af4_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: at most 20 derived values"
+   ]
+  },
+  {
+   "slug": "g_xgma_e1a1c8_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgma_510522_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 18 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgma_bc27c5_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgma_fb897b_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgma_ffa7f7_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 2 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgma_895350_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 11 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgma_a70c4e_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgma_bfc512_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 8 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgma_0b4f95_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: bad derived name 'trap_omit_removal'"
+   ]
+  }
+ ]
+}

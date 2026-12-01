@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["2/5(10)+3/5(8)-6=2.8"], "answer": null}, {"relations": ["1540\\div2.8=550"], "answer": null}, {"relations": [], "answer": "550"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 443, "output_tokens": 60, "usd": "0.00060225", "at": "2026-11-19T08:28:22+00:00"}}

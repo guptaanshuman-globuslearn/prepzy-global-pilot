@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-ed44dfd6",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step Pythagorean theorem item; below GRE Quant level."
+ },
+ {
+  "id": "Q-3f6bf363",
+  "my_answer": "1",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step quadratic factoring; much easier than a typical GRE Quant item."
+ },
+ {
+  "id": "Q-5cc6b743",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step trapezoid area equation; straightforward arithmetic drill, easier than GRE Quant level."
+ },
+ {
+  "id": "Q-e1dde505",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percentage change from 75 to 135 is 80% increase, but the item is below GRE Quant level as a straightforward drill."
+ },
+ {
+  "id": "Q-261652e7",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step percent calculation from a table; too easy for GRE Quant Data Interpretation."
+ },
+ {
+  "id": "Q-613b122f",
+  "my_answer": "9/26",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step complement probability; straightforward arithmetic, below GRE Quant level."
+ },
+ {
+  "id": "Q-a895ec58",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step quadratic factoring; well below GRE Quant level."
+ },
+ {
+  "id": "Q-495479f6",
+  "my_answer": "-12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step percent-change drill; too easy for GRE Quant."
+ },
+ {
+  "id": "Q-0dd054f5",
+  "my_answer": "42",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires using trapezoid area plus Pythagorean theorem to recover the base difference; standard GRE geometry."
+ },
+ {
+  "id": "Q-0c2fc811",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder shift; much easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-b9253c05",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Directly from x>0 and x^2=25, x=5; single-step comparison is below GRE Quant level."
+ },
+ {
+  "id": "Q-6f53bc06",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Solve by totals: 10×69=690 and 8×72=576, so smallest+largest=114; with largest−smallest=82 gives largest=98, but the item is below GRE level because it is a direct linear system with no real trap."
+ },
+ {
+  "id": "Q-2f725450",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct algebraic average/total-sum setup; one-step GRE quant drill and shorter than real exam level."
+ },
+ {
+  "id": "Q-9e12b0a6",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation, trivial below GRE Quant level."
+ },
+ {
+  "id": "Q-a91564a4",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step vertex/time-of-maximum quadratic question; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-9f7f7b39",
+  "my_answer": "4.25",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires proportional-revenue setup and weighted change computation; solid GRE Quant, not trivial."
+ },
+ {
+  "id": "Q-9ea80ddd",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation; easier than GRE Quant exam level."
+ },
+ {
+  "id": "Q-86385988",
+  "my_answer": "14",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step arithmetic mean problem; clearly below GRE Quant level."
+ },
+ {
+  "id": "Q-ed8abf11",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable ratio setup gives 15x green and 3x yellow; after adding 75 yellow, 15x/(18x+75)=10/17, so x=20 and green=300; this is a straightforward GRE ratio problem."
+ },
+ {
+  "id": "Q-abc16679",
+  "my_answer": "23",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Let S=28, exactly one=37, neither=8, so both=51-37-8=6; then P=37-6=31? Wait check: exactly one = S+P-2both = 37, so 28+P-12=37 => P=21; numeric answer is 21."
+ },
+ {
+  "id": "Q-6ebcb52b",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable percent equation with straightforward arithmetic; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-ce184d1f",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; well below GRE Quant level."
+ },
+ {
+  "id": "Q-7b593ba5",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation gives x=3, so Quantity B is greater; this is below GRE Quant level."
+ },
+ {
+  "id": "Q-a70b205a",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step algebra; much easier than GRE Quant."
+ },
+ {
+  "id": "Q-bc212ec4",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-skill rate equation with a straightforward setup; below GRE Quant level."
+ }
+]

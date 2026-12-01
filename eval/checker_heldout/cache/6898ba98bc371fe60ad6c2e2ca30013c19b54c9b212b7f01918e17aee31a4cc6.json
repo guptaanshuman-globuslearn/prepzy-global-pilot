@@ -1,0 +1,1 @@
+{"payload": {"variables": {"v": "number of identical vans", "c": "number of campers"}, "equations": ["c = 5*v + 3", "c = 7*(v - 2) - 5"], "target": "c"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1311, "output_tokens": 54, "usd": "0.00122625", "at": "2026-11-19T08:22:58+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"m": "positive number", "n": "positive number"}, "equations": ["2**m = 6**12", "3**n = 6**12"], "target": "1/m + 1/n"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1283, "output_tokens": 51, "usd": "0.00119175", "at": "2026-11-19T08:21:05+00:00"}}

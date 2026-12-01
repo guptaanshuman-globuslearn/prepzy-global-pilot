@@ -1,0 +1,1 @@
+{"payload": {"lines": ["AC\u00b2 = AD\u00b7AB", "15\u00b2 = 9\u00b7AB", "AB = 25", "DB = 25 \u2212 9 = 16", "BC\u00b2 = DB\u00b7AB = 16\u00b725 = 400", "BC = 20", "Answer: 20"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 131, "output_tokens": 130, "usd": "0.00068325", "at": "2026-11-19T08:11:46+00:00"}}

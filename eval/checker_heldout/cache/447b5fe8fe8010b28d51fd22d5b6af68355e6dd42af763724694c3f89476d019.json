@@ -1,0 +1,1 @@
+{"payload": {"variables": {"l": "list price of the jacket"}, "equations": ["0.85*l*1.08 = 459"], "target": "l"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1295, "output_tokens": 38, "usd": "0.00114225", "at": "2026-11-19T08:21:14+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "original price in dollars", "s": "sale price in dollars"}, "equations": ["s = 72", "s = x*(1 - 25/100)"], "target": "x"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1277, "output_tokens": 117, "usd": "0.009895", "at": "2026-11-19T08:28:31+00:00"}}

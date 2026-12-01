@@ -1,0 +1,1 @@
+{"payload": {"work": "A range changes by the scale factor in a linear conversion; the +32 shift does not affect range. So Fahrenheit range = (9/5)\u00d720 = 36.", "answer": "36"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 87, "output_tokens": 49, "usd": "0.0009525", "at": "2026-11-19T07:58:36+00:00"}}

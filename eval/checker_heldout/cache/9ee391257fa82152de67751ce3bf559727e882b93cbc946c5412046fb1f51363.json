@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["-\\frac{6}{15}\\cdot\\frac{5}{14}=-\\frac{1}{7}"], "answer": null}, {"relations": [], "answer": "-1/7"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 412, "output_tokens": 54, "usd": "0.000552", "at": "2026-11-19T08:22:59+00:00"}}

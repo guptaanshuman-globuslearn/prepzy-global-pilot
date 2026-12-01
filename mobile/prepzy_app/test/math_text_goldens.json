@@ -1,0 +1,181 @@
+{
+ "source": "web/app.html mathText",
+ "cases": [
+  {
+   "input": "",
+   "expected": ""
+  },
+  {
+   "input": "plain text 12 + 3 = 15",
+   "expected": "plain text 12 + 3 = 15"
+  },
+  {
+   "input": "x^2 - 5x - 14 = 0",
+   "expected": "x² - 5x - 14 = 0"
+  },
+  {
+   "input": "2^(x + 1) = 32",
+   "expected": "2^(x + 1) = 32"
+  },
+  {
+   "input": "\\frac{1}{2}",
+   "expected": "1/2"
+  },
+  {
+   "input": "\\frac{x+1}{2}",
+   "expected": "(x+1)/2"
+  },
+  {
+   "input": "\\dfrac{3}{4} + \\tfrac{a b}{c}",
+   "expected": "3/4 + (a b)/c"
+  },
+  {
+   "input": "\\frac{\\frac{1}{2}}{3}",
+   "expected": "(1/2)/3"
+  },
+  {
+   "input": "\\frac{\\frac{1}{2}}{\\frac{3}{4}}",
+   "expected": "(1/2)/(3/4)"
+  },
+  {
+   "input": "\\frac{1}{2",
+   "expected": "\\frac12"
+  },
+  {
+   "input": "\\sqrt{16} + \\sqrt{x+1}",
+   "expected": "√(16) + √(x+1)"
+  },
+  {
+   "input": "\\sqrt{\\frac{1}{4}}",
+   "expected": "√(1/4)"
+  },
+  {
+   "input": "x^{2} + y^{10} + z^{-1} + w^{n+1}",
+   "expected": "x² + y¹⁰ + z⁻¹ + wⁿ⁺¹"
+  },
+  {
+   "input": "x^{abc} and 2^{1234} and e^{x}",
+   "expected": "x^(abc) and 2^(1234) and eˣ"
+  },
+  {
+   "input": "x^2 y^3 z^n w^a",
+   "expected": "x² y³ zⁿ w^a"
+  },
+  {
+   "input": "e^{-x} + 3^{+2}",
+   "expected": "e⁻ˣ + 3⁺²"
+  },
+  {
+   "input": "90^{\\circ} and 45^\\circ",
+   "expected": "90° and 45°"
+  },
+  {
+   "input": "\\pi r^2 \\cdot 2 \\times 3 \\div 4",
+   "expected": "π r² · 2 × 3 ÷ 4"
+  },
+  {
+   "input": "a \\leq b \\le c \\geq d \\ge e \\neq f \\pm g \\approx h",
+   "expected": "a ≤ b ≤ c ≥ d ≥ e ≠ f ± g ≈ h"
+  },
+  {
+   "input": "\\theta = \\infty",
+   "expected": "θ = ∞"
+  },
+  {
+   "input": "\\left( x \\right) \\text{ units } \\mathrm{cm}",
+   "expected": "( x ) units cm"
+  },
+  {
+   "input": "a\\,b;c\\!d\\quad e",
+   "expected": "a b;c d e"
+  },
+  {
+   "input": "\\pix \\cdotx \\timesx",
+   "expected": "\\pix \\cdotx \\timesx"
+  },
+  {
+   "input": "\\pi\\cdot\\times",
+   "expected": "π·×"
+  },
+  {
+   "input": "  leading   and\ttrailing\n\nwhitespace  ",
+   "expected": "leading and trailing whitespace"
+  },
+  {
+   "input": "line one\nline two\r\nline three",
+   "expected": "line one line two line three"
+  },
+  {
+   "input": "{braces} {{nested}} stay removed",
+   "expected": "braces nested stay removed"
+  },
+  {
+   "input": "A circle has an area of 49π. What is the circumference?",
+   "expected": "A circle has an area of 49π. What is the circumference?"
+  },
+  {
+   "input": "\\frac{-3}{x}",
+   "expected": "(-3)/x"
+  },
+  {
+   "input": "\\frac{3.5}{2.25}",
+   "expected": "3.5/2.25"
+  },
+  {
+   "input": "\\frac{a_1}{b_2}",
+   "expected": "a_1/b_2"
+  },
+  {
+   "input": "\\frac{}{}",
+   "expected": "()/()"
+  },
+  {
+   "input": "\\sqrt{}",
+   "expected": "√()"
+  },
+  {
+   "input": "x^{} y^",
+   "expected": "x^() y^"
+  },
+  {
+   "input": "5 units wide　done",
+   "expected": "5 units wide done"
+  },
+  {
+   "input": "\\\\frac{1}{2}",
+   "expected": "\\1/2"
+  },
+  {
+   "input": "if \\frac{2x+3}{5} = 7 then x^{2} - \\sqrt{x} = ?",
+   "expected": "if (2x+3)/5 = 7 then x² - √(x) = ?"
+  },
+  {
+   "input": "\\leq\\geq\\neq",
+   "expected": "≤≥≠"
+  },
+  {
+   "input": "price is $40 after 20% off",
+   "expected": "price is $40 after 20% off"
+  },
+  {
+   "input": "emoji 😀 and \\pi",
+   "expected": "emoji 😀 and π"
+  },
+  {
+   "input": "\\frac{1}{2}\\frac{3}{4}",
+   "expected": "1/23/4"
+  },
+  {
+   "input": "\\text{if } x^{2}=4",
+   "expected": "if x²=4"
+  },
+  {
+   "input": "3^{12} 3^{123} 3^{1234}",
+   "expected": "3¹² 3¹²³ 3^(1234)"
+  },
+  {
+   "input": "\\left\\{ 1, 2 \\right\\}",
+   "expected": "\\ 1, 2 \\"
+  }
+ ]
+}

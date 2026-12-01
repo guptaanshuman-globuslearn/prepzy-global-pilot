@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(t + 1/t)^2 = t^2 + 2 + 1/t^2", "25 = t^2 + 1/t^2 + 2", "t^2 + 1/t^2 = 23", "23 - 20 = 3", "Answer: 3"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 118, "output_tokens": 139, "usd": "0.000714", "at": "2026-11-19T08:12:07+00:00"}}

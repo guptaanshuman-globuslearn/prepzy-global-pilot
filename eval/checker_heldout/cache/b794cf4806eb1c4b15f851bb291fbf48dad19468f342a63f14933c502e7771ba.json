@@ -1,0 +1,1 @@
+{"payload": {"lines": ["January revenue: 120($30) + 80($45) + 50($60) = $10,200", "June revenue: 150($30) + 70($45) + 65($60) = $11,550", "Increase: $11,550 - $10,200 = $1,350", "Answer: $1,350"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 186, "output_tokens": 149, "usd": "0.00081", "at": "2026-11-19T08:12:40+00:00"}}

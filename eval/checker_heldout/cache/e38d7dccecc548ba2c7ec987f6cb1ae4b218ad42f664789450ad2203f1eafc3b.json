@@ -1,0 +1,1 @@
+{"payload": {"lines": ["n+(n+2)+(n+4)=2(n+4)+9", "3n+6=2n+17", "n=11", "n+2=13", "Answer: 13"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 112, "output_tokens": 132, "usd": "0.000678", "at": "2026-11-19T08:15:14+00:00"}}

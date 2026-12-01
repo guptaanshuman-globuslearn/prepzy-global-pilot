@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "constant coefficient in the quadratic function"}, "equations": ["-20 = a*(1 - 3)*(1 + 2)"], "target": "a"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1287, "output_tokens": 215, "usd": "0.012885", "at": "2026-11-19T08:25:15+00:00"}}

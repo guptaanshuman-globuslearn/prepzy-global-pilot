@@ -1,0 +1,1 @@
+{"payload": {"lines": ["The total is the registration fee plus the cost of c classes.", "90 = 18 + 12c", "72 = 12c", "c = 6", "Answer: 6"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 133, "output_tokens": 92, "usd": "0.00051375", "at": "2026-11-19T08:09:06+00:00"}}

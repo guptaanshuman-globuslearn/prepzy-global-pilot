@@ -1,0 +1,79 @@
+{
+  "method": "input tokens measured from the real tutor prompt (4 chars per token, ai_cost.estimate_tokens); output tokens assumed; prices are ai_cost.DEFAULT_PRICES [CONFIRM]",
+  "assumptions": {
+    "typical_output_tokens": 150,
+    "current_max_tokens": 700,
+    "trial_max_tokens": 350
+  },
+  "measured": {
+    "by_exam": {
+      "sat_math": {
+        "n": 12,
+        "turn1_input_tokens": {
+          "mean": 464,
+          "max": 554
+        },
+        "turn2_input_tokens": {
+          "mean": 520,
+          "max": 609
+        }
+      },
+      "gre_quant": {
+        "n": 12,
+        "turn1_input_tokens": {
+          "mean": 454,
+          "max": 568
+        },
+        "turn2_input_tokens": {
+          "mean": 510,
+          "max": 623
+        }
+      },
+      "gmat_quant": {
+        "n": 12,
+        "turn1_input_tokens": {
+          "mean": 459,
+          "max": 521
+        },
+        "turn2_input_tokens": {
+          "mean": 514,
+          "max": 576
+        }
+      }
+    },
+    "turn1_input_mean": 459,
+    "turn1_input_max": 568
+  },
+  "cost_per_trial_usd": {
+    "gpt-4.1-mini-2025-04-14": {
+      "typical_usd": 0.000424,
+      "ceiling_usd": 0.000787,
+      "old_ceiling_usd": 0.001347
+    },
+    "gpt-5.4-mini-2026-03-17": {
+      "typical_usd": 0.001019,
+      "ceiling_usd": 0.002001,
+      "old_ceiling_usd": 0.003576
+    },
+    "gpt-4.1-2025-04-14": {
+      "typical_usd": 0.002118,
+      "ceiling_usd": 0.003936,
+      "old_ceiling_usd": 0.006736
+    },
+    "gpt-5.4-2026-03-05": {
+      "typical_usd": 0.003398,
+      "ceiling_usd": 0.00667,
+      "old_ceiling_usd": 0.01192
+    },
+    "claude-haiku-4-5-20251001": {
+      "typical_usd": 0.001209,
+      "ceiling_usd": 0.002318,
+      "old_ceiling_usd": 0.004068
+    },
+    "claude-sonnet-4-5-20250929": {
+      "typical_usd": 0.003627,
+      "ceiling_usd": 0.006954,
+      "old_ceiling_usd": 0.012204
+    }
+  }
+}

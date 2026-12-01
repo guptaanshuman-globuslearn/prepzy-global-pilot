@@ -1,0 +1,153 @@
+# Release pipeline (docs/51_TESTING_AND_CICD.md, docs/42_DEPLOY_V016.md). Runs on a version tag only.
+#
+#   verify      the whole CI workflow on the tagged commit, release gate enforced; nothing is built before it passes
+#   image       build once, push to GHCR by tag and digest, SBOM (SPDX), cosign keyless signature and SBOM attestation
+#   staging     ECS through OIDC: migrations as a one-off task, then the service, then scripts/smoke.sh
+#   production  the same steps behind the GitHub environment `production` (required reviewers = approval gate)
+#
+# AWS access is by OIDC role assumption only: there are no long-lived cloud keys. Each deploy job is
+# SKIPPED when its variables are not set (repository > Settings > Secrets and variables > Actions >
+# Variables), and production is skipped whenever staging did not succeed:
+#   AWS_REGION
+#   STAGING_AWS_ROLE_ARN     STAGING_ECS_CLUSTER     STAGING_ECS_SERVICE     STAGING_BASE_URL
+#   PRODUCTION_AWS_ROLE_ARN  PRODUCTION_ECS_CLUSTER  PRODUCTION_ECS_SERVICE  PRODUCTION_BASE_URL
+#   optional: STAGING_ECS_CONTAINER / PRODUCTION_ECS_CONTAINER (container name in the task definition, default `app`)
+# Optional environment secrets for the smoke test (verify-mode sign-up needs an existing account):
+#   SMOKE_EMAIL, SMOKE_PASSWORD   in the environments `staging` and `production`
+name: Deploy
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# One release at a time; a release in progress is never cancelled half-way through a deployment.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: CI on the tag (release gate enforced)
+    uses: ./.github/workflows/ci.yml
+
+  image:
+    name: build, push, SBOM, sign
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write        # push to ghcr.io
+      id-token: write        # cosign keyless (Sigstore OIDC)
+    outputs:
+      image: ${{ steps.ref.outputs.image }}
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: image name (lower case, as GHCR requires)
+        id: ref
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ steps.ref.outputs.image }}
+          tags: |
+            type=ref,event=tag
+            type=sha,format=long
+      - name: build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: mode=max
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: SBOM (SPDX JSON) of the pushed image
+        uses: anchore/sbom-action@v0
+        with:
+          image: ${{ steps.ref.outputs.image }}@${{ steps.build.outputs.digest }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+          registry-username: ${{ github.actor }}
+          registry-password: ${{ secrets.GITHUB_TOKEN }}
+          artifact-name: sbom.spdx.json
+      - uses: sigstore/cosign-installer@v3
+      - name: sign the image and attest the SBOM (keyless)
+        env:
+          IMAGE_REF: ${{ steps.ref.outputs.image }}@${{ steps.build.outputs.digest }}
+        run: |
+          cosign sign --yes "$IMAGE_REF"
+          cosign attest --yes --type spdxjson --predicate sbom.spdx.json "$IMAGE_REF"
+      - name: verify the signature that was just made
+        env:
+          IMAGE_REF: ${{ steps.ref.outputs.image }}@${{ steps.build.outputs.digest }}
+        run: >-
+          cosign verify "$IMAGE_REF"
+          --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          --certificate-identity-regexp "^${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/\.github/workflows/deploy\.yml@refs/tags/v"
+          > /dev/null
+      - name: summary
+        env:
+          IMAGE_REF: ${{ steps.ref.outputs.image }}@${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### Image"
+            echo "\`$IMAGE_REF\` (tag \`$GITHUB_REF_NAME\`), signed with cosign keyless, SBOM attached as an attestation and as a workflow artifact."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  staging:
+    name: staging
+    needs: image
+    if: ${{ vars.AWS_REGION != '' && vars.STAGING_AWS_ROLE_ARN != '' && vars.STAGING_ECS_CLUSTER != '' && vars.STAGING_ECS_SERVICE != '' && vars.STAGING_BASE_URL != '' }}
+    permissions:
+      contents: read
+      id-token: write        # AWS OIDC
+    uses: ./.github/workflows/deploy-ecs.yml
+    with:
+      environment: staging
+      image: ${{ needs.image.outputs.image }}@${{ needs.image.outputs.digest }}
+      aws-region: ${{ vars.AWS_REGION }}
+      role-arn: ${{ vars.STAGING_AWS_ROLE_ARN }}
+      cluster: ${{ vars.STAGING_ECS_CLUSTER }}
+      service: ${{ vars.STAGING_ECS_SERVICE }}
+      container: ${{ vars.STAGING_ECS_CONTAINER || 'app' }}
+      base-url: ${{ vars.STAGING_BASE_URL }}
+    secrets:
+      SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+      SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+
+  # `needs: staging` means production runs only after a successful staging deployment and smoke test.
+  # The job inside deploy-ecs.yml declares `environment: production`, so GitHub holds it until a required
+  # reviewer of that environment approves.
+  production:
+    name: production
+    needs: [image, staging]
+    if: ${{ vars.PRODUCTION_AWS_ROLE_ARN != '' && vars.PRODUCTION_ECS_CLUSTER != '' && vars.PRODUCTION_ECS_SERVICE != '' && vars.PRODUCTION_BASE_URL != '' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy-ecs.yml
+    with:
+      environment: production
+      image: ${{ needs.image.outputs.image }}@${{ needs.image.outputs.digest }}
+      aws-region: ${{ vars.AWS_REGION }}
+      role-arn: ${{ vars.PRODUCTION_AWS_ROLE_ARN }}
+      cluster: ${{ vars.PRODUCTION_ECS_CLUSTER }}
+      service: ${{ vars.PRODUCTION_ECS_SERVICE }}
+      container: ${{ vars.PRODUCTION_ECS_CONTAINER || 'app' }}
+      base-url: ${{ vars.PRODUCTION_BASE_URL }}
+    secrets:
+      SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+      SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}

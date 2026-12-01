@@ -1,0 +1,35 @@
+# CI overlay for docker-compose.yml (docs/51): the same production-mode stack, for one throw-away run.
+#   python scripts/make_local_env.py --out .env.ci --force
+#   docker compose --env-file .env.ci -f docker-compose.yml -f docker-compose.ci.yml up -d db mail app
+#   MAILPIT_URL=http://127.0.0.1:8025 scripts/smoke.sh http://127.0.0.1:8000
+# Used by the `docker` job of .github/workflows/ci.yml and by `scripts/regression.sh release`.
+#
+# Differences from the local stack:
+#   - configuration comes from .env.ci (written fresh for the run), never from a developer's .env.
+#     `!override` replaces the base env_file list instead of appending to it (Docker Compose >= 2.24.4).
+#   - app and migrate share one image tag, so the image built once by the CI job is the image under test.
+#   - the database is not published on the host (the runner may have its own PostgreSQL on 5432) and
+#     keeps its data on tmpfs; nothing restarts on failure, so a crash is visible to the smoke test.
+#   - the scheduler is behind a profile and is not started.
+# migrate still runs first (the app depends on it completing); sign-up stays in production "verify" mode
+# and scripts/smoke.sh finishes it from the Mailpit inbox.
+services:
+  db:
+    ports: !reset []
+    volumes: !reset []
+    tmpfs:
+      - /var/lib/postgresql/data
+  migrate:
+    image: ${PREPZY_IMAGE:-prepzy-check:ci}
+    env_file: !override
+      - .env.ci
+  app:
+    image: ${PREPZY_IMAGE:-prepzy-check:ci}
+    env_file: !override
+      - .env.ci
+    restart: "no"
+  scheduler:
+    image: ${PREPZY_IMAGE:-prepzy-check:ci}
+    env_file: !override
+      - .env.ci
+    profiles: ["scheduler"]

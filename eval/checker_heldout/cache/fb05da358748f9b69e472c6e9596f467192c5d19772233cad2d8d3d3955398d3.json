@@ -1,0 +1,1 @@
+{"payload": {"variables": {}, "equations": [], "target": "(binomial(6, 3) + binomial(5, 3) + binomial(4, 3))/binomial(6 + 5 + 4, 3)"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1295, "output_tokens": 156, "usd": "0.011155", "at": "2026-11-19T08:24:33+00:00"}}

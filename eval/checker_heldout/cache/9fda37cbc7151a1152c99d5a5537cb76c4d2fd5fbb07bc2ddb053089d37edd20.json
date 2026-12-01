@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(102-74)/(95-60)=0.8", "74-60(0.8)=26", "Answer: $26"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 129, "output_tokens": 94, "usd": "0.00051975", "at": "2026-11-19T08:07:32+00:00"}}

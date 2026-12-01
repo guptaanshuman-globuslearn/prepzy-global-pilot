@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["x = -125^(2/3)"], "answer": null}, {"relations": ["x = -(5^2)"], "answer": null}, {"relations": [], "answer": "-25"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 415, "output_tokens": 51, "usd": "0.00054075", "at": "2026-11-19T08:24:41+00:00"}}

@@ -1,0 +1,84 @@
+{
+ "seeds": 12,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "9",
+ "accepted": 3,
+ "rejected": 9,
+ "near_copy_rejections": 0,
+ "spend_usd": "5.5108",
+ "drafter_snapshot": "gpt-5.5-2026-04-23",
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed": "sat-seed-001",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-002",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "seed": "sat-seed-010",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-012",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-016",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: bad derived name 'key'"
+   ]
+  },
+  {
+   "seed": "sat-seed-070",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: bad derived name 'trap_radius_not_squared'"
+   ]
+  },
+  {
+   "seed": "sat-seed-017",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: equation has names other than t: t = ceil(24 + (323 - 33 - 5*24)/3) (x1); SpecError: equation has names other than t: t = ceil(17 + (268 - 29 - 6*17)/2) (x1); SpecError: equation has names other than t: t = ceil(28 + (245 - 22 - 6*28)/2) (x1); SpecError: equation has names other than t: t = ceil(18 + (449 - 20 - 6*18)/5) (x1)"
+   ]
+  },
+  {
+   "seed": "sat-seed-074",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-069",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "174 of 200 seeds failed: SpecError: solution is not rational (x174)"
+   ]
+  }
+ ]
+}

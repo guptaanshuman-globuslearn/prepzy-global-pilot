@@ -1,0 +1,28 @@
+Prepzy Global MVP v0.6
+
+Scope: Quant release-engineering foundation + first-class English assessment subsystem.
+
+English:
+- IELTS Academic Reading/Listening objective contracts
+- IELTS Academic/General Writing Task 1/2
+- IELTS Speaking audio evidence contract
+- IELTS Writing Task 2 weighting and IELTS overall band calculation
+- TOEFL post-21-Jan-2026 Reading/Listening/Writing/Speaking task taxonomy
+- TOEFL 1-6 scale validation
+- TOEFL Build a Sentence / Write an Email / Academic Discussion
+- TOEFL Listen and Repeat / Take an Interview
+- Deterministic objective scoring
+- Calibrated productive-task scoring gate with exact rubric validation
+- Evidence grounding and fail-closed abstention
+- Adaptive practice state primitive
+
+Verification:
+- pytest: 110 passed
+- compileall: passed
+- FastAPI application import/startup: passed
+
+Known release blockers:
+- No claim of official IELTS/TOEFL score equivalence
+- No 99.995% accuracy claim until task/model/version-specific representative calibration evidence exists
+- Real audio model and licensed benchmark data still required for production speaking scoring
+- Full production payments/deployment/observability remain host-product work

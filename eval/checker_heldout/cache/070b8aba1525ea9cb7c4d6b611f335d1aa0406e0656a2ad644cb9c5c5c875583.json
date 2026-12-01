@@ -1,0 +1,1 @@
+{"payload": {"work": "Let y = sqrt(x). Then x^(3/2) = (sqrt(x))^3 = y^3 = 125, so y = 5. Hence x = y^2 = 25.", "answer": "25"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 57, "output_tokens": 57, "usd": "0.0009975", "at": "2026-11-19T08:05:59+00:00"}}

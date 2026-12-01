@@ -1,0 +1,1 @@
+{"payload": {"variables": {"p": "the percent increase during the first year"}, "equations": ["(1 + p/100)*(1 - (p + 10)/100) = 84/100"], "target": "p"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1300, "output_tokens": 51, "usd": "0.004015", "at": "2026-11-19T08:23:53+00:00"}}

@@ -1,0 +1,88 @@
+{
+  "id": "ielts_english",
+  "name": "IELTS Academic and General Training: Listening and Reading",
+  "exam": "IELTS",
+  "version": "2026.11-coverage1",
+  "source_note": "Original IELTS Reading practice examples across Academic/General item families, plus two full-length Listening tests, two full-length Academic Reading tests and one full-length General Training Reading test (docs/40_IELTS_V016.md, docs/41_IELTS_GT_SPEAKING_V017.md). Writing and Speaking prompts are separate; scores remain raw or calibration-locked.",
+  "content_areas": [
+    "Reading",
+    "Listening"
+  ],
+  "skills": {
+    "ielts.reading.multiple_choice": {
+      "name": "Multiple choice",
+      "content_area": "Reading"
+    },
+    "ielts.reading.true_false_not_given": {
+      "name": "True / False / Not Given",
+      "content_area": "Reading"
+    },
+    "ielts.reading.yes_no_not_given": {
+      "name": "Yes / No / Not Given",
+      "content_area": "Reading"
+    },
+    "ielts.reading.matching_information": {
+      "name": "Matching information",
+      "content_area": "Reading"
+    },
+    "ielts.reading.matching_headings": {
+      "name": "Matching headings",
+      "content_area": "Reading"
+    },
+    "ielts.reading.matching_features": {
+      "name": "Matching features",
+      "content_area": "Reading"
+    },
+    "ielts.reading.matching_endings": {
+      "name": "Matching sentence endings",
+      "content_area": "Reading"
+    },
+    "ielts.reading.sentence_completion": {
+      "name": "Sentence completion",
+      "content_area": "Reading"
+    },
+    "ielts.reading.summary_completion": {
+      "name": "Summary / note / table completion",
+      "content_area": "Reading"
+    },
+    "ielts.reading.diagram_labels": {
+      "name": "Diagram label completion",
+      "content_area": "Reading"
+    },
+    "ielts.reading.short_answer": {
+      "name": "Short-answer questions",
+      "content_area": "Reading"
+    },
+    "ielts.listening.completion": {
+      "name": "Listening: form, note, table and flow-chart completion",
+      "content_area": "Listening"
+    },
+    "ielts.listening.sentence_completion": {
+      "name": "Listening: sentence completion",
+      "content_area": "Listening"
+    },
+    "ielts.listening.short_answer": {
+      "name": "Listening: short-answer questions",
+      "content_area": "Listening"
+    },
+    "ielts.listening.multiple_choice": {
+      "name": "Listening: multiple choice",
+      "content_area": "Listening"
+    },
+    "ielts.listening.matching": {
+      "name": "Listening: matching",
+      "content_area": "Listening"
+    },
+    "ielts.listening.map_labelling": {
+      "name": "Listening: plan, map and diagram labelling",
+      "content_area": "Listening"
+    }
+  },
+  "answer_formats": [
+    "multiple_choice_one",
+    "multiple_choice_multi",
+    "matching",
+    "text_entry",
+    "text_completion"
+  ]
+}

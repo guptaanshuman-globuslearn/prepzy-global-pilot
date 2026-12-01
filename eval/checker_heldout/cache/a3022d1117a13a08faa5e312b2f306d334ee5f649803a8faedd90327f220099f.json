@@ -1,0 +1,1 @@
+{"payload": {"work": "Order the donations: 12, 15, 18, 20, 20, 30. With 6 values, the median is the average of the 3rd and 4th values: (18+20)/2 = 19.", "answer": "19"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 69, "output_tokens": 66, "usd": "0.0011625", "at": "2026-11-19T08:05:22+00:00"}}

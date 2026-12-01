@@ -1,0 +1,80 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+.............................................F.................s........ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+....................................................F................... [ 43%]
+........................................................................ [ 47%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+.........................................................ssssssssss..... [ 77%]
+........................................................................ [ 81%]
+..............................x..x............s......................... [ 86%]
+........................................................................ [ 90%]
+....................ss.....F............................................ [ 94%]
+........................................................................ [ 99%]
+..s..s.......                                                            [100%]
+=================================== FAILURES ===================================
+_ test_pack_is_part_of_the_site_build_and_every_accepted_sample_belongs_to_it __
+[gw1] linux -- Python 3.13.18 /usr/local/bin/python
+
+    def test_pack_is_part_of_the_site_build_and_every_accepted_sample_belongs_to_it():
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_site
+        files = build_site.build()
+>       assert build_site.DEMO_PACK in files and build_site.DEMO_PACK == ROOT / "web" / "site" / "demo_pack.json"
+               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'build_site' has no attribute 'DEMO_PACK'
+
+tests/test_v25_acceptance.py:88: AttributeError
+_______________ test_every_env_var_the_code_reads_is_registered ________________
+[gw0] linux -- Python 3.13.18 /usr/local/bin/python
+
+    def test_every_env_var_the_code_reads_is_registered():
+        known = {v.name for v in config.VARS}
+        found = {}
+        for base in ("src", "whitelabel", "doubt_solver_app", "engine"):
+            for f in (ROOT / base).rglob("*.py"):
+                for m in NAME.finditer(f.read_text(encoding="utf-8", errors="ignore")):
+                    found.setdefault(m.group(1), f.relative_to(ROOT))
+        missing = {k: str(v) for k, v in found.items() if k not in known and k not in EXTERNAL}
+>       assert not missing, f"env vars read in code but absent from config.VARS / .env.example: {missing}"
+E       AssertionError: env vars read in code but absent from config.VARS / .env.example: {'PREPZY_SITE_CHAT_SALT': 'src/prepzy_check/site_chat.py'}
+E       assert not {'PREPZY_SITE_CHAT_SALT': 'src/prepzy_check/site_chat.py'}
+
+tests/test_config.py:36: AssertionError
+____________________ test_no_orphan_generated_english_files ____________________
+[gw0] linux -- Python 3.13.18 /usr/local/bin/python
+
+    def test_no_orphan_generated_english_files():
+        built = set(build_english_files())
+        english = ["act_english", "gmat_verbal", "gre_verbal", "ielts_english", "sat_rw", "toefl_english"]
+        for cid in english:
+            for f in (ROOT / "cartridges" / cid / "generated").glob("*.jsonl"):
+>               assert f.relative_to(ROOT).as_posix() in built, f"{f} is not produced by the builder"
+E               AssertionError: /home/claude/prepzy/prepzy-global/cartridges/sat_rw/generated/seedgen2026.jsonl is not produced by the builder
+E               assert 'cartridges/sat_rw/generated/seedgen2026.jsonl' in {'cartridges/act_english/cartridge.json', 'cartridges/act_english/generated/coverage2026.jsonl', 'cartridges/gmat_verb...26.jsonl', 'cartridges/gre_verbal/generated/coverage2026.jsonl', 'cartridges/gre_verbal/generated/seed2026.jsonl', ...}
+E                +  where 'cartridges/sat_rw/generated/seedgen2026.jsonl' = as_posix()
+E                +    where as_posix = PosixPath('cartridges/sat_rw/generated/seedgen2026.jsonl').as_posix
+E                +      where PosixPath('cartridges/sat_rw/generated/seedgen2026.jsonl') = relative_to(PosixPath('/home/claude/prepzy/prepzy-global'))
+E                +        where relative_to = PosixPath('/home/claude/prepzy/prepzy-global/cartridges/sat_rw/generated/seedgen2026.jsonl').relative_to
+
+tests/test_english_reproducible.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v25_acceptance.py::test_pack_is_part_of_the_site_build_and_every_accepted_sample_belongs_to_it
+FAILED tests/test_config.py::test_every_env_var_the_code_reads_is_registered
+FAILED tests/test_english_reproducible.py::test_no_orphan_generated_english_files
+3 failed, 1648 passed, 16 skipped, 2 xfailed in 849.53s (0:14:09)
+exit 1 seconds 851

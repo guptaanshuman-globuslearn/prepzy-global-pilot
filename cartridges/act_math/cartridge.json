@@ -1,0 +1,20 @@
+{
+  "id": "act_math",
+  "name": "ACT Math (enhanced ACT, 4 answer choices)",
+  "exam": "ACT",
+  "version": "2026.11-v2",
+  "source_note": "Original items in the style of the enhanced ACT Math section (45 questions, 50 minutes, four choices). Not official ACT items. Most items come from templates (python -m prepzy_check.tools generate).",
+  "content_areas": ["Number and Quantity", "Algebra", "Functions", "Geometry", "Statistics and Probability", "Integrating Essential Skills"],
+  "answer_formats": ["multiple_choice"],
+  "skills": {
+    "linear_equations": {"name": "Linear equations", "content_area": "Algebra"},
+    "quadratics": {"name": "Quadratics", "content_area": "Algebra"},
+    "functions": {"name": "Functions", "content_area": "Functions"},
+    "right_triangles": {"name": "Right triangles", "content_area": "Geometry"},
+    "area_volume": {"name": "Area and volume", "content_area": "Geometry"},
+    "number_quantity": {"name": "Exponents, radicals and scientific notation", "content_area": "Number and Quantity"},
+    "statistics": {"name": "Mean and median", "content_area": "Statistics and Probability"},
+    "probability": {"name": "Probability", "content_area": "Statistics and Probability"},
+    "percentages": {"name": "Rates and percentages", "content_area": "Integrating Essential Skills"}
+  }
+}

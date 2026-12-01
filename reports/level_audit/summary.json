@@ -1,0 +1,603 @@
+{
+ "cross_exam": {
+  "different_difficulty_labels": 0,
+  "examples": [
+   [
+    [
+     "gre_quant",
+     "gre-ari-003",
+     "medium"
+    ],
+    [
+     "gmat_quant",
+     "gmat-quant-gen-pctchg-7-0073",
+     "medium"
+    ]
+   ],
+   [
+    [
+     "gre_quant",
+     "gre-quant-gen-pctchg-7-0001",
+     "medium"
+    ],
+    [
+     "gmat_quant",
+     "gmat-quant-gen-pctchg-7-0074",
+     "medium"
+    ]
+   ],
+   [
+    [
+     "gre_quant",
+     "gre-quant-gen-pctchg-7-0004",
+     "medium"
+    ],
+    [
+     "gmat_quant",
+     "gmat-quant-gen-pctchg-7-0059",
+     "medium"
+    ]
+   ],
+   [
+    [
+     "gre_quant",
+     "gre-quant-gen-pctchg-7-0007",
+     "medium"
+    ],
+    [
+     "gmat_quant",
+     "gmat-quant-gen-pctchg-7-0077",
+     "medium"
+    ]
+   ],
+   [
+    [
+     "gre_quant",
+     "gre-quant-gen-pctchg-7-0008",
+     "medium"
+    ],
+    [
+     "gmat_quant",
+     "gmat-quant-gen-pctchg-7-0137",
+     "medium"
+    ]
+   ]
+  ],
+  "sat_shared_with_gre_or_gmat": 0,
+  "stems_in_two_exams": 248
+ },
+ "exams": {
+  "gmat_di": {
+   "bands": {
+    "band1": 260,
+    "band2": 39,
+    "band3": 39
+   },
+   "below_exam_level": 252,
+   "below_share": 0.7456,
+   "by_skill": {
+    "di_graphics": {
+     "band1": 10,
+     "band2": 20,
+     "below": 10,
+     "items": 30
+    },
+    "di_msr": {
+     "band1": 35,
+     "band2": 10,
+     "below": 35,
+     "items": 45
+    },
+    "di_table_analysis": {
+     "band1": 12,
+     "band2": 9,
+     "band3": 9,
+     "below": 4,
+     "items": 30
+    },
+    "di_two_part": {
+     "band3": 30,
+     "below": 0,
+     "items": 30
+    },
+    "ds_algebra": {
+     "band1": 203,
+     "below": 203,
+     "items": 203
+    }
+   },
+   "by_source": {
+    "generated": {
+     "below": 200,
+     "items": 200
+    },
+    "original_author": {
+     "below": 3,
+     "items": 3
+    },
+    "original_template": {
+     "below": 49,
+     "items": 135
+    }
+   },
+   "context_share": 0.3994,
+   "difficulty_label_disagrees_with_band": 213,
+   "examples_below": [
+    {
+     "difficulty": "medium",
+     "item_id": "gmat-ds-001",
+     "stem": "What is the value of x? (1) 3x + 2 = 17 (2) x + y = 12",
+     "steps": 1
+    },
+    {
+     "difficulty": "hard",
+     "item_id": "gmat-ds-002",
+     "stem": "What is the value of n? (1) n + m = 10 (2) n - m = 4",
+     "steps": 1
+    },
+    {
+     "difficulty": "medium",
+     "item_id": "gmat-ds-003",
+     "stem": "What is the value of k, if k > 0? (1) k^2 = 49 (2) 2k + 2j = 20",
+     "steps": 1
+    },
+    {
+     "difficulty": "medium",
+     "item_id": "gmat-di-gen-ds-7-0001",
+     "stem": "What is the value of x? (1) 4x + 5 = 33 (2) x + y = 9",
+     "steps": 1
+    },
+    {
+     "difficulty": "easy",
+     "item_id": "gmat-di-gen-ds-7-0002",
+     "stem": "What is the value of x? (1) 4x + 2 = 14 (2) x - 2 = 1",
+     "steps": 1
+    },
+    {
+     "difficulty": "medium",
+     "item_id": "gmat-di-gen-ds-7-0003",
+     "stem": "What is the value of x? (1) x + y = 5 (2) 6x + 6y = 30",
+     "steps": 1
+    },
+    {
+     "difficulty": "medium",
+     "item_id": "gmat-di-gen-ds-7-0004",
+     "stem": "What is the value of x? (1) x + y = 14 (2) 4x + 2 = 38",
+     "steps": 1
+    },
+    {
+     "difficulty": "hard",
+     "item_id": "gmat-di-gen-ds-7-0005",
+     "stem": "What is the value of x? (1) x + y = 19 (2) x - y = -3",
+     "steps": 1
+    }
+   ],
+   "families_all_below": [
+    "ds",
+    "dsy"
+   ],
+   "filler_share": 0.4185,
+   "hard_single_step": 81,
+   "items": 338,
+   "mapped_share": 0.5815,
+   "median_ops": 1,
+   "median_steps": 2,
+   "passes_threshold": false,
+   "wrong_options": 932,
+   "wrong_options_mapped": 542
+  },
+  "gmat_quant": {
+   "bands": {
+    "band1": 402,
+    "band2": 509,
+    "band3": 284
+   },
+   "below_exam_level": 0,
+   "below_share": 0.0,
+   "by_skill": {
+    "equations_inequalities": {
+     "band1": 5,
+     "band2": 73,
+     "band3": 40,
+     "below": 0,
+     "items": 118
+    },
+    "exponents_roots": {
+     "band1": 87,
+     "band2": 4,
+     "band3": 76,
+     "below": 0,
+     "items": 167
+    },
+    "number_properties": {
+     "band1": 160,
+     "band2": 41,
+     "band3": 20,
+     "below": 0,
+     "items": 221
+    },
+    "percents": {
+     "band1": 40,
+     "band2": 226,
+     "band3": 25,
+     "below": 0,
+     "items": 291
+    },
+    "ratios_rates": {
+     "band1": 42,
+     "band2": 31,
+     "band3": 30,
+     "below": 0,
+     "items": 103
+    },
+    "statistics": {
+     "band1": 30,
+     "band2": 76,
+     "band3": 62,
+     "below": 0,
+     "items": 168
+    },
+    "word_problems": {
+     "band1": 38,
+     "band2": 58,
+     "band3": 31,
+     "below": 0,
+     "items": 127
+    }
+   },
+   "by_source": {
+    "aqua_rat": {
+     "below": 0,
+     "items": 110
+    },
+    "generated": {
+     "below": 0,
+     "items": 1083
+    },
+    "original_author": {
+     "below": 0,
+     "items": 2
+    }
+   },
+   "context_share": 0.3732,
+   "difficulty_label_disagrees_with_band": 240,
+   "examples_below": [],
+   "families_all_below": [],
+   "filler_share": 0.3435,
+   "hard_single_step": 0,
+   "items": 1195,
+   "mapped_share": 0.6565,
+   "median_ops": 4,
+   "median_steps": 4,
+   "passes_threshold": true,
+   "wrong_options": 4780,
+   "wrong_options_mapped": 3138
+  },
+  "gre_quant": {
+   "bands": {
+    "band1": 676,
+    "band2": 1018,
+    "band3": 529
+   },
+   "below_exam_level": 0,
+   "below_share": 0.0,
+   "by_skill": {
+    "algebraic_comparison": {
+     "band2": 22,
+     "band3": 110,
+     "below": 0,
+     "items": 132
+    },
+    "averages": {
+     "band1": 173,
+     "band2": 56,
+     "band3": 31,
+     "below": 0,
+     "items": 260
+    },
+    "circles": {
+     "band1": 1,
+     "band2": 30,
+     "band3": 10,
+     "below": 0,
+     "items": 41
+    },
+    "data_interpretation": {
+     "band1": 6,
+     "band2": 48,
+     "below": 0,
+     "items": 54
+    },
+    "fractions_percents": {
+     "band1": 45,
+     "band2": 30,
+     "band3": 20,
+     "below": 0,
+     "items": 95
+    },
+    "integers_divisibility": {
+     "band1": 180,
+     "band2": 19,
+     "band3": 22,
+     "below": 0,
+     "items": 221
+    },
+    "linear_equations": {
+     "band1": 9,
+     "band2": 45,
+     "band3": 21,
+     "below": 0,
+     "items": 75
+    },
+    "median_mode_range": {
+     "band1": 1,
+     "band2": 150,
+     "band3": 70,
+     "below": 0,
+     "items": 221
+    },
+    "percent_change": {
+     "band1": 6,
+     "band2": 193,
+     "band3": 40,
+     "below": 0,
+     "items": 239
+    },
+    "primes_factors": {
+     "band2": 10,
+     "band3": 60,
+     "below": 0,
+     "items": 70
+    },
+    "probability": {
+     "band1": 34,
+     "band2": 40,
+     "band3": 2,
+     "below": 0,
+     "items": 76
+    },
+    "quadratic_equations": {
+     "band1": 67,
+     "band2": 116,
+     "band3": 30,
+     "below": 0,
+     "items": 213
+    },
+    "quadrilaterals": {
+     "band1": 19,
+     "band2": 49,
+     "band3": 30,
+     "below": 0,
+     "items": 98
+    },
+    "ratios_algebra": {
+     "band1": 43,
+     "band2": 34,
+     "band3": 10,
+     "below": 0,
+     "items": 87
+    },
+    "solids": {
+     "band1": 18,
+     "band2": 21,
+     "band3": 30,
+     "below": 0,
+     "items": 69
+    },
+    "statistics_sets": {
+     "band2": 50,
+     "band3": 21,
+     "below": 0,
+     "items": 71
+    },
+    "triangles": {
+     "band1": 32,
+     "band2": 40,
+     "band3": 20,
+     "below": 0,
+     "items": 92
+    },
+    "word_problems_arithmetic": {
+     "band1": 42,
+     "band2": 65,
+     "band3": 2,
+     "below": 0,
+     "items": 109
+    }
+   },
+   "by_source": {
+    "aqua_rat": {
+     "below": 0,
+     "items": 115
+    },
+    "generated": {
+     "below": 0,
+     "items": 2042
+    },
+    "original_author": {
+     "below": 0,
+     "items": 12
+    },
+    "original_template": {
+     "below": 0,
+     "items": 54
+    }
+   },
+   "context_share": 0.2578,
+   "difficulty_label_disagrees_with_band": 553,
+   "examples_below": [],
+   "families_all_below": [],
+   "filler_share": 0.3239,
+   "hard_single_step": 0,
+   "items": 2223,
+   "mapped_share": 0.6761,
+   "median_ops": 4,
+   "median_steps": 4,
+   "passes_threshold": true,
+   "wrong_options": 4690,
+   "wrong_options_mapped": 3171
+  },
+  "sat_math": {
+   "bands": {
+    "band1": 825,
+    "band2": 775,
+    "band3": 763
+   },
+   "below_exam_level": 2,
+   "below_share": 0.0008,
+   "by_skill": {
+    "center_spread": {
+     "band1": 152,
+     "band2": 37,
+     "band3": 53,
+     "below": 0,
+     "items": 242
+    },
+    "circles": {
+     "band1": 41,
+     "band2": 57,
+     "band3": 31,
+     "below": 0,
+     "items": 129
+    },
+    "equivalent_expressions": {
+     "band1": 96,
+     "band2": 69,
+     "band3": 50,
+     "below": 0,
+     "items": 215
+    },
+    "exponential_equations": {
+     "band1": 41,
+     "band3": 80,
+     "below": 0,
+     "items": 121
+    },
+    "linear_equations_one_variable": {
+     "band1": 13,
+     "band2": 64,
+     "band3": 20,
+     "below": 1,
+     "items": 97
+    },
+    "linear_functions": {
+     "band1": 1,
+     "band2": 34,
+     "band3": 70,
+     "below": 0,
+     "items": 105
+    },
+    "linear_inequalities": {
+     "band2": 33,
+     "band3": 30,
+     "below": 0,
+     "items": 63
+    },
+    "linear_systems": {
+     "band1": 7,
+     "band2": 75,
+     "band3": 20,
+     "below": 1,
+     "items": 102
+    },
+    "lines_angles": {
+     "band1": 20,
+     "band2": 31,
+     "below": 0,
+     "items": 51
+    },
+    "nonlinear_functions": {
+     "band1": 57,
+     "band2": 96,
+     "band3": 76,
+     "below": 0,
+     "items": 229
+    },
+    "percentages": {
+     "band1": 96,
+     "band2": 55,
+     "band3": 40,
+     "below": 0,
+     "items": 191
+    },
+    "probability": {
+     "band1": 165,
+     "band2": 21,
+     "band3": 61,
+     "below": 0,
+     "items": 247
+    },
+    "quadratics": {
+     "band1": 9,
+     "band2": 110,
+     "band3": 100,
+     "below": 0,
+     "items": 219
+    },
+    "ratios_rates": {
+     "band1": 77,
+     "band2": 23,
+     "band3": 31,
+     "below": 0,
+     "items": 131
+    },
+    "right_triangles": {
+     "band1": 11,
+     "band2": 60,
+     "band3": 30,
+     "below": 0,
+     "items": 101
+    },
+    "trigonometry": {
+     "band1": 39,
+     "band2": 10,
+     "band3": 71,
+     "below": 0,
+     "items": 120
+    }
+   },
+   "by_source": {
+    "crmq": {
+     "below": 0,
+     "items": 83
+    },
+    "generated": {
+     "below": 0,
+     "items": 2270
+    },
+    "original_author": {
+     "below": 2,
+     "items": 10
+    }
+   },
+   "context_share": 0.3986,
+   "difficulty_label_disagrees_with_band": 487,
+   "examples_below": [
+    {
+     "difficulty": "easy",
+     "item_id": "sat-alg-001",
+     "stem": "If 3x + 5 = 20, what is the value of x?",
+     "steps": 2
+    },
+    {
+     "difficulty": "easy",
+     "item_id": "sat-alg-002",
+     "stem": "x + y = 10 and x - y = 4. What is the value of x?",
+     "steps": 2
+    }
+   ],
+   "families_all_below": [],
+   "filler_share": 0.1996,
+   "hard_single_step": 0,
+   "items": 2363,
+   "mapped_share": 0.8004,
+   "median_ops": 3,
+   "median_steps": 5,
+   "passes_threshold": true,
+   "wrong_options": 3798,
+   "wrong_options_mapped": 3040
+  }
+ },
+ "rules_version": "level-2026-11-17.1",
+ "threshold_below": 0.1
+}

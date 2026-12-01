@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-8f398515",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step linear fee"
+ },
+ {
+  "id": "Q-f966306d",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-9e364f67",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-3afc7e7a",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step rate"
+ },
+ {
+  "id": "Q-6602891c",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "corrected average"
+ },
+ {
+  "id": "Q-9cc51318",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear cost equation"
+ },
+ {
+  "id": "Q-10e7a8fe",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "lcm then mod 7"
+ },
+ {
+  "id": "Q-09ca84f5",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "basic combined work"
+ },
+ {
+  "id": "Q-9c3026b7",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "combination with captain"
+ },
+ {
+  "id": "Q-e6944cd3",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step linear"
+ },
+ {
+  "id": "Q-17ff0c38",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "tiered pricing with surcharge"
+ },
+ {
+  "id": "Q-e69858c8",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear points equation"
+ },
+ {
+  "id": "Q-dda2e5d1",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step profit percent"
+ },
+ {
+  "id": "Q-cb04b031",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "semiannual compounding"
+ },
+ {
+  "id": "Q-9d54cffc",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio and percent"
+ },
+ {
+  "id": "Q-41e9fa0f",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "multi-step fee algebra"
+ },
+ {
+  "id": "Q-55065887",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "two-part percent change; 'a assembly'"
+ },
+ {
+  "id": "Q-cdce8816",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-78f08f00",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted average"
+ },
+ {
+  "id": "Q-5d3e508a",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-0128a8ce",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare remainder arithmetic"
+ },
+ {
+  "id": "Q-d134d47b",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "counting selections"
+ },
+ {
+  "id": "Q-8544134b",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-e054e5f6",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-8f6d4f6e",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "tiered pricing with surcharge"
+ }
+]

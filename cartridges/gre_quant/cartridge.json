@@ -1,0 +1,93 @@
+{
+  "id": "gre_quant",
+  "name": "GRE Quantitative Reasoning",
+  "exam": "GRE",
+  "version": "2026.11-ref1",
+  "source_note": "Original practice items written for this reference package in the style of the exam. They are not official College Board or ETS questions. Replace or extend with your own licensed bank (docs/03_CARTRIDGES.md).",
+  "content_areas": [
+    "Arithmetic",
+    "Algebra",
+    "Geometry",
+    "Data Analysis"
+  ],
+  "answer_formats": [
+    "quantitative_comparison",
+    "multiple_choice_one",
+    "multiple_choice_multi",
+    "numeric_entry"
+  ],
+  "skills": {
+    "fractions_percents": {
+      "name": "Fractions and percents",
+      "content_area": "Arithmetic"
+    },
+    "integers_divisibility": {
+      "name": "Integers, divisibility and remainders",
+      "content_area": "Arithmetic"
+    },
+    "percent_change": {
+      "name": "Percent change",
+      "content_area": "Arithmetic"
+    },
+    "primes_factors": {
+      "name": "Primes and factors",
+      "content_area": "Arithmetic"
+    },
+    "algebraic_comparison": {
+      "name": "Comparing algebraic quantities",
+      "content_area": "Algebra"
+    },
+    "linear_equations": {
+      "name": "Linear equations",
+      "content_area": "Algebra"
+    },
+    "ratios_algebra": {
+      "name": "Ratios in algebra",
+      "content_area": "Algebra"
+    },
+    "quadratic_equations": {
+      "name": "Quadratic equations",
+      "content_area": "Algebra"
+    },
+    "circles": {
+      "name": "Circles",
+      "content_area": "Geometry"
+    },
+    "triangles": {
+      "name": "Triangles and angles",
+      "content_area": "Geometry"
+    },
+    "solids": {
+      "name": "Three-dimensional figures",
+      "content_area": "Geometry"
+    },
+    "quadrilaterals": {
+      "name": "Quadrilaterals and area",
+      "content_area": "Geometry"
+    },
+    "averages": {
+      "name": "Averages",
+      "content_area": "Data Analysis"
+    },
+    "median_mode_range": {
+      "name": "Median, mode and range",
+      "content_area": "Data Analysis"
+    },
+    "probability": {
+      "name": "Probability",
+      "content_area": "Data Analysis"
+    },
+    "statistics_sets": {
+      "name": "Describing data sets",
+      "content_area": "Data Analysis"
+    },
+    "word_problems_arithmetic": {
+      "name": "Arithmetic word problems",
+      "content_area": "Arithmetic"
+    },
+    "data_interpretation": {
+      "name": "Data interpretation sets",
+      "content_area": "Data Analysis"
+    }
+  }
+}

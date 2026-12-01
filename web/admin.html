@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Prepzy admin</title>
+<style>
+:root{--bg:#FAF9F5;--panel:#FFFFFF;--ink:#1F1E1B;--muted:#5E5A52;--line:#E8E4DA;--accent:#1E3A6E;--accent-ink:#FFFFFF;
+  --ok:#1F7A4D;--warn:#7A5A00;--bad:#B3261E;--chip:#F3F0E8;--focus:#3A5BD9;font-size:16px}
+/* the student app's palette (web/app.html), so staff and students see one product */
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--panel:#1F1E1A;--ink:#F1EEE6;--muted:#B5AFA0;--line:#34322B;
+  --accent:#A9C1F5;--accent-ink:#0D1A35;--ok:#6CCB96;--warn:#E9C542;--bad:#F2938A;--chip:#26241F;--focus:#9DB4FF}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-width:320px;overflow-x:hidden}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0}
+h2{font-size:1.1rem;margin:20px 0 8px}
+h3{font-size:1rem;margin:12px 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}.small{font-size:.875rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.stat .v{font-size:1.4rem;font-weight:650;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.875rem;color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.6;cursor:default}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;max-width:100%}
+textarea{width:100%;min-height:64px}
+label{display:block;font-size:.875rem;color:var(--muted);margin:6px 0 2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.row>*{min-width:0}
+[role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;margin:8px 0 4px}
+[role=tab]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:8px 10px;font-weight:600}
+th,td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8125rem;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num{white-space:nowrap}
+.ci{color:var(--muted);font-size:.8125rem;display:block}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 9px;font-size:.8125rem;margin:2px 4px 2px 0}
+.state-pulled{color:var(--bad);font-weight:600}.state-live,.state-fixed{color:var(--ok)}.state-rejected{color:var(--warn)}
+.msg{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.msg.err{border-color:var(--bad);color:var(--bad)}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+details>summary{cursor:pointer;min-height:32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Prepzy admin</h1>
+    <div class="row"><span class="small muted" id="who"></span><button type="button" class="ghost hidden" id="signout">Forget token</button></div>
+  </header>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+
+  <section id="gate" class="panel" aria-labelledby="gate-h">
+    <h2 id="gate-h">Admin token</h2>
+    <p class="small muted">Enter the value of PREPZY_ADMIN_TOKEN. It is kept for this browser tab only (sessionStorage) and sent as the X-Admin-Token header.</p>
+    <form id="gateform" class="row" autocomplete="off">
+      <div><label for="tok">Token</label><input id="tok" type="password" required minlength="8" autocomplete="off" spellcheck="false"></div>
+      <button type="submit">Continue</button>
+    </form>
+    <p id="gatemsg" class="msg err hidden" role="alert"></p>
+  </section>
+
+  <main id="app" class="hidden">
+    <div role="tablist" aria-label="Admin sections" id="tabs">
+      <button type="button" role="tab" id="t-metrics" aria-controls="p-metrics" aria-selected="true">Metrics</button>
+      <button type="button" role="tab" id="t-reports" aria-controls="p-reports" aria-selected="false" tabindex="-1">Reports triage</button>
+      <button type="button" role="tab" id="t-cost" aria-controls="p-cost" aria-selected="false" tabindex="-1">AI cost</button>
+      <button type="button" role="tab" id="t-loop" aria-controls="p-loop" aria-selected="false" tabindex="-1">Learning loop</button>
+    </div>
+    <section role="tabpanel" id="p-metrics" aria-labelledby="t-metrics" tabindex="0"></section>
+    <section role="tabpanel" id="p-reports" aria-labelledby="t-reports" tabindex="0" hidden></section>
+    <section role="tabpanel" id="p-cost" aria-labelledby="t-cost" tabindex="0" hidden></section>
+    <section role="tabpanel" id="p-loop" aria-labelledby="t-loop" tabindex="0" hidden></section>
+  </main>
+</div>
+<script>
+"use strict";
+const KEY="pz_admin_token";
+const $=(s)=>document.querySelector(s);
+const store={get(){try{return sessionStorage.getItem(KEY)||""}catch(e){return ""}},
+  set(v){try{sessionStorage.setItem(KEY,v)}catch(e){}},clear(){try{sessionStorage.removeItem(KEY)}catch(e){}}};
+let TOKEN=store.get();
+
+/* DOM builder: text is always set with textContent, never parsed as HTML (report notes are student text) */
+function h(tag,attrs,...kids){
+  const el=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(v==null||v===false)continue;
+    if(k==="class")el.className=v;else if(k==="text")el.textContent=v;
+    else if(k.startsWith("on"))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?"":String(v));
+  }
+  for(const c of kids.flat()){if(c==null||c===false)continue;el.append(c instanceof Node?c:document.createTextNode(String(c)))}
+  return el;
+}
+const say=(t)=>{const l=$("#live");l.textContent="";setTimeout(()=>{l.textContent=t},30)};
+
+class HttpErr extends Error{constructor(status,detail){super(detail||("HTTP "+status));this.status=status}}
+async function call(path,opt={}){
+  const r=await fetch(path,{...opt,cache:"no-store",credentials:"omit",
+    headers:{"X-Admin-Token":TOKEN,...(opt.body?{"Content-Type":"application/json"}:{})}});
+  let data=null;try{data=await r.json()}catch(e){data=null}
+  if(!r.ok){
+    if(r.status===401){signOut("That token was not accepted.");}
+    throw new HttpErr(r.status,data&&typeof data.detail==="string"?data.detail:"");
+  }
+  return data;
+}
+
+/* ---------- formatting ---------- */
+const pct=(x)=>(Math.round(x*1000)/10).toFixed(1)+"%";
+function isObj(x){return x&&typeof x==="object"&&!Array.isArray(x)}
+function rateCell(c){
+  if(!isObj(c))return h("td",{class:"num"},"—");
+  if(c.pending)return h("td",{class:"num muted"},"pending");
+  if(c.suppressed)return h("td",{class:"num muted"},"suppressed ",h("span",{class:"ci"},"n "+(c.n||"<5")));
+  if(typeof c.rate==="number"){
+    const ci=Array.isArray(c.interval)?pct(c.interval[0])+" – "+pct(c.interval[1]):"";
+    return h("td",{class:"num"},pct(c.rate),h("span",{class:"ci"},(ci?"95% CI "+ci+" · ":"")+"n "+c.n));
+  }
+  if(typeof c.mean==="number"){
+    const ci=Array.isArray(c.interval)?c.interval[0]+" – "+c.interval[1]:"";
+    return h("td",{class:"num"},String(c.mean),h("span",{class:"ci"},"median "+c.median+(ci?" · 95% CI "+ci:"")+" · n "+c.n));
+  }
+  if(typeof c.median==="number")
+    return h("td",{class:"num"},c.median+" min",h("span",{class:"ci"},"IQR "+c.p25+" – "+c.p75+" · n "+c.n));
+  return h("td",{class:"num"},"—");
+}
+function table(caption,head,rows){
+  return h("div",{class:"scroll"},h("table",{},h("caption",{},caption),
+    h("thead",{},h("tr",{},head.map((x)=>h("th",{scope:"col"},x)))),
+    h("tbody",{},rows.length?rows:[h("tr",{},h("td",{colspan:head.length,class:"muted"},"No data yet."))])));
+}
+function stat(label,value,sub){return h("div",{class:"panel stat"},h("div",{class:"l"},label),h("div",{class:"v"},value),sub?h("div",{class:"small muted"},sub):null)}
+function statRate(label,c){
+  if(!isObj(c))return stat(label,"—");
+  if(c.suppressed)return stat(label,"suppressed","fewer than 5 students");
+  if(typeof c.rate!=="number")return stat(label,"—");
+  return stat(label,pct(c.rate),"95% CI "+pct(c.interval[0])+" – "+pct(c.interval[1])+" · n "+c.n);
+}
+function errorBox(e,what){
+  const m=e instanceof HttpErr&&e.status===404?what+" is not available on this server.":
+    e instanceof HttpErr&&e.status===401?"The admin token was not accepted.":
+    "Could not load "+what.toLowerCase()+(e&&e.message?": "+e.message:"")+".";
+  return h("p",{class:"msg err",role:"alert"},m);
+}
+function loadingNote(t){return h("p",{class:"muted",role:"status"},t)}
+
+/* ---------- Metrics ---------- */
+async function showMetrics(){
+  const p=$("#p-metrics");p.replaceChildren(loadingNote("Loading metrics…"));
+  let d;try{d=await call("/v1/admin/metrics")}catch(e){p.replaceChildren(errorBox(e,"Metrics"));return}
+  const win=isObj(d.window)?d.window:{};
+  const ns=isObj(d.north_star)?d.north_star:null;
+  const nsCell=ns&&typeof ns.rate==="number"?stat("North star: recurrence after mastery",pct(ns.rate),
+      (Array.isArray(ns.interval)?"95% CI "+pct(ns.interval[0])+" – "+pct(ns.interval[1])+" · ":"")+"n "+ns.met_again+(ns.publishable?" · publishable":" · not yet publishable")):
+    stat("North star: recurrence after mastery","—",ns&&ns.message?ns.message:"no data yet");
+  const act=isObj(d.activation)?d.activation:{},conv=isObj(d.conversion)?d.conversion:{};
+  const ttm=isObj(d.time_to_first_misconception)?d.time_to_first_misconception:{};
+  const kids=[
+    h("p",{class:"small muted"},"Window "+(win.from||"?")+" to "+(win.to||"?")+" ("+(win.weeks||"?")+" weeks). Generated "+(d.generated_at||"")+" UTC. Cells under "+(d.min_cell||5)+" students are suppressed."),
+    h("div",{class:"grid"},
+      stat("Sign-ups in window",String(d.signups??"—")),
+      statRate("Activated within 24 h",act.within_24h),statRate("Activated within 7 days",act.within_7d),
+      statRate("Sign-up to paid",conv.signup_to_paid),statRate("Checkout to paid",conv.checkout_to_paid),nsCell),
+    h("h2",{},"Weekly activity"),
+    table("Checks per active student, by complete ISO week",["Week","Starts","Active students","Checks per active student"],
+      (Array.isArray(d.checks_per_active_student)?d.checks_per_active_student:[]).map((w)=>h("tr",{},
+        h("th",{scope:"row"},String(w.week)),h("td",{class:"num"},String(w.starts||"")),h("td",{class:"num"},String(w.active_students)),rateCell(w.checks_per_active_student)))),
+    h("h2",{},"Plan adherence"),
+    table("Share of students with a plan who had 3+ plan days in the week",["Week","Starts","Kept to plan"],
+      (Array.isArray(d.plan_adherence)?d.plan_adherence:[]).map((w)=>h("tr",{},
+        h("th",{scope:"row"},String(w.week)),h("td",{class:"num"},String(w.starts||"")),rateCell(w)))),
+    h("h2",{},"Retention by sign-up week"),
+    table("Week-1 and week-4 retention (at least one checked answer)",["Cohort","Students","Week 1","Week 4"],
+      (Array.isArray(d.retention)?d.retention:[]).map((c)=>h("tr",{},
+        h("th",{scope:"row"},String(c.cohort)),h("td",{class:"num"},String(c.students)),rateCell(c.week_1),rateCell(c.week_4)))),
+    h("h2",{},"Onboarding"),
+    table("Time from sign-up to first misconception shown",["Measure","Value"],[
+      h("tr",{},h("th",{scope:"row"},"Minutes to first misconception"),rateCell(ttm.minutes)),
+      h("tr",{},h("th",{scope:"row"},"Saw one within 7 days"),rateCell(ttm.within_7_days))]),
+    h("h2",{},"Funnel"),
+    table("Distinct students whose first event of each kind is in the window",["Event","Students"],
+      Object.entries(isObj(d.funnel_students)?d.funnel_students:{}).map(([k,v])=>h("tr",{},h("th",{scope:"row"},k),h("td",{class:"num"},String(v))))),
+  ];
+  if(isObj(d.definitions)){
+    kids.push(h("details",{class:"panel"},h("summary",{},"Definitions"),
+      h("dl",{},Object.entries(d.definitions).flatMap(([k,v])=>[h("dt",{},h("b",{},k)),h("dd",{class:"small"},String(v))]))));
+  }
+  p.replaceChildren(...kids);say("Metrics loaded.");
+}
+
+/* ---------- Reports triage ---------- */
+const DECISIONS=[["confirmed_error","Confirmed error (keep pulled)"],["fixed","Fixed (serve again, close reports)"],["rejected","Rejected (serve again, close reports)"]];
+let reportStatus="open";
+async function showReports(){
+  const p=$("#p-reports");
+  const sel=h("select",{id:"rstatus"},["open","closed","all"].map((s)=>h("option",{value:s,selected:s===reportStatus},s)));
+  sel.addEventListener("change",()=>{reportStatus=sel.value;showReports()});
+  const bar=h("div",{class:"row"},h("div",{},h("label",{for:"rstatus"},"Show reports"),sel),
+    h("button",{type:"button",class:"ghost",onclick:showReports},"Refresh"));
+  p.replaceChildren(bar,loadingNote("Loading the queue…"));
+  let d;try{d=await call("/v1/admin/reports?status="+encodeURIComponent(reportStatus))}catch(e){p.replaceChildren(bar,errorBox(e,"Reports triage"));return}
+  const items=Array.isArray(d&&d.items)?d.items:[];
+  const list=items.map((it,i)=>reportCard(it,i));
+  p.replaceChildren(bar,h("p",{class:"small muted"},items.length+" question"+(items.length===1?"":"s")+" with "+reportStatus+" reports. Reporter identities are never shown."),...list);
+  say(items.length+" questions in the queue.");
+}
+function reportCard(it,i){
+  const id="r"+i,reasons=isObj(it.reasons)?it.reasons:{};
+  const notes=Array.isArray(it.notes)?it.notes:[];
+  const out=h("div",{class:"small",role:"status"});
+  const audit=h("div",{});
+  const dec=h("select",{id:id+"-d"},DECISIONS.map(([v,t])=>h("option",{value:v},t)));
+  const actor=h("input",{id:id+"-a",value:"admin",maxlength:"32",pattern:"[A-Za-z0-9_.\\-]{1,32}",required:true,autocomplete:"off"});
+  const detail=h("textarea",{id:id+"-x",maxlength:"500"});
+  const form=h("form",{class:"panel"},
+    h("h3",{},"Resolve"),
+    h("div",{class:"row"},h("div",{},h("label",{for:id+"-d"},"Decision"),dec),h("div",{},h("label",{for:id+"-a"},"Your admin label"),actor)),
+    h("label",{for:id+"-x"},"Detail for the audit trail (optional, no student data)"),detail,
+    h("div",{class:"row"},h("button",{type:"submit"},"Resolve"),h("button",{type:"button",class:"ghost",onclick:()=>loadAudit(it,audit)},"Show audit trail")),out);
+  form.addEventListener("submit",async(e)=>{
+    e.preventDefault();const b=form.querySelector("button[type=submit]");b.disabled=true;out.textContent="Saving…";
+    try{const r=await call("/v1/admin/reports/resolve",{method:"POST",body:JSON.stringify({cartridge:it.cartridge,item_id:it.item_id,decision:dec.value,actor:actor.value,detail:detail.value})});
+      out.textContent="Saved: "+r.decision+". State is now "+r.state+"; "+r.reports_closed+" report(s) closed.";say(out.textContent);loadAudit(it,audit)}
+    catch(err){out.textContent=err instanceof HttpErr&&err.status===404?"Unknown question.":"Could not save: "+(err.message||"error")}
+    finally{b.disabled=false}
+  });
+  return h("article",{class:"panel","aria-labelledby":id+"-h"},
+    h("h3",{id:id+"-h"},h("span",{},it.cartridge+" · "+it.item_id)),
+    h("p",{},h("span",{class:"state-"+(it.state||"live")},"State: "+(it.state||"live"))," · ",
+      String(it.distinct_reporters??"?")+" distinct reporter(s), "+String(it.reports??"?")+" report(s) · first "+(it.first_reported||"")+", last "+(it.last_reported||"")),
+    h("p",{},Object.entries(reasons).map(([k,v])=>h("span",{class:"chip"},k+" × "+v))),
+    notes.length?h("details",{},h("summary",{},notes.length+" note(s) from students"),
+      h("ul",{},notes.map((n)=>h("li",{},h("span",{class:"small muted"},(n.reason||"")+" · "+(n.at||"")+": "),h("span",{class:"note"},String(n.note||"")))))):null,
+    form,audit);
+}
+async function loadAudit(it,box){
+  box.replaceChildren(loadingNote("Loading the audit trail…"));
+  try{const d=await call("/v1/admin/reports/audit?cartridge="+encodeURIComponent(it.cartridge)+"&item_id="+encodeURIComponent(it.item_id));
+    const rows=(Array.isArray(d&&d.audit)?d.audit:[]).map((a)=>h("tr",{},h("td",{},String(a.at||"")),h("td",{},String(a.action||"")),h("td",{},String(a.actor||"")),h("td",{class:"note"},String(a.detail||""))));
+    box.replaceChildren(table("Audit trail for "+it.item_id,["When (UTC)","Action","Actor","Detail"],rows))}
+  catch(e){box.replaceChildren(errorBox(e,"The audit trail"))}
+}
+
+/* ---------- AI cost ---------- */
+const money=(x)=>typeof x==="number"?"$"+x.toFixed(x<1?4:2):"—";
+const intf=(x)=>typeof x==="number"?x.toLocaleString("en-US"):"—";
+async function showCost(){
+  const p=$("#p-cost");p.replaceChildren(loadingNote("Loading AI cost…"));
+  let d;try{d=await call("/v1/admin/ai-cost")}catch(e){
+    p.replaceChildren(e instanceof HttpErr&&e.status===404?h("p",{class:"msg"},"AI cost reporting is not available on this server yet."):errorBox(e,"AI cost"));return}
+  const periods=isObj(d&&d.periods)?d.periods:{};
+  const names={today:"Today",month:"This month",last_30_days:"Last 30 days"};
+  const order=Object.keys(names).filter((k)=>k in periods).concat(Object.keys(periods).filter((k)=>!(k in names)));
+  const kids=[];
+  if(!order.length)kids.push(h("p",{class:"msg"},"No AI usage has been recorded yet."));
+  for(const k of order){
+    const per=isObj(periods[k])?periods[k]:{};
+    kids.push(h("h2",{},names[k]||k));
+    for(const [part,label] of [["features","feature"],["models","model"]]){
+      const rows=(Array.isArray(per[part])?per[part]:[]).map((r)=>h("tr",{},
+        h("th",{scope:"row"},String(r[label]??r.name??"?")),h("td",{class:"num"},intf(r.calls)),h("td",{class:"num"},intf(r.input_tokens)),
+        h("td",{class:"num"},intf(r.output_tokens)),h("td",{class:"num"},money(r.cost_usd))));
+      kids.push(table("By "+label,[label[0].toUpperCase()+label.slice(1),"Calls","Input tokens","Output tokens","Cost (USD)"],rows));
+    }
+  }
+  if(isObj(d&&d.caps)){
+    kids.push(h("h2",{},"Caps"),table("Configured caps",["Cap","Value"],
+      Object.entries(d.caps).map(([k,v])=>h("tr",{},h("th",{scope:"row"},k),h("td",{class:"note"},isObj(v)||Array.isArray(v)?JSON.stringify(v):String(v))))));
+  }
+  p.replaceChildren(...kids);say("AI cost loaded.");
+}
+
+/* ---------- learning loop (v0.22.1 Round 2): is the mistake-fixing loop working? ---------- */
+async function showLoop(){
+  const p=$("#p-loop");p.replaceChildren(loadingNote("Loading the learning loop…"));
+  let d;try{d=await call("/v1/admin/learning-loop")}catch(e){p.replaceChildren(errorBox(e,"The learning loop"));return}
+  const defs=isObj(d.definitions)?d.definitions:{};
+  const row=(label,key,c)=>h("tr",{},h("th",{scope:"row"},label,h("span",{class:"ci"},defs[key]||"")),rateCell(c));
+  const f=d.funnel||{},r=d.repair||{};
+  const modes=Object.entries(isObj(d.started_from)?d.started_from:{}).map(([m,c])=>h("tr",{},h("th",{scope:"row"},m.replace(/_/g," ")),rateCell(c)));
+  const w=d.window||{};
+  p.replaceChildren(
+    h("p",{class:"small muted"},String(d.population||"")),
+    h("p",{class:"small muted"},"Episodes opened in the last "+(w.weeks||"?")+" weeks under engine rules "+(w.rules_version||"?")+": "+(d.episodes==null?"fewer than 5 students":intf(d.episodes)+" episodes, "+intf(d.students)+" students")+"."),
+    h("h2",{},"Funnel"),table("Mistake-fixing funnel",["Stage","Rate"],[row("Practised","practised",f.practised),row("Reached delayed review","reached_review",f.reached_review),
+      row("Reached transfer check","reached_transfer",f.reached_transfer),row("Mastered","mastered",f.mastered)]),
+    h("h2",{},"Repair and evidence"),table("Repair and evidence",["Measure","Rate"],[row("Tried the repair when a line was proven","tried_when_proven",r.tried_when_proven),
+      row("Rewrote the line correctly","rewritten_correctly",r.rewritten_correctly),row("Mastered with working checked step by step","worked_steps",(d.mastery_evidence||{}).worked_steps),
+      row("Came back after mastery","returned_after_mastery",d.returned_after_mastery),row("Answers given after a hint","hinted_answers",d.hinted_answers)]),
+    h("h2",{},"How episodes started"),modes.length?table("How episodes started",["Started from","Share"],modes):h("p",{class:"msg"},"No episodes yet."),
+    /* dev(7) P0.1: content KPI. A pattern with one family can be fixed but never confirmed on a different kind of question */
+    h("h2",{},"Targeted transfer coverage"),h("p",{class:"small muted"},"Mistake patterns the bank can diagnose, and how many have a second, different kind of question that sets the same trap. Without one a pattern is never marked mastered."),
+    table("Targeted transfer coverage",["Section","Patterns","With targeted transfer","Share"],Object.entries(isObj(d.transfer_coverage)?d.transfer_coverage:{}).map(([c,v])=>h("tr",{},h("th",{scope:"row"},c),h("td",{class:"num"},intf(v.patterns)),h("td",{class:"num"},intf(v.with_targeted_transfer)),h("td",{class:"num"},v.share==null?"—":pct(v.share))))));
+  say("Learning loop loaded.");
+}
+
+/* ---------- tabs (WAI-ARIA tabs pattern: arrows, Home, End) ---------- */
+const TABS=[["t-metrics","p-metrics",showMetrics],["t-reports","p-reports",showReports],["t-cost","p-cost",showCost],["t-loop","p-loop",showLoop]];
+function select(i,focus){
+  TABS.forEach(([t,p],k)=>{const on=k===i,tb=document.getElementById(t);tb.setAttribute("aria-selected",String(on));tb.tabIndex=on?0:-1;document.getElementById(p).hidden=!on});
+  if(focus)document.getElementById(TABS[i][0]).focus();
+  TABS[i][2]();
+}
+$("#tabs").addEventListener("click",(e)=>{const b=e.target.closest("[role=tab]");if(b)select(TABS.findIndex(([t])=>t===b.id),false)});
+$("#tabs").addEventListener("keydown",(e)=>{
+  const i=TABS.findIndex(([t])=>t===document.activeElement.id);if(i<0)return;
+  const n={ArrowRight:(i+1)%TABS.length,ArrowLeft:(i-1+TABS.length)%TABS.length,Home:0,End:TABS.length-1}[e.key];
+  if(n!==undefined){e.preventDefault();select(n,true)}
+});
+
+/* ---------- token gate ---------- */
+function signOut(msg){
+  TOKEN="";store.clear();$("#app").classList.add("hidden");$("#gate").classList.remove("hidden");$("#signout").classList.add("hidden");
+  const m=$("#gatemsg");if(msg){m.textContent=msg;m.classList.remove("hidden")}else m.classList.add("hidden");
+  $("#tok").value="";$("#tok").focus();
+}
+function enter(){
+  $("#gate").classList.add("hidden");$("#app").classList.remove("hidden");$("#signout").classList.remove("hidden");
+  select(0,false);
+}
+$("#gateform").addEventListener("submit",(e)=>{e.preventDefault();const v=$("#tok").value.trim();if(v.length<8)return;TOKEN=v;store.set(v);$("#gatemsg").classList.add("hidden");enter()});
+$("#signout").addEventListener("click",()=>signOut(""));
+if(TOKEN)enter();else $("#tok").focus();
+</script>
+</body>
+</html>

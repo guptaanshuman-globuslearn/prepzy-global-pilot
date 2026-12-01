@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-f9acd04f",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step right-triangle trig recall; easier than exam level."
+ },
+ {
+  "id": "Q-7317ca63",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent reverse calculation; too easy for SAT Math exam level."
+ },
+ {
+  "id": "Q-56be0a0c",
+  "my_answer": "18",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean/sum problem; below SAT level."
+ },
+ {
+  "id": "Q-951fbc37",
+  "my_answer": "-2",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step simplification and substitution; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-0705a74c",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step Pythagorean triple after finding legs from area and hypotenuse; too short/easy for SAT Math."
+ },
+ {
+  "id": "Q-55417182",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step basic probability; easier than real exam level."
+ },
+ {
+  "id": "Q-3fa78f4c",
+  "my_answer": "16",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step ratio-rate setup gives B = 16 gallons per hour; standard SAT-style word problem."
+ },
+ {
+  "id": "Q-5787d22e",
+  "my_answer": "9",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single quadratic setup with an obvious factor pair; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-64602bab",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent increase/drill item; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-253d7b28",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept unit conversion and inequality; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-3710f9c8",
+  "my_answer": "10",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step radical equation; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-3f4added",
+  "my_answer": "24",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Set 147+5x = 51+9x, so 96 = 4x and x = 24 hundreds of flyers."
+ },
+ {
+  "id": "Q-00bef6d9",
+  "my_answer": "25",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean calculation; straightforward drill below SAT exam level."
+ },
+ {
+  "id": "Q-25a98a00",
+  "my_answer": "27",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percentage growth word problem, trivial SAT drill-level."
+ },
+ {
+  "id": "Q-4c28cdc3",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Uses the standard chord formula in one step; very routine SAT geometry/trig."
+ },
+ {
+  "id": "Q-d168fe34",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation, clearly below SAT exam level."
+ },
+ {
+  "id": "Q-625711bc",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step sector area formula r^2θ/2 gives θ=1 radian; trivial drill-level SAT item."
+ },
+ {
+  "id": "Q-97540044",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": true,
+  "grammar_ok": true,
+  "note": "The stem is under-specified/diagram-dependent: the 61° angle’s relation to the triangle is unclear, so more than one setup could fit."
+ },
+ {
+  "id": "Q-46435809",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step weighted average probability; straightforward SAT Problem Solving drill."
+ },
+ {
+  "id": "Q-a37ad7cf",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step factoring of a difference of squares; below exam level."
+ },
+ {
+  "id": "Q-6aff100d",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step composition: g(-1)=9 and f(9)=19, so the correct choice is D; the item is below exam level."
+ },
+ {
+  "id": "Q-96660632",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent reversal; straightforward drill, below SAT exam level."
+ },
+ {
+  "id": "Q-5a46999d",
+  "my_answer": "6",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step substitution/inverse reading; much easier than typical SAT Math."
+ },
+ {
+  "id": "Q-cd17ae8a",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality; easier than real SAT Math."
+ },
+ {
+  "id": "Q-95e3e90b",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct expansion/simplification gives 4x^2+28x+95, so w=127; the item is drill-like and below SAT exam level."
+ }
+]

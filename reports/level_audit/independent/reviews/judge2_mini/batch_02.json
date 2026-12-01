@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-11f77919",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept set/probability calculation; straightforward and below SAT level."
+ },
+ {
+  "id": "Q-8da9f00d",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step percent reverse calculation; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-1249742c",
+  "my_answer": "29",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean equation; clearly below SAT Math exam level."
+ },
+ {
+  "id": "Q-cc549fa5",
+  "my_answer": "12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean calculation; well below SAT exam level."
+ },
+ {
+  "id": "Q-5632db72",
+  "my_answer": "59",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires setting the total sum from the mean, then solving for the missing value; standard SAT data/statistics difficulty."
+ },
+ {
+  "id": "Q-66ba1c99",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent discount question; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-4a599b1e",
+  "my_answer": "30",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step triangle exterior-angle relationship; straightforward drill-level SAT geometry."
+ },
+ {
+  "id": "Q-676db3b6",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Vertex occurs at t=-b/(2a)=4; standard SAT quadratic-max problem."
+ },
+ {
+  "id": "Q-b2544f5d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent increase problem; original price is 352/1.6 = 220."
+ },
+ {
+  "id": "Q-3cbe5c6d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step composition after evaluating g(3); much easier than typical SAT Math."
+ },
+ {
+  "id": "Q-e265e08b",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step probability drill; correct probability is 15/18 = 5/6."
+ },
+ {
+  "id": "Q-4792cb94",
+  "my_answer": "1",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step radical equation; straightforward drill-level SAT math."
+ },
+ {
+  "id": "Q-1a368992",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear-percent equation; routine one-step setup after translating the context."
+ },
+ {
+  "id": "Q-9d858ab3",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step probability from counts; correct choice is 9/17, which is below exam level."
+ },
+ {
+  "id": "Q-eb5be7b7",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single substitution/evaluation problem; well below SAT Math exam level."
+ },
+ {
+  "id": "Q-6d517f9c",
+  "my_answer": "2400",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step rate problem; clearly below SAT Math exam level."
+ },
+ {
+  "id": "Q-e4ce0d7f",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent setup; well below SAT Math exam level."
+ },
+ {
+  "id": "Q-6c74f759",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean problem; easier than real SAT Math item."
+ },
+ {
+  "id": "Q-c9683cd7",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear model plus offset; solve in two short steps, so below SAT level."
+ },
+ {
+  "id": "Q-5f43d94a",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step proportion problem; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-870b4643",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step probability from complements; easier than exam-level SAT Math."
+ },
+ {
+  "id": "Q-3b74ac00",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step proportion question; clearly below SAT Math exam level."
+ },
+ {
+  "id": "Q-a98e86b2",
+  "my_answer": "48",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable percent word problem; straightforward algebra, below SAT exam level."
+ },
+ {
+  "id": "Q-1f44450c",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct radians-to-degrees conversion: (3π/4)·180/π = 135°, a one-step drill."
+ },
+ {
+  "id": "Q-5fcfd0d6",
+  "my_answer": "14",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept exponential growth with a straightforward equation; easier than typical SAT Math."
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "benchmark_fingerprint": "71392245300180c9b6958d48e69fa22498051a6f1b211999a1ef2613fa26f8ad",
+  "calibration_fingerprint": null,
+  "content_fingerprint": "aa47162d171857f87b775934cb900c9c08297a76ca9e98d02bb233aa4708c915",
+  "engine": "1.0.32-satgre-ref",
+  "release": "0.22.1-dev",
+  "schema": "prepzy-release-2",
+  "source_fingerprint": "855119e9ae5a129a7c7c6f0646e6991c72105f709f9f8e27208a9ae2a22bab76",
+  "taxonomy": "taxonomy-2"
+}

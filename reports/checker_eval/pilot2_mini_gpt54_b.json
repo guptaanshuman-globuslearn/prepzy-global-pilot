@@ -1,0 +1,238 @@
+{
+ "config": "mini+gpt54",
+ "primary": "gpt-5.4-mini-2026-03-17",
+ "second": "gpt-5.4-2026-03-05",
+ "items": 150,
+ "http_errors": 0,
+ "judged": {
+  "k": 110,
+  "n": 150,
+  "value": 0.7333,
+  "lower95": 0.6551,
+  "upper95": 0.8022
+ },
+ "abstained": {
+  "k": 40,
+  "n": 150,
+  "value": 0.2667,
+  "lower95": 0.1978,
+  "upper95": 0.3449
+ },
+ "wrong_verdicts": {
+  "k": 0,
+  "n": 61,
+  "value": 0.0,
+  "lower95": 0.0,
+  "upper95": 0.0587
+ },
+ "false_alarms": {
+  "k": 0,
+  "n": 49,
+  "value": 0.0,
+  "lower95": 0.0,
+  "upper95": 0.0725
+ },
+ "gate_zero_error_bar_met": true,
+ "localisation_of_judged_wrong": {
+  "k": 16,
+  "n": 61,
+  "value": 0.2623,
+  "lower95": 0.158,
+  "upper95": 0.3907
+ },
+ "localisation_of_all_wrong": {
+  "k": 16,
+  "n": 75,
+  "value": 0.2133,
+  "lower95": 0.1271,
+  "upper95": 0.3232
+ },
+ "line_named_is_not_the_labelled_line": {
+  "k": 0,
+  "n": 16,
+  "value": 0.0,
+  "lower95": 0.0,
+  "upper95": 0.2059
+ },
+ "misconception_named": 14,
+ "misconception_named_correctly": {
+  "k": 4,
+  "n": 14,
+  "value": 0.2857,
+  "lower95": 0.0839,
+  "upper95": 0.581
+ },
+ "labelled_misconceptions_found": {
+  "k": 4,
+  "n": 30,
+  "value": 0.1333,
+  "lower95": 0.0376,
+  "upper95": 0.3072
+ },
+ "validation_failures": {},
+ "models_seen_(role, requested, resolved)": [
+  [
+   "primary",
+   "gpt-5.4-mini-2026-03-17",
+   "gpt-5.4-mini-2026-03-17",
+   110
+  ],
+  [
+   "second",
+   "gpt-5.4-2026-03-05",
+   "gpt-5.4-2026-03-05",
+   110
+  ],
+  [
+   "parse",
+   "gpt-5.4-mini-2026-03-17",
+   "gpt-5.4-mini-2026-03-17",
+   110
+  ],
+  [
+   "diagnose",
+   "gpt-5.4-mini-2026-03-17",
+   "gpt-5.4-mini-2026-03-17",
+   61
+  ]
+ ],
+ "versions_seen_(checker, prompt)": [
+  [
+   "checker-v2-2026-11-17.13",
+   "e436144de777",
+   110
+  ]
+ ],
+ "cost_usd": "0.45635625",
+ "cost_per_item_usd": "0.00304",
+ "cost_per_judged_check_usd": "0.00415",
+ "by_exam": {
+  "gmat_quant": {
+   "n": 50,
+   "coverage": {
+    "k": 41,
+    "n": 50,
+    "value": 0.82,
+    "lower95": 0.6856,
+    "upper95": 0.9142
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  },
+  "gre_quant": {
+   "n": 50,
+   "coverage": {
+    "k": 40,
+    "n": 50,
+    "value": 0.8,
+    "lower95": 0.6628,
+    "upper95": 0.8997
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  },
+  "sat_math": {
+   "n": 50,
+   "coverage": {
+    "k": 29,
+    "n": 50,
+    "value": 0.58,
+    "lower95": 0.4321,
+    "upper95": 0.7181
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  }
+ },
+ "by_label": {
+  "correct": {
+   "n": 75,
+   "coverage": {
+    "k": 49,
+    "n": 75,
+    "value": 0.6533,
+    "lower95": 0.5346,
+    "upper95": 0.7596
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  },
+  "incorrect": {
+   "n": 75,
+   "coverage": {
+    "k": 61,
+    "n": 75,
+    "value": 0.8133,
+    "lower95": 0.7067,
+    "upper95": 0.894
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  }
+ },
+ "by_style_unfamiliar": {
+  "standard": {
+   "n": 84,
+   "coverage": {
+    "k": 59,
+    "n": 84,
+    "value": 0.7024,
+    "lower95": 0.5927,
+    "upper95": 0.7973
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  },
+  "unfamiliar solution": {
+   "n": 66,
+   "coverage": {
+    "k": 51,
+    "n": 66,
+    "value": 0.7727,
+    "lower95": 0.653,
+    "upper95": 0.8669
+   },
+   "wrong_verdicts": 0,
+   "false_alarms": 0
+  }
+ },
+ "abstention_reasons": {
+  "abstain, no_proof": 13,
+  "abstain, no_answer": 3,
+  "abstain, could_not_map_question": 24
+ },
+ "wrong_verdict_ids": [],
+ "false_alarm_ids": [],
+ "fault_injection": [
+  {
+   "mode": "timeout",
+   "http": 200,
+   "verdict": "needs_review",
+   "by_v2": false,
+   "abstained_safely": true
+  },
+  {
+   "mode": "provider",
+   "http": 200,
+   "verdict": "needs_review",
+   "by_v2": false,
+   "abstained_safely": true
+  },
+  {
+   "mode": "malformed",
+   "http": 200,
+   "verdict": "needs_review",
+   "by_v2": false,
+   "abstained_safely": true
+  },
+  {
+   "evidence_rows_written": 0
+  }
+ ],
+ "evidence_rows_written": 110,
+ "mistake_records_suspected_only": [
+  14,
+  0
+ ],
+ "pilot_ledger_total_usd": "0.98809400"
+}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["x + y = 14", "x - y = 4", "Adding the equations: 2x = 18", "x = 9", "Answer: 9"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 116, "output_tokens": 79, "usd": "0.0004425", "at": "2026-11-19T08:08:31+00:00"}}

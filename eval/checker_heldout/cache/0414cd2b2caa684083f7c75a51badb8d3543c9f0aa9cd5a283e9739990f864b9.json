@@ -1,0 +1,1 @@
+{"payload": {"lines": ["In order: 12, 15, 18, 20, 20, 30", "Median = (18 + 20) \u00f7 2 = 19", "Answer: $19"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 117, "output_tokens": 97, "usd": "0.00052425", "at": "2026-11-19T08:10:25+00:00"}}

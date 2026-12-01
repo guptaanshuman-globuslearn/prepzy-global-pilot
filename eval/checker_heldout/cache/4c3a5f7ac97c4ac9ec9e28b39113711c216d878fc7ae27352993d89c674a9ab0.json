@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "positive integer parameter", "x": "solution to the linear equation"}, "equations": ["(n - 3)*x + 2 = 5*x + n"], "target": "floor((18 - 2)/(4 + 1))"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1290, "output_tokens": 60, "usd": "0.004125", "at": "2026-11-19T08:24:25+00:00"}}

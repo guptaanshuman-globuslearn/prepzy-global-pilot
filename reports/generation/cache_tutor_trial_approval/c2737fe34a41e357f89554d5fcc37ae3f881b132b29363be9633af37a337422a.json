@@ -1,0 +1,1 @@
+{"payload": {"flag": true, "reason": "The hint reveals the worked equation and computed original price, which are not stated in the question or allowed."}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 164, "output_tokens": 35, "usd": "0.0002805", "at": "2026-11-18T11:26:22+00:00"}}

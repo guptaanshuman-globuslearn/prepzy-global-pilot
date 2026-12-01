@@ -1,0 +1,1 @@
+{"payload": {"work": "Add children: 45+50+38=133. Add adults: 120+135+142=397. Difference: 397-133=264.", "answer": "264"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 95, "output_tokens": 46, "usd": "0.0009275", "at": "2026-11-19T08:05:31+00:00"}}

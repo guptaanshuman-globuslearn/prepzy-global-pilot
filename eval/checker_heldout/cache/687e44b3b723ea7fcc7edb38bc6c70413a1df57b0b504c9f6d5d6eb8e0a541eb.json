@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "the side length parameter"}, "equations": ["x**2 + (x + 7)**2 = (x + 8)**2"], "target": "x"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1287, "output_tokens": 400, "usd": "0.018435", "at": "2026-11-19T08:23:58+00:00"}}

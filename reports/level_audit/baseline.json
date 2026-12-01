@@ -1,0 +1,56 @@
+{
+ "rules_version": "level-2026-11-17.1",
+ "recorded": "2026-11-17",
+ "note": "Ratchet: these counts may only fall. RE-BASELINED on 2026-11-17 because the measure changed (distinct operations replace solution lines, rules level-2026-11-17.1); the counts rose from the previous baseline for that reason alone, not because the bank got worse. 'previous' keeps the old rules' baseline and the old measure's counts on the same served bank, for the record.",
+ "baseline": {
+  "gmat_di": {
+   "below_exam_level": 252,
+   "hard_single_step": 81,
+   "wrong_options_mapped_min": 542
+  },
+  "gmat_quant": {
+   "below_exam_level": 30,
+   "hard_single_step": 1,
+   "wrong_options_mapped_min": 2428
+  },
+  "gre_quant": {
+   "below_exam_level": 221,
+   "hard_single_step": 31,
+   "wrong_options_mapped_min": 2165
+  },
+  "sat_math": {
+   "below_exam_level": 529,
+   "hard_single_step": 0,
+   "wrong_options_mapped_min": 2916
+  },
+  "sat_shared_with_gre_or_gmat": 0,
+  "different_difficulty_labels": 2
+ },
+ "previous": {
+  "rules_version": "level-2026-11-16.1",
+  "baseline": {
+   "gmat_di": {
+    "below_exam_level": 131,
+    "hard_single_step": 0,
+    "wrong_options_mapped_min": 542
+   },
+   "gmat_quant": {
+    "below_exam_level": 1,
+    "hard_single_step": 0,
+    "wrong_options_mapped_min": 2428
+   },
+   "gre_quant": {
+    "below_exam_level": 72,
+    "hard_single_step": 0,
+    "wrong_options_mapped_min": 2166
+   },
+   "sat_math": {
+    "below_exam_level": 3,
+    "hard_single_step": 0,
+    "wrong_options_mapped_min": 2916
+   },
+   "sat_shared_with_gre_or_gmat": 0,
+   "different_difficulty_labels": 2
+  }
+ }
+}

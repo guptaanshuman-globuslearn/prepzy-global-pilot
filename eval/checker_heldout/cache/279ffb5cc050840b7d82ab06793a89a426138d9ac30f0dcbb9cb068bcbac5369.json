@@ -1,0 +1,1 @@
+{"payload": {"lines": ["4(3x-2)-5x=12x-8-5x", "=7x-8", "a=6", "Answer: 6"], "what_changed": "At line 3, copied the coefficient 7 incorrectly as 6; the final answer follows from that mistake."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 192, "output_tokens": 163, "usd": "0.0008775", "at": "2026-11-19T08:07:16+00:00"}}

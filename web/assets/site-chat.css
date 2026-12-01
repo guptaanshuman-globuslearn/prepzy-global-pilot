@@ -1,0 +1,36 @@
+/* "Ask Prepzy" marketing chat. Uses the site's colour tokens (site.css), so light and dark both follow the page.
+   360 to 1280 px: a bottom sheet on phones, a 380 px panel from 600 px up. No motion to reduce; nothing animates. */
+.pzc-launch { position: fixed; right: 16px; bottom: 16px; z-index: 50; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 999px;
+  background: var(--blue); color: var(--on-blue); font: 600 1rem/1.2 var(--sans); cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.pzc-panel { position: fixed; z-index: 51; left: 8px; right: 8px; bottom: 8px; max-height: min(80vh, 640px); display: flex; flex-direction: column;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,.3); overflow: hidden; }
+.pzc-panel[hidden] { display: none; }
+@media (min-width: 600px) { .pzc-panel { left: auto; right: 16px; bottom: 72px; width: 380px; } }
+.pzc-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--sheet-2); }
+.pzc-close { min-height: 44px; min-width: 44px; background: none; border: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
+.pzc-note { margin: 0; padding: 8px 14px; font-size: .85rem; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.pzc-log { flex: 1; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
+.pzc-msg p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pzc-you { align-self: flex-end; max-width: 88%; background: var(--sheet-2); border-radius: 12px; padding: 8px 12px; }
+.pzc-bot { align-self: flex-start; max-width: 96%; }
+.pzc-src { font-size: .8rem; color: var(--ink-2); }
+.pzc-label { border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; }
+.pzc-form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--rule); }
+.pzc-input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-2); border-radius: 8px; }
+textarea.pzc-input { width: 100%; resize: vertical; }
+.pzc-send { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--blue); color: var(--on-blue); font: 600 1rem var(--sans); cursor: pointer; }
+.pzc-send:disabled { opacity: .6; cursor: default; }
+.pzc-contact { display: grid; gap: 6px; margin-top: 8px; padding: 10px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet-2); }
+.pzc-contact label { font-size: .9rem; }
+.pzc-consent { display: flex; gap: 6px; align-items: flex-start; font-size: .85rem; }
+.pzc-consent input { margin-top: 3px; min-width: 20px; min-height: 20px; }
+.pzc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pzc-status { margin: 0; font-size: .9rem; color: var(--ink-2); min-height: 1.2em; }
+.pzc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pzc-launch:focus-visible, .pzc-close:focus-visible, .pzc-send:focus-visible, .pzc-input:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+@media (forced-colors: active) { .pzc-launch, .pzc-send { border: 2px solid ButtonText; } }
+
+/* local-only scratchpad: never sent, never stored */
+.pzc-padbtn { background: none; border: 0; padding: 4px 12px; font: inherit; font-size: 0.85em; text-align: left; text-decoration: underline; cursor: pointer; color: inherit; }
+.pzc-pad { margin: 0 12px 8px; width: calc(100% - 24px); box-sizing: border-box; font: inherit; }
+.pzc-pad[hidden] { display: none; }

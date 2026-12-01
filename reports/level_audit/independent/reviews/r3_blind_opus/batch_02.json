@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-11f77919",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exactly-one conditional 14/46"
+ },
+ {
+  "id": "Q-8da9f00d",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse discount"
+ },
+ {
+  "id": "Q-1249742c",
+  "my_answer": "26",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-cc549fa5",
+  "my_answer": "12",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-5632db72",
+  "my_answer": "82",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "median/mean data set reasoning"
+ },
+ {
+  "id": "Q-66ba1c99",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step 50% reverse"
+ },
+ {
+  "id": "Q-4a599b1e",
+  "my_answer": "30",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exterior angle theorem"
+ },
+ {
+  "id": "Q-676db3b6",
+  "my_answer": "4",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "vertex time"
+ },
+ {
+  "id": "Q-b2544f5d",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent 352/1.6"
+ },
+ {
+  "id": "Q-3cbe5c6d",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "composition g(3)=18"
+ },
+ {
+  "id": "Q-e265e08b",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability"
+ },
+ {
+  "id": "Q-4792cb94",
+  "my_answer": "1",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "radical equation"
+ },
+ {
+  "id": "Q-1a368992",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "35% equals 336"
+ },
+ {
+  "id": "Q-9d858ab3",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability"
+ },
+ {
+  "id": "Q-eb5be7b7",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "composition g(-2)=13"
+ },
+ {
+  "id": "Q-6d517f9c",
+  "my_answer": "2400",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "rate with unit conversion"
+ },
+ {
+  "id": "Q-e4ce0d7f",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent 280/1.4"
+ },
+ {
+  "id": "Q-6c74f759",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-c9683cd7",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear model plus offset"
+ },
+ {
+  "id": "Q-5f43d94a",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "proportional rate"
+ },
+ {
+  "id": "Q-870b4643",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability"
+ },
+ {
+  "id": "Q-3b74ac00",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio with ml to L conversion"
+ },
+ {
+  "id": "Q-a98e86b2",
+  "my_answer": "310",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear word problem 4M-8"
+ },
+ {
+  "id": "Q-1f44450c",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "radians to degrees; choice formatting odd"
+ },
+ {
+  "id": "Q-5fcfd0d6",
+  "my_answer": "14",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponential tripling every 3 hours"
+ }
+]

@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-23326670",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Multi-step percent change; foundation band"
+ },
+ {
+  "id": "Q-57cba352",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule"
+ },
+ {
+  "id": "Q-d4f7caae",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step linear equation in context"
+ },
+ {
+  "id": "Q-c9b97268",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Weighted average, 3 steps; foundation"
+ },
+ {
+  "id": "Q-bea1a69d",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule"
+ },
+ {
+  "id": "Q-517efdc9",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic"
+ },
+ {
+  "id": "Q-e3e82e7d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step arithmetic remainder"
+ },
+ {
+  "id": "Q-44c17136",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Work/rate inverse proportion, 3 steps"
+ },
+ {
+  "id": "Q-b5537a20",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic"
+ },
+ {
+  "id": "Q-a684ebd9",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step ratio in context, single concept"
+ },
+ {
+  "id": "Q-67ec1783",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Exponent manipulation with common base, several steps"
+ },
+ {
+  "id": "Q-6242dbf9",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule"
+ },
+ {
+  "id": "Q-d4fb2cbc",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Weighted average, 3 steps; foundation"
+ },
+ {
+  "id": "Q-a2f445a7",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Exponent base conversion under root, 3 steps"
+ },
+ {
+  "id": "Q-7d450fcf",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic"
+ },
+ {
+  "id": "Q-5c225d9c",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule"
+ },
+ {
+  "id": "Q-586bb6ef",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Multi-step averages with removal; foundation/core"
+ },
+ {
+  "id": "Q-62378a4a",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Weighted average, 3 steps"
+ },
+ {
+  "id": "Q-f34baccd",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Multi-step averages with removal; foundation/core"
+ },
+ {
+  "id": "Q-84ed8909",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step percent equation"
+ },
+ {
+  "id": "Q-0a9d97d1",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single division and rounding"
+ },
+ {
+  "id": "Q-a85fd3ba",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Chain of proportions, 4 steps; wording 'cost of one pig in dollar is' ungrammatical, no question mark"
+ },
+ {
+  "id": "Q-2a079401",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic"
+ },
+ {
+  "id": "Q-d7077c2f",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Weighted average, 3 steps; foundation"
+ },
+ {
+  "id": "Q-bf2efc53",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Trivial remainder (adding a multiple of divisor)"
+ }
+]

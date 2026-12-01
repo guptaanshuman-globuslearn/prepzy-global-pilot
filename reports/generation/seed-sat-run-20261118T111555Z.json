@@ -1,0 +1,100 @@
+{
+ "seeds": 18,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "7",
+ "accepted": 5,
+ "rejected": 13,
+ "near_copy_rejections": 0,
+ "spend_usd": "6.2944",
+ "drafter_snapshot": "gpt-5.5-2026-04-23",
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed": "sat-seed-033",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: wording: '+ -3' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x38); SpecError: wording: '+ -4' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x38); SpecError: wording: '+ -6' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x23); SpecError: wording: '+ -2' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x21)"
+   ]
+  },
+  {
+   "seed": "sat-seed-046",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-045",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "seed": "sat-seed-042",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 8 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "seed": "sat-seed-050",
+   "budget": "cap 7 USD: spent 6.8349, this call could cost 0.3734",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-081",
+   "budget": "cap 7 USD: spent 6.8349, this call could cost 0.3737",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-082",
+   "budget": "cap 7 USD: spent 6.8349, this call could cost 0.3738",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-083",
+   "budget": "cap 7 USD: spent 6.8349, this call could cost 0.3739",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-084",
+   "budget": "cap 7 USD: spent 6.8349, this call could cost 0.3738",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-086",
+   "budget": "cap 7 USD: spent 6.8349, this call could cost 0.3737",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-049",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-053",
+   "budget": "cap 7 USD: spent 6.7017, this call could cost 0.3735",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed": "sat-seed-080",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  }
+ ]
+}

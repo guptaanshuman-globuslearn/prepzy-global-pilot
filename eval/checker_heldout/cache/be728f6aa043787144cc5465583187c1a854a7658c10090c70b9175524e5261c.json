@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "number of fitness classes"}, "equations": ["12 + 8*n = 68"], "target": "n"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1283, "output_tokens": 34, "usd": "0.00111525", "at": "2026-11-19T08:21:03+00:00"}}

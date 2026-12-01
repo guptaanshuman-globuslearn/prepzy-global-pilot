@@ -1,0 +1,1 @@
+{"payload": {"lines": ["6(8^2)=384", "2(2\\cdot3)=12", "2(2+3)\\cdot8=80", "384-12+80=452", "Answer: 452"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 147, "output_tokens": 139, "usd": "0.00073575", "at": "2026-11-19T08:12:59+00:00"}}

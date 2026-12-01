@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Subtract the processing fee: 131 - 35 = 96 dollars for tours.", "Count how many $12 tours fit: 96 / 12 = 8.", "Answer: 8"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 129, "output_tokens": 89, "usd": "0.00049725", "at": "2026-11-19T08:11:20+00:00"}}

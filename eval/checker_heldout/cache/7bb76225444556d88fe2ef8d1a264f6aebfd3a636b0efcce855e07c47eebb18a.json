@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "integer satisfying -5 <= (2*n + 7)/3 < 9"}, "equations": [], "target": "(ceiling((3*9 - 7)/2) - 1) - ceiling((3*(-5) - 7)/2) + 1"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1272, "output_tokens": 411, "usd": "0.01869", "at": "2026-11-19T08:25:24+00:00"}}

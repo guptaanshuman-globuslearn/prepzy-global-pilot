@@ -1,0 +1,1 @@
+{"payload": {"lines": ["\\frac{3(4)+2(9)+15k}{3+2+k}=10", "30+15k=50+10k", "5k=20", "Answer: 4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 137, "output_tokens": 115, "usd": "0.00062025", "at": "2026-11-19T08:11:49+00:00"}}

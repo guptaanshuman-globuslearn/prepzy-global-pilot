@@ -1,0 +1,1 @@
+{"payload": {"lines": ["10x-5a<3x+14", "7x<5a+14", "x<\\frac{5a+14}{7}=4", "5a+14=28", "a=\\frac{14}{5}", "Answer: \\frac{14}{5}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 120, "output_tokens": 144, "usd": "0.000738", "at": "2026-11-19T08:07:57+00:00"}}

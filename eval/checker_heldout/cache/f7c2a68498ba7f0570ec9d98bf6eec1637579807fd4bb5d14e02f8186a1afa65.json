@@ -1,0 +1,1 @@
+{"payload": {"lines": ["2x + 3y = 2(x + y) + y \u2264 30", "Since y \u2265 2, 2(x + y) \u2264 28", "So x + y \u2264 14", "This is reached when x = 12 and y = 2", "Answer: 14"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 123, "output_tokens": 211, "usd": "0.00104175", "at": "2026-11-19T08:07:03+00:00"}}

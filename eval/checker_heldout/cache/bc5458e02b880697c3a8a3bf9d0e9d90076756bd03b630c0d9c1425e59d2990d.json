@@ -1,0 +1,1 @@
+{"payload": {"lines": ["P=\\frac{\\binom{5}{2}\\binom{4}{1}}{\\binom{9}{3}-\\binom{5}{3}}", "=\\frac{40}{74}", "=\\frac{20}{37}", "Answer: \\frac{20}{37}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 131, "output_tokens": 154, "usd": "0.00079125", "at": "2026-11-19T08:12:29+00:00"}}

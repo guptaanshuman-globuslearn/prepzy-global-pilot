@@ -1,0 +1,167 @@
+{
+ "totals": {
+  "width": 360,
+  "taps": 21,
+  "typed_fields": 5,
+  "scrolls_to_reach": 3,
+  "seconds": 11.0
+ },
+ "steps": [
+  {
+   "kind": "type",
+   "sel": "#name",
+   "scroll_needed": false,
+   "at_s": 0.5
+  },
+  {
+   "kind": "type",
+   "sel": "#email",
+   "scroll_needed": false,
+   "at_s": 1.0
+  },
+  {
+   "kind": "type",
+   "sel": "#pw",
+   "scroll_needed": false,
+   "at_s": 1.4
+  },
+  {
+   "kind": "type",
+   "sel": "#by",
+   "scroll_needed": false,
+   "at_s": 1.9
+  },
+  {
+   "kind": "tap",
+   "sel": "#tos",
+   "scroll_needed": false,
+   "at_s": 2.4
+  },
+  {
+   "kind": "tap",
+   "sel": "#go",
+   "scroll_needed": false,
+   "at_s": 2.9
+  },
+  {
+   "kind": "tap",
+   "sel": "exam card",
+   "scroll_needed": false,
+   "at_s": 3.3
+  },
+  {
+   "kind": "tap",
+   "sel": "#wnext",
+   "scroll_needed": true,
+   "at_s": 3.8
+  },
+  {
+   "kind": "type",
+   "sel": "#wt",
+   "scroll_needed": false,
+   "at_s": 4.4
+  },
+  {
+   "kind": "tap",
+   "sel": "#wnext",
+   "scroll_needed": false,
+   "at_s": 4.9
+  },
+  {
+   "kind": "tap",
+   "sel": "#wdiag",
+   "scroll_needed": true,
+   "at_s": 5.4
+  },
+  {
+   "kind": "tap",
+   "sel": "answer",
+   "scroll_needed": false,
+   "at_s": 6.0
+  },
+  {
+   "kind": "tap",
+   "sel": "#check",
+   "scroll_needed": false,
+   "at_s": 6.0
+  },
+  {
+   "kind": "tap",
+   "sel": "#nx",
+   "scroll_needed": false,
+   "at_s": 6.4
+  },
+  {
+   "kind": "tap",
+   "sel": "answer",
+   "scroll_needed": false,
+   "at_s": 7.0
+  },
+  {
+   "kind": "tap",
+   "sel": "#check",
+   "scroll_needed": false,
+   "at_s": 7.0
+  },
+  {
+   "kind": "tap",
+   "sel": "#nx",
+   "scroll_needed": true,
+   "at_s": 7.4
+  },
+  {
+   "kind": "tap",
+   "sel": "answer",
+   "scroll_needed": false,
+   "at_s": 8.0
+  },
+  {
+   "kind": "tap",
+   "sel": "#check",
+   "scroll_needed": false,
+   "at_s": 8.0
+  },
+  {
+   "kind": "tap",
+   "sel": "#nx",
+   "scroll_needed": false,
+   "at_s": 8.4
+  },
+  {
+   "kind": "tap",
+   "sel": "answer",
+   "scroll_needed": false,
+   "at_s": 8.9
+  },
+  {
+   "kind": "tap",
+   "sel": "#check",
+   "scroll_needed": false,
+   "at_s": 8.9
+  },
+  {
+   "kind": "tap",
+   "sel": "#nx",
+   "scroll_needed": false,
+   "at_s": 9.4
+  },
+  {
+   "kind": "tap",
+   "sel": "answer",
+   "scroll_needed": false,
+   "at_s": 9.9
+  },
+  {
+   "kind": "tap",
+   "sel": "#check",
+   "scroll_needed": false,
+   "at_s": 9.9
+  },
+  {
+   "kind": "tap",
+   "sel": "#diagfix",
+   "scroll_needed": false,
+   "at_s": 10.9
+  }
+ ]
+}

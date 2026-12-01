@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(n-3)x+2=5x+n", "(n-8)x=n-2", "n\\ne8,\\quad x=\\frac{n-2}{n-8}", "\\frac{n-2}{n-8}>4", "\\frac{30-3n}{n-8}>0", "8<n<10", "n=9", "Answer: 9"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 129, "output_tokens": 337, "usd": "0.00161325", "at": "2026-11-19T08:17:54+00:00"}}

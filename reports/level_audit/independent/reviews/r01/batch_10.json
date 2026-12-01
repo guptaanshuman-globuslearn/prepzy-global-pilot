@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-6161271d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "single-step combined rate"
+ },
+ {
+  "id": "Q-6796f27a",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two-equation setup, in context"
+ },
+ {
+  "id": "Q-65ec9e79",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponent manipulation with root, 3 steps"
+ },
+ {
+  "id": "Q-f11531eb",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "short context equation, foundation"
+ },
+ {
+  "id": "Q-e06ea127",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step exponent drill"
+ },
+ {
+  "id": "Q-be5b01ad",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "single-step combined rate"
+ },
+ {
+  "id": "Q-78ebce21",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two trivial steps; no insight"
+ },
+ {
+  "id": "Q-a263e7b0",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step exponent drill"
+ },
+ {
+  "id": "Q-e6966d05",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "overlapping sets, 3-4 steps"
+ },
+ {
+  "id": "Q-ed0887fb",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step remainder drill"
+ },
+ {
+  "id": "Q-f288f778",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step percent"
+ },
+ {
+  "id": "Q-4b63009c",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill, 2 steps"
+ },
+ {
+  "id": "Q-9ab738cf",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio of total, foundation, borderline"
+ },
+ {
+  "id": "Q-64121e54",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill, 2 steps"
+ },
+ {
+  "id": "Q-545c8790",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill, 2 steps"
+ },
+ {
+  "id": "Q-11faa3db",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step exponent drill"
+ },
+ {
+  "id": "Q-f03b1fe1",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "average adjustment, multi-step"
+ },
+ {
+  "id": "Q-640e43e6",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step remainder drill"
+ },
+ {
+  "id": "Q-a5b85a77",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step remainder drill"
+ },
+ {
+  "id": "Q-48107d2f",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "work rates, multi-stage"
+ },
+ {
+  "id": "Q-aa4aa641",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent change, 3 steps"
+ },
+ {
+  "id": "Q-0beb7d76",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "combined rates with leak, 4 steps"
+ },
+ {
+  "id": "Q-ba52c9a9",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step remainder drill"
+ },
+ {
+  "id": "Q-0d23be5b",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step proportion"
+ },
+ {
+  "id": "Q-c72c81f6",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step exponent drill"
+ }
+]

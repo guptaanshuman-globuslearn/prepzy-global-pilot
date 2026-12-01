@@ -1,0 +1,132 @@
+{
+  "id": "lsat",
+  "name": "LSAT Logical Reasoning and Reading Comprehension",
+  "exam": "LSAT",
+  "version": "2026.11-v15",
+  "source_note": "Original LSAT items. Formal-logic Logical Reasoning items are proven by truth table (prepzy_check.logic). Prose Logical Reasoning and Reading Comprehension items are hand-written and pass the entailment_v2 evidence contract (prepzy_check.lsat_v15). Not LSAC items.",
+  "content_areas": [
+    "Logical Reasoning",
+    "Reading Comprehension"
+  ],
+  "answer_formats": [
+    "multiple_choice_one"
+  ],
+  "skills": {
+    "conditional_reasoning": {
+      "name": "Conditional reasoning (if-then, only if, chains)",
+      "content_area": "Logical Reasoning"
+    },
+    "conditional_translation": {
+      "name": "Translating conditionals (unless, only if, no/all/only, not both)",
+      "content_area": "Logical Reasoning"
+    },
+    "necessary_sufficient": {
+      "name": "Necessary vs sufficient conditions",
+      "content_area": "Logical Reasoning"
+    },
+    "argument_form": {
+      "name": "Formal fallacies and parallel reasoning",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.assumption": {
+      "name": "LR: Assumption",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.strengthen": {
+      "name": "LR: Strengthen",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.weaken": {
+      "name": "LR: Weaken",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.flaw": {
+      "name": "LR: Flaw",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.main_point": {
+      "name": "LR: Main conclusion",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.rc.main_point": {
+      "name": "RC: Main point",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.detail": {
+      "name": "RC: Specific detail",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.inference": {
+      "name": "RC: Inference",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.structure": {
+      "name": "RC: Purpose and organization",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.attitude": {
+      "name": "RC: Author's attitude",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.application": {
+      "name": "RC: Application and analogy",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.reasoning": {
+      "name": "RC: Strengthen and evidence",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.words": {
+      "name": "RC: Meaning in context",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.comparative": {
+      "name": "RC: Comparative reading",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.rc.agreement": {
+      "name": "RC: Points of agreement",
+      "content_area": "Reading Comprehension"
+    },
+    "lsat.lr.sufficient_assumption": {
+      "name": "LR: Sufficient assumption",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.principle": {
+      "name": "LR: Principle",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.parallel_flaw": {
+      "name": "LR: Parallel flawed reasoning",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.method": {
+      "name": "LR: Method of reasoning",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.inference": {
+      "name": "LR: Must be true",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.strongly_supported": {
+      "name": "LR: Most strongly supported",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.paradox": {
+      "name": "LR: Resolve the paradox",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.role": {
+      "name": "LR: Role of a statement",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.parallel": {
+      "name": "LR: Parallel reasoning",
+      "content_area": "Logical Reasoning"
+    },
+    "lsat.lr.evaluate": {
+      "name": "LR: Evaluate",
+      "content_area": "Logical Reasoning"
+    }
+  }
+}

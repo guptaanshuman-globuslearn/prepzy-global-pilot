@@ -1,0 +1,1 @@
+{"payload": {"lines": ["-3 < (2n+1)/5 <= 4", "-15 < 2n+1 <= 20", "-16 < 2n <= 19", "-8 < n <= 9.5", "n = -7, -6, ..., 9", "Answer: 17"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 116, "output_tokens": 153, "usd": "0.0007755", "at": "2026-11-19T08:17:12+00:00"}}

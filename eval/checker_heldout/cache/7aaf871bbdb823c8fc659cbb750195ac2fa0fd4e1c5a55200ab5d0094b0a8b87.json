@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x+3)(x-12)=0,\\quad (y+4)(y-9)=0", "x^2+y^2-9x-5y-36=0", "(x-\\frac92)^2+(y-\\frac52)^2=\\frac{125}{2}", "Answer: 125/2"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 142, "output_tokens": 361, "usd": "0.001731", "at": "2026-11-19T08:11:26+00:00"}}

@@ -1,0 +1,33 @@
+{
+ "seeds_total": 55,
+ "to_run": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "5",
+ "accepted": 0,
+ "rejected": [
+  {
+   "seed_id": "gmat-seed-004",
+   "budget": null,
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-018",
+   "budget": null,
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-019",
+   "budget": null,
+   "error": null,
+   "last_errors": null
+  }
+ ],
+ "gate_stats": {},
+ "near_copy_rejected_seeds": [],
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": null,
+ "spend_usd": "0.0292"
+}

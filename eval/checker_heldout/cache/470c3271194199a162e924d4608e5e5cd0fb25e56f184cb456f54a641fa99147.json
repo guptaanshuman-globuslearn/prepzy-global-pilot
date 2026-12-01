@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Discount = $30", "Sale price = 90 \u2212 30", "Answer: 60"], "what_changed": "Dropped the percent condition by treating the 30% discount as $30."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 184, "output_tokens": 216, "usd": "0.00111", "at": "2026-11-19T08:15:26+00:00"}}

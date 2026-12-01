@@ -1,0 +1,1 @@
+{"payload": {"lines": ["m=12\\log_2 6", "n=12\\log_3 6", "\\frac1m+\\frac1n=\\frac1{12}\\left(\\log_6 2+\\log_6 3\\right)", "=\\frac1{12}\\log_6 6", "Answer: \\frac{1}{12}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 122, "output_tokens": 160, "usd": "0.0008115", "at": "2026-11-19T08:17:32+00:00"}}

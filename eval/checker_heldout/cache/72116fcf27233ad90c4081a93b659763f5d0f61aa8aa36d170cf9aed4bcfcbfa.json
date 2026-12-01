@@ -1,0 +1,1 @@
+{"payload": {"work": "Set up the inequality 18 + 6p \u2264 90, where p is the number of posters. Then 6p \u2264 72, so p \u2264 12. The greatest whole number is 12.", "answer": "12"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 82, "output_tokens": 57, "usd": "0.00106", "at": "2026-11-19T08:05:08+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"m": "managers", "a": "analysts"}, "equations": ["m / a = 5 / 7", "m + a = 96"], "target": "a"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1281, "output_tokens": 45, "usd": "0.00116325", "at": "2026-11-19T08:21:00+00:00"}}

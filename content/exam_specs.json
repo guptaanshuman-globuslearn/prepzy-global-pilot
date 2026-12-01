@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "checked": "2026-11-09",
+  "policy": "Real-exam format facts used to configure practice simulations. Every entry lists the official pages it was checked against on the date shown. confidence: high = stated on the cited official page; medium = official but indirect (sample items, worked arithmetic from stated figures, or two official pages that differ); to_be_verified = not found on an official page. Prepzy mocks are practice simulations and never report official scores.",
+  "entries": [
+    {
+      "id": "sat.rw",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "variant": "Digital SAT (Bluebook)",
+      "stages": [
+        {"name": "Module 1", "questions": 27, "minutes": 32},
+        {"name": "Module 2", "questions": 27, "minutes": 32}
+      ],
+      "scored_questions": 50,
+      "unscored": "2 embedded pretest questions per module (4 per section), not identified",
+      "adaptivity": "module",
+      "adaptivity_note": "Module 1 is a mix of easy, medium and hard questions; module 2 is more or less difficult depending on module 1.",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice_one": {"choices": 4, "note": "single-answer multiple choice (product format name multiple_choice_one)"}},
+      "calculator": false,
+      "tools": ["mark for review", "annotate", "answer eliminator"],
+      "domains": {"Information and Ideas": 0.26, "Craft and Structure": 0.28, "Expression of Ideas": 0.20, "Standard English Conventions": 0.26},
+      "score_scale": [200, 800],
+      "score_increment": 10,
+      "breaks": "10 minutes between Reading and Writing and Math",
+      "sources": [
+        "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+        "https://satsuite.collegeboard.org/k12-educators/about/alignment/reading",
+        "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Four answer options per multiple-choice question per the Assessment Framework (2.2.7.1). Score increment of 10 and Bluebook tools (annotate, eliminator) are not stated on the cited pages: to be verified."
+    },
+    {
+      "id": "sat.math",
+      "exam": "SAT",
+      "section": "Math",
+      "variant": "Digital SAT (Bluebook)",
+      "stages": [
+        {"name": "Module 1", "questions": 22, "minutes": 35},
+        {"name": "Module 2", "questions": 22, "minutes": 35}
+      ],
+      "scored_questions": 40,
+      "unscored": "2 embedded pretest questions per module (4 per section), not identified",
+      "adaptivity": "module",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice": {"choices": 4}, "student_produced_response": {"choices": 0}},
+      "calculator": true,
+      "calculator_note": "Built-in Desmos graphing calculator (scientific and graphing modes) for the entire Math section; own approved calculator also allowed.",
+      "tools": ["calculator", "reference", "mark for review"],
+      "domains": {"Algebra": 0.35, "Advanced Math": 0.35, "Problem-Solving and Data Analysis": 0.15, "Geometry and Trigonometry": 0.15},
+      "score_scale": [200, 800],
+      "total_scale": [400, 1600],
+      "score_increment": 10,
+      "total_time_minutes": 134,
+      "sources": [
+        "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+        "https://satsuite.collegeboard.org/k12-educators/about/alignment/math",
+        "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Share of student-produced-response questions is not stated on the cited pages (to be verified). Whole SAT: 98 questions, 134 minutes, total = sum of the two section scores."
+    },
+    {
+      "id": "act.english",
+      "exam": "ACT",
+      "section": "English",
+      "variant": "Enhanced ACT (online from April 2025, paper from September 2025)",
+      "stages": [{"name": "English", "questions": 50, "minutes": 35}],
+      "scored_questions": 40,
+      "unscored": "10 embedded field-test questions (20%)",
+      "adaptivity": "none",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice": {"choices": 4}},
+      "calculator": false,
+      "domains": {"Production of Writing": 0.405, "Knowledge of Language": 0.205, "Conventions of Standard English": 0.405},
+      "score_scale": [1, 36],
+      "sources": [
+        "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-exam-sections-and-structure.html",
+        "https://www.act.org/content/dam/act/unsecured/documents/R2519-Design-Framework-for-the-ACT-Enhancements-2026-02.pdf",
+        "https://www.act.org/content/dam/act/unsecured/documents/Preparing-for-the-ACT-e.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Reporting-category shares are the midpoints of the enhanced ranges (38-43, 18-23, 38-43 percent). No guessing penalty."
+    },
+    {
+      "id": "act.math",
+      "exam": "ACT",
+      "section": "Mathematics",
+      "variant": "Enhanced ACT",
+      "stages": [{"name": "Mathematics", "questions": 45, "minutes": 50}],
+      "scored_questions": 41,
+      "unscored": "4 embedded field-test questions (9%)",
+      "adaptivity": "none",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice": {"choices": 4}},
+      "calculator": true,
+      "calculator_note": "Approved calculator allowed on Math only; online testers get a built-in Desmos graphing calculator. No CAS calculators.",
+      "tools": ["calculator", "flag"],
+      "domains": {"Number and Quantity": 0.11, "Algebra": 0.185, "Functions": 0.185, "Geometry": 0.185, "Statistics and Probability": 0.135, "Integrating Essential Skills": 0.20},
+      "score_scale": [1, 36],
+      "sources": [
+        "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-exam-sections-and-structure.html",
+        "https://www.act.org/content/dam/act/unsecured/documents/R2519-Design-Framework-for-the-ACT-Enhancements-2026-02.pdf",
+        "https://www.act.org/content/act/en/products-and-services/the-act/test-day/calculator-policy.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Response options reduced from five to four (Design Framework). Preparing for Higher Math is about 80% (N&Q 10-12, Algebra 17-20, Functions 17-20, Geometry 17-20, Stats & Prob 12-15), Integrating Essential Skills about 20%; Modeling (>20%) overlaps both. Shares here are range midpoints."
+    },
+    {
+      "id": "act.reading",
+      "exam": "ACT",
+      "section": "Reading",
+      "variant": "Enhanced ACT",
+      "stages": [{"name": "Reading", "questions": 36, "minutes": 40}],
+      "scored_questions": 27,
+      "unscored": "9 embedded field-test questions (25%)",
+      "adaptivity": "none",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice": {"choices": 4}},
+      "calculator": false,
+      "domains": {"Key Ideas and Details": 0.48, "Craft and Structure": 0.295, "Integration of Knowledge and Ideas": 0.225},
+      "score_scale": [1, 36],
+      "breaks": "10-15 minute break between Math and Reading",
+      "sources": [
+        "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-exam-sections-and-structure.html",
+        "https://www.act.org/content/dam/act/unsecured/documents/R2519-Design-Framework-for-the-ACT-Enhancements-2026-02.pdf",
+        "https://www.act.org/content/dam/act/unsecured/documents/Preparing-for-the-ACT-e.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "act.science",
+      "exam": "ACT",
+      "section": "Science (optional)",
+      "variant": "Enhanced ACT",
+      "stages": [{"name": "Science", "questions": 40, "minutes": 40}],
+      "scored_questions": 34,
+      "unscored": "6 embedded field-test questions (15%)",
+      "optional": true,
+      "adaptivity": "none",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice": {"choices": 4}},
+      "calculator": false,
+      "score_scale": [1, 36],
+      "sources": [
+        "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-exam-sections-and-structure.html",
+        "https://www.act.org/content/act/en/products-and-services/the-act-educator/the-act-test/enhancements-k12/faqs.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium",
+      "notes": "Not part of the Composite (Composite = English, Math, Reading). Taking Science adds a Science score and a STEM score (Math + Science). Four options per question is stated generally for multiple-choice sections in Preparing for the ACT, but no Science sample was in the fetched text."
+    },
+    {
+      "id": "act.writing",
+      "exam": "ACT",
+      "section": "Writing (optional)",
+      "variant": "Enhanced ACT",
+      "stages": [{"name": "Writing", "questions": 1, "minutes": 40}],
+      "optional": true,
+      "adaptivity": "none",
+      "answer_formats": {"essay": {"choices": 0}},
+      "calculator": false,
+      "score_scale": [2, 12],
+      "sources": ["https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-exam-sections-and-structure.html"],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "One essay, four domain scores; does not affect the Composite."
+    },
+    {
+      "id": "act.composite",
+      "exam": "ACT",
+      "section": "Composite",
+      "stages": [],
+      "score_scale": [1, 36],
+      "total_time_minutes": 125,
+      "sources": ["https://www.act.org/content/act/en/products-and-services/the-act-educator/the-act-test/enhancements-k12/faqs.html"],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Composite from English, Math and Reading only (all ACT tests from September 2025). 125 minutes without Science, 165 with Science, plus 40 for optional Writing (sums of stated section times)."
+    },
+    {
+      "id": "gre.aw",
+      "exam": "GRE",
+      "section": "Analytical Writing",
+      "variant": "Shorter GRE General Test (from 2023-09-22)",
+      "stages": [{"name": "Analyze an Issue", "questions": 1, "minutes": 30}],
+      "adaptivity": "none",
+      "answer_formats": {"essay": {"choices": 0}},
+      "calculator": false,
+      "score_scale": [0, 6],
+      "score_increment": 0.5,
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/gre/score-users/about/general-test/scoring.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Always first. The Argument task was removed in the shorter test."
+    },
+    {
+      "id": "gre.verbal",
+      "exam": "GRE",
+      "section": "Verbal Reasoning",
+      "variant": "Shorter GRE General Test (from 2023-09-22)",
+      "stages": [
+        {"name": "Section 1", "questions": 12, "minutes": 18},
+        {"name": "Section 2", "questions": 15, "minutes": 23}
+      ],
+      "adaptivity": "section",
+      "adaptivity_note": "Section 1 is of average difficulty; section 2 difficulty depends on section 1.",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {
+        "multiple_choice_one": {"choices": 5, "note": "Reading Comprehension select one"},
+        "multiple_choice_multi": {"choices": [3, 6], "note": "RC select one or more: 3 choices, 1-3 correct; Sentence Equivalence: 6 choices, select exactly 2; no partial credit"},
+        "multi_blank_choice": {"choices": 3, "note": "Text Completion with 2-3 blanks: 3 choices per blank; 1-blank TC has 5 choices"},
+        "passage_select": {"choices": 0, "note": "Select-in-Passage (computer test only)"}
+      },
+      "calculator": false,
+      "tools": ["mark", "review"],
+      "score_scale": [130, 170],
+      "score_increment": 1,
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/gre/test-takers/general-test/prepare/content/verbal-reasoning.html",
+        "https://www.ets.org/gre/score-users/about/general-test/scoring.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "gre.quant",
+      "exam": "GRE",
+      "section": "Quantitative Reasoning",
+      "variant": "Shorter GRE General Test (from 2023-09-22)",
+      "stages": [
+        {"name": "Section 1", "questions": 12, "minutes": 21},
+        {"name": "Section 2", "questions": 15, "minutes": 26}
+      ],
+      "adaptivity": "section",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {
+        "quantitative_comparison": {"choices": 4},
+        "multiple_choice_one": {"choices": 5},
+        "multiple_choice_multi": {"choices": "variable", "note": "select one or more; number of choices not fixed on the official page"},
+        "numeric_entry": {"choices": 0, "note": "integer/decimal box or numerator/denominator boxes"}
+      },
+      "calculator": true,
+      "calculator_note": "Basic on-screen calculator.",
+      "tools": ["calculator", "mark", "review"],
+      "score_scale": [130, 170],
+      "score_increment": 1,
+      "unscored": "An unidentified unscored section may appear after Analytical Writing, or an identified research section at the end.",
+      "total_time_minutes": 118,
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/gre/test-takers/general-test/prepare/content/quantitative-reasoning.html",
+        "https://www.ets.org/gre/score-users/about/general-test/scoring.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Data Interpretation sets share one table or graph. Verbal and Quant sections may come in any order after AW. The per-section mix of question types (QC count etc.) is not stated officially: the product's 4-5 QC / 1-2 multi-select mix is an estimate."
+    },
+    {
+      "id": "gmat.quant",
+      "exam": "GMAT",
+      "section": "Quantitative Reasoning",
+      "variant": "GMAT exam (Focus Edition format, the only GMAT since 2024)",
+      "stages": [{"name": "Quantitative Reasoning", "questions": 21, "minutes": 45}],
+      "adaptivity": "question",
+      "navigation": "in_order_with_review",
+      "review_edit_limit": 3,
+      "answer_formats": {"multiple_choice_one": {"choices": 5, "note": "Problem Solving only"}},
+      "calculator": false,
+      "tools": ["bookmark", "review and edit"],
+      "score_scale": [60, 90],
+      "score_increment": 1,
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure",
+        "https://www.mba.com/exams/gmat-exam/about/exam-content",
+        "https://www.mba.com/exams/gmat-exam/scores",
+        "https://www.mba.com/exams-and-exam-prep/gmat-exam/what-is-the-gmat-exam-and-what-should-you-know"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium",
+      "notes": "Structure, no-calculator rule, review & edit (up to 3 changes) and 60-90 scale are official. Five options for Problem Solving is from official sample questions, not stated on the cited pages (medium). Penalty for unanswered questions."
+    },
+    {
+      "id": "gmat.verbal",
+      "exam": "GMAT",
+      "section": "Verbal Reasoning",
+      "variant": "GMAT exam (Focus Edition format)",
+      "stages": [{"name": "Verbal Reasoning", "questions": 23, "minutes": 45}],
+      "adaptivity": "question",
+      "navigation": "in_order_with_review",
+      "review_edit_limit": 3,
+      "answer_formats": {"multiple_choice_one": {"choices": 5, "note": "Reading Comprehension and Critical Reasoning; no Sentence Correction"}},
+      "calculator": false,
+      "tools": ["bookmark", "review and edit"],
+      "score_scale": [60, 90],
+      "score_increment": 1,
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure",
+        "https://www.mba.com/exams/gmat-exam/about/exam-content",
+        "https://www.mba.com/exams/gmat-exam/scores"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "gmat.di",
+      "exam": "GMAT",
+      "section": "Data Insights",
+      "variant": "GMAT exam (Focus Edition format)",
+      "stages": [{"name": "Data Insights", "questions": 20, "minutes": 45}],
+      "adaptivity": "question",
+      "navigation": "in_order_with_review",
+      "review_edit_limit": 3,
+      "answer_formats": {
+        "data_sufficiency": {"choices": 5},
+        "multi_source_reasoning": {"choices": "mixed", "note": "tabbed sources; multiple choice and yes/no-style statements"},
+        "table_analysis": {"choices": 2, "note": "sortable table; each statement judged yes/no or true/false"},
+        "graphics_interpretation": {"choices": "drop-down", "note": "fill-in-the-blank drop-down menus"},
+        "two_part_analysis": {"choices": "two columns", "note": "one selection per response column; the same option may answer both"}
+      },
+      "calculator": true,
+      "calculator_note": "On-screen calculator in Data Insights only.",
+      "tools": ["calculator", "bookmark", "review and edit"],
+      "score_scale": [60, 90],
+      "score_increment": 1,
+      "total_scale": [205, 805],
+      "total_time_minutes": 135,
+      "breaks": "One optional 10-minute break after the first or second section; sections in any order",
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure",
+        "https://www.mba.com/exams/gmat-exam/about/exam-content",
+        "https://www.mba.com/exams/gmat-exam/prep-for-the-exam/prep-strategies/data-insights",
+        "https://www.mba.com/exams/gmat-exam/scores"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium",
+      "notes": "Five DI question types and calculator are official. DS five fixed options and the TPA/MSR/TA response mechanics come from official prep text and sample questions (medium). Total 205-805 in 10-point steps, all totals end in 5; the three sections are weighted equally."
+    },
+    {
+      "id": "lsat.lr",
+      "exam": "LSAT",
+      "section": "Logical Reasoning",
+      "variant": "LSAT from August 2024 (no Analytical Reasoning / logic games)",
+      "stages": [
+        {"name": "Logical Reasoning 1", "questions": 25, "questions_range": [24, 26], "minutes": 35},
+        {"name": "Logical Reasoning 2", "questions": 25, "questions_range": [24, 26], "minutes": 35}
+      ],
+      "adaptivity": "none",
+      "navigation": "free",
+      "review_edit_limit": null,
+      "answer_formats": {"multiple_choice_one": {"choices": 5}},
+      "calculator": false,
+      "tools": ["flag", "highlight"],
+      "score_scale": [120, 180],
+      "sources": [
+        "https://www.lsac.org/blog/what-to-expect-starting-with-august-2024-lsat",
+        "https://www.lsac.org/lsat/register-lsat/accommodations/specifications-lsat-and-lsat-argumentative-writing",
+        "https://www.lsac.org/sites/default/files/media/Disclosure%202026_accessible.pdf",
+        "https://www.lsac.org/lsat/lsat-scoring"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium",
+      "notes": "Two scored LR sections of 35 minutes. Question count per section is not stated on a spec page; the 2026 disclosed form has 26 and 25 LR questions (5 options A-E), so the mock uses 25 per section. 120-180 scale from raw number correct, no deduction for wrong answers. Highlight/flag tools: to be verified."
+    },
+    {
+      "id": "lsat.rc",
+      "exam": "LSAT",
+      "section": "Reading Comprehension",
+      "variant": "LSAT from August 2024",
+      "stages": [{"name": "Reading Comprehension", "questions": 27, "questions_range": [26, 28], "minutes": 35}],
+      "adaptivity": "none",
+      "navigation": "free",
+      "answer_formats": {"multiple_choice_one": {"choices": 5}},
+      "calculator": false,
+      "score_scale": [120, 180],
+      "sources": [
+        "https://www.lsac.org/lsat/prepare/types-lsat-questions/reading-comprehension",
+        "https://www.lsac.org/sites/default/files/media/Disclosure%202026_accessible.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium",
+      "notes": "Four sets of 5-8 questions; 3 or 4 single passages plus 0 or 1 comparative-reading pair. Disclosed 2026 form: 27 RC questions."
+    },
+    {
+      "id": "lsat.structure",
+      "exam": "LSAT",
+      "section": "Whole test and writing",
+      "variant": "LSAT from August 2024 to June 2027",
+      "stages": [],
+      "unscored": "One unscored variable section (LR or RC), 35 minutes, any position",
+      "breaks": "10-minute intermission between sections 2 and 3",
+      "writing": "LSAT Argumentative Writing: 15 min prewriting analysis (may move on after 5) + 35 min essay; unscored but required on file for score release",
+      "upcoming_change": "From August 2027: RC first (52 min, 6 passages, 40 questions of which 27 scored), then two LR sections (45 min, 32 questions of which 25 scored); unscored items embedded; two 10-minute breaks.",
+      "score_scale": [120, 180],
+      "sources": [
+        "https://www.lsac.org/lsat/register-lsat/accommodations/specifications-lsat-and-lsat-argumentative-writing",
+        "https://www.lsac.org/lsat/prepare/types-lsat-questions",
+        "https://www.lsac.org/lsat-will-look-little-different-starting-august-2027"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "toefl.reading",
+      "exam": "TOEFL iBT",
+      "section": "Reading",
+      "variant": "TOEFL iBT from 2026-01-21",
+      "stages": [{"name": "Router", "questions": null, "minutes": null}, {"name": "Lower or upper module", "questions": null, "minutes": null}],
+      "questions_total": 50,
+      "minutes_approx": 30,
+      "adaptivity": "module",
+      "adaptivity_note": "Multistage adaptive: router module then a lower or upper module.",
+      "task_types": {
+        "complete_the_words": {"items": 30, "format": "type missing letters; 10 damaged words per 70-100-word paragraph"},
+        "read_in_daily_life": {"items": "5-15", "format": "multiple choice, 4 options; 15-150-word everyday text, 2-3 questions"},
+        "read_an_academic_passage": {"items": "5-15", "format": "multiple choice, 4 options; about 200 words, 5 questions"}
+      },
+      "answer_formats": {"word_completion": {"choices": 0}, "multiple_choice_one": {"choices": 4}},
+      "unscored": "Unscored items included (count not given)",
+      "score_scale": [1, 6],
+      "score_increment": 0.5,
+      "sources": [
+        "https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+        "https://www.kr.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-overview.pdf",
+        "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium",
+      "notes": "Item counts and task names are from the 2026 blueprint. Module times differ between documents (overview: about 30 min base for the section; blueprint text read as router 9 min + module 18-21 min): to be verified before the timer is fixed."
+    },
+    {
+      "id": "toefl.listening",
+      "exam": "TOEFL iBT",
+      "section": "Listening",
+      "variant": "TOEFL iBT from 2026-01-21",
+      "stages": [{"name": "Router", "questions": null, "minutes": null}, {"name": "Lower or upper module", "questions": null, "minutes": null}],
+      "questions_total": 47,
+      "minutes_approx": 29,
+      "adaptivity": "module",
+      "task_types": {
+        "listen_and_choose_a_response": {"items": "15-19", "format": "4-option MC, audio only"},
+        "listen_to_a_conversation": {"items": 10, "format": "4-option MC, 2 questions per conversation"},
+        "listen_to_an_announcement": {"items": "6-10", "format": "4-option MC"},
+        "listen_to_an_academic_talk": {"items": "8-16", "format": "4-option MC, 4 questions per talk"}
+      },
+      "answer_formats": {"multiple_choice_one": {"choices": 4}},
+      "playback": "Each recording played once",
+      "score_scale": [1, 6],
+      "score_increment": 0.5,
+      "sources": [
+        "https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+        "https://www.kr.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-overview.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "medium"
+    },
+    {
+      "id": "toefl.writing",
+      "exam": "TOEFL iBT",
+      "section": "Writing",
+      "variant": "TOEFL iBT from 2026-01-21",
+      "stages": [{"name": "Writing", "questions": 12, "minutes": 23}],
+      "adaptivity": "none",
+      "task_types": {
+        "build_a_sentence": {"items": 10, "format": "arrange word chunks into a reply"},
+        "write_an_email": {"items": 1, "format": "typed email, 7 minutes, scored 0-5"},
+        "academic_discussion": {"items": 1, "format": "typed post, 10 minutes, at least 100 words in the example, scored 0-5"}
+      },
+      "answer_formats": {"word_order": {"choices": 0}, "essay": {"choices": 0}},
+      "score_scale": [1, 6],
+      "score_increment": 0.5,
+      "sources": [
+        "https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+        "https://www.kr.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-overview.pdf"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "toefl.speaking",
+      "exam": "TOEFL iBT",
+      "section": "Speaking",
+      "variant": "TOEFL iBT from 2026-01-21",
+      "stages": [{"name": "Speaking", "questions": 11, "minutes": 8}],
+      "adaptivity": "none",
+      "task_types": {
+        "listen_and_repeat": {"items": 7, "format": "repeat each sentence; 8-12 s to record"},
+        "take_an_interview": {"items": 4, "format": "answer prerecorded interviewer; 45 s each; scored 0-5"}
+      },
+      "answer_formats": {"speech": {"choices": 0}},
+      "score_scale": [1, 6],
+      "score_increment": 0.5,
+      "overall": "Overall 1-6 = mean of four section scores rounded to nearest half; a comparable 0-120 total is also shown for a two-year transition from January 2026. CEFR-aligned.",
+      "sources": [
+        "https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+        "https://www.kr.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-overview.pdf",
+        "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "ielts.listening",
+      "exam": "IELTS",
+      "section": "Listening (Academic and General Training)",
+      "stages": [{"name": "Listening", "questions": 40, "minutes": 30}],
+      "parts": 4,
+      "adaptivity": "none",
+      "task_types": ["multiple choice", "matching", "plan/map/diagram labelling", "form/note/table/flow-chart completion", "sentence completion", "short answer"],
+      "answer_formats": {"multiple_choice_one": {"choices": "variable"}, "text_entry": {"choices": 0}, "matching": {"choices": "variable"}},
+      "playback": "Each recording heard once",
+      "score_scale": [1, 9],
+      "score_increment": 0.5,
+      "sources": [
+        "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening",
+        "https://ielts.org/organisations/ielts-for-organisations/test-types/ielts-general-training-test/general-training-test-format-in-detail"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Paper test adds 10 minutes to transfer answers; transfer/check time on computer is to be verified. 4 parts x 10 questions."
+    },
+    {
+      "id": "ielts.reading.academic",
+      "exam": "IELTS",
+      "section": "Reading (Academic)",
+      "stages": [{"name": "Reading", "questions": 40, "minutes": 60}],
+      "passages": "3 sections, 2,150-2,750 words in total",
+      "adaptivity": "none",
+      "task_types": ["multiple choice", "True/False/Not Given", "Yes/No/Not Given", "matching information", "matching headings", "matching features", "matching sentence endings", "sentence completion", "summary/note/table/flow-chart completion", "diagram label completion", "short answer"],
+      "score_scale": [1, 9],
+      "score_increment": 0.5,
+      "sources": ["https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading"],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "ielts.reading.general",
+      "exam": "IELTS",
+      "section": "Reading (General Training)",
+      "stages": [{"name": "Reading", "questions": 40, "minutes": 60}],
+      "passages": "Section 1 everyday texts, Section 2 workplace texts, Section 3 one longer general-interest text; 2,150-2,750 words",
+      "adaptivity": "none",
+      "score_scale": [1, 9],
+      "score_increment": 0.5,
+      "sources": ["https://ielts.org/organisations/ielts-for-organisations/test-types/ielts-general-training-test/general-training-test-format-in-detail"],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "ielts.writing",
+      "exam": "IELTS",
+      "section": "Writing (Academic and General Training)",
+      "stages": [{"name": "Writing", "questions": 2, "minutes": 60}],
+      "task_types": {
+        "academic_task_1": "describe a graph, table, chart, diagram, process or map; at least 150 words, about 20 minutes",
+        "general_task_1": "letter (personal, semi-formal or formal); at least 150 words, about 20 minutes",
+        "task_2": "essay responding to a point of view, argument or problem; at least 250 words, about 40 minutes; counts twice Task 1"
+      },
+      "answer_formats": {"essay": {"choices": 0}},
+      "score_scale": [1, 9],
+      "score_increment": 0.5,
+      "sources": [
+        "https://ielts.org/organisations/ielts-for-organisations/test-types/ielts-academic-test/academic-test-format-in-detail",
+        "https://ielts.org/organisations/ielts-for-organisations/test-types/ielts-general-training-test/general-training-test-format-in-detail"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    },
+    {
+      "id": "ielts.speaking",
+      "exam": "IELTS",
+      "section": "Speaking",
+      "stages": [{"name": "Speaking", "questions": 3, "minutes": 14}],
+      "minutes_range": [11, 14],
+      "task_types": {
+        "part_1": "introduction and interview, 4-5 minutes",
+        "part_2": "long turn on a task card: 1 minute preparation, about 2 minutes talk, 3-4 minutes total",
+        "part_3": "abstract discussion linked to Part 2, 4-5 minutes"
+      },
+      "criteria": ["fluency and coherence", "lexical resource", "grammatical range and accuracy", "pronunciation"],
+      "answer_formats": {"speech": {"choices": 0}},
+      "score_scale": [1, 9],
+      "score_increment": 0.5,
+      "sources": ["https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking"],
+      "checked": "2026-11-09",
+      "confidence": "high",
+      "notes": "Face-to-face with a certificated examiner, recorded."
+    },
+    {
+      "id": "ielts.delivery",
+      "exam": "IELTS",
+      "section": "Delivery and One Skill Retake",
+      "stages": [],
+      "one_skill_retake": "Original test must be IELTS on computer; retake one skill (L, R, W or S) once per original test, within 60 days, same format and timing as the full-test skill.",
+      "delivery_change": "Announced 5 March 2026: from mid-2026 all IELTS tests on computer (paper withdrawn, timing by market); optional handwritten Writing on Paper in selected markets; UKVI SELT fully digital.",
+      "sources": [
+        "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+        "https://ielts.org/news-and-insights/updates-to-ielts-test-delivery"
+      ],
+      "checked": "2026-11-09",
+      "confidence": "high"
+    }
+  ],
+  "product_mocks": {
+    "sat_math": {"spec": "sat.math", "scale": true},
+    "sat_rw": {"spec": "sat.rw", "scale": false},
+    "act_math": {"spec": "act.math", "scale": true},
+    "gre_quant": {"spec": "gre.quant", "scale": true},
+    "gre_verbal": {"spec": "gre.verbal", "scale": false},
+    "gmat_quant": {"spec": "gmat.quant", "scale": true},
+    "gmat_verbal": {"spec": "gmat.verbal", "scale": false},
+    "gmat_di": {"spec": "gmat.di", "scale": true},
+    "lsat": {"spec": "lsat.lr", "scale": false, "partial": "Two Logical Reasoning sections; Reading Comprehension and the intermission are in the full LSAT simulation (lsat_full); no unscored section or Argumentative Writing"}
+  }
+}

@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-254c4e9e",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "factor 4(6x-3)(6x+3)"
+ },
+ {
+  "id": "Q-a4006203",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Pythagorean triple"
+ },
+ {
+  "id": "Q-308d94b5",
+  "my_answer": "4",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "strict inequality packets"
+ },
+ {
+  "id": "Q-8c940610",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "3-4-5 ramp; 'A access' article error"
+ },
+ {
+  "id": "Q-41fe7008",
+  "my_answer": "17",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-cb6a4e64",
+  "my_answer": "25",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "mean vs median equation"
+ },
+ {
+  "id": "Q-3275e177",
+  "my_answer": "131",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear model"
+ },
+ {
+  "id": "Q-8de20261",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse discount"
+ },
+ {
+  "id": "Q-8a2e34b7",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "equal cost linear equation"
+ },
+ {
+  "id": "Q-3a05bd79",
+  "my_answer": "12",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "factor quadratic"
+ },
+ {
+  "id": "Q-85284cc2",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent change of two parts"
+ },
+ {
+  "id": "Q-7f42f488",
+  "my_answer": "60",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "mixture system"
+ },
+ {
+  "id": "Q-73ed34a5",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponential model solve E0; minor E0 typo"
+ },
+ {
+  "id": "Q-0d57aa3d",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ },
+ {
+  "id": "Q-2e05b81d",
+  "my_answer": "4",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponent equation"
+ },
+ {
+  "id": "Q-ab8610ae",
+  "my_answer": "26",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-13b0e622",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sine with 12-35-37 triangle"
+ },
+ {
+  "id": "Q-ad419232",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "circle from diameter endpoints"
+ },
+ {
+  "id": "Q-0bf3725b",
+  "my_answer": "12",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear ticket equation"
+ },
+ {
+  "id": "Q-cd2eb388",
+  "my_answer": "5/12",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "simple probability"
+ },
+ {
+  "id": "Q-833022db",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Pythagorean 15-36-39"
+ },
+ {
+  "id": "Q-0b3144a8",
+  "my_answer": "7",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "square 7 by 7"
+ },
+ {
+  "id": "Q-490d01b9",
+  "my_answer": "4",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "radical equation"
+ },
+ {
+  "id": "Q-d39e1734",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "system of equations tickets"
+ },
+ {
+  "id": "Q-bc8d4304",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ }
+]

@@ -1,0 +1,82 @@
+{
+  "id": "sat_rw",
+  "name": "SAT Reading and Writing",
+  "exam": "SAT",
+  "version": "2026.11-p1",
+  "source_note": "Original grammar templates and original reading passages. No official or published questions are copied or paraphrased. Passage answer keys are generated from fact ledgers and rejected unless every key and distractor is anchored to exact passage spans. This is a section practice bank, not an official score engine.",
+  "content_areas": [
+    "Information and Ideas",
+    "Craft and Structure",
+    "Expression of Ideas",
+    "Standard English Conventions"
+  ],
+  "answer_formats": [
+    "multiple_choice_one"
+  ],
+  "skills": {
+    "sat.rw.subject_verb_agreement": {
+      "name": "Subject-verb agreement",
+      "content_area": "Standard English Conventions"
+    },
+    "sat.rw.sentence_boundaries": {
+      "name": "Sentence boundaries",
+      "content_area": "Standard English Conventions"
+    },
+    "sat.rw.verb_tense": {
+      "name": "Verb tense and sequence",
+      "content_area": "Standard English Conventions"
+    },
+    "sat.rw.pronoun_agreement": {
+      "name": "Pronoun agreement and reference",
+      "content_area": "Standard English Conventions"
+    },
+    "sat.rw.modifier_placement": {
+      "name": "Modifier placement",
+      "content_area": "Standard English Conventions"
+    },
+    "sat.rw.info_ideas": {
+      "name": "Information and Ideas: evidence-based reading",
+      "content_area": "Information and Ideas"
+    },
+    "sat.rw.central_ideas": {
+      "name": "Central ideas and details",
+      "content_area": "Information and Ideas"
+    },
+    "sat.rw.command_evidence_text": {
+      "name": "Command of textual evidence",
+      "content_area": "Information and Ideas"
+    },
+    "sat.rw.command_evidence_quant": {
+      "name": "Command of quantitative evidence",
+      "content_area": "Information and Ideas"
+    },
+    "sat.rw.inferences": {
+      "name": "Inferences",
+      "content_area": "Information and Ideas"
+    },
+    "sat.rw.words_context": {
+      "name": "Words in context",
+      "content_area": "Craft and Structure"
+    },
+    "sat.rw.text_structure": {
+      "name": "Text structure and purpose",
+      "content_area": "Craft and Structure"
+    },
+    "sat.rw.cross_text": {
+      "name": "Cross-text connections",
+      "content_area": "Craft and Structure"
+    },
+    "sat.rw.rhetorical_synthesis": {
+      "name": "Rhetorical synthesis",
+      "content_area": "Expression of Ideas"
+    },
+    "sat.rw.transitions": {
+      "name": "Transitions",
+      "content_area": "Expression of Ideas"
+    },
+    "sat.rw.punctuation": {
+      "name": "Punctuation",
+      "content_area": "Standard English Conventions"
+    }
+  }
+}

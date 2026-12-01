@@ -1,0 +1,9 @@
+{
+  "database": "prepzy.db",
+  "accounts": 0,
+  "accounts_with_an_answer": 0,
+  "accounts_with_a_fixed_mistake": 0,
+  "accounts_with_a_transfer_pass": 0,
+  "paid_accounts": 0,
+  "note": "counts only; no cohort rule, no age filter; an estimate of the starting point, not a conversion rate"
+}

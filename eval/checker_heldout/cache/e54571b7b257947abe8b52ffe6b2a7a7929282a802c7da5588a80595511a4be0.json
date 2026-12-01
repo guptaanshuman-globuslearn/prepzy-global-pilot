@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["648 \u00f7 3^4 = 8"], "answer": null}, {"relations": [], "answer": "8"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 405, "output_tokens": 36, "usd": "0.00046575", "at": "2026-11-19T08:26:37+00:00"}}

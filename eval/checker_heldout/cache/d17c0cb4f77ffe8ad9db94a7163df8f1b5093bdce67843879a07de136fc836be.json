@@ -1,0 +1,1 @@
+{"payload": {"lines": ["8x + 14(30 - x) = 10.40(30)", "8x + 420 - 14x = 312", "-6x = -108", "x = 18", "Answer: 18 pounds"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 137, "output_tokens": 115, "usd": "0.00062025", "at": "2026-11-19T08:17:07+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["6(9^2)=6(81)"], "answer": null}, {"relations": ["6(81) =486"], "answer": null}, {"relations": [], "answer": "486"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 385, "output_tokens": 50, "usd": "0.00051375", "at": "2026-11-19T08:24:06+00:00"}}

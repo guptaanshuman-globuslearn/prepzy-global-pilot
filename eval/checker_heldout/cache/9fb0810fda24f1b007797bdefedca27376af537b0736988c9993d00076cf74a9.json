@@ -1,0 +1,1 @@
+{"payload": {"work": "Model the growth by 20\u00b74^t = 5120. Then 4^t = 5120/20 = 256 = 4^4, so t = 4.", "answer": "4"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 64, "output_tokens": 54, "usd": "0.00097", "at": "2026-11-19T08:05:54+00:00"}}

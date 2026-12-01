@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "integer satisfying the stated remainder conditions"}, "equations": [], "target": "floor((2000 - 43)/120) - ceiling((200 - 43)/120) + 1"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1307, "output_tokens": 567, "usd": "0.023545", "at": "2026-11-19T08:21:12+00:00"}}

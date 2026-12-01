@@ -1,0 +1,26 @@
+{
+ "items": 30,
+ "entries": {
+  "sat_math": 1
+ },
+ "budget_stopped": false,
+ "spend_usd": "0.0110",
+ "by_task": {
+  "diagnose-propose": {
+   "calls": 30,
+   "input_tokens": 9344,
+   "output_tokens": 16885,
+   "usd": "0.0094"
+  },
+  "diagnose-confirm": {
+   "calls": 1,
+   "input_tokens": 211,
+   "output_tokens": 76,
+   "usd": "0.0017"
+  }
+ },
+ "snapshots": {
+  "proposer": "gpt-6-luna",
+  "confirmer": "gpt-5.4-2026-03-05"
+ }
+}

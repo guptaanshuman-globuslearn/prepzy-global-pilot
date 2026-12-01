@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-73857e63",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent-backtrack question; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-79187855",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step circle-area question using diameter to radius conversion; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-c7ab9bcb",
+  "my_answer": "20",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step polynomial simplification and substitution; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-79820781",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent-discount drill; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-babe0004",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-bb8869ef",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step Pythagorean theorem drill; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-00e36220",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step probability from counts; below exam level for SAT Math."
+ },
+ {
+  "id": "Q-d7a78177",
+  "my_answer": "242",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent growth drill; easier than typical SAT Math item."
+ },
+ {
+  "id": "Q-44890b3c",
+  "my_answer": "1800",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step unit-rate multiplication; much easier than typical SAT Math."
+ },
+ {
+  "id": "Q-d25595c2",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single FOIL expansion question; one-step algebra drill, below exam level."
+ },
+ {
+  "id": "Q-fbf20e21",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step absolute value equation; clearly easier than exam-level SAT Math."
+ },
+ {
+  "id": "Q-4d7b0968",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality drill; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-8e40bfb9",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality drill; easier than real SAT Math exam level."
+ },
+ {
+  "id": "Q-48797f14",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step probability from counts; easier than real SAT Math."
+ },
+ {
+  "id": "Q-2ecaaec0",
+  "my_answer": "85",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-rate linear growth is a one-step setup after finding the daily increase, so this is below exam level."
+ },
+ {
+  "id": "Q-68f8b5fa",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent reverse calculation; easier than exam level."
+ },
+ {
+  "id": "Q-96626fb5",
+  "my_answer": "66",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Exponential equation with one substitution; standard SAT Algebra item."
+ },
+ {
+  "id": "Q-be0ce136",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept absolute value equation; trivial two-solution sum, below SAT exam level."
+ },
+ {
+  "id": "Q-4a2624a2",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step quadratic factoring; below SAT exam level."
+ },
+ {
+  "id": "Q-8d6f4233",
+  "my_answer": "840",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step geometry using a right triangle to find the longer base, then trapezoid area; straightforward below exam level."
+ },
+ {
+  "id": "Q-c4ed9e7e",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear inequality, easier than typical SAT Math."
+ },
+ {
+  "id": "Q-34a108fb",
+  "my_answer": "80/121",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct proportion/counting problem; single straightforward setup and computation."
+ },
+ {
+  "id": "Q-cde721d5",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent increase drill; easier than typical SAT Math."
+ },
+ {
+  "id": "Q-47f2dd01",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent markup/discount drill; clearly below SAT exam level."
+ },
+ {
+  "id": "Q-4546145d",
+  "my_answer": "0",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single straightforward algebra simplification; easier than typical SAT Math."
+ }
+]

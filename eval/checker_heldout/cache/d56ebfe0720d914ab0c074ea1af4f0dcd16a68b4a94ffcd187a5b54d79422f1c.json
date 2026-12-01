@@ -1,0 +1,1 @@
+{"payload": {"variables": {"l": "list price of the jacket"}, "equations": ["459 = (1 - 15/100)*(1 + 8/100)*l"], "target": "l"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1295, "output_tokens": 177, "usd": "0.011785", "at": "2026-11-19T08:22:42+00:00"}}

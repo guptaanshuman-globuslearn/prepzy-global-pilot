@@ -1,0 +1,146 @@
+{
+  "sat_rw": {
+    "id": "sat_rw",
+    "name": "SAT Reading and Writing",
+    "exam": "SAT",
+    "version": "2026.11-p1",
+    "source_note": "Original grammar templates and original reading passages. No official or published questions are copied or paraphrased. Passage answer keys are generated from fact ledgers and rejected unless every key and distractor is anchored to exact passage spans. This is a section practice bank, not an official score engine.",
+    "content_areas": [
+      "Information and Ideas",
+      "Craft and Structure",
+      "Expression of Ideas",
+      "Standard English Conventions"
+    ],
+    "answer_formats": [
+      "multiple_choice_one"
+    ],
+    "skills": {
+      "sat.rw.subject_verb_agreement": {
+        "name": "Subject-verb agreement",
+        "content_area": "Standard English Conventions"
+      },
+      "sat.rw.sentence_boundaries": {
+        "name": "Sentence boundaries",
+        "content_area": "Standard English Conventions"
+      },
+      "sat.rw.verb_tense": {
+        "name": "Verb tense and sequence",
+        "content_area": "Standard English Conventions"
+      },
+      "sat.rw.pronoun_agreement": {
+        "name": "Pronoun agreement and reference",
+        "content_area": "Standard English Conventions"
+      },
+      "sat.rw.modifier_placement": {
+        "name": "Modifier placement",
+        "content_area": "Standard English Conventions"
+      },
+      "sat.rw.info_ideas": {
+        "name": "Information and Ideas: evidence-based reading",
+        "content_area": "Information and Ideas"
+      },
+      "sat.rw.central_ideas": {
+        "name": "Central ideas and details",
+        "content_area": "Information and Ideas"
+      },
+      "sat.rw.command_evidence_text": {
+        "name": "Command of textual evidence",
+        "content_area": "Information and Ideas"
+      },
+      "sat.rw.command_evidence_quant": {
+        "name": "Command of quantitative evidence",
+        "content_area": "Information and Ideas"
+      },
+      "sat.rw.inferences": {
+        "name": "Inferences",
+        "content_area": "Information and Ideas"
+      },
+      "sat.rw.words_context": {
+        "name": "Words in context",
+        "content_area": "Craft and Structure"
+      },
+      "sat.rw.text_structure": {
+        "name": "Text structure and purpose",
+        "content_area": "Craft and Structure"
+      },
+      "sat.rw.cross_text": {
+        "name": "Cross-text connections",
+        "content_area": "Craft and Structure"
+      },
+      "sat.rw.rhetorical_synthesis": {
+        "name": "Rhetorical synthesis",
+        "content_area": "Expression of Ideas"
+      },
+      "sat.rw.transitions": {
+        "name": "Transitions",
+        "content_area": "Expression of Ideas"
+      }
+    }
+  },
+  "gre_verbal": {
+    "id": "gre_verbal",
+    "name": "GRE Verbal Reasoning",
+    "exam": "GRE",
+    "version": "2026.11-coverage1",
+    "source_note": "Original reading passages, text-completion templates and a small curated synonym-pair set for sentence equivalence. No official or published questions are copied or paraphrased. Passage questions require exact supporting spans and code-generated distractors. No GRE scaled score is reported by this section mock.",
+    "content_areas": [
+      "Reading Comprehension",
+      "Text Completion",
+      "Sentence Equivalence"
+    ],
+    "answer_formats": [
+      "multi_blank_choice",
+      "multiple_choice_multi",
+      "multiple_choice_one",
+      "passage_select"
+    ],
+    "skills": {
+      "gre.verbal.reading_comprehension": {
+        "name": "Reading Comprehension",
+        "content_area": "Reading Comprehension"
+      },
+      "gre.verbal.text_completion": {
+        "name": "Text Completion",
+        "content_area": "Text Completion"
+      },
+      "gre.verbal.sentence_equivalence": {
+        "name": "Sentence Equivalence",
+        "content_area": "Sentence Equivalence"
+      }
+    }
+  },
+  "toefl_english": {
+    "id": "toefl_english",
+    "name": "TOEFL English — Current-format starter bank",
+    "exam": "TOEFL",
+    "version": "2026.11-coverage1",
+    "source_note": "Original template-generated practice content only. These are not official TOEFL questions. Completion keys are reconstructed from original source words; sentence-order keys are reconstructed from canonical authored tile sequences. The 2026 task naming is based on the official ETS overview linked in docs/19_P1_ENGLISH_VERBAL.md.",
+    "content_areas": [
+      "Reading",
+      "Writing"
+    ],
+    "answer_formats": [
+      "multiple_choice_one",
+      "word_completion",
+      "word_order"
+    ],
+    "skills": {
+      "toefl.reading.complete_the_words": {
+        "name": "Complete the Words",
+        "content_area": "Reading"
+      },
+      "toefl.writing.build_sentence": {
+        "name": "Build a Sentence",
+        "content_area": "Writing"
+      },
+      "toefl.reading.read_in_daily_life": {
+        "name": "Read in Daily Life",
+        "content_area": "Reading"
+      },
+      "toefl.reading.read_academic_passage": {
+        "name": "Read an Academic Passage",
+        "content_area": "Reading"
+      }
+    }
+  }
+}

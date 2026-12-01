@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "positive integer less than 500"}, "equations": [], "target": "count(n, 1, 499, (Mod(n**2 - 1, 24) = 0) and (Mod(n, 5) != 0))"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1279, "output_tokens": 63, "usd": "0.00124275", "at": "2026-11-19T08:21:45+00:00"}}

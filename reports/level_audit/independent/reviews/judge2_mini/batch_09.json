@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-8f398515",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear equation with one setup step; easier than GMAT Quant exam level."
+ },
+ {
+  "id": "Q-f966306d",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent simplification; easier than GMAT Quant level."
+ },
+ {
+  "id": "Q-9e364f67",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule item; easier than typical GMAT Quant."
+ },
+ {
+  "id": "Q-3afc7e7a",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step unit-rate conversion; trivial below GMAT Quant level."
+ },
+ {
+  "id": "Q-6602891c",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean adjustment; easier than GMAT Quant exam level."
+ },
+ {
+  "id": "Q-9cc51318",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One linear equation with a direct setup; clearly easier than typical GMAT Quant."
+ },
+ {
+  "id": "Q-10e7a8fe",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "LCM(9,24)=72, next joint update is in 72 days, audit is 78 days away, and 78 mod 7 = 1; choice set has no 1, so the item is defective."
+ },
+ {
+  "id": "Q-09ca84f5",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step rate problem; too easy for GMAT Quant exam level."
+ },
+ {
+  "id": "Q-9c3026b7",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Straightforward combinations count: choose 5 of 10, then 1 captain from 5; one-step GMAT quant drill."
+ },
+ {
+  "id": "Q-e6944cd3",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step arithmetic with a direct equation; clearly easier than GMAT Quant exam level."
+ },
+ {
+  "id": "Q-17ff0c38",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "above",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Solves to 25 pages per copy; the multi-step setup, surcharge, and algebra are within GMAT Quant and slightly harder than a typical foundation item."
+ },
+ {
+  "id": "Q-e69858c8",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation with no real GMAT Quant depth; straightforward drill."
+ },
+ {
+  "id": "Q-dda2e5d1",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-step percent gain question; also choice E lacks a space before %."
+ },
+ {
+  "id": "Q-cb04b031",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Routine compound-interest calculation; single-concept, single-step GMAT Quant drill."
+ },
+ {
+  "id": "Q-9d54cffc",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-step proportionality with a straightforward percent increase; stem has grammar/wording issues (“A’s and B’s salary,” “his total salary”)."
+ },
+ {
+  "id": "Q-41e9fa0f",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Regular fee x: 0.5(4x+120)+10(0.6x), then 1.25 factor gives 1275; solving yields x=135."
+ },
+ {
+  "id": "Q-55065887",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-system percent-change setup is a straightforward algebra drill; stem has article error (“a assembly”)."
+ },
+ {
+  "id": "Q-cdce8816",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent equation; easier than typical GMAT Quant."
+ },
+ {
+  "id": "Q-78f08f00",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step weighted average equation; straightforward drill-level GMAT Quant."
+ },
+ {
+  "id": "Q-5d3e508a",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; easier than GMAT Quant level."
+ },
+ {
+  "id": "Q-0128a8ce",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder problem (95 mod 5); trivially below GMAT Quant level."
+ },
+ {
+  "id": "Q-d134d47b",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step combinations: each student contributes 2 selections, so 10×5 ÷ 2 = 25 students, which is below GMAT Quant level."
+ },
+ {
+  "id": "Q-8544134b",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step modular arithmetic; clearly below GMAT Quant level."
+ },
+ {
+  "id": "Q-e054e5f6",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder shift problem; clearly easier than GMAT Quant standard."
+ },
+ {
+  "id": "Q-8f6d4f6e",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires setting up a two-tier cost equation with a surcharge; within GMAT Quant range."
+ }
+]

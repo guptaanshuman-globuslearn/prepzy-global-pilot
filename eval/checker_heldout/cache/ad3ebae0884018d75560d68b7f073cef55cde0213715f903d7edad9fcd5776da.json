@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "the given number"}, "equations": ["sqrt(x + 5) + sqrt(x - 4) = 7"], "target": "x"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1274, "output_tokens": 316, "usd": "0.01585", "at": "2026-11-19T08:23:55+00:00"}}

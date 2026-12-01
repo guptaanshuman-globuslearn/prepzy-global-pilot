@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "unknown delivery time in minutes"}, "equations": ["x + 22 = 40", "median(22, 24, 24, 27, 30, 32, 35, x) = 28.5"], "target": "x"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1299, "output_tokens": 64, "usd": "0.00126225", "at": "2026-11-19T08:21:52+00:00"}}

@@ -1,0 +1,40 @@
+{
+ "seeds_total": 55,
+ "to_run": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "5",
+ "accepted": 0,
+ "rejected": [
+  {
+   "seed_id": "gmat-seed-004",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: UnsafeExpressionError: syntax not allowed: Tuple (x200)"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-018",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "misconception gen.number_properties.assume_sign_symmetry is not in the library",
+    "misconception gen.number_properties.check_only_one_statement is not in the library"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-019",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: constraints are not satisfiable often enough (x200)"
+   ]
+  }
+ ],
+ "gate_stats": {},
+ "near_copy_rejected_seeds": [],
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": null,
+ "spend_usd": "0.0096"
+}

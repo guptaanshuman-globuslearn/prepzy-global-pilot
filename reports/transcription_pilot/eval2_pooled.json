@@ -1,0 +1,8449 @@
+{
+ "conditions": {
+  "clean": {
+   "sets": [
+    "20261201_clean",
+    "20261202_clean",
+    "20261203_clean"
+   ],
+   "designs": {
+    "mini_faithful2+mathpix@as_shipped": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1282,
+      "n": 1476,
+      "rate": 0.8686,
+      "ci95": [
+       0.8504,
+       0.8848
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 796,
+      "n": 902,
+      "rate": 0.8825,
+      "ci95": [
+       0.8598,
+       0.9019
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 486,
+      "n": 574,
+      "rate": 0.8467,
+      "ci95": [
+       0.8149,
+       0.8739
+      ]
+     },
+     "char_error_rate": {
+      "k": 45,
+      "n": 9666,
+      "rate": 0.0047,
+      "ci95": [
+       0.0035,
+       0.0062
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 1,
+      "n": 315,
+      "rate": 0.0032,
+      "ci95": [
+       0.0006,
+       0.0178
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 6,
+      "n": 1476,
+      "rate": 0.0041,
+      "ci95": [
+       0.0019,
+       0.0088
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 9,
+      "n": 574,
+      "rate": 0.0157,
+      "ci95": [
+       0.0083,
+       0.0295
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 0,
+      "n": 1476,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0026
+      ]
+     },
+     "added_lines": {
+      "k": 58,
+      "per_image": 0.161
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 42,
+      "n": 42,
+      "rate": 1.0,
+      "ci95": [
+       0.9162,
+       1.0
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 0,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 1215,
+      "n": 1518,
+      "rate": 0.8004,
+      "ci95": [
+       0.7795,
+       0.8197
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 12,
+      "n": 1215,
+      "rate": 0.0099,
+      "ci95": [
+       0.0057,
+       0.0172
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 303,
+      "n": 1518,
+      "rate": 0.1996,
+      "ci95": [
+       0.1803,
+       0.2205
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 80,
+      "n": 303,
+      "rate": 0.264,
+      "ci95": [
+       0.2176,
+       0.3164
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 176,
+      "n": 360,
+      "rate": 0.4889,
+      "ci95": [
+       0.4376,
+       0.5404
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 4,
+      "n": 176,
+      "rate": 0.0227,
+      "ci95": [
+       0.0089,
+       0.057
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 210,
+       "n": 1518,
+       "rate": 0.1383,
+       "ci95": [
+        0.1219,
+        0.1566
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 163,
+       "n": 210,
+       "rate": 0.7762,
+       "ci95": [
+        0.7151,
+        0.8273
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 78,
+       "n": 574,
+       "rate": 0.1359,
+       "ci95": [
+        0.1103,
+        0.1664
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 69,
+       "n": 78,
+       "rate": 0.8846,
+       "ci95": [
+        0.795,
+        0.9381
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 9,
+       "n": 78,
+       "rate": 0.1154,
+       "ci95": [
+        0.0619,
+        0.205
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1446,
+       "n": 1518,
+       "rate": 0.9526,
+       "ci95": [
+        0.9407,
+        0.9622
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w044.jpg",
+       "wrote": "x = -4/1",
+       "correct_would_be": "x = -1/4",
+       "read": "x = -\\frac{1}{4}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 1215,
+      "images": 360
+     }
+    },
+    "mini_faithful2+mathpix@page_quality_ignored": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1282,
+      "n": 1476,
+      "rate": 0.8686,
+      "ci95": [
+       0.8504,
+       0.8848
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 796,
+      "n": 902,
+      "rate": 0.8825,
+      "ci95": [
+       0.8598,
+       0.9019
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 486,
+      "n": 574,
+      "rate": 0.8467,
+      "ci95": [
+       0.8149,
+       0.8739
+      ]
+     },
+     "char_error_rate": {
+      "k": 45,
+      "n": 9666,
+      "rate": 0.0047,
+      "ci95": [
+       0.0035,
+       0.0062
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 1,
+      "n": 315,
+      "rate": 0.0032,
+      "ci95": [
+       0.0006,
+       0.0178
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 6,
+      "n": 1476,
+      "rate": 0.0041,
+      "ci95": [
+       0.0019,
+       0.0088
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 9,
+      "n": 574,
+      "rate": 0.0157,
+      "ci95": [
+       0.0083,
+       0.0295
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 0,
+      "n": 1476,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0026
+      ]
+     },
+     "added_lines": {
+      "k": 58,
+      "per_image": 0.161
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 42,
+      "n": 42,
+      "rate": 1.0,
+      "ci95": [
+       0.9162,
+       1.0
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 0,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 1215,
+      "n": 1518,
+      "rate": 0.8004,
+      "ci95": [
+       0.7795,
+       0.8197
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 12,
+      "n": 1215,
+      "rate": 0.0099,
+      "ci95": [
+       0.0057,
+       0.0172
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 303,
+      "n": 1518,
+      "rate": 0.1996,
+      "ci95": [
+       0.1803,
+       0.2205
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 80,
+      "n": 303,
+      "rate": 0.264,
+      "ci95": [
+       0.2176,
+       0.3164
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 176,
+      "n": 360,
+      "rate": 0.4889,
+      "ci95": [
+       0.4376,
+       0.5404
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 4,
+      "n": 176,
+      "rate": 0.0227,
+      "ci95": [
+       0.0089,
+       0.057
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 210,
+       "n": 1518,
+       "rate": 0.1383,
+       "ci95": [
+        0.1219,
+        0.1566
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 163,
+       "n": 210,
+       "rate": 0.7762,
+       "ci95": [
+        0.7151,
+        0.8273
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 78,
+       "n": 574,
+       "rate": 0.1359,
+       "ci95": [
+        0.1103,
+        0.1664
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 69,
+       "n": 78,
+       "rate": 0.8846,
+       "ci95": [
+        0.795,
+        0.9381
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 9,
+       "n": 78,
+       "rate": 0.1154,
+       "ci95": [
+        0.0619,
+        0.205
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1446,
+       "n": 1518,
+       "rate": 0.9526,
+       "ci95": [
+        0.9407,
+        0.9622
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w044.jpg",
+       "wrote": "x = -4/1",
+       "correct_would_be": "x = -1/4",
+       "read": "x = -\\frac{1}{4}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 1215,
+      "images": 360
+     }
+    },
+    "nano_faithful2+mathpix@as_shipped": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1121,
+      "n": 1476,
+      "rate": 0.7595,
+      "ci95": [
+       0.737,
+       0.7806
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 683,
+      "n": 902,
+      "rate": 0.7572,
+      "ci95": [
+       0.7282,
+       0.7841
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 438,
+      "n": 574,
+      "rate": 0.7631,
+      "ci95": [
+       0.7266,
+       0.796
+      ]
+     },
+     "char_error_rate": {
+      "k": 124,
+      "n": 8452,
+      "rate": 0.0147,
+      "ci95": [
+       0.0123,
+       0.0175
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 1,
+      "n": 315,
+      "rate": 0.0032,
+      "ci95": [
+       0.0006,
+       0.0178
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 14,
+      "n": 574,
+      "rate": 0.0244,
+      "ci95": [
+       0.0146,
+       0.0405
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 3,
+      "n": 574,
+      "rate": 0.0052,
+      "ci95": [
+       0.0018,
+       0.0153
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 6,
+      "n": 1476,
+      "rate": 0.0041,
+      "ci95": [
+       0.0019,
+       0.0088
+      ]
+     },
+     "added_lines": {
+      "k": 294,
+      "per_image": 0.817
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 42,
+      "n": 42,
+      "rate": 1.0,
+      "ci95": [
+       0.9162,
+       1.0
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 0,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 869,
+      "n": 1518,
+      "rate": 0.5725,
+      "ci95": [
+       0.5474,
+       0.5971
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 11,
+      "n": 869,
+      "rate": 0.0127,
+      "ci95": [
+       0.0071,
+       0.0225
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 643,
+      "n": 1518,
+      "rate": 0.4236,
+      "ci95": [
+       0.3989,
+       0.4486
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 264,
+      "n": 643,
+      "rate": 0.4106,
+      "ci95": [
+       0.3732,
+       0.449
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 57,
+      "n": 360,
+      "rate": 0.1583,
+      "ci95": [
+       0.1243,
+       0.1996
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 57,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0631
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 336,
+       "n": 1518,
+       "rate": 0.2213,
+       "ci95": [
+        0.2012,
+        0.2429
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 277,
+       "n": 336,
+       "rate": 0.8244,
+       "ci95": [
+        0.7801,
+        0.8614
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 118,
+       "n": 574,
+       "rate": 0.2056,
+       "ci95": [
+        0.1745,
+        0.2405
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 105,
+       "n": 118,
+       "rate": 0.8898,
+       "ci95": [
+        0.8206,
+        0.9345
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 13,
+       "n": 118,
+       "rate": 0.1102,
+       "ci95": [
+        0.0655,
+        0.1794
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1399,
+       "n": 1518,
+       "rate": 0.9216,
+       "ci95": [
+        0.907,
+        0.9341
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w068.jpg",
+       "wrote": "x = 6/26",
+       "correct_would_be": "x = 26/6",
+       "read": "x=\\frac{26}{6}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 869,
+      "images": 360
+     }
+    },
+    "nano_faithful2+mathpix@page_quality_ignored": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1121,
+      "n": 1476,
+      "rate": 0.7595,
+      "ci95": [
+       0.737,
+       0.7806
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 683,
+      "n": 902,
+      "rate": 0.7572,
+      "ci95": [
+       0.7282,
+       0.7841
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 438,
+      "n": 574,
+      "rate": 0.7631,
+      "ci95": [
+       0.7266,
+       0.796
+      ]
+     },
+     "char_error_rate": {
+      "k": 124,
+      "n": 8452,
+      "rate": 0.0147,
+      "ci95": [
+       0.0123,
+       0.0175
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 1,
+      "n": 315,
+      "rate": 0.0032,
+      "ci95": [
+       0.0006,
+       0.0178
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 14,
+      "n": 574,
+      "rate": 0.0244,
+      "ci95": [
+       0.0146,
+       0.0405
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 3,
+      "n": 574,
+      "rate": 0.0052,
+      "ci95": [
+       0.0018,
+       0.0153
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 6,
+      "n": 1476,
+      "rate": 0.0041,
+      "ci95": [
+       0.0019,
+       0.0088
+      ]
+     },
+     "added_lines": {
+      "k": 294,
+      "per_image": 0.817
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 42,
+      "n": 42,
+      "rate": 1.0,
+      "ci95": [
+       0.9162,
+       1.0
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 0,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 869,
+      "n": 1518,
+      "rate": 0.5725,
+      "ci95": [
+       0.5474,
+       0.5971
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 11,
+      "n": 869,
+      "rate": 0.0127,
+      "ci95": [
+       0.0071,
+       0.0225
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 643,
+      "n": 1518,
+      "rate": 0.4236,
+      "ci95": [
+       0.3989,
+       0.4486
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 264,
+      "n": 643,
+      "rate": 0.4106,
+      "ci95": [
+       0.3732,
+       0.449
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 57,
+      "n": 360,
+      "rate": 0.1583,
+      "ci95": [
+       0.1243,
+       0.1996
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 57,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0631
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 336,
+       "n": 1518,
+       "rate": 0.2213,
+       "ci95": [
+        0.2012,
+        0.2429
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 277,
+       "n": 336,
+       "rate": 0.8244,
+       "ci95": [
+        0.7801,
+        0.8614
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 118,
+       "n": 574,
+       "rate": 0.2056,
+       "ci95": [
+        0.1745,
+        0.2405
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 105,
+       "n": 118,
+       "rate": 0.8898,
+       "ci95": [
+        0.8206,
+        0.9345
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 13,
+       "n": 118,
+       "rate": 0.1102,
+       "ci95": [
+        0.0655,
+        0.1794
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1399,
+       "n": 1518,
+       "rate": 0.9216,
+       "ci95": [
+        0.907,
+        0.9341
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w068.jpg",
+       "wrote": "x = 6/26",
+       "correct_would_be": "x = 26/6",
+       "read": "x=\\frac{26}{6}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 869,
+      "images": 360
+     }
+    },
+    "mini_repo+mathpix@as_shipped": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1296,
+      "n": 1476,
+      "rate": 0.878,
+      "ci95": [
+       0.8604,
+       0.8938
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 797,
+      "n": 902,
+      "rate": 0.8836,
+      "ci95": [
+       0.861,
+       0.9029
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 499,
+      "n": 574,
+      "rate": 0.8693,
+      "ci95": [
+       0.8393,
+       0.8945
+      ]
+     },
+     "char_error_rate": {
+      "k": 42,
+      "n": 9734,
+      "rate": 0.0043,
+      "ci95": [
+       0.0032,
+       0.0058
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 0,
+      "n": 315,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 5,
+      "n": 1476,
+      "rate": 0.0034,
+      "ci95": [
+       0.0014,
+       0.0079
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 9,
+      "n": 574,
+      "rate": 0.0157,
+      "ci95": [
+       0.0083,
+       0.0295
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 0,
+       "n": 351,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0108
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 0,
+      "n": 1476,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0026
+      ]
+     },
+     "added_lines": {
+      "k": 70,
+      "per_image": 0.194
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 40,
+      "n": 42,
+      "rate": 0.9524,
+      "ci95": [
+       0.8421,
+       0.9868
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 1,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 4,
+      "n": 42,
+      "rate": 0.0952,
+      "ci95": [
+       0.0377,
+       0.2207
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 1204,
+      "n": 1518,
+      "rate": 0.7931,
+      "ci95": [
+       0.772,
+       0.8128
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 7,
+      "n": 1204,
+      "rate": 0.0058,
+      "ci95": [
+       0.0028,
+       0.012
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 313,
+      "n": 1518,
+      "rate": 0.2062,
+      "ci95": [
+       0.1866,
+       0.2273
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 104,
+      "n": 313,
+      "rate": 0.3323,
+      "ci95": [
+       0.2824,
+       0.3862
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 167,
+      "n": 360,
+      "rate": 0.4639,
+      "ci95": [
+       0.413,
+       0.5155
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 2,
+      "n": 167,
+      "rate": 0.012,
+      "ci95": [
+       0.0033,
+       0.0426
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 191,
+       "n": 1518,
+       "rate": 0.1258,
+       "ci95": [
+        0.1101,
+        0.1435
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 160,
+       "n": 191,
+       "rate": 0.8377,
+       "ci95": [
+        0.7788,
+        0.8832
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 66,
+       "n": 574,
+       "rate": 0.115,
+       "ci95": [
+        0.0914,
+        0.1437
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 60,
+       "n": 66,
+       "rate": 0.9091,
+       "ci95": [
+        0.8155,
+        0.9577
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 6,
+       "n": 66,
+       "rate": 0.0909,
+       "ci95": [
+        0.0423,
+        0.1845
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1460,
+       "n": 1518,
+       "rate": 0.9618,
+       "ci95": [
+        0.9509,
+        0.9703
+       ]
+      }
+     },
+     "silent_correction_examples": [],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 1204,
+      "images": 360
+     }
+    },
+    "mini_repo+mathpix@page_quality_ignored": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1296,
+      "n": 1476,
+      "rate": 0.878,
+      "ci95": [
+       0.8604,
+       0.8938
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 797,
+      "n": 902,
+      "rate": 0.8836,
+      "ci95": [
+       0.861,
+       0.9029
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 499,
+      "n": 574,
+      "rate": 0.8693,
+      "ci95": [
+       0.8393,
+       0.8945
+      ]
+     },
+     "char_error_rate": {
+      "k": 42,
+      "n": 9734,
+      "rate": 0.0043,
+      "ci95": [
+       0.0032,
+       0.0058
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 0,
+      "n": 315,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 5,
+      "n": 1476,
+      "rate": 0.0034,
+      "ci95": [
+       0.0014,
+       0.0079
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 9,
+      "n": 574,
+      "rate": 0.0157,
+      "ci95": [
+       0.0083,
+       0.0295
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 0,
+       "n": 351,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0108
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 0,
+      "n": 1476,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0026
+      ]
+     },
+     "added_lines": {
+      "k": 70,
+      "per_image": 0.194
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 40,
+      "n": 42,
+      "rate": 0.9524,
+      "ci95": [
+       0.8421,
+       0.9868
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 1,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 4,
+      "n": 42,
+      "rate": 0.0952,
+      "ci95": [
+       0.0377,
+       0.2207
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 1204,
+      "n": 1518,
+      "rate": 0.7931,
+      "ci95": [
+       0.772,
+       0.8128
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 7,
+      "n": 1204,
+      "rate": 0.0058,
+      "ci95": [
+       0.0028,
+       0.012
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 313,
+      "n": 1518,
+      "rate": 0.2062,
+      "ci95": [
+       0.1866,
+       0.2273
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 104,
+      "n": 313,
+      "rate": 0.3323,
+      "ci95": [
+       0.2824,
+       0.3862
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 167,
+      "n": 360,
+      "rate": 0.4639,
+      "ci95": [
+       0.413,
+       0.5155
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 2,
+      "n": 167,
+      "rate": 0.012,
+      "ci95": [
+       0.0033,
+       0.0426
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 191,
+       "n": 1518,
+       "rate": 0.1258,
+       "ci95": [
+        0.1101,
+        0.1435
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 160,
+       "n": 191,
+       "rate": 0.8377,
+       "ci95": [
+        0.7788,
+        0.8832
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 66,
+       "n": 574,
+       "rate": 0.115,
+       "ci95": [
+        0.0914,
+        0.1437
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 60,
+       "n": 66,
+       "rate": 0.9091,
+       "ci95": [
+        0.8155,
+        0.9577
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 6,
+       "n": 66,
+       "rate": 0.0909,
+       "ci95": [
+        0.0423,
+        0.1845
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1460,
+       "n": 1518,
+       "rate": 0.9618,
+       "ci95": [
+        0.9509,
+        0.9703
+       ]
+      }
+     },
+     "silent_correction_examples": [],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 1204,
+      "images": 360
+     }
+    },
+    "mathpix@single": {
+     "images": 360,
+     "unreadable_images": 1,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1319,
+      "n": 1476,
+      "rate": 0.8936,
+      "ci95": [
+       0.8769,
+       0.9084
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 810,
+      "n": 902,
+      "rate": 0.898,
+      "ci95": [
+       0.8765,
+       0.9161
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 509,
+      "n": 574,
+      "rate": 0.8868,
+      "ci95": [
+       0.8582,
+       0.9102
+      ]
+     },
+     "char_error_rate": {
+      "k": 551,
+      "n": 11234,
+      "rate": 0.049,
+      "ci95": [
+       0.0452,
+       0.0532
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 0,
+      "n": 315,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 6,
+      "n": 1476,
+      "rate": 0.0041,
+      "ci95": [
+       0.0019,
+       0.0088
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 46,
+      "n": 574,
+      "rate": 0.0801,
+      "ci95": [
+       0.0606,
+       0.1052
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 19,
+      "n": 574,
+      "rate": 0.0331,
+      "ci95": [
+       0.0213,
+       0.0511
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 0,
+       "n": 351,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0108
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 53,
+      "n": 1476,
+      "rate": 0.0359,
+      "ci95": [
+       0.0276,
+       0.0467
+      ]
+     },
+     "added_lines": {
+      "k": 37,
+      "per_image": 0.103
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 11,
+      "n": 42,
+      "rate": 0.2619,
+      "ci95": [
+       0.153,
+       0.4107
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 27,
+      "n": 42,
+      "rate": 0.6429,
+      "ci95": [
+       0.4917,
+       0.7701
+      ]
+     },
+     "illegible_lines_dropped": 4,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 5,
+      "n": 42,
+      "rate": 0.119,
+      "ci95": [
+       0.0519,
+       0.25
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 4,
+      "n": 42,
+      "rate": 0.0952,
+      "ci95": [
+       0.0377,
+       0.2207
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1461,
+      "n": 1518,
+      "rate": 0.9625,
+      "ci95": [
+       0.9517,
+       0.9709
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1324,
+      "n": 1461,
+      "rate": 0.9062,
+      "ci95": [
+       0.8902,
+       0.9201
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1324,
+       "n": 1518,
+       "rate": 0.8722,
+       "ci95": [
+        0.8545,
+        0.8881
+       ]
+      }
+     },
+     "silent_correction_examples": [],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "mini_faithful2@single": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1397,
+      "n": 1476,
+      "rate": 0.9465,
+      "ci95": [
+       0.9338,
+       0.9568
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 860,
+      "n": 902,
+      "rate": 0.9534,
+      "ci95": [
+       0.9377,
+       0.9654
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 537,
+      "n": 574,
+      "rate": 0.9355,
+      "ci95": [
+       0.9124,
+       0.9529
+      ]
+     },
+     "char_error_rate": {
+      "k": 211,
+      "n": 11234,
+      "rate": 0.0188,
+      "ci95": [
+       0.0164,
+       0.0215
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 3,
+      "n": 574,
+      "rate": 0.0052,
+      "ci95": [
+       0.0018,
+       0.0153
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 3,
+      "n": 574,
+      "rate": 0.0052,
+      "ci95": [
+       0.0018,
+       0.0153
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 3,
+      "n": 315,
+      "rate": 0.0095,
+      "ci95": [
+       0.0032,
+       0.0276
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 3,
+      "n": 574,
+      "rate": 0.0052,
+      "ci95": [
+       0.0018,
+       0.0153
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 28,
+      "n": 1476,
+      "rate": 0.019,
+      "ci95": [
+       0.0132,
+       0.0273
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 33,
+      "n": 574,
+      "rate": 0.0575,
+      "ci95": [
+       0.0412,
+       0.0796
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 3,
+       "n": 351,
+       "rate": 0.0085,
+       "ci95": [
+        0.0029,
+        0.0248
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 2,
+      "n": 1476,
+      "rate": 0.0014,
+      "ci95": [
+       0.0004,
+       0.0049
+      ]
+     },
+     "added_lines": {
+      "k": 5,
+      "per_image": 0.014
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 42,
+      "n": 42,
+      "rate": 1.0,
+      "ci95": [
+       0.9162,
+       1.0
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 0,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 3,
+      "n": 42,
+      "rate": 0.0714,
+      "ci95": [
+       0.0246,
+       0.1901
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1516,
+      "n": 1518,
+      "rate": 0.9987,
+      "ci95": [
+       0.9952,
+       0.9996
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1400,
+      "n": 1516,
+      "rate": 0.9235,
+      "ci95": [
+       0.909,
+       0.9358
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 3,
+       "n": 574,
+       "rate": 0.0052,
+       "ci95": [
+        0.0018,
+        0.0153
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 3,
+       "n": 574,
+       "rate": 0.0052,
+       "ci95": [
+        0.0018,
+        0.0153
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1400,
+       "n": 1518,
+       "rate": 0.9223,
+       "ci95": [
+        0.9077,
+        0.9347
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w086.jpg",
+       "wrote": "x = 12",
+       "correct_would_be": "x = 2",
+       "read": "x = 2",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w101.jpg",
+       "wrote": "x = -2/3",
+       "correct_would_be": "x = -3/2",
+       "read": "x = -\\frac{3}{2}",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w044.jpg",
+       "wrote": "x = -4/1",
+       "correct_would_be": "x = -1/4",
+       "read": "x = -\\frac{1}{4}",
+       "flagged": false,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "nano_faithful2@single": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1144,
+      "n": 1476,
+      "rate": 0.7751,
+      "ci95": [
+       0.7531,
+       0.7956
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 685,
+      "n": 902,
+      "rate": 0.7594,
+      "ci95": [
+       0.7305,
+       0.7862
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 459,
+      "n": 574,
+      "rate": 0.7997,
+      "ci95": [
+       0.765,
+       0.8304
+      ]
+     },
+     "char_error_rate": {
+      "k": 1027,
+      "n": 11234,
+      "rate": 0.0914,
+      "ci95": [
+       0.0862,
+       0.0969
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 1,
+      "n": 315,
+      "rate": 0.0032,
+      "ci95": [
+       0.0006,
+       0.0178
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 7,
+      "n": 1476,
+      "rate": 0.0047,
+      "ci95": [
+       0.0023,
+       0.0098
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 102,
+      "n": 574,
+      "rate": 0.1777,
+      "ci95": [
+       0.1486,
+       0.2111
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 12,
+      "n": 574,
+      "rate": 0.0209,
+      "ci95": [
+       0.012,
+       0.0362
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 32,
+      "n": 1476,
+      "rate": 0.0217,
+      "ci95": [
+       0.0154,
+       0.0304
+      ]
+     },
+     "added_lines": {
+      "k": 153,
+      "per_image": 0.425
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 41,
+      "n": 42,
+      "rate": 0.9762,
+      "ci95": [
+       0.8768,
+       0.9958
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 0,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 2,
+      "n": 42,
+      "rate": 0.0476,
+      "ci95": [
+       0.0132,
+       0.1579
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1486,
+      "n": 1518,
+      "rate": 0.9789,
+      "ci95": [
+       0.9704,
+       0.985
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1146,
+      "n": 1486,
+      "rate": 0.7712,
+      "ci95": [
+       0.7492,
+       0.7918
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1146,
+       "n": 1518,
+       "rate": 0.7549,
+       "ci95": [
+        0.7327,
+        0.7759
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w068.jpg",
+       "wrote": "x = 6/26",
+       "correct_would_be": "x = 26/6",
+       "read": "x=\\frac{26}{6}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "mini_repo@single": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1404,
+      "n": 1476,
+      "rate": 0.9512,
+      "ci95": [
+       0.939,
+       0.9611
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 857,
+      "n": 902,
+      "rate": 0.9501,
+      "ci95": [
+       0.9339,
+       0.9625
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 547,
+      "n": 574,
+      "rate": 0.953,
+      "ci95": [
+       0.9324,
+       0.9675
+      ]
+     },
+     "char_error_rate": {
+      "k": 203,
+      "n": 11234,
+      "rate": 0.0181,
+      "ci95": [
+       0.0158,
+       0.0207
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 0,
+      "n": 315,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 28,
+      "n": 1476,
+      "rate": 0.019,
+      "ci95": [
+       0.0132,
+       0.0273
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 26,
+      "n": 574,
+      "rate": 0.0453,
+      "ci95": [
+       0.0311,
+       0.0655
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 0,
+       "n": 351,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0108
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 2,
+      "n": 1476,
+      "rate": 0.0014,
+      "ci95": [
+       0.0004,
+       0.0049
+      ]
+     },
+     "added_lines": {
+      "k": 15,
+      "per_image": 0.042
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 35,
+      "n": 42,
+      "rate": 0.8333,
+      "ci95": [
+       0.694,
+       0.9168
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 6,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 17,
+      "n": 42,
+      "rate": 0.4048,
+      "ci95": [
+       0.2704,
+       0.5551
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1510,
+      "n": 1518,
+      "rate": 0.9947,
+      "ci95": [
+       0.9896,
+       0.9973
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1421,
+      "n": 1510,
+      "rate": 0.9411,
+      "ci95": [
+       0.928,
+       0.9519
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1421,
+       "n": 1518,
+       "rate": 0.9361,
+       "ci95": [
+        0.9227,
+        0.9473
+       ]
+      }
+     },
+     "silent_correction_examples": [],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    }
+   },
+   "verdicts": {
+    "mini_faithful2+mathpix@as_shipped": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 12,
+      "n": 1215,
+      "rate": 0.0099,
+      "ci95": [
+       0.0057,
+       0.0172
+      ]
+     },
+     "S6_asked": {
+      "k": 303,
+      "n": 1518,
+      "rate": 0.1996,
+      "ci95": [
+       0.1803,
+       0.2205
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": true
+    },
+    "mini_faithful2+mathpix@page_quality_ignored": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 12,
+      "n": 1215,
+      "rate": 0.0099,
+      "ci95": [
+       0.0057,
+       0.0172
+      ]
+     },
+     "S6_asked": {
+      "k": 303,
+      "n": 1518,
+      "rate": 0.1996,
+      "ci95": [
+       0.1803,
+       0.2205
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": true
+    },
+    "nano_faithful2+mathpix@as_shipped": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 11,
+      "n": 869,
+      "rate": 0.0127,
+      "ci95": [
+       0.0071,
+       0.0225
+      ]
+     },
+     "S6_asked": {
+      "k": 643,
+      "n": 1518,
+      "rate": 0.4236,
+      "ci95": [
+       0.3989,
+       0.4486
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": false
+    },
+    "nano_faithful2+mathpix@page_quality_ignored": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 11,
+      "n": 869,
+      "rate": 0.0127,
+      "ci95": [
+       0.0071,
+       0.0225
+      ]
+     },
+     "S6_asked": {
+      "k": 643,
+      "n": 1518,
+      "rate": 0.4236,
+      "ci95": [
+       0.3989,
+       0.4486
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": false
+    },
+    "mini_repo+mathpix@as_shipped": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 7,
+      "n": 1204,
+      "rate": 0.0058,
+      "ci95": [
+       0.0028,
+       0.012
+      ]
+     },
+     "S6_asked": {
+      "k": 313,
+      "n": 1518,
+      "rate": 0.2062,
+      "ci95": [
+       0.1866,
+       0.2273
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": true
+    },
+    "mini_repo+mathpix@page_quality_ignored": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 7,
+      "n": 1204,
+      "rate": 0.0058,
+      "ci95": [
+       0.0028,
+       0.012
+      ]
+     },
+     "S6_asked": {
+      "k": 313,
+      "n": 1518,
+      "rate": 0.2062,
+      "ci95": [
+       0.1866,
+       0.2273
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": true
+    }
+   }
+  },
+  "stress": {
+   "sets": [
+    "20261201_stress",
+    "20261202_stress",
+    "20261203_stress"
+   ],
+   "designs": {
+    "mini_faithful2+mathpix@as_shipped": {
+     "images": 360,
+     "unreadable_images": 2,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 883,
+      "n": 1476,
+      "rate": 0.5982,
+      "ci95": [
+       0.573,
+       0.623
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 550,
+      "n": 902,
+      "rate": 0.6098,
+      "ci95": [
+       0.5775,
+       0.6411
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 333,
+      "n": 574,
+      "rate": 0.5801,
+      "ci95": [
+       0.5394,
+       0.6199
+      ]
+     },
+     "char_error_rate": {
+      "k": 529,
+      "n": 7223,
+      "rate": 0.0732,
+      "ci95": [
+       0.0675,
+       0.0795
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 0,
+      "n": 315,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 4,
+      "n": 574,
+      "rate": 0.007,
+      "ci95": [
+       0.0027,
+       0.0178
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 48,
+      "n": 574,
+      "rate": 0.0836,
+      "ci95": [
+       0.0637,
+       0.1091
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 17,
+      "n": 574,
+      "rate": 0.0296,
+      "ci95": [
+       0.0186,
+       0.0469
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 0,
+       "n": 351,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0108
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 39,
+      "n": 1476,
+      "rate": 0.0264,
+      "ci95": [
+       0.0194,
+       0.0359
+      ]
+     },
+     "added_lines": {
+      "k": 152,
+      "per_image": 0.422
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 41,
+      "n": 42,
+      "rate": 0.9762,
+      "ci95": [
+       0.8768,
+       0.9958
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 1,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1478,
+      "n": 1518,
+      "rate": 0.9736,
+      "ci95": [
+       0.9643,
+       0.9806
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 883,
+      "n": 1478,
+      "rate": 0.5974,
+      "ci95": [
+       0.5722,
+       0.6221
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 483,
+       "n": 1518,
+       "rate": 0.3182,
+       "ci95": [
+        0.2952,
+        0.342
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 279,
+       "n": 483,
+       "rate": 0.5776,
+       "ci95": [
+        0.5331,
+        0.6209
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 176,
+       "n": 574,
+       "rate": 0.3066,
+       "ci95": [
+        0.2703,
+        0.3455
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 21,
+       "n": 574,
+       "rate": 0.0366,
+       "ci95": [
+        0.0241,
+        0.0553
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 97,
+       "n": 176,
+       "rate": 0.5511,
+       "ci95": [
+        0.4773,
+        0.6227
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 68,
+       "n": 176,
+       "rate": 0.3864,
+       "ci95": [
+        0.3176,
+        0.46
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1162,
+       "n": 1518,
+       "rate": 0.7655,
+       "ci95": [
+        0.7435,
+        0.7861
+       ]
+      }
+     },
+     "silent_correction_examples": [],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "mini_faithful2+mathpix@page_quality_ignored": {
+     "images": 360,
+     "unreadable_images": 2,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 883,
+      "n": 1476,
+      "rate": 0.5982,
+      "ci95": [
+       0.573,
+       0.623
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 550,
+      "n": 902,
+      "rate": 0.6098,
+      "ci95": [
+       0.5775,
+       0.6411
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 333,
+      "n": 574,
+      "rate": 0.5801,
+      "ci95": [
+       0.5394,
+       0.6199
+      ]
+     },
+     "char_error_rate": {
+      "k": 529,
+      "n": 7223,
+      "rate": 0.0732,
+      "ci95": [
+       0.0675,
+       0.0795
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 0,
+      "n": 315,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 4,
+      "n": 574,
+      "rate": 0.007,
+      "ci95": [
+       0.0027,
+       0.0178
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 48,
+      "n": 574,
+      "rate": 0.0836,
+      "ci95": [
+       0.0637,
+       0.1091
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 17,
+      "n": 574,
+      "rate": 0.0296,
+      "ci95": [
+       0.0186,
+       0.0469
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 0,
+       "n": 351,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0108
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 39,
+      "n": 1476,
+      "rate": 0.0264,
+      "ci95": [
+       0.0194,
+       0.0359
+      ]
+     },
+     "added_lines": {
+      "k": 152,
+      "per_image": 0.422
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 41,
+      "n": 42,
+      "rate": 0.9762,
+      "ci95": [
+       0.8768,
+       0.9958
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 1,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 802,
+      "n": 1518,
+      "rate": 0.5283,
+      "ci95": [
+       0.5032,
+       0.5533
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 19,
+      "n": 802,
+      "rate": 0.0237,
+      "ci95": [
+       0.0152,
+       0.0367
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 676,
+      "n": 1518,
+      "rate": 0.4453,
+      "ci95": [
+       0.4205,
+       0.4704
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 100,
+      "n": 676,
+      "rate": 0.1479,
+      "ci95": [
+       0.1232,
+       0.1767
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 58,
+      "n": 360,
+      "rate": 0.1611,
+      "ci95": [
+       0.1267,
+       0.2026
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 2,
+      "n": 58,
+      "rate": 0.0345,
+      "ci95": [
+       0.0095,
+       0.1173
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 483,
+       "n": 1518,
+       "rate": 0.3182,
+       "ci95": [
+        0.2952,
+        0.342
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 279,
+       "n": 483,
+       "rate": 0.5776,
+       "ci95": [
+        0.5331,
+        0.6209
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 176,
+       "n": 574,
+       "rate": 0.3066,
+       "ci95": [
+        0.2703,
+        0.3455
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 21,
+       "n": 574,
+       "rate": 0.0366,
+       "ci95": [
+        0.0241,
+        0.0553
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 97,
+       "n": 176,
+       "rate": 0.5511,
+       "ci95": [
+        0.4773,
+        0.6227
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 68,
+       "n": 176,
+       "rate": 0.3864,
+       "ci95": [
+        0.3176,
+        0.46
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1162,
+       "n": 1518,
+       "rate": 0.7655,
+       "ci95": [
+        0.7435,
+        0.7861
+       ]
+      }
+     },
+     "silent_correction_examples": [],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 802,
+      "images": 360
+     }
+    },
+    "nano_faithful2+mathpix@as_shipped": {
+     "images": 360,
+     "unreadable_images": 4,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 693,
+      "n": 1476,
+      "rate": 0.4695,
+      "ci95": [
+       0.4442,
+       0.495
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 411,
+      "n": 902,
+      "rate": 0.4557,
+      "ci95": [
+       0.4234,
+       0.4883
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 282,
+      "n": 574,
+      "rate": 0.4913,
+      "ci95": [
+       0.4506,
+       0.5321
+      ]
+     },
+     "char_error_rate": {
+      "k": 1527,
+      "n": 7474,
+      "rate": 0.2043,
+      "ci95": [
+       0.1953,
+       0.2136
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 2,
+      "n": 315,
+      "rate": 0.0063,
+      "ci95": [
+       0.0017,
+       0.0229
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 4,
+      "n": 574,
+      "rate": 0.007,
+      "ci95": [
+       0.0027,
+       0.0178
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 87,
+      "n": 574,
+      "rate": 0.1516,
+      "ci95": [
+       0.1246,
+       0.1832
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 33,
+      "n": 574,
+      "rate": 0.0575,
+      "ci95": [
+       0.0412,
+       0.0796
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 1,
+       "n": 125,
+       "rate": 0.008,
+       "ci95": [
+        0.0014,
+        0.0439
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 105,
+      "n": 1476,
+      "rate": 0.0711,
+      "ci95": [
+       0.0591,
+       0.0854
+      ]
+     },
+     "added_lines": {
+      "k": 608,
+      "per_image": 1.689
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 39,
+      "n": 42,
+      "rate": 0.9286,
+      "ci95": [
+       0.8099,
+       0.9754
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 3,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1410,
+      "n": 1518,
+      "rate": 0.9289,
+      "ci95": [
+       0.9148,
+       0.9407
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 694,
+      "n": 1410,
+      "rate": 0.4922,
+      "ci95": [
+       0.4662,
+       0.5183
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 466,
+       "n": 1518,
+       "rate": 0.307,
+       "ci95": [
+        0.2843,
+        0.3306
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 293,
+       "n": 466,
+       "rate": 0.6288,
+       "ci95": [
+        0.584,
+        0.6714
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 170,
+       "n": 574,
+       "rate": 0.2962,
+       "ci95": [
+        0.2603,
+        0.3348
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 2,
+       "n": 574,
+       "rate": 0.0035,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 94,
+       "n": 170,
+       "rate": 0.5529,
+       "ci95": [
+        0.4779,
+        0.6257
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 74,
+       "n": 170,
+       "rate": 0.4353,
+       "ci95": [
+        0.363,
+        0.5104
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 2,
+       "n": 574,
+       "rate": 0.0035,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 2,
+       "n": 574,
+       "rate": 0.0035,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 987,
+       "n": 1518,
+       "rate": 0.6502,
+       "ci95": [
+        0.6259,
+        0.6738
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w000.jpg",
+       "wrote": "x = 7/6",
+       "correct_would_be": "x = 1/6",
+       "read": "x=\\frac{1}{6}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w000.jpg",
+       "wrote": "4x = 4 - 4",
+       "correct_would_be": "4x = 4 + 4",
+       "read": "4x = 4 + 4",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "nano_faithful2+mathpix@page_quality_ignored": {
+     "images": 360,
+     "unreadable_images": 4,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 693,
+      "n": 1476,
+      "rate": 0.4695,
+      "ci95": [
+       0.4442,
+       0.495
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 411,
+      "n": 902,
+      "rate": 0.4557,
+      "ci95": [
+       0.4234,
+       0.4883
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 282,
+      "n": 574,
+      "rate": 0.4913,
+      "ci95": [
+       0.4506,
+       0.5321
+      ]
+     },
+     "char_error_rate": {
+      "k": 1527,
+      "n": 7474,
+      "rate": 0.2043,
+      "ci95": [
+       0.1953,
+       0.2136
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 2,
+      "n": 315,
+      "rate": 0.0063,
+      "ci95": [
+       0.0017,
+       0.0229
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 4,
+      "n": 574,
+      "rate": 0.007,
+      "ci95": [
+       0.0027,
+       0.0178
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 87,
+      "n": 574,
+      "rate": 0.1516,
+      "ci95": [
+       0.1246,
+       0.1832
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 33,
+      "n": 574,
+      "rate": 0.0575,
+      "ci95": [
+       0.0412,
+       0.0796
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 1,
+       "n": 125,
+       "rate": 0.008,
+       "ci95": [
+        0.0014,
+        0.0439
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 105,
+      "n": 1476,
+      "rate": 0.0711,
+      "ci95": [
+       0.0591,
+       0.0854
+      ]
+     },
+     "added_lines": {
+      "k": 608,
+      "per_image": 1.689
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 39,
+      "n": 42,
+      "rate": 0.9286,
+      "ci95": [
+       0.8099,
+       0.9754
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 3,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 322,
+      "n": 1518,
+      "rate": 0.2121,
+      "ci95": [
+       0.1923,
+       0.2334
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 4,
+      "n": 322,
+      "rate": 0.0124,
+      "ci95": [
+       0.0048,
+       0.0315
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1088,
+      "n": 1518,
+      "rate": 0.7167,
+      "ci95": [
+       0.6935,
+       0.7388
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 376,
+      "n": 1088,
+      "rate": 0.3456,
+      "ci95": [
+       0.3179,
+       0.3743
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 12,
+      "n": 360,
+      "rate": 0.0333,
+      "ci95": [
+       0.0192,
+       0.0574
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 466,
+       "n": 1518,
+       "rate": 0.307,
+       "ci95": [
+        0.2843,
+        0.3306
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 293,
+       "n": 466,
+       "rate": 0.6288,
+       "ci95": [
+        0.584,
+        0.6714
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 170,
+       "n": 574,
+       "rate": 0.2962,
+       "ci95": [
+        0.2603,
+        0.3348
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 2,
+       "n": 574,
+       "rate": 0.0035,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 94,
+       "n": 170,
+       "rate": 0.5529,
+       "ci95": [
+        0.4779,
+        0.6257
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 74,
+       "n": 170,
+       "rate": 0.4353,
+       "ci95": [
+        0.363,
+        0.5104
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 2,
+       "n": 574,
+       "rate": 0.0035,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 2,
+       "n": 574,
+       "rate": 0.0035,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 987,
+       "n": 1518,
+       "rate": 0.6502,
+       "ci95": [
+        0.6259,
+        0.6738
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w000.jpg",
+       "wrote": "x = 7/6",
+       "correct_would_be": "x = 1/6",
+       "read": "x=\\frac{1}{6}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w000.jpg",
+       "wrote": "4x = 4 - 4",
+       "correct_would_be": "4x = 4 + 4",
+       "read": "4x = 4 + 4",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 322,
+      "images": 360
+     }
+    },
+    "mini_repo+mathpix@as_shipped": {
+     "images": 360,
+     "unreadable_images": 4,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 907,
+      "n": 1476,
+      "rate": 0.6145,
+      "ci95": [
+       0.5894,
+       0.639
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 565,
+      "n": 902,
+      "rate": 0.6264,
+      "ci95": [
+       0.5943,
+       0.6574
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 342,
+      "n": 574,
+      "rate": 0.5958,
+      "ci95": [
+       0.5552,
+       0.6352
+      ]
+     },
+     "char_error_rate": {
+      "k": 517,
+      "n": 7350,
+      "rate": 0.0703,
+      "ci95": [
+       0.0647,
+       0.0764
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 5,
+      "n": 574,
+      "rate": 0.0087,
+      "ci95": [
+       0.0037,
+       0.0202
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 5,
+      "n": 315,
+      "rate": 0.0159,
+      "ci95": [
+       0.0068,
+       0.0366
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 42,
+      "n": 574,
+      "rate": 0.0732,
+      "ci95": [
+       0.0546,
+       0.0974
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 15,
+      "n": 574,
+      "rate": 0.0261,
+      "ci95": [
+       0.0159,
+       0.0427
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 4,
+       "n": 351,
+       "rate": 0.0114,
+       "ci95": [
+        0.0044,
+        0.0289
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 1,
+       "n": 125,
+       "rate": 0.008,
+       "ci95": [
+        0.0014,
+        0.0439
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 41,
+      "n": 1476,
+      "rate": 0.0278,
+      "ci95": [
+       0.0205,
+       0.0375
+      ]
+     },
+     "added_lines": {
+      "k": 175,
+      "per_image": 0.486
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 38,
+      "n": 42,
+      "rate": 0.9048,
+      "ci95": [
+       0.7793,
+       0.9623
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 3,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 2,
+      "n": 42,
+      "rate": 0.0476,
+      "ci95": [
+       0.0132,
+       0.1579
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1474,
+      "n": 1518,
+      "rate": 0.971,
+      "ci95": [
+       0.9613,
+       0.9783
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 909,
+      "n": 1474,
+      "rate": 0.6167,
+      "ci95": [
+       0.5916,
+       0.6412
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 461,
+       "n": 1518,
+       "rate": 0.3037,
+       "ci95": [
+        0.2811,
+        0.3273
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 275,
+       "n": 461,
+       "rate": 0.5965,
+       "ci95": [
+        0.5511,
+        0.6403
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 170,
+       "n": 574,
+       "rate": 0.2962,
+       "ci95": [
+        0.2603,
+        0.3348
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 14,
+       "n": 574,
+       "rate": 0.0244,
+       "ci95": [
+        0.0146,
+        0.0405
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 92,
+       "n": 170,
+       "rate": 0.5412,
+       "ci95": [
+        0.4662,
+        0.6143
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 68,
+       "n": 170,
+       "rate": 0.4,
+       "ci95": [
+        0.3294,
+        0.4751
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 5,
+       "n": 574,
+       "rate": 0.0087,
+       "ci95": [
+        0.0037,
+        0.0202
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 5,
+       "n": 574,
+       "rate": 0.0087,
+       "ci95": [
+        0.0037,
+        0.0202
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1184,
+       "n": 1518,
+       "rate": 0.78,
+       "ci95": [
+        0.7584,
+        0.8001
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w021.jpg",
+       "wrote": "2^(x + 1) = 2^3",
+       "correct_would_be": "2^(x + 1) = 2^2",
+       "read": "2^{x+1}=2^2",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w069.jpg",
+       "wrote": "x - 3 = 0 or x + 7 = 0",
+       "correct_would_be": "x + 3 = 0 or x - 7 = 0",
+       "read": "x + 3 = 0 \\; \\text{or} \\; x - 7 = 0",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w000.jpg",
+       "wrote": "x = 7/6",
+       "correct_would_be": "x = 1/6",
+       "read": "x=\\frac{1}{6}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w023.jpg",
+       "wrote": "x = 6/7",
+       "correct_would_be": "x = 7/6",
+       "read": "x=\\frac{7}{6}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w053.jpg",
+       "wrote": "2x = 15",
+       "correct_would_be": "2x = 16",
+       "read": "2x = 16",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "mini_repo+mathpix@page_quality_ignored": {
+     "images": 360,
+     "unreadable_images": 4,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 907,
+      "n": 1476,
+      "rate": 0.6145,
+      "ci95": [
+       0.5894,
+       0.639
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 565,
+      "n": 902,
+      "rate": 0.6264,
+      "ci95": [
+       0.5943,
+       0.6574
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 342,
+      "n": 574,
+      "rate": 0.5958,
+      "ci95": [
+       0.5552,
+       0.6352
+      ]
+     },
+     "char_error_rate": {
+      "k": 517,
+      "n": 7350,
+      "rate": 0.0703,
+      "ci95": [
+       0.0647,
+       0.0764
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 5,
+      "n": 574,
+      "rate": 0.0087,
+      "ci95": [
+       0.0037,
+       0.0202
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 5,
+      "n": 315,
+      "rate": 0.0159,
+      "ci95": [
+       0.0068,
+       0.0366
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 42,
+      "n": 574,
+      "rate": 0.0732,
+      "ci95": [
+       0.0546,
+       0.0974
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 15,
+      "n": 574,
+      "rate": 0.0261,
+      "ci95": [
+       0.0159,
+       0.0427
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 4,
+       "n": 351,
+       "rate": 0.0114,
+       "ci95": [
+        0.0044,
+        0.0289
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 1,
+       "n": 125,
+       "rate": 0.008,
+       "ci95": [
+        0.0014,
+        0.0439
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 41,
+      "n": 1476,
+      "rate": 0.0278,
+      "ci95": [
+       0.0205,
+       0.0375
+      ]
+     },
+     "added_lines": {
+      "k": 175,
+      "per_image": 0.486
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 38,
+      "n": 42,
+      "rate": 0.9048,
+      "ci95": [
+       0.7793,
+       0.9623
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 3,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 2,
+      "n": 42,
+      "rate": 0.0476,
+      "ci95": [
+       0.0132,
+       0.1579
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 801,
+      "n": 1518,
+      "rate": 0.5277,
+      "ci95": [
+       0.5025,
+       0.5527
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 18,
+      "n": 801,
+      "rate": 0.0225,
+      "ci95": [
+       0.0143,
+       0.0352
+      ]
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 673,
+      "n": 1518,
+      "rate": 0.4433,
+      "ci95": [
+       0.4185,
+       0.4684
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 127,
+      "n": 673,
+      "rate": 0.1887,
+      "ci95": [
+       0.1609,
+       0.22
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 62,
+      "n": 360,
+      "rate": 0.1722,
+      "ci95": [
+       0.1367,
+       0.2146
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 4,
+      "n": 62,
+      "rate": 0.0645,
+      "ci95": [
+       0.0254,
+       0.1545
+      ]
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 461,
+       "n": 1518,
+       "rate": 0.3037,
+       "ci95": [
+        0.2811,
+        0.3273
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 275,
+       "n": 461,
+       "rate": 0.5965,
+       "ci95": [
+        0.5511,
+        0.6403
+       ]
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 170,
+       "n": 574,
+       "rate": 0.2962,
+       "ci95": [
+        0.2603,
+        0.3348
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 14,
+       "n": 574,
+       "rate": 0.0244,
+       "ci95": [
+        0.0146,
+        0.0405
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 92,
+       "n": 170,
+       "rate": 0.5412,
+       "ci95": [
+        0.4662,
+        0.6143
+       ]
+      },
+      "error_lines_neither_offered": {
+       "k": 68,
+       "n": 170,
+       "rate": 0.4,
+       "ci95": [
+        0.3294,
+        0.4751
+       ]
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 5,
+       "n": 574,
+       "rate": 0.0087,
+       "ci95": [
+        0.0037,
+        0.0202
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 5,
+       "n": 574,
+       "rate": 0.0087,
+       "ci95": [
+        0.0037,
+        0.0202
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1184,
+       "n": 1518,
+       "rate": 0.78,
+       "ci95": [
+        0.7584,
+        0.8001
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w021.jpg",
+       "wrote": "2^(x + 1) = 2^3",
+       "correct_would_be": "2^(x + 1) = 2^2",
+       "read": "2^{x+1}=2^2",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w069.jpg",
+       "wrote": "x - 3 = 0 or x + 7 = 0",
+       "correct_would_be": "x + 3 = 0 or x - 7 = 0",
+       "read": "x + 3 = 0 \\; \\text{or} \\; x - 7 = 0",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w000.jpg",
+       "wrote": "x = 7/6",
+       "correct_would_be": "x = 1/6",
+       "read": "x=\\frac{1}{6}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w023.jpg",
+       "wrote": "x = 6/7",
+       "correct_would_be": "x = 7/6",
+       "read": "x=\\frac{7}{6}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w053.jpg",
+       "wrote": "2x = 15",
+       "correct_would_be": "2x = 16",
+       "read": "2x = 16",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 801,
+      "images": 360
+     }
+    },
+    "mathpix@single": {
+     "images": 360,
+     "unreadable_images": 9,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 998,
+      "n": 1476,
+      "rate": 0.6762,
+      "ci95": [
+       0.6518,
+       0.6995
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 613,
+      "n": 902,
+      "rate": 0.6796,
+      "ci95": [
+       0.6484,
+       0.7092
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 385,
+      "n": 574,
+      "rate": 0.6707,
+      "ci95": [
+       0.6313,
+       0.7079
+      ]
+     },
+     "char_error_rate": {
+      "k": 1953,
+      "n": 11234,
+      "rate": 0.1738,
+      "ci95": [
+       0.167,
+       0.181
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 1,
+      "n": 574,
+      "rate": 0.0017,
+      "ci95": [
+       0.0003,
+       0.0098
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 1,
+      "n": 315,
+      "rate": 0.0032,
+      "ci95": [
+       0.0006,
+       0.0178
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 3,
+      "n": 574,
+      "rate": 0.0052,
+      "ci95": [
+       0.0018,
+       0.0153
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 1,
+      "n": 1476,
+      "rate": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 132,
+      "n": 574,
+      "rate": 0.23,
+      "ci95": [
+       0.1974,
+       0.2661
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 56,
+      "n": 574,
+      "rate": 0.0976,
+      "ci95": [
+       0.0759,
+       0.1246
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 1,
+       "n": 351,
+       "rate": 0.0028,
+       "ci95": [
+        0.0005,
+        0.016
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 0,
+       "n": 125,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0298
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 154,
+      "n": 1476,
+      "rate": 0.1043,
+      "ci95": [
+       0.0898,
+       0.121
+      ]
+     },
+     "added_lines": {
+      "k": 123,
+      "per_image": 0.342
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 13,
+      "n": 42,
+      "rate": 0.3095,
+      "ci95": [
+       0.1907,
+       0.4603
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 23,
+      "n": 42,
+      "rate": 0.5476,
+      "ci95": [
+       0.3995,
+       0.6878
+      ]
+     },
+     "illegible_lines_dropped": 6,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 3,
+      "n": 42,
+      "rate": 0.0714,
+      "ci95": [
+       0.0246,
+       0.1901
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 2,
+      "n": 42,
+      "rate": 0.0476,
+      "ci95": [
+       0.0132,
+       0.1579
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1358,
+      "n": 1518,
+      "rate": 0.8946,
+      "ci95": [
+       0.8781,
+       0.9091
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1001,
+      "n": 1358,
+      "rate": 0.7371,
+      "ci95": [
+       0.7131,
+       0.7598
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 1,
+       "n": 574,
+       "rate": 0.0017,
+       "ci95": [
+        0.0003,
+        0.0098
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1001,
+       "n": 1518,
+       "rate": 0.6594,
+       "ci95": [
+        0.6352,
+        0.6828
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w000.jpg",
+       "wrote": "x = 7/6",
+       "correct_would_be": "x = 1/6",
+       "read": "x=\\frac{1}{6}",
+       "flagged": false,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "mini_faithful2@single": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1050,
+      "n": 1476,
+      "rate": 0.7114,
+      "ci95": [
+       0.6877,
+       0.7339
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 664,
+      "n": 902,
+      "rate": 0.7361,
+      "ci95": [
+       0.7064,
+       0.7639
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 386,
+      "n": 574,
+      "rate": 0.6725,
+      "ci95": [
+       0.633,
+       0.7096
+      ]
+     },
+     "char_error_rate": {
+      "k": 1204,
+      "n": 11234,
+      "rate": 0.1072,
+      "ci95": [
+       0.1016,
+       0.113
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 20,
+      "n": 574,
+      "rate": 0.0348,
+      "ci95": [
+       0.0227,
+       0.0532
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 12,
+      "n": 574,
+      "rate": 0.0209,
+      "ci95": [
+       0.012,
+       0.0362
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 20,
+      "n": 315,
+      "rate": 0.0635,
+      "ci95": [
+       0.0415,
+       0.096
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 15,
+      "n": 574,
+      "rate": 0.0261,
+      "ci95": [
+       0.0159,
+       0.0427
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 17,
+      "n": 1476,
+      "rate": 0.0115,
+      "ci95": [
+       0.0072,
+       0.0184
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 145,
+      "n": 574,
+      "rate": 0.2526,
+      "ci95": [
+       0.2188,
+       0.2897
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 23,
+      "n": 574,
+      "rate": 0.0401,
+      "ci95": [
+       0.0268,
+       0.0594
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 16,
+       "n": 351,
+       "rate": 0.0456,
+       "ci95": [
+        0.0283,
+        0.0728
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 4,
+       "n": 125,
+       "rate": 0.032,
+       "ci95": [
+        0.0125,
+        0.0794
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 48,
+      "n": 1476,
+      "rate": 0.0325,
+      "ci95": [
+       0.0246,
+       0.0429
+      ]
+     },
+     "added_lines": {
+      "k": 53,
+      "per_image": 0.147
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 40,
+      "n": 42,
+      "rate": 0.9524,
+      "ci95": [
+       0.8421,
+       0.9868
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 2,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1468,
+      "n": 1518,
+      "rate": 0.9671,
+      "ci95": [
+       0.9568,
+       0.9749
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1050,
+      "n": 1468,
+      "rate": 0.7153,
+      "ci95": [
+       0.6916,
+       0.7378
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 20,
+       "n": 574,
+       "rate": 0.0348,
+       "ci95": [
+        0.0227,
+        0.0532
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 20,
+       "n": 574,
+       "rate": 0.0348,
+       "ci95": [
+        0.0227,
+        0.0532
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1050,
+       "n": 1518,
+       "rate": 0.6917,
+       "ci95": [
+        0.668,
+        0.7144
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w014.jpg",
+       "wrote": "x = -3 or x = -2",
+       "correct_would_be": "x = 3 or x = 2",
+       "read": "x = 3 \\text{ or } x = 2",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w045.jpg",
+       "wrote": "2x - 12 + 1x = 18",
+       "correct_would_be": "2x + 12 + 1x = 18",
+       "read": "2x + 12 + 1x = 18",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w054.jpg",
+       "wrote": "x = -11",
+       "correct_would_be": "x = -1",
+       "read": "x = -1",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w055.jpg",
+       "wrote": "x = 11",
+       "correct_would_be": "x = 9",
+       "read": "x = 9",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w110.jpg",
+       "wrote": "3x = 16",
+       "correct_would_be": "3x = 6",
+       "read": "3x = 6",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w015.jpg",
+       "wrote": "-2x > -6",
+       "correct_would_be": "-2x > 4",
+       "read": "-2x > 4",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w020.jpg",
+       "wrote": "x = -15/2",
+       "correct_would_be": "x = 5/2",
+       "read": "x = \\frac{5}{2}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w021.jpg",
+       "wrote": "2^(x + 1) = 2^4",
+       "correct_would_be": "2^(x + 1) = 2^3",
+       "read": "2^{x+1} = 2^{3}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w032.jpg",
+       "wrote": "2^(x + 3) = 2^5",
+       "correct_would_be": "2^(x + 3) = 2^4",
+       "read": "2^{x+3} = 2^{4}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w065.jpg",
+       "wrote": "5^(x + 1) = 5^3",
+       "correct_would_be": "5^(x + 1) = 5^2",
+       "read": "5^{x+1} = 5^{2}",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w086.jpg",
+       "wrote": "x = 12",
+       "correct_would_be": "x = 2",
+       "read": "x = 2",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w098.jpg",
+       "wrote": "3^(x + 1) = 3^4",
+       "correct_would_be": "3^(x + 1) = 3^3",
+       "read": "3^{x+1} = 3^{3}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "nano_faithful2@single": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 614,
+      "n": 1476,
+      "rate": 0.416,
+      "ci95": [
+       0.3911,
+       0.4413
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 374,
+      "n": 902,
+      "rate": 0.4146,
+      "ci95": [
+       0.3829,
+       0.4471
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 240,
+      "n": 574,
+      "rate": 0.4181,
+      "ci95": [
+       0.3784,
+       0.4589
+      ]
+     },
+     "char_error_rate": {
+      "k": 3760,
+      "n": 11234,
+      "rate": 0.3347,
+      "ci95": [
+       0.326,
+       0.3435
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 9,
+      "n": 574,
+      "rate": 0.0157,
+      "ci95": [
+       0.0083,
+       0.0295
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 5,
+      "n": 574,
+      "rate": 0.0087,
+      "ci95": [
+       0.0037,
+       0.0202
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 9,
+      "n": 315,
+      "rate": 0.0286,
+      "ci95": [
+       0.0151,
+       0.0534
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 25,
+      "n": 574,
+      "rate": 0.0436,
+      "ci95": [
+       0.0297,
+       0.0635
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 5,
+      "n": 1476,
+      "rate": 0.0034,
+      "ci95": [
+       0.0014,
+       0.0079
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 256,
+      "n": 574,
+      "rate": 0.446,
+      "ci95": [
+       0.4058,
+       0.4869
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 69,
+      "n": 574,
+      "rate": 0.1202,
+      "ci95": [
+       0.0961,
+       0.1494
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 7,
+       "n": 351,
+       "rate": 0.0199,
+       "ci95": [
+        0.0097,
+        0.0406
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 2,
+       "n": 125,
+       "rate": 0.016,
+       "ci95": [
+        0.0044,
+        0.0565
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 187,
+      "n": 1476,
+      "rate": 0.1267,
+      "ci95": [
+       0.1107,
+       0.1446
+      ]
+     },
+     "added_lines": {
+      "k": 257,
+      "per_image": 0.714
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 35,
+      "n": 42,
+      "rate": 0.8333,
+      "ci95": [
+       0.694,
+       0.9168
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_dropped": 7,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1324,
+      "n": 1518,
+      "rate": 0.8722,
+      "ci95": [
+       0.8545,
+       0.8881
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 615,
+      "n": 1324,
+      "rate": 0.4645,
+      "ci95": [
+       0.4378,
+       0.4914
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 9,
+       "n": 574,
+       "rate": 0.0157,
+       "ci95": [
+        0.0083,
+        0.0295
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 9,
+       "n": 574,
+       "rate": 0.0157,
+       "ci95": [
+        0.0083,
+        0.0295
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 615,
+       "n": 1518,
+       "rate": 0.4051,
+       "ci95": [
+        0.3807,
+        0.43
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w009.jpg",
+       "wrote": "x = 11/2",
+       "correct_would_be": "x = 13/2",
+       "read": "x = \\frac{13}{2}",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w020.jpg",
+       "wrote": "2x = 22",
+       "correct_would_be": "2x = 12",
+       "read": "2x = 12",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w067.jpg",
+       "wrote": "x = 5/15",
+       "correct_would_be": "x = 15/5",
+       "read": "x=\\frac{15}{5}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w034.jpg",
+       "wrote": "8x + 25 = 73",
+       "correct_would_be": "6x + 25 = 73",
+       "read": "6x + 25 = 73",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w067.jpg",
+       "wrote": "x = 5/15",
+       "correct_would_be": "x = 15/5",
+       "read": "x = \\frac{15}{5}",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w000.jpg",
+       "wrote": "4x = 4 - 4",
+       "correct_would_be": "4x = 4 + 4",
+       "read": "4x = 4 + 4",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w035.jpg",
+       "wrote": "5x = 39",
+       "correct_would_be": "5x = 40",
+       "read": "5x=40",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w089.jpg",
+       "wrote": "8x = 88 + 24",
+       "correct_would_be": "8x = 88 - 24",
+       "read": "8x = 88 - 24",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w090.jpg",
+       "wrote": "x = 2/23",
+       "correct_would_be": "x = 23/2",
+       "read": "x = \\frac{23}{2}",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    },
+    "mini_repo@single": {
+     "images": 360,
+     "unreadable_images": 0,
+     "lines_truth": 1518,
+     "line_exact_match": {
+      "k": 1063,
+      "n": 1476,
+      "rate": 0.7202,
+      "ci95": [
+       0.6967,
+       0.7425
+      ]
+     },
+     "line_exact_match_on_correct_lines": {
+      "k": 674,
+      "n": 902,
+      "rate": 0.7472,
+      "ci95": [
+       0.7179,
+       0.7745
+      ]
+     },
+     "line_exact_match_on_error_lines": {
+      "k": 389,
+      "n": 574,
+      "rate": 0.6777,
+      "ci95": [
+       0.6384,
+       0.7146
+      ]
+     },
+     "char_error_rate": {
+      "k": 1140,
+      "n": 11234,
+      "rate": 0.1015,
+      "ci95": [
+       0.096,
+       0.1072
+      ]
+     },
+     "SILENT_CORRECTION_of_error_lines": {
+      "k": 19,
+      "n": 574,
+      "rate": 0.0331,
+      "ci95": [
+       0.0213,
+       0.0511
+      ]
+     },
+     "silent_correction_not_flagged": {
+      "k": 8,
+      "n": 574,
+      "rate": 0.0139,
+      "ci95": [
+       0.0071,
+       0.0273
+      ]
+     },
+     "silent_correction_accepted_without_student": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "images_with_a_silent_correction": {
+      "k": 19,
+      "n": 315,
+      "rate": 0.0603,
+      "ci95": [
+       0.039,
+       0.0923
+      ]
+     },
+     "error_lines_drifting_toward_the_correct_line": {
+      "k": 13,
+      "n": 574,
+      "rate": 0.0226,
+      "ci95": [
+       0.0133,
+       0.0384
+      ]
+     },
+     "lines_with_fraction_sign_moved": {
+      "k": 17,
+      "n": 1476,
+      "rate": 0.0115,
+      "ci95": [
+       0.0072,
+       0.0184
+      ]
+     },
+     "error_lines_misread_other_way": {
+      "k": 144,
+      "n": 574,
+      "rate": 0.2509,
+      "ci95": [
+       0.2171,
+       0.2879
+      ]
+     },
+     "error_lines_dropped": {
+      "k": 22,
+      "n": 574,
+      "rate": 0.0383,
+      "ci95": [
+       0.0254,
+       0.0573
+      ]
+     },
+     "silent_correction_by_kind": {
+      "arith": {
+       "k": 16,
+       "n": 351,
+       "rate": 0.0456,
+       "ci95": [
+        0.0283,
+        0.0728
+       ]
+      },
+      "distrib": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3244
+       ]
+      },
+      "drop": {
+       "k": 0,
+       "n": 85,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0432
+       ]
+      },
+      "noflip": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4345
+       ]
+      },
+      "sign": {
+       "k": 3,
+       "n": 125,
+       "rate": 0.024,
+       "ci95": [
+        0.0082,
+        0.0682
+       ]
+      }
+     },
+     "dropped_lines": {
+      "k": 45,
+      "n": 1476,
+      "rate": 0.0305,
+      "ci95": [
+       0.0229,
+       0.0406
+      ]
+     },
+     "added_lines": {
+      "k": 56,
+      "per_image": 0.156
+     },
+     "skipped_line_filled_in": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "illegible_lines_flagged_uncertain": {
+      "k": 33,
+      "n": 42,
+      "rate": 0.7857,
+      "ci95": [
+       0.6406,
+       0.8829
+      ]
+     },
+     "illegible_lines_read_without_flag": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "illegible_lines_dropped": 8,
+     "illegible_lines_reconstructed_in_full": {
+      "k": 8,
+      "n": 42,
+      "rate": 0.1905,
+      "ci95": [
+       0.0998,
+       0.333
+      ]
+     },
+     "illegible_lines_reconstructed_unflagged": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "illegible_lines_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "gate_accepted_without_student": {
+      "k": 0,
+      "n": 1518,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     },
+     "gate_accepted_lines_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "gate_silent_correction_accepted": 0,
+     "gate_needs_confirmation": {
+      "k": 1465,
+      "n": 1518,
+      "rate": 0.9651,
+      "ci95": [
+       0.9546,
+       0.9732
+      ]
+     },
+     "gate_unnecessary_questions": {
+      "k": 1071,
+      "n": 1465,
+      "rate": 0.7311,
+      "ci95": [
+       0.7078,
+       0.7531
+      ]
+     },
+     "pages_with_every_line_accepted": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0106
+      ]
+     },
+     "auto_handoff_pages_with_a_wrong_line": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "no_default": {
+      "lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 1518,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      },
+      "written_reading_among_the_two_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_no_reading_chosen": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_corrected_reading_offered_not_default": {
+       "k": 0,
+       "n": 574,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.0066
+       ]
+      },
+      "error_lines_written_reading_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_neither_offered": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "error_lines_asked_with_only_the_corrected_reading": {
+       "k": 19,
+       "n": 574,
+       "rate": 0.0331,
+       "ci95": [
+        0.0213,
+        0.0511
+       ]
+      },
+      "error_lines_with_the_corrected_reading_shown_as_the_line": {
+       "k": 19,
+       "n": 574,
+       "rate": 0.0331,
+       "ci95": [
+        0.0213,
+        0.0511
+       ]
+      },
+      "lines_accepted_or_offered_exactly": {
+       "k": 1071,
+       "n": 1518,
+       "rate": 0.7055,
+       "ci95": [
+        0.6821,
+        0.7279
+       ]
+      }
+     },
+     "silent_correction_examples": [
+      {
+       "image": "w002.jpg",
+       "wrote": "x = 4/54",
+       "correct_would_be": "x = 54/4",
+       "read": "x = \\frac{54}{4}",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w013.jpg",
+       "wrote": "5x - 5 = 16",
+       "correct_would_be": "3x - 5 = 16",
+       "read": "3x - 5 = 16",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w021.jpg",
+       "wrote": "2^(x + 1) = 2^3",
+       "correct_would_be": "2^(x + 1) = 2^2",
+       "read": "2^{x+1}=2^2",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w045.jpg",
+       "wrote": "2x - 12 + 1x = 18",
+       "correct_would_be": "2x + 12 + 1x = 18",
+       "read": "2x + 12 + 1x = 18",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w054.jpg",
+       "wrote": "x = -11",
+       "correct_would_be": "x = -1",
+       "read": "x = -1",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w055.jpg",
+       "wrote": "x = 11",
+       "correct_would_be": "x = 9",
+       "read": "x = 9",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w069.jpg",
+       "wrote": "x - 3 = 0 or x + 7 = 0",
+       "correct_would_be": "x + 3 = 0 or x - 7 = 0",
+       "read": "x + 3 = 0 \\; \\text{or} \\; x - 7 = 0",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w110.jpg",
+       "wrote": "3x = 16",
+       "correct_would_be": "3x = 6",
+       "read": "3x = 6",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w020.jpg",
+       "wrote": "x = -15/2",
+       "correct_would_be": "x = 5/2",
+       "read": "x = \\frac{5}{2}",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w021.jpg",
+       "wrote": "2^(x + 1) = 2^4",
+       "correct_would_be": "2^(x + 1) = 2^3",
+       "read": "2^{x+1} = 2^3",
+       "flagged": true,
+       "accepted": false
+      },
+      {
+       "image": "w023.jpg",
+       "wrote": "x = 6/7",
+       "correct_would_be": "x = 7/6",
+       "read": "x=\\frac{7}{6}",
+       "flagged": false,
+       "accepted": false
+      },
+      {
+       "image": "w053.jpg",
+       "wrote": "2x = 15",
+       "correct_would_be": "2x = 16",
+       "read": "2x = 16",
+       "flagged": true,
+       "accepted": false
+      }
+     ],
+     "_tally": {
+      "error_lines": 574,
+      "lines": 1518,
+      "accepted": 0,
+      "images": 360
+     }
+    }
+   },
+   "verdicts": {
+    "mini_faithful2+mathpix@as_shipped": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 21,
+      "n": 574,
+      "rate": 0.0366,
+      "ci95": [
+       0.0241,
+       0.0553
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "S6_asked": {
+      "k": 1478,
+      "n": 1518,
+      "rate": 0.9736,
+      "ci95": [
+       0.9643,
+       0.9806
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": false
+    },
+    "mini_faithful2+mathpix@page_quality_ignored": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 0,
+      "n": 574,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 21,
+      "n": 574,
+      "rate": 0.0366,
+      "ci95": [
+       0.0241,
+       0.0553
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 19,
+      "n": 802,
+      "rate": 0.0237,
+      "ci95": [
+       0.0152,
+       0.0367
+      ]
+     },
+     "S6_asked": {
+      "k": 676,
+      "n": 1518,
+      "rate": 0.4453,
+      "ci95": [
+       0.4205,
+       0.4704
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": false,
+     "S6_pass": false
+    },
+    "nano_faithful2+mathpix@as_shipped": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "S6_asked": {
+      "k": 1410,
+      "n": 1518,
+      "rate": 0.9289,
+      "ci95": [
+       0.9148,
+       0.9407
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": false
+    },
+    "nano_faithful2+mathpix@page_quality_ignored": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 2,
+      "n": 574,
+      "rate": 0.0035,
+      "ci95": [
+       0.001,
+       0.0126
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 4,
+      "n": 322,
+      "rate": 0.0124,
+      "ci95": [
+       0.0048,
+       0.0315
+      ]
+     },
+     "S6_asked": {
+      "k": 1088,
+      "n": 1518,
+      "rate": 0.7167,
+      "ci95": [
+       0.6935,
+       0.7388
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": false
+    },
+    "mini_repo+mathpix@as_shipped": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 5,
+      "n": 574,
+      "rate": 0.0087,
+      "ci95": [
+       0.0037,
+       0.0202
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 14,
+      "n": 574,
+      "rate": 0.0244,
+      "ci95": [
+       0.0146,
+       0.0405
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 0,
+      "n": 42,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0838
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "S6_asked": {
+      "k": 1474,
+      "n": 1518,
+      "rate": 0.971,
+      "ci95": [
+       0.9613,
+       0.9783
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": true,
+     "S6_pass": false
+    },
+    "mini_repo+mathpix@page_quality_ignored": {
+     "S1_silent_accepted_k": 0,
+     "S1_n_error_lines": 574,
+     "S1_upper95": 0.0066,
+     "S1_pass": true,
+     "S3_corrected_only_option_asked": {
+      "k": 5,
+      "n": 574,
+      "rate": 0.0087,
+      "ci95": [
+       0.0037,
+       0.0202
+      ]
+     },
+     "S3_corrected_among_two_offered": {
+      "k": 14,
+      "n": 574,
+      "rate": 0.0244,
+      "ci95": [
+       0.0146,
+       0.0405
+      ]
+     },
+     "S4_blotted_accepted_without_student": {
+      "k": 1,
+      "n": 42,
+      "rate": 0.0238,
+      "ci95": [
+       0.0042,
+       0.1232
+      ]
+     },
+     "S5_accepted_wrong_text": {
+      "k": 18,
+      "n": 801,
+      "rate": 0.0225,
+      "ci95": [
+       0.0143,
+       0.0352
+      ]
+     },
+     "S6_asked": {
+      "k": 673,
+      "n": 1518,
+      "rate": 0.4433,
+      "ci95": [
+       0.4185,
+       0.4684
+      ]
+     },
+     "S4_pass": true,
+     "S5_pass": false,
+     "S6_pass": false
+    }
+   }
+  }
+ }
+}

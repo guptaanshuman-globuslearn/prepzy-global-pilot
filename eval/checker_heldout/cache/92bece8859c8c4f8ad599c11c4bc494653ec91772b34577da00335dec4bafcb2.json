@@ -1,0 +1,1 @@
+{"payload": {"lines": ["120\u00b0 = 2\u03c0/3 radians", "8\u03c0 = r(2\u03c0/3)", "r = 12", "Answer: 12"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 118, "output_tokens": 94, "usd": "0.0005115", "at": "2026-11-19T08:11:54+00:00"}}

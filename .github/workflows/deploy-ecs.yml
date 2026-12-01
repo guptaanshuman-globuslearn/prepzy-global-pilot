@@ -1,0 +1,176 @@
+# One ECS deployment (reusable; called by deploy.yml for `staging` and then for `production`).
+#
+#   1. assume the environment's AWS role through OIDC (no stored keys)
+#   2. register a new revision of the service's task definition with the image digest
+#   3. run `python -m prepzy_check.migrate up` as a one-off task on that revision and require exit status 0
+#   4. point the service at the revision and wait until it is stable on it
+#   5. scripts/smoke.sh against the public URL; if it fails, the service goes back to the previous revision
+#
+# The job declares the GitHub environment, so `production` waits for its required reviewers, and the
+# environment's own secrets (SMOKE_EMAIL, SMOKE_PASSWORD) take precedence over the caller's.
+# Task definitions can carry configuration values: they are written to temporary files, never echoed,
+# and removed at the end. The network configuration and launch type of the migration task are copied
+# from the service, so no subnet or security-group variable is needed.
+# Migrations are forward-only: step 5's rollback returns the code, not the schema. Every migration must
+# therefore keep the previous release working (add first, remove in a later release; docs/51).
+name: Deploy to ECS
+
+on:
+  workflow_call:
+    inputs:
+      environment: { type: string, required: true }
+      image: { type: string, required: true, description: "registry/name@sha256:digest" }
+      aws-region: { type: string, required: true }
+      role-arn: { type: string, required: true }
+      cluster: { type: string, required: true }
+      service: { type: string, required: true }
+      container: { type: string, required: false, default: app }
+      base-url: { type: string, required: true }
+    secrets:
+      SMOKE_EMAIL: { required: false }
+      SMOKE_PASSWORD: { required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: migrate, deploy, smoke (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ inputs.base-url }}
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ inputs.aws-region }}
+      CLUSTER: ${{ inputs.cluster }}
+      SERVICE: ${{ inputs.service }}
+      CONTAINER: ${{ inputs.container }}
+      IMAGE: ${{ inputs.image }}
+      BASE_URL: ${{ inputs.base-url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ inputs.role-arn }}
+          aws-region: ${{ inputs.aws-region }}
+          role-session-name: prepzy-${{ inputs.environment }}-${{ github.run_id }}
+
+      - name: register the task definition revision for this image
+        id: taskdef
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/ecs"; mkdir -p "$work"; chmod 700 "$work"
+          aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" \
+            --query 'services[0]' --output json > "$work/service.json"
+          previous="$(jq -r '.taskDefinition // empty' "$work/service.json")"
+          if [ -z "$previous" ]; then
+            echo "::error::service $SERVICE was not found in cluster $CLUSTER"; exit 1
+          fi
+          aws ecs describe-task-definition --task-definition "$previous" \
+            --query taskDefinition --output json > "$work/current.json"
+          if ! jq -e --arg c "$CONTAINER" 'any(.containerDefinitions[]; .name == $c)' "$work/current.json" > /dev/null; then
+            echo "::error::the task definition has no container named $CONTAINER"; exit 1
+          fi
+          jq --arg image "$IMAGE" --arg c "$CONTAINER" '
+              .containerDefinitions |= map(if .name == $c then .image = $image else . end)
+              | del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities,
+                    .registeredAt, .registeredBy, .deregisteredAt)' \
+            "$work/current.json" > "$work/next.json"
+          revision="$(aws ecs register-task-definition --cli-input-json "file://$work/next.json" \
+            --query 'taskDefinition.taskDefinitionArn' --output text)"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "registered ${revision##*/} (was ${previous##*/})"
+
+      - name: run database migrations as a one-off task
+        env:
+          REVISION: ${{ steps.taskdef.outputs.revision }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/ecs"
+          overrides="$(jq -nc --arg c "$CONTAINER" \
+            '{containerOverrides: [{name: $c, command: ["python", "-m", "prepzy_check.migrate", "up"]}]}')"
+          args=(--cluster "$CLUSTER" --task-definition "$REVISION" --count 1
+                --started-by "release-${GITHUB_REF_NAME:0:28}" --overrides "$overrides")
+          if jq -e '.networkConfiguration != null' "$work/service.json" > /dev/null; then
+            jq -c '.networkConfiguration' "$work/service.json" > "$work/network.json"
+            args+=(--network-configuration "file://$work/network.json")
+          fi
+          if jq -e '(.capacityProviderStrategy // []) | length > 0' "$work/service.json" > /dev/null; then
+            jq -c '.capacityProviderStrategy' "$work/service.json" > "$work/capacity.json"
+            args+=(--capacity-provider-strategy "file://$work/capacity.json")
+          else
+            args+=(--launch-type "$(jq -r '.launchType // "FARGATE"' "$work/service.json")")
+          fi
+          aws ecs run-task "${args[@]}" --output json > "$work/run.json"
+          task="$(jq -r '.tasks[0].taskArn // empty' "$work/run.json")"
+          if [ -z "$task" ]; then
+            echo "::error::the migration task could not be started: $(jq -c '[.failures[]? | {reason, detail}]' "$work/run.json")"
+            exit 1
+          fi
+          echo "migration task ${task##*/} started; waiting for it to stop"
+          aws ecs wait tasks-stopped --cluster "$CLUSTER" --tasks "$task"
+          aws ecs describe-tasks --cluster "$CLUSTER" --tasks "$task" --query 'tasks[0]' --output json > "$work/task.json"
+          code="$(jq -r --arg c "$CONTAINER" '[.containers[] | select(.name == $c) | .exitCode][0] // "none"' "$work/task.json")"
+          if [ "$code" != "0" ]; then
+            echo "::error::migrations failed (exit status $code): $(jq -r '.stoppedReason // "no reason given"' "$work/task.json")"
+            echo "The service was not changed. The task log is in the service's CloudWatch log group."
+            exit 1
+          fi
+          echo "migrations applied (exit status 0)"
+
+      - name: deploy the service and wait until it is stable
+        id: deploy
+        env:
+          REVISION: ${{ steps.taskdef.outputs.revision }}
+        run: |
+          set -euo pipefail
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --task-definition "$REVISION" > /dev/null
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+          # a deployment circuit breaker can make the service "stable" on the OLD revision: check which one
+          running="$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" \
+            --query 'services[0].taskDefinition' --output text)"
+          if [ "$running" != "$REVISION" ]; then
+            echo "::error::the service is stable on ${running##*/}, not on ${REVISION##*/} (the deployment was rolled back by ECS)"
+            exit 1
+          fi
+          echo "service stable on ${REVISION##*/}"
+
+      - name: smoke test
+        id: smoke
+        env:
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+        run: |
+          if [ -z "$SMOKE_EMAIL" ] || [ -z "$SMOKE_PASSWORD" ]; then
+            echo "::notice::no smoke account for this environment: the practice check is skipped when sign-up needs e-mail verification"
+            export SMOKE_REQUIRE_PRACTICE=0
+          fi
+          SMOKE_TIMEOUT=180 bash scripts/smoke.sh "$BASE_URL" | tee smoke.txt
+          {
+            echo "### Smoke test, ${{ inputs.environment }}"
+            echo '```'
+            sed -n '/^| check/,$p' smoke.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: roll the service back when the smoke test failed
+        if: ${{ failure() && steps.deploy.outcome == 'success' }}
+        env:
+          PREVIOUS: ${{ steps.taskdef.outputs.previous }}
+        run: |
+          set -euo pipefail
+          echo "::warning::smoke test failed: returning the service to ${PREVIOUS##*/} (migrations stay applied)"
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --task-definition "$PREVIOUS" > /dev/null
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+
+      - name: remove temporary files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/ecs"

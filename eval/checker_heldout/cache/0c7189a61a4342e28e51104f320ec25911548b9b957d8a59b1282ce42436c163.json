@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "integer in the given range"}, "equations": [], "target": "count(-12 <= x < 10 and (x - 2)/(x + 3) <= 2)"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1275, "output_tokens": 49, "usd": "0.0039225", "at": "2026-11-19T08:20:56+00:00"}}

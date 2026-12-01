@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-f9acd04f",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step SOH-CAH-TOA"
+ },
+ {
+  "id": "Q-7317ca63",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "single-step reverse percent"
+ },
+ {
+  "id": "Q-56be0a0c",
+  "my_answer": "18",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill, two steps"
+ },
+ {
+  "id": "Q-951fbc37",
+  "my_answer": "-8",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step polynomial subtraction"
+ },
+ {
+  "id": "Q-0705a74c",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "area gives legs 9,40; sin=9/41"
+ },
+ {
+  "id": "Q-55417182",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step probability"
+ },
+ {
+  "id": "Q-3fa78f4c",
+  "my_answer": "68",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio plus unit conversion plus linear equation"
+ },
+ {
+  "id": "Q-5787d22e",
+  "my_answer": "18",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "perimeter/area system; double-root square"
+ },
+ {
+  "id": "Q-64602bab",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step discount"
+ },
+ {
+  "id": "Q-253d7b28",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "unit conversion plus inequality; must remove at least 49"
+ },
+ {
+  "id": "Q-3710f9c8",
+  "my_answer": "7",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two-step radical equation drill"
+ },
+ {
+  "id": "Q-3f4added",
+  "my_answer": "24",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "easy linear setup in context; low end of at"
+ },
+ {
+  "id": "Q-00bef6d9",
+  "my_answer": "25",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill, two steps"
+ },
+ {
+  "id": "Q-25a98a00",
+  "my_answer": "27",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two-step growth, trivial"
+ },
+ {
+  "id": "Q-4c28cdc3",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "chord=2sin60; stray LaTeX in stem ($radius = 1$)"
+ },
+ {
+  "id": "Q-d168fe34",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-variable linear drill"
+ },
+ {
+  "id": "Q-625711bc",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sector area formula, one step"
+ },
+ {
+  "id": "Q-97540044",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": true,
+  "grammar_ok": false,
+  "note": "ambiguous angle relationship: co-interior gives 17, alternate reading gives 75; wording unclear"
+ },
+ {
+  "id": "Q-46435809",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted probability"
+ },
+ {
+  "id": "Q-a37ad7cf",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step difference of squares"
+ },
+ {
+  "id": "Q-6aff100d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two-step function composition drill"
+ },
+ {
+  "id": "Q-96660632",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "single-step reverse percent"
+ },
+ {
+  "id": "Q-5a46999d",
+  "my_answer": "6",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "vertex form read-off"
+ },
+ {
+  "id": "Q-cd17ae8a",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two-step inequality; x>6 so 7"
+ },
+ {
+  "id": "Q-95e3e90b",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "difference of squares gives 64, plus product; A+B+C=7+40+52=99"
+ }
+]

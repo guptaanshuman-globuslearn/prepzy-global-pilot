@@ -1,0 +1,1 @@
+{"payload": {"lines": ["4(3x - 2) - 5x = 12x - 8x - 5x", "= -x", "So a = -1", "Answer: -1"], "what_changed": "I incorrectly treated the constant term \u22122 as \u22122x when distributing 4."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 197, "output_tokens": 572, "usd": "0.00272175", "at": "2026-11-19T08:07:22+00:00"}}

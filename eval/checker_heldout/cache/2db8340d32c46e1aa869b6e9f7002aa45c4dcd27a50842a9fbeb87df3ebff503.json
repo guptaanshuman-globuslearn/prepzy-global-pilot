@@ -1,0 +1,1 @@
+{"payload": {"lines": ["$50(1.12)=$56", "L=$56", "Answer: $56"], "what_changed": "Line 2 drops the condition that the sale price was 30% less than the list price."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 204, "output_tokens": 191, "usd": "0.0010125", "at": "2026-11-19T08:17:26+00:00"}}

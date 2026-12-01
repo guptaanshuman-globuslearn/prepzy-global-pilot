@@ -1,0 +1,1 @@
+{"payload": {"lines": ["4x - 8 = (x + 18) + (2x + 10)", "4x - 8 = 3x + 28", "x = 36", "\u2220B = 2(36) + 10 = 82\u00b0", "Answer: 82"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 168, "output_tokens": 189, "usd": "0.0009765", "at": "2026-11-19T08:08:48+00:00"}}

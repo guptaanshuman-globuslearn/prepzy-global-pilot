@@ -1,0 +1,1 @@
+{"payload": {"lines": ["21^2=10^2+17^2+2(10)(17)\\cos\\theta", "\\cos\\theta=\\frac{13}{85}", "\\sin\\theta=\\frac{84}{85}", "A=(10)(17)\\sin\\theta=168", "Answer: 168"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 118, "output_tokens": 190, "usd": "0.0009435", "at": "2026-11-19T08:11:23+00:00"}}

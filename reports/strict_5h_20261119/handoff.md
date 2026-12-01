@@ -1,0 +1,2 @@
+# Handoff
+Commits on `feature/content-review-hardening`. New this cycle: `src/prepzy_check/bank_integrity.py` (+ loader honours `retired/quarantine.json`), `tests/test_bank_integrity.py`, mx() typesets `\textbf`, `\text`, `\(..\)`, `\n`, trig names, `\approx`, `$x$` variable pairs (real defects found by the audit in 300+ items), WebP upload, wording on Check, report set. Next priority: the Thinking Space (limitation 1) and the viewport evidence (limitation 2).

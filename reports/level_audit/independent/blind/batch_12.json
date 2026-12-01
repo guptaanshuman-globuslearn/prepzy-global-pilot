@@ -1,0 +1,327 @@
+[
+ {
+  "id": "Q-c759a669",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 6, the remainder is 3. What is the remainder when n + 4 is divided by 6?",
+  "choices": {
+   "A": "1",
+   "B": "4",
+   "C": "7",
+   "D": "2",
+   "E": "3"
+  }
+ },
+ {
+  "id": "Q-69043d8c",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A store sold a desk lamp for $300 after reducing its original price by 25%. What was the original price of the desk lamp?",
+  "choices": {
+   "A": "$325",
+   "B": "$1200",
+   "C": "$400",
+   "D": "$240",
+   "E": "$375"
+  }
+ },
+ {
+  "id": "Q-ef74195e",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An integer n leaves a remainder of 2 when divided by 7. What is the remainder when 2n + 4 is divided by 7?",
+  "choices": {
+   "A": "0",
+   "B": "1",
+   "C": "6",
+   "D": "8",
+   "E": "5"
+  }
+ },
+ {
+  "id": "Q-9ad48a8f",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "It takes a worker 9 minutes to drive from home to work at an average rate of 20 kilometers per hour. How many minutes will it take the worker to cycle from home to work along the same route at an average rate of 6 kilometers per hour?",
+  "choices": {
+   "A": "30",
+   "B": "32",
+   "C": "35",
+   "D": "36",
+   "E": "40"
+  }
+ },
+ {
+  "id": "Q-308e2633",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A sorting machine processes 18 cartons in 6 minutes. If it works at the same constant rate, how many cartons will it process in 18 minutes?",
+  "choices": {
+   "A": "324",
+   "B": "54",
+   "C": "6",
+   "D": "30",
+   "E": "3"
+  }
+ },
+ {
+  "id": "Q-41d6faee",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A shuttle drove from a storage lot to a repair site at 24 miles per hour and returned along the same route at 40 miles per hour. The total driving time for the trip out and back was 6 hours. What was the one-way distance, in miles, between the storage lot and the repair site?",
+  "choices": {
+   "A": "192",
+   "B": "360",
+   "C": "96",
+   "D": "144",
+   "E": "90"
+  }
+ },
+ {
+  "id": "Q-53045882",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If a jewelry store wants to sell a necklace for $179.95 next week at a 50% off sale, how much is the price of the necklace this week?",
+  "choices": {
+   "A": "$71.98",
+   "B": "$251.93",
+   "C": "$287.92",
+   "D": "$359.90",
+   "E": "$449.88"
+  }
+ },
+ {
+  "id": "Q-903361f0",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 11, the remainder is 3. What is the remainder when n + 10 is divided by 11?",
+  "choices": {
+   "A": "3",
+   "B": "10",
+   "C": "2",
+   "D": "13",
+   "E": "1"
+  }
+ },
+ {
+  "id": "Q-f8ae25c9",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A warehouse packs a shipment using 2 standard cartons and 3 deluxe cartons. Each standard carton holds the same number of folders. Each deluxe carton holds 15 more folders than a standard carton. The shipment contains 225 folders in all. How many folders are in each standard carton?",
+  "choices": {
+   "A": "30",
+   "B": "42",
+   "C": "39",
+   "D": "36",
+   "E": "45"
+  }
+ },
+ {
+  "id": "Q-6d062e84",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A storage tank can be filled by Pump A alone in 15 hours and by Pump B alone in 14 hours. Pump A works alone for 4 hours. Then Pump B is turned on, and both pumps work together until the storage tank is full. If h is the total number of hours from the start until the storage tank is full, what is h?",
+  "choices": {
+   "A": "214/15",
+   "B": "270/29",
+   "C": "439/30",
+   "D": "379/15",
+   "E": "424/29"
+  }
+ },
+ {
+  "id": "Q-364dd880",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A tank contained 84 gallons of water at the start of a test. A hose added water at 6 gallons per minute, and a drain removed water at 4 gallons per minute. The drain was left open for 5 minutes longer than the hose was running. At the end of the test, the tank contained 116 gallons. For how many minutes was the hose running?",
+  "choices": {
+   "A": "16",
+   "B": "11",
+   "C": "110",
+   "D": "26",
+   "E": "52"
+  }
+ },
+ {
+  "id": "Q-89893950",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 11, the remainder is 2. What is the remainder when n + 15 is divided by 11?",
+  "choices": {
+   "A": "2",
+   "B": "7",
+   "C": "6",
+   "D": "4",
+   "E": "17"
+  }
+ },
+ {
+  "id": "Q-a0b571ad",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A cyclist travels at 12 miles per hour. How many minutes will it take to travel 48 miles?",
+  "choices": {
+   "A": "1",
+   "B": "240",
+   "C": "30",
+   "D": "60",
+   "E": "120"
+  }
+ },
+ {
+  "id": "Q-50ebad0d",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A clerk has a positive integer x of shipping labels. When the shipping labels are arranged in stacks of 6, 1 are left over. When the same shipping labels are arranged in stacks of 12, 1 are left over. If x is greater than 37 and less than 61, what is x?",
+  "choices": {
+   "A": "49",
+   "B": "25",
+   "C": "73",
+   "D": "289",
+   "E": "48"
+  }
+ },
+ {
+  "id": "Q-c9f62b37",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (a^5)^2 × a^4 = a^p, what is p?",
+  "choices": {
+   "A": "11",
+   "B": "10",
+   "C": "14",
+   "D": "15",
+   "E": "40"
+  }
+ },
+ {
+  "id": "Q-415776fa",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 2. What is the remainder when n + 13 is divided by 10?",
+  "choices": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "6",
+   "E": "15"
+  }
+ },
+ {
+  "id": "Q-e85c0eda",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 12, the remainder is 10. What is the remainder when n + 11 is divided by 12?",
+  "choices": {
+   "A": "21",
+   "B": "10",
+   "C": "9",
+   "D": "11",
+   "E": "8"
+  }
+ },
+ {
+  "id": "Q-96b45db6",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A packaging machine processes 120 flyers every 20 seconds. At this constant rate, how many flyers does it process in 5 minutes?",
+  "choices": {
+   "A": "1800",
+   "B": "50",
+   "C": "400",
+   "D": "30",
+   "E": "108000"
+  }
+ },
+ {
+  "id": "Q-0d841e71",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A department used 20% of its starting budget for facility costs. It then used 50% of the remaining budget for materials. After paying a fixed $40 service fee, it had $44 left. What was the starting budget?",
+  "choices": {
+   "A": "$110",
+   "B": "$150",
+   "C": "$210",
+   "D": "$10",
+   "E": "$280"
+  }
+ },
+ {
+  "id": "Q-085863b1",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (y^2)^3 × y^1 = y^p, what is p?",
+  "choices": {
+   "A": "6",
+   "B": "7",
+   "C": "8",
+   "D": "14",
+   "E": "9"
+  }
+ },
+ {
+  "id": "Q-1bdea8fa",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "At a fundraising event, adult tickets cost $10 each and student tickets cost $7 each. A total of 78 tickets were sold for $699. If x is the number of adult tickets sold, what is x?",
+  "choices": {
+   "A": "17",
+   "B": "153",
+   "C": "51",
+   "D": "415",
+   "E": "27"
+  }
+ },
+ {
+  "id": "Q-5920e79b",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If the population of a city increases by 5 % annually, what will be the population of the city in 2 years time if its current population is 78000?",
+  "choices": {
+   "A": "81900",
+   "B": "85995",
+   "C": "85800",
+   "D": "90000",
+   "E": "None of these"
+  }
+ },
+ {
+  "id": "Q-919d0cbd",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A positive integer N has remainder 3 when divided by 7 and remainder 5 when divided by 11. What is the remainder when 3N + 4 is divided by 77?",
+  "choices": {
+   "A": "41",
+   "B": "28",
+   "C": "118",
+   "D": "13",
+   "E": "19"
+  }
+ },
+ {
+  "id": "Q-a957b442",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 5. What is the remainder when n + 8 is divided by 10?",
+  "choices": {
+   "A": "3",
+   "B": "13",
+   "C": "4",
+   "D": "5",
+   "E": "8"
+  }
+ },
+ {
+  "id": "Q-a4b31ea3",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A list of 6 readings has an average of 74. When the smallest and largest readings are removed, the average of the remaining 4 readings is 74. The largest reading is 48 greater than the smallest reading. What is the largest reading?",
+  "choices": {
+   "A": "98",
+   "B": "24",
+   "C": "50",
+   "D": "61",
+   "E": "74"
+  }
+ }
+]

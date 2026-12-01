@@ -1,0 +1,1 @@
+{"payload": {"reply": "Use a linear function to relate time to actual pressure, then account for the gauge\u2019s fixed 6-kilopascal offset. Be careful to use rise over run, not run over rise."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 412, "output_tokens": 200, "usd": "0.0001412", "at": "2026-11-18T11:46:11+00:00"}}

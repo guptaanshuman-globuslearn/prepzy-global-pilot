@@ -1,0 +1,44 @@
+{
+ "targets": 23,
+ "already_saved": 73,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "10",
+ "accepted": 18,
+ "rejected": 5,
+ "spend_usd": "9.2561",
+ "rejections": [
+  {
+   "slug": "g_xgre_02424e_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_4f56bd_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "2 of 200 seeds failed: SpecError: the worked solution checks incorrect, not correct (x2)"
+   ]
+  },
+  {
+   "slug": "g_xgre_a87ba5_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_bc40cc_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_39f518_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  }
+ ]
+}

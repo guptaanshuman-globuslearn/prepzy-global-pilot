@@ -1,0 +1,1 @@
+{"payload": {"lines": ["5(2x-a) < 3x+14", "10x-5a < 3x+14", "7x < 5a+14", "So the solution is x < (5a+14)/7.", "(5a+14)/7 = 4", "5a+14 = 28", "5a = 14", "Answer: a = 14/5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 126, "output_tokens": 170, "usd": "0.0008595", "at": "2026-11-19T08:07:55+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["French only: 12 - 4 = 8", "German only: 9 - 4 = 5", "Probability = (8 + 5)/25", "Answer: 13/25"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 141, "output_tokens": 94, "usd": "0.00052875", "at": "2026-11-19T08:10:30+00:00"}}

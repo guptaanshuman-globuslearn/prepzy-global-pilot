@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Sale price = 50(1.12) = $56", "$56 = 0.70 \u00d7 list price", "List price = 56 \u00f7 0.70 = $80", "Answer: $80"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 129, "output_tokens": 108, "usd": "0.00058275", "at": "2026-11-19T08:17:22+00:00"}}

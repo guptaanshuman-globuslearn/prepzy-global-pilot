@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "number of respondents in the survey", "a": "number of respondents who chose option A"}, "equations": ["a = 0.4*x", "a = 28"], "target": "x"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1277, "output_tokens": 101, "usd": "0.009415", "at": "2026-11-19T08:24:17+00:00"}}

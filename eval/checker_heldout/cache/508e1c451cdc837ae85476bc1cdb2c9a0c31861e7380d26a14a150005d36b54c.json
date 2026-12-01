@@ -1,0 +1,1 @@
+{"payload": {"lines": ["x+y=20000", "0.08x-0.05y=560", "y=20000-x", "0.08x-0.05(20000-x)=560", "0.13x=1560", "x=12000", "Answer: $12,000"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 157, "output_tokens": 145, "usd": "0.00077025", "at": "2026-11-19T08:18:30+00:00"}}

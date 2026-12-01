@@ -1,0 +1,248 @@
+[
+ {
+  "id": "Q-f9acd04f",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In right triangle ABC, angle C is the right angle, BC = 4, AC = 3 and AB = 5. What is sin A?",
+  "choices": {
+   "A": "4/3",
+   "B": "4/5",
+   "C": "3/5",
+   "D": "5/4"
+  }
+ },
+ {
+  "id": "Q-7317ca63",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 20% price increase, a ticket costs $456. What was the price before the increase?",
+  "choices": {
+   "A": "$390",
+   "B": "$380",
+   "C": "$436",
+   "D": "$364.8"
+  }
+ },
+ {
+  "id": "Q-56be0a0c",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 6 numbers is 17. 5 of the numbers are 23, 15, 21, 11 and 14. What is the remaining number?"
+ },
+ {
+  "id": "Q-951fbc37",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "If (5x² + 7x − 6) − (3x² + 5x + 6) is written as ax² + bx + c, where a, b and c are constants, what is the value of a + b + c?"
+ },
+ {
+  "id": "Q-0705a74c",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A wooden frame is in the shape of a right triangle. Its area is 180 square inches, and its longest side is 41 inches long. Let θ be the acute angle opposite the shorter leg of the triangle. What is sin θ?",
+  "choices": {
+   "A": "0.225",
+   "B": "41/9",
+   "C": "40/41",
+   "D": "9/41"
+  }
+ },
+ {
+  "id": "Q-55417182",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bag holds 3 red, 2 blue and 2 green marbles. One marble is drawn at random. What is the probability that it is not red?",
+  "choices": {
+   "A": "4/3",
+   "B": "3/7",
+   "C": "2/7",
+   "D": "4/7"
+  }
+ },
+ {
+  "id": "Q-3fa78f4c",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The ratio of nozzle A's pumping rate to nozzle B's pumping rate is 3 to 2. During a test, nozzle A ran for 42 minutes and nozzle B ran for 57 minutes. Together the two nozzles pumped 136 gallons of water. What was nozzle B's pumping rate, in gallons per hour?"
+ },
+ {
+  "id": "Q-5787d22e",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A rectangular display panel has a perimeter of 72 inches and an area of 324 square inches. If the width of the panel is w inches, what is the value of w?"
+ },
+ {
+  "id": "Q-64602bab",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A jacket costs $10 after a 50% discount. What was its original price?",
+  "choices": {
+   "A": "$20",
+   "B": "$5",
+   "C": "$30",
+   "D": "$15"
+  }
+ },
+ {
+  "id": "Q-253d7b28",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An empty shipping carton weighs 4 pounds. The carton initially contains 80 identical packets, each weighing 12 ounces. A carrier will accept the carton only if the total weight is less than 28 pounds. At least how many packets must be removed so the carrier will accept the carton?",
+  "choices": {
+   "A": "48",
+   "B": "49",
+   "C": "0",
+   "D": "31"
+  }
+ },
+ {
+  "id": "Q-3710f9c8",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "What is the solution to √(6x − 26) = 4?"
+ },
+ {
+  "id": "Q-3f4added",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A copy center offers two pricing options for a flyer order. Option A has a setup fee of $147 plus $5 for each hundred flyers. Option B has a setup fee of $51 plus $9 for each hundred flyers. For how many hundreds of flyers will the total cost be the same for the two options?"
+ },
+ {
+  "id": "Q-00bef6d9",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 6 numbers is 15. 5 of the numbers are 12, 14, 11, 13 and 15. What is the remaining number?"
+ },
+ {
+  "id": "Q-25a98a00",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A colony begins with 12 bacteria. The number of bacteria increases by 50% each hour. How many bacteria are in the colony after 2 hours?"
+ },
+ {
+  "id": "Q-4c28cdc3",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In the unit circle ($radius = 1$), a chord subtends a central angle of $2\\pi/3$ radians. What is the length of the chord?",
+  "choices": {
+   "A": "$\\sqrt{2}$",
+   "B": "$2$",
+   "C": "$\\sqrt{3}$",
+   "D": "$2\\pi/3$"
+  }
+ },
+ {
+  "id": "Q-d168fe34",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If 3x + 5 = 20, what is the value of x?",
+  "choices": {
+   "A": "3",
+   "B": "5",
+   "C": "25/3",
+   "D": "15"
+  }
+ },
+ {
+  "id": "Q-625711bc",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A sector of a circle with radius 6 has an area of 18 square units. What is the measure of the sector's central angle in radians?",
+  "choices": {
+   "A": "$0.5$",
+   "B": "$1$",
+   "C": "$18$",
+   "D": "$\\pi/3$"
+  }
+ },
+ {
+  "id": "Q-97540044",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Lines l and m are parallel. A transversal meets both lines. The angle between l and the transversal that lies inside the strip between the lines measures 61°. On the same side of the transversal, the interior angle at m is also an angle of a triangle. Another angle of the triangle measures 44°, and the third angle measures x°. What is the value of x?",
+  "choices": {
+   "A": "163",
+   "B": "17",
+   "C": "107",
+   "D": "75"
+  }
+ },
+ {
+  "id": "Q-46435809",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A community center recorded 60 online sign-ups and 100 in-person sign-ups for its morning classes. Of the online sign-ups, 40% were for yoga. Of the in-person sign-ups, 20% were for yoga. If one of these sign-ups is selected at random, what is the probability that the sign-up was for yoga?",
+  "choices": {
+   "A": "0.3",
+   "B": "11/29",
+   "C": "0.4",
+   "D": "0.275"
+  }
+ },
+ {
+  "id": "Q-a37ad7cf",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Which expression is equivalent to x^2 - 9?",
+  "choices": {
+   "A": "(x - 3)^2",
+   "B": "(x + 3)(x - 3)",
+   "C": "(x - 9)(x + 1)",
+   "D": "(x - 9)(x + 9)"
+  }
+ },
+ {
+  "id": "Q-6aff100d",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If f(x) = 3x − 8 and g(x) = x² + 8, what is the value of f(g(−1))?",
+  "choices": {
+   "A": "129",
+   "B": "-5",
+   "C": "-99",
+   "D": "19"
+  }
+ },
+ {
+  "id": "Q-96660632",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bicycle now sells for $350, which is 25% more than it used to cost. What did it cost before?",
+  "choices": {
+   "A": "$290",
+   "B": "$262.5",
+   "C": "$325",
+   "D": "$280"
+  }
+ },
+ {
+  "id": "Q-5a46999d",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A model gives the power P, in watts, generated by a sensor x hours after sunrise as P = -8(x - 6)^2 + 82. According to the model, for what value of x is P equal to 82?"
+ },
+ {
+  "id": "Q-cd17ae8a",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 4x − 4 > 20?",
+  "choices": {
+   "A": "7",
+   "B": "8",
+   "C": "6",
+   "D": "5"
+  }
+ },
+ {
+  "id": "Q-95e3e90b",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "For x != 0, the expression ((2x + 8)^2 - (2x - 8)^2)/x + (7x - 2)(x + 6) is equivalent to Ax^2 + Bx + C, where A, B, and C are constants. Let w = A + B + C. What is the value of w?",
+  "choices": {
+   "A": "115",
+   "B": "127",
+   "C": "99",
+   "D": "35"
+  }
+ }
+]

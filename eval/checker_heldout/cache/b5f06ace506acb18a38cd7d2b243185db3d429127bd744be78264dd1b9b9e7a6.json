@@ -1,0 +1,1 @@
+{"payload": {"variables": {"r": "number of red beads", "b": "number of blue beads"}, "equations": ["r/b = 7/5", "r = b + 24"], "target": "r + b"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1286, "output_tokens": 137, "usd": "0.01054", "at": "2026-11-19T08:26:40+00:00"}}

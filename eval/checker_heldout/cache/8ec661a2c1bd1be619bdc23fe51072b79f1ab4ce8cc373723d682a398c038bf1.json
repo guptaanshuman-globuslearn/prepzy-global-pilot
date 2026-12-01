@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "positive integer"}, "equations": ["n = 1008"], "target": "divisor_count(1008)"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1280, "output_tokens": 35, "usd": "0.0011175", "at": "2026-11-19T08:21:17+00:00"}}

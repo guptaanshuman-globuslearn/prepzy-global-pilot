@@ -1,0 +1,28 @@
+{
+ "seeds": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "2",
+ "accepted": 1,
+ "rejected": 2,
+ "near_copy_rejections": 0,
+ "spend_usd": "0.0333",
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed": "sat-seed-001",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: bad derived name 'key'"
+   ]
+  },
+  {
+   "seed": "sat-seed-029",
+   "budget": null,
+   "error": null,
+   "last_errors": null
+  }
+ ]
+}

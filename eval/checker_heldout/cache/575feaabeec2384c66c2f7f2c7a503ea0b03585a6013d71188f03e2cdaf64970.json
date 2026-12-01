@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "number"}, "equations": ["4*n**2 - 20*n = 11*n - 55"], "target": "n"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1276, "output_tokens": 38, "usd": "0.001128", "at": "2026-11-19T08:22:38+00:00"}}

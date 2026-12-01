@@ -1,0 +1,1515 @@
+{
+ "act_math|Algebra|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "proof_coverage": {
+   "value": 0.6666666666666666,
+   "upper": 0.7117225139146159,
+   "lower": 0.6191351218578728,
+   "n": 300
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 0.99,
+   "upper": 0.9982203185521075,
+   "lower": 0.9688574005859163,
+   "n": 200
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "act_math|Algebra|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "proof_coverage": {
+   "value": 0.6666666666666666,
+   "upper": 0.7117225139146159,
+   "lower": 0.6191351218578728,
+   "n": 300
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9940264484836504,
+   "n": 500
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "act_math|Geometry|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.3% >= 1%",
+   "false-alarm bound 4.6% >= 1% (64 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "act_math|Geometry|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9768675947482532,
+   "n": 128
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.3% >= 1%",
+   "false-alarm bound 4.6% >= 1% (64 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "act_math|Integrating Essential Skills|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "proof_coverage": {
+   "value": 0.3333333333333333,
+   "upper": 0.3808648781421272,
+   "lower": 0.28827748608538406,
+   "n": 300
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "act_math|Integrating Essential Skills|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "proof_coverage": {
+   "value": 0.3333333333333333,
+   "upper": 0.3808648781421272,
+   "lower": 0.28827748608538406,
+   "n": 300
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9940264484836504,
+   "n": 500
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gmat_di|Data Sufficiency|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.0086707146896368,
+   "lower": 0.0,
+   "n": 344
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9877974708307883,
+   "n": 244
+  },
+  "proof_coverage": {
+   "value": 0.0,
+   "upper": 0.012202529169211666,
+   "lower": 0.0,
+   "n": 244
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.0086707146896368,
+   "lower": 0.0,
+   "n": 344
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9877974708307883,
+   "n": 244
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 3.0% >= 1% (100 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gmat_di|Data Sufficiency|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.0086707146896368,
+   "lower": 0.0,
+   "n": 344
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9877974708307883,
+   "n": 244
+  },
+  "proof_coverage": {
+   "value": 0.0,
+   "upper": 0.012202529169211666,
+   "lower": 0.0,
+   "n": 244
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.0086707146896368,
+   "lower": 0.0,
+   "n": 344
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9913292853103632,
+   "n": 344
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.012202529169211666,
+   "lower": 0.0,
+   "n": 244
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 3.0% >= 1% (100 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gmat_quant|Algebra|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "proof_coverage": {
+   "value": 0.6666666666666666,
+   "upper": 0.7117225139146159,
+   "lower": 0.6191351218578728,
+   "n": 300
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 0.995,
+   "upper": 0.9997435664127765,
+   "lower": 0.9765015295650493,
+   "n": 200
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gmat_quant|Algebra|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "proof_coverage": {
+   "value": 0.6666666666666666,
+   "upper": 0.7117225139146159,
+   "lower": 0.6191351218578728,
+   "n": 300
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.005973551516349557,
+   "lower": 0.0,
+   "n": 500
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9940264484836504,
+   "n": 500
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gmat_quant|Arithmetic|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gmat_quant|Arithmetic|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9925386444712004,
+   "n": 400
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)",
+   "localisation below 95%"
+  ]
+ },
+ "gre_quant|Algebra|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gre_quant|Algebra|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9925386444712004,
+   "n": 400
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gre_quant|Arithmetic|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gre_quant|Arithmetic|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9925386444712004,
+   "n": 400
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)",
+   "localisation below 95%"
+  ]
+ },
+ "gre_quant|Data Analysis|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gre_quant|Data Analysis|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "proof_coverage": {
+   "value": 0.5,
+   "upper": 0.5603589747172388,
+   "lower": 0.4396410252827612,
+   "n": 200
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9925386444712004,
+   "n": 400
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gre_quant|Geometry|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.3% >= 1%",
+   "false-alarm bound 4.6% >= 1% (64 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "gre_quant|Geometry|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9768675947482532,
+   "n": 128
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.3% >= 1%",
+   "false-alarm bound 4.6% >= 1% (64 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "sat_math|Advanced Math|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.009936081944457708,
+   "lower": 0.0,
+   "n": 300
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.009936081944457708,
+   "lower": 0.0,
+   "n": 300
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9704869503929601,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "false-alarm bound 1.5% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "sat_math|Advanced Math|offbank": {
+  "wrong_verdict": {
+   "value": 0.01,
+   "upper": 0.025641393082609616,
+   "lower": 0.002731030218207038,
+   "n": 300
+  },
+  "false_alarm": {
+   "value": 0.01,
+   "upper": 0.031142599414083726,
+   "lower": 0.0017796814478925691,
+   "n": 200
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.014867039231272054,
+   "lower": 0.0,
+   "n": 200
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9701933262266491,
+   "n": 99
+  },
+  "proof_coverage": {
+   "value": 0.98,
+   "upper": 0.9964348473967433,
+   "lower": 0.9383807996039593,
+   "n": 100
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.009936081944457708,
+   "lower": 0.0,
+   "n": 300
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.029513049607039925,
+   "lower": 0.0,
+   "n": 100
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.6% >= 1%",
+   "false-alarm bound 3.1% >= 1% (200 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "sat_math|Algebra|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9940264484836504,
+   "n": 500
+  },
+  "proof_coverage": {
+   "value": 0.6,
+   "upper": 0.6365262250201864,
+   "lower": 0.5625911849489669,
+   "n": 500
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "gate": true,
+  "gate_reasons": []
+ },
+ "sat_math|Algebra|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9940264484836504,
+   "n": 500
+  },
+  "proof_coverage": {
+   "value": 0.6,
+   "upper": 0.6365262250201864,
+   "lower": 0.5625911849489669,
+   "n": 500
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9966769422039227,
+   "n": 900
+  },
+  "misconception": {
+   "value": 0.0033333333333333335,
+   "upper": 0.01571455489158395,
+   "lower": 0.00017096303211345737,
+   "n": 300
+  },
+  "gate": true,
+  "gate_reasons": []
+ },
+ "sat_math|Geometry and Trigonometry|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.3% >= 1%",
+   "false-alarm bound 4.6% >= 1% (64 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "sat_math|Geometry and Trigonometry|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "proof_coverage": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9542702976692375,
+   "n": 64
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.023132405251746743,
+   "lower": 0.0,
+   "n": 128
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9768675947482532,
+   "n": 128
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.04572970233076244,
+   "lower": 0.0,
+   "n": 64
+  },
+  "gate": false,
+  "gate_reasons": [
+   "wrong-verdict bound 2.3% >= 1%",
+   "false-alarm bound 4.6% >= 1% (64 clean cases; ~299 needed with zero alarms)"
+  ]
+ },
+ "sat_math|Problem-Solving and Data Analysis|bank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9940264484836504,
+   "n": 500
+  },
+  "proof_coverage": {
+   "value": 0.4,
+   "upper": 0.4374088150510331,
+   "lower": 0.3634737749798136,
+   "n": 500
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "attribution": {
+   "value": null,
+   "upper": 1.0,
+   "lower": 0.0,
+   "n": 0
+  },
+  "misconception": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9900639180555423,
+   "n": 300
+  },
+  "gate": true,
+  "gate_reasons": []
+ },
+ "sat_math|Problem-Solving and Data Analysis|offbank": {
+  "wrong_verdict": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "false_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "soft_alarm": {
+   "value": 0.0,
+   "upper": 0.007461355528799602,
+   "lower": 0.0,
+   "n": 400
+  },
+  "localisation": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9851329607687279,
+   "n": 200
+  },
+  "proof_coverage": {
+   "value": 0.4,
+   "upper": 0.4374088150510331,
+   "lower": 0.3634737749798136,
+   "n": 500
+  },
+  "abstention": {
+   "value": 0.0,
+   "upper": 0.0033230577960773364,
+   "lower": 0.0,
+   "n": 900
+  },
+  "attribution": {
+   "value": 1.0,
+   "upper": 1.0,
+   "lower": 0.9966769422039227,
+   "n": 900
+  },
+  "misconception": {
+   "value": 0.0,
+   "upper": 0.009936081944457708,
+   "lower": 0.0,
+   "n": 300
+  },
+  "gate": true,
+  "gate_reasons": []
+ }
+}

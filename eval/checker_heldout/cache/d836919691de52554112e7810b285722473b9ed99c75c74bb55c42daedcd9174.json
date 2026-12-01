@@ -1,0 +1,1 @@
+{"payload": {"variables": {"j": "original number of juniors", "s": "original number of seniors"}, "equations": ["j/s = 7/5", "(j + 10)/(s - 2) = 3/2"], "target": "j + s"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1302, "output_tokens": 140, "usd": "0.01071", "at": "2026-11-19T08:26:47+00:00"}}

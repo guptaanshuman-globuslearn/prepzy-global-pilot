@@ -1,0 +1,1 @@
+{"payload": {"work": "Substitute t=2 into M(t)=24000(3/4)^t: M(2)=24000(3/4)^2=24000\u00b79/16=1500\u00b79=13500.", "answer": "13500"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 68, "output_tokens": 60, "usd": "0.00107", "at": "2026-11-19T08:05:15+00:00"}}

@@ -1,0 +1,2429 @@
+{
+ "families": [
+  {
+   "name": "g_qcsq_gre_b7fe",
+   "cartridge": "gre_quant",
+   "skill": "algebraic_comparison",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "a": {
+     "int": [
+      2,
+      12
+     ]
+    },
+    "b": {
+     "int": [
+      3,
+      15
+     ]
+    }
+   },
+   "derived": {
+    "s": "a + b",
+    "small": "a**2 + b**2",
+    "large": "(a + b)**2",
+    "diff": "2*a*b"
+   },
+   "constraints": [
+    "a != b",
+    "diff != 0",
+    "large > small"
+   ],
+   "words": {
+    "surface": [
+     "display platform",
+     "garden plot",
+     "floor mat"
+    ],
+    "unit": [
+     "feet",
+     "yards",
+     "meters"
+    ]
+   },
+   "unknown": "d",
+   "givens": [
+    "d = ({a} + {b})**2 - ({a}**2 + {b}**2)"
+   ],
+   "key": "diff",
+   "question": "A square {surface} has side length {s} {unit}. Two separate smaller square sections have side lengths {a} {unit} and {b} {unit}. How much greater is the area of the larger square than the combined areas of the two smaller squares?",
+   "solution": [
+    "d = ({a} + {b})^2 - ({a}^2 + {b}^2)",
+    "d = {large} - {small}",
+    "d = {diff}"
+   ],
+   "faster": "The extra area is the sum of the two matching rectangles formed by the cross terms, so d = 2({a})({b}).",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "wrong_givens": [
+      "d = ({a}**2 + {b}**2) - ({a}**2 + {b}**2)"
+     ],
+     "why": "This treats the area with side length {a} + {b} as only {a}^2 + {b}^2, leaving out the two rectangular cross-term regions.",
+     "corrected": "({a} + {b})^2 = {a}^2 + 2({a})({b}) + {b}^2"
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "expand.dropped_cross_terms"
+    ],
+    "differs_from": "qcsq",
+    "spec_sha256": "0586d2d8fe901de045a39e8b6c242e1574f5501cb3fc112c3c4d399b81ace0e0"
+   }
+  },
+  {
+   "name": "g_arc_gre_c837",
+   "cartridge": "gre_quant",
+   "skill": "circles",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "r": {
+     "int": [
+      6,
+      24
+     ]
+    },
+    "m": {
+     "choice": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55
+     ]
+    }
+   },
+   "derived": {
+    "theta": "6*m",
+    "circ": "2*r",
+    "sector": "theta*r**2/360"
+   },
+   "constraints": [
+    "theta > 0 and theta < 360",
+    "(theta*r) % 180 == 0",
+    "(theta*r*r) % 360 == 0",
+    "theta*r/180 != circ",
+    "theta*r/180 != sector",
+    "circ != sector",
+    "m*r != 120"
+   ],
+   "words": {
+    "hand": [
+     "pointer",
+     "marker",
+     "needle"
+    ]
+   },
+   "unknown": "k",
+   "givens": [
+    "k = ({theta}/360)*2*{r}"
+   ],
+   "key": "theta*r/180",
+   "question": "The tip of a {hand} on a circular gauge is {r} centimeters from the center. As the {hand} turns through {m} minute marks on an equally spaced 60-mark dial, the tip traces an arc. If the arc length is kπ centimeters, what is k?",
+   "solution": [
+    "Each minute mark represents 360/60 = 6 degrees.",
+    "The central angle is {theta} degrees.",
+    "k = ({theta}/360)*2*{r}",
+    "k = {key}"
+   ],
+   "faster": "The turn is {m}/60 of a full circle, so the coefficient of π is {m}/60 times 2*{r}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "arc.forgot_fraction",
+     "wrong_givens": [
+      "k = 2*{r}"
+     ],
+     "why": "This treats the traced path as a complete circle, but the {hand} turns through only {m} of the 60 equal marks.",
+     "corrected": "Use only the fraction of the circumference swept out: k = ({theta}/360)*2*{r}."
+    },
+    {
+     "misconception": "arc.used_area",
+     "wrong_givens": [
+      "k = ({theta}/360)*{r}**2"
+     ],
+     "why": "This uses the sector-area coefficient, which describes square centimeters, rather than the distance traveled along the circle.",
+     "corrected": "Arc length uses circumference, not area: k = ({theta}/360)*2*{r}."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "arc.forgot_fraction",
+     "arc.used_area"
+    ],
+    "differs_from": "arc",
+    "spec_sha256": "a824afb469821ec62962a340b857c5603d8e173750ab9b0073d46f98927a87ba"
+   }
+  },
+  {
+   "name": "g_circle_gre_7155",
+   "cartridge": "gre_quant",
+   "skill": "circles",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "r": {
+     "int": [
+      3,
+      12
+     ]
+    },
+    "p": {
+     "int": [
+      1,
+      9
+     ]
+    },
+    "q": {
+     "int": [
+      1,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "d": "2*r",
+    "s": "p + d"
+   },
+   "constraints": [
+    "r**2 != d",
+    "r**2 != d**2",
+    "d != d**2"
+   ],
+   "words": {
+    "diagram": [
+     "diagram",
+     "schematic",
+     "plan"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "n = ({d}/2)**2"
+   ],
+   "key": "r**2",
+   "question": "In a coordinate-plane {diagram}, the endpoints of a straight segment are ({p}, {q}) and ({s}, {q}). The segment's endpoints lie on a circle, and the segment passes through the circle's center. If the area of the circle is nπ square units, what is n?",
+   "solution": [
+    "segment length = {s} - {p} = {d}",
+    "radius = {d}/2 = {r}",
+    "n = {r}^2",
+    "n = {key}"
+   ],
+   "faster": "The given segment is a diameter, so halve its length before squaring to get the coefficient of π in the area.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "circle.diameter_as_radius",
+     "wrong_givens": [
+      "n = {d}**2"
+     ],
+     "why": "The segment runs through the circle's center from one point on the circle to the opposite point, so its length {d} is the diameter, not the radius.",
+     "corrected": "radius = {d}/2 = {r}, so n = {r}^2"
+    },
+    {
+     "misconception": "circle.used_circumference",
+     "wrong_givens": [
+      "n = 2*({d}/2)"
+     ],
+     "why": "The expression 2πr gives the circumference of the circle, not its area.",
+     "corrected": "For area, use πr^2, so the coefficient n is r^2 with r = {d}/2"
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "circle.diameter_as_radius",
+     "circle.used_circumference"
+    ],
+    "differs_from": "circle",
+    "spec_sha256": "3067bc15e4fa4af397b8030c6c601b31c1634baabecaa89c685874025ecbb9a6"
+   }
+  },
+  {
+   "name": "g_succ_gre_3bca",
+   "cartridge": "gre_quant",
+   "skill": "fractions_percents",
+   "answer_format": "numeric_entry",
+   "params": {
+    "a": {
+     "choice": [
+      10,
+      20,
+      25,
+      40
+     ]
+    },
+    "b": {
+     "choice": [
+      10,
+      20,
+      25,
+      50
+     ]
+    },
+    "m": {
+     "choice": [
+      400,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+     ]
+    }
+   },
+   "derived": {
+    "af": "100-a",
+    "bf": "100+b",
+    "n": "m*af*bf//10000",
+    "netadd": "b-a",
+    "c": "100+netadd"
+   },
+   "constraints": [
+    "m*af*bf % 10000 == 0",
+    "n > 0",
+    "c > 0",
+    "n != m",
+    "n*100/c != m"
+   ],
+   "words": {
+    "material": [
+     "soil sample",
+     "fiber sample",
+     "mineral sample",
+     "powder sample"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "({af}/100)*({bf}/100)*x = {n}"
+   ],
+   "key": "m",
+   "question": "A {material}'s mass was reduced by {a}% during drying, then the remaining mass increased by {b}% when moisture was added. After both steps, the sample's mass was {n} grams. What was the sample's mass, in grams, before drying began?",
+   "solution": [
+    "({af}/100)*({bf}/100)*x = {n}",
+    "x = {n}*10000/({af}*{bf})",
+    "x = {m}"
+   ],
+   "faster": "Work backward with the combined multiplier: the final mass is ({af}/100)*({bf}/100) times the original mass.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "pct.added_successive",
+     "wrong_givens": [
+      "({c}/100)*x = {n}"
+     ],
+     "why": "The {a}% decrease and {b}% increase were treated as a single {netadd}% change, but the second percent applies to the already changed mass.",
+     "corrected": "Use successive multipliers: ({af}/100)*({bf}/100)*x = {n}, not ({c}/100)*x = {n}."
+    }
+   ],
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "pct.added_successive"
+    ],
+    "differs_from": "succ",
+    "spec_sha256": "0f4e567b295e06fad044751be54680088b77cb4b03ec5bcbe5bb219e50595cbd"
+   }
+  },
+  {
+   "name": "g_pctof_gre_12de",
+   "cartridge": "gre_quant",
+   "skill": "fractions_percents",
+   "answer_format": "numeric_entry",
+   "params": {
+    "p": {
+     "choice": [
+      20,
+      25,
+      30
+     ]
+    },
+    "q": {
+     "choice": [
+      20,
+      40
+     ]
+    },
+    "x": {
+     "choice": [
+      600,
+      900,
+      1200,
+      1500,
+      1800,
+      2100,
+      2400,
+      2700,
+      3000
+     ]
+    }
+   },
+   "derived": {
+    "den": "10000 - 100*p - p*q",
+    "d": "x*den//10000",
+    "wden": "100 - 2*p - q"
+   },
+   "constraints": [
+    "den > 0",
+    "wden > 0",
+    "x*den % 10000 == 0",
+    "100*d % wden == 0",
+    "100*d / wden != x"
+   ],
+   "words": {
+    "place": [
+     "warehouse",
+     "fulfillment depot",
+     "storage facility"
+    ],
+    "items": [
+     "cartons",
+     "crates",
+     "packages"
+    ]
+   },
+   "unknown": "t",
+   "givens": [
+    "((100 - {p})/100)*t - ({p}/100)*({q}/100)*t = {d}"
+   ],
+   "key": "x",
+   "question": "At a {place}, {p}% of the {items} in one shipment require cooling. Of the {items} that require cooling, {q}% are marked fragile. The number of {items} that do not require cooling is {d} greater than the number of {items} that both require cooling and are marked fragile. How many {items} are in the shipment?",
+   "solution": [
+    "((100 - {p})/100)*t - ({p}/100)*({q}/100)*t = {d}",
+    "({den}/10000)*t = {d}",
+    "t = 10000*{d}/{den}",
+    "t = {x}"
+   ],
+   "faster": "Find the share represented by the difference: not cooled is (100 - {p})%, while cooled and fragile is {q}% of {p}% of the whole.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "pctof.added_percents",
+     "wrong_givens": [
+      "((100 - {p})/100)*t - (({p} + {q})/100)*t = {d}"
+     ],
+     "why": "The fragile-and-cooled group was treated as ({p} + {q})% of the whole, but the {q}% applies only within the group that requires cooling.",
+     "corrected": "both require cooling and are marked fragile = ({p}/100)*({q}/100)*t, so ((100 - {p})/100)*t - ({p}/100)*({q}/100)*t = {d}"
+    }
+   ],
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "pctof.added_percents"
+    ],
+    "differs_from": "pctof",
+    "spec_sha256": "4eaddec4d44a76fa602f4bf8eec0290d8b8b40875d4596e80fb74aeca5699f0e"
+   }
+  },
+  {
+   "name": "g_lin2_gre_5a2f",
+   "cartridge": "gre_quant",
+   "skill": "linear_equations",
+   "answer_format": "numeric_entry",
+   "params": {
+    "r": {
+     "int": [
+      8,
+      18
+     ]
+    },
+    "s": {
+     "int": [
+      2,
+      7
+     ]
+    },
+    "n": {
+     "int": [
+      1,
+      3
+     ]
+    },
+    "v": {
+     "int": [
+      40,
+      140
+     ]
+    }
+   },
+   "derived": {
+    "diff": "r - s",
+    "u": "(r + s)*n",
+    "gap": "diff*u",
+    "high": "v + gap",
+    "trap": "diff*n"
+   },
+   "constraints": [
+    "r > s",
+    "diff >= 3",
+    "u >= 10",
+    "u <= 60",
+    "high <= 800",
+    "trap != u"
+   ],
+   "words": {
+    "unit": [
+     "tank",
+     "vat",
+     "container"
+    ],
+    "liquid": [
+     "water",
+     "solution"
+    ]
+   },
+   "unknown": "t",
+   "givens": [
+    "{v} + {r}*t = {high} + {s}*t"
+   ],
+   "key": "u",
+   "question": "One {unit} contains {v} gallons of {liquid}, and a second {unit} contains {high} gallons of {liquid}. The first {unit} is being filled at {r} gallons per minute, while the second is being filled at {s} gallons per minute. If both are filled continuously, after how many minutes will the two {unit}s contain the same amount?",
+   "solution": [
+    "{v} + {r}t = {high} + {s}t",
+    "{r}t - {s}t = {high} - {v}",
+    "{diff}t = {gap}",
+    "t = {u}"
+   ],
+   "faster": "The starting gap is {gap} gallons, and the first {unit} gains on the second at {diff} gallons per minute.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "lin.both_sides_sign",
+     "wrong_givens": [
+      "{v} + {r}*t + {s}*t = {high}"
+     ],
+     "why": "The rate term for the second {unit}, {s}t, was moved across the equal sign without changing sign, which incorrectly adds the rates.",
+     "corrected": "Moving {s}t to the left side changes it to -{s}t: {r}t - {s}t = {gap}, not ({r} + {s})t = {gap}."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "lin.both_sides_sign"
+    ],
+    "differs_from": "lin2",
+    "spec_sha256": "08fe6878926236ccae96d6544609cb1eaa3ce9a1dca9126afe804f07fdccbcb2"
+   }
+  },
+  {
+   "name": "g_gpf_gre_f244",
+   "cartridge": "gre_quant",
+   "skill": "primes_factors",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "q": {
+     "choice": [
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41
+     ]
+    },
+    "a": {
+     "choice": [
+      3,
+      5,
+      7,
+      11
+     ]
+    },
+    "b": {
+     "choice": [
+      5,
+      7,
+      11,
+      13
+     ]
+    }
+   },
+   "derived": {
+    "r": "2*q",
+    "c": "a*b",
+    "t": "2*q*a*b",
+    "w": "q*a*b"
+   },
+   "constraints": [
+    "a <= b",
+    "q > a",
+    "q > b",
+    "w != q",
+    "w > q",
+    "t % (2*a*b) == 0"
+   ],
+   "words": {
+    "container": [
+     "pallet",
+     "display rack",
+     "storage tray"
+    ],
+    "unit": [
+     "cartons",
+     "sample boxes",
+     "packet sleeves"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "2*{a}*{b}*p = {t}"
+   ],
+   "key": "q",
+   "question": "A warehouse layout has a {container} with {r} rows and {c} {unit} in each row. A checking number for the layout is defined as the greatest prime factor of the total number of {unit} on the {container}. What is the checking number?",
+   "solution": [
+    "{c} = {a}*{b}",
+    "{t} = {r}*{c} = 2*{q}*{a}*{b}",
+    "p = {q}"
+   ],
+   "faster": "Factor the row count and the number in each row; the checking number is the largest prime that appears in the total's factorization.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "pf.largest_divisor",
+     "wrong_givens": [
+      "2*p = {t}"
+     ],
+     "why": "Dividing the total by 2 gives {w}, which is a factor, but not every large factor is prime. Since {c} > 1 and {w} is {c} times another whole number greater than 1, {w} is composite.",
+     "corrected": "Use the prime factorization of the total: {t} = 2*{q}*{a}*{b}, so the greatest prime factor is the largest prime in that product."
+    }
+   ],
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "pf.largest_divisor"
+    ],
+    "differs_from": "gpf",
+    "spec_sha256": "12f6a0d0a17002b20e94c49ec3ab24e351a8cdc50ba72326c6da8b3c47e8e5b4"
+   }
+  },
+  {
+   "name": "g_probint_gre_124f",
+   "cartridge": "gre_quant",
+   "skill": "probability",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "a": {
+     "int": [
+      18,
+      42
+     ]
+    },
+    "b": {
+     "int": [
+      16,
+      40
+     ]
+    },
+    "c": {
+     "int": [
+      4,
+      15
+     ]
+    },
+    "t": {
+     "int": [
+      55,
+      95
+     ]
+    }
+   },
+   "derived": {
+    "onlyother": "a - c",
+    "onlygiven": "b - c",
+    "neither": "t - a - b + c",
+    "notother": "t - a",
+    "notgiven": "t - b"
+   },
+   "constraints": [
+    "c < min(a,b)",
+    "a - c >= 4",
+    "b - c >= 4",
+    "t - a - b + c >= 4",
+    "t > max(a,b)",
+    "a != b",
+    "b != t",
+    "a != t"
+   ],
+   "words": {
+    "record": [
+     "document",
+     "file",
+     "report"
+    ],
+    "given": [
+     "a chart"
+    ],
+    "other": [
+     "a color page"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "{b}*p = {c}"
+   ],
+   "key": "c/b",
+   "question": "In a digital archive, each {record} was tagged according to whether it contained {other} and whether it contained {given}. The counts are shown.\n\n|  | Contains {given} | Does not contain {given} | Total |\n|---|---:|---:|---:|\n| Contains {other} | {c} | {onlyother} | {a} |\n| Does not contain {other} | {onlygiven} | {neither} | {notother} |\n| Total | {b} | {notgiven} | {t} |\n\nIf one logged {record} that contains {given} is selected at random, what is the probability that it also contains {other}?",
+   "solution": [
+    "{b}p = {c}",
+    "p = {c}/{b}",
+    "p = {key}"
+   ],
+   "faster": "Use only the {given} column: {c} of those {b} records also contain {other}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "prob.used_other_group",
+     "wrong_givens": [
+      "{a}*p = {c}"
+     ],
+     "why": "This uses the total with {other}, {a}, as the denominator. The selection is restricted to records with {given}, not to records with {other}.",
+     "corrected": "Use the {given} total: {b}p = {c}."
+    },
+    {
+     "misconception": "prob.wrong_denominator",
+     "wrong_givens": [
+      "{t}*p = {c}"
+     ],
+     "why": "This treats all {t} records as the sample space even after the condition is given. The condition restricts the sample space to the records with {given}.",
+     "corrected": "Use the conditional group, so {b}p = {c}."
+    }
+   ],
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "prob.used_other_group",
+     "prob.wrong_denominator"
+    ],
+    "differs_from": "probint",
+    "spec_sha256": "aead5db09224283ace2f7775f42d9b6077dbf04e25cb65afc1be183a1bcc0c8e"
+   }
+  },
+  {
+   "name": "g_rootsum_gre_ef5e",
+   "cartridge": "gre_quant",
+   "skill": "quadratic_equations",
+   "answer_format": "numeric_entry",
+   "params": {
+    "m": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "n": {
+     "int": [
+      10,
+      20
+     ]
+    }
+   },
+   "derived": {
+    "p": "m + n",
+    "r": "m*n"
+   },
+   "constraints": [
+    "m < n",
+    "p > 0",
+    "r > 0",
+    "p != -p"
+   ],
+   "words": {
+    "reading": [
+     "height reading",
+     "position reading",
+     "clearance reading"
+    ],
+    "device": [
+     "sensor",
+     "monitor",
+     "measuring device"
+    ]
+   },
+   "unknown": "s",
+   "givens": [
+    "s - {p} = 0"
+   ],
+   "key": "p",
+   "question": "A {device}'s {reading}, in feet relative to a reference line, is modeled by R(t) = -t^2 + {p}t - {r}, where t is the number of seconds after the device starts. The reading is 0 at two different times. What is the sum, in seconds, of those two times?",
+   "solution": [
+    "0 = -t^2 + {p}t - {r}",
+    "t^2 - {p}t + {r} = 0",
+    "For t^2 + bt + c = 0, the sum of the roots is -b.",
+    "Here b = -{p}, so s - {p} = 0.",
+    "s = {p}"
+   ],
+   "faster": "Multiply the equation by -1 to make it monic, then use that the sum of the roots is the negative of the t-coefficient.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "quad.sum_sign",
+     "wrong_givens": [
+      "s + {p} = 0"
+     ],
+     "why": "The coefficient of t in the monic form is -{p}; using that coefficient directly as the root sum misses the sign change in Vieta's formula.",
+     "corrected": "After multiplying by -1, t^2 - {p}t + {r} = 0, so the root sum is -(-{p})."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "quad.sum_sign"
+    ],
+    "differs_from": "rootsum",
+    "spec_sha256": "1d34d64b20f81ac0149f4874e6cebfdfee9aaa1231608cbdb465eeb8af798f97"
+   }
+  },
+  {
+   "name": "g_rect_gre_c32b",
+   "cartridge": "gre_quant",
+   "skill": "quadrilaterals",
+   "answer_format": "numeric_entry",
+   "params": {
+    "r": {
+     "int": [
+      2,
+      7
+     ]
+    },
+    "c": {
+     "int": [
+      4,
+      13
+     ]
+    },
+    "s": {
+     "choice": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "derived": {
+    "ar": "r*c*s**2",
+    "ht": "r*s",
+    "wd": "c*s",
+    "half": "ht + wd",
+    "per": "2*(ht + wd)"
+   },
+   "constraints": [
+    "c != r",
+    "ar % ht == 0",
+    "per != half",
+    "half > 0"
+   ],
+   "words": {
+    "thing": [
+     "mosaic",
+     "wall panel",
+     "display mat"
+    ],
+    "trim": [
+     "metal trim",
+     "rubber edging",
+     "wooden frame"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "p = 2*({ht} + {wd})"
+   ],
+   "key": "per",
+   "question": "A rectangular {thing} is made from {r} horizontal rows of congruent square tiles. Each square tile has side length {s} inches, and the {thing}'s area is {ar} square inches. How many inches of {trim} are needed to border the entire {thing}?",
+   "solution": [
+    "height = {r}*{s} = {ht}",
+    "width = {ar}/{ht} = {wd}",
+    "p = 2*({ht} + {wd})",
+    "p = {key}"
+   ],
+   "faster": "Find the height from the rows, use area divided by height to get the width, then double the sum of the two dimensions.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "rect.half_perimeter",
+     "wrong_givens": [
+      "p = {ht} + {wd}"
+     ],
+     "why": "Adding {ht} and {wd} counts only one height and one width, which covers just two adjacent sides of the rectangle.",
+     "corrected": "A full border has two heights and two widths: p = 2*({ht} + {wd})."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "rect.half_perimeter"
+    ],
+    "differs_from": "rect",
+    "spec_sha256": "3a02d468214f9756dfa7faf71130f788de5fbf61f3a2f0732aac0b7aeda21c35"
+   }
+  },
+  {
+   "name": "g_trapz_gre_7026",
+   "cartridge": "gre_quant",
+   "skill": "quadrilaterals",
+   "answer_format": "numeric_entry",
+   "params": {
+    "b": {
+     "int": [
+      6,
+      24
+     ]
+    },
+    "n": {
+     "int": [
+      18,
+      50
+     ]
+    },
+    "h": {
+     "int": [
+      4,
+      16
+     ]
+    }
+   },
+   "derived": {
+    "m": "(b+n)//2",
+    "d": "h*m",
+    "s": "b+n",
+    "q": "(n-b)//2"
+   },
+   "constraints": [
+    "(b+n) % 2 == 0",
+    "n > b + 4",
+    "q > 0",
+    "q != n"
+   ],
+   "words": {
+    "object": [
+     "drainage trough",
+     "display tray",
+     "planter box"
+    ]
+   },
+   "unknown": "w",
+   "givens": [
+    "{h}*({b} + w)/2 = {d}"
+   ],
+   "key": "n",
+   "question": "The vertical cross section of a {object} is a trapezoid. The horizontal bottom edge is {b} inches long, the perpendicular distance from the bottom edge to the horizontal top edge is {h} inches, and the cross-sectional area is {d} square inches. How many inches long is the top edge?",
+   "solution": [
+    "{h}*({b} + w)/2 = {d}",
+    "{b} + w = 2*{d}/{h}",
+    "{b} + w = {s}",
+    "w = {n}"
+   ],
+   "faster": "Divide the area by the height to get the average of the two parallel edges, then double that result and subtract the bottom edge.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "trap.forgot_half",
+     "wrong_givens": [
+      "({b} + w)*{h} = {d}"
+     ],
+     "why": "The expression ({b} + w)*{h} uses the sum of the parallel edges rather than their average, so it omits the factor of 1/2 in the trapezoid area formula.",
+     "corrected": "Use {h}*({b} + w)/2 = {d}, because the trapezoid area is the average of the two parallel edges times the height."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "trap.forgot_half"
+    ],
+    "differs_from": "trapz",
+    "spec_sha256": "2899ae2dead105a63483c08f4445ba96b89d32607d7af6a6663de14d516b2c88"
+   }
+  },
+  {
+   "name": "g_boxvol_gre_4c74",
+   "cartridge": "gre_quant",
+   "skill": "solids",
+   "answer_format": "numeric_entry",
+   "params": {
+    "ratio": {
+     "choice": [
+      2,
+      3,
+      4
+     ]
+    },
+    "wide": {
+     "int": [
+      4,
+      15
+     ]
+    },
+    "depth": {
+     "choice": [
+      3,
+      4,
+      6,
+      8,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "length": "ratio*wide",
+    "perimeter": "2*(length+wide)",
+    "base": "length*wide",
+    "vol": "base*depth/12",
+    "addtrap": "length + wide + depth/12",
+    "surftrap": "2*(length*wide + length*depth/12 + wide*depth/12)"
+   },
+   "constraints": [
+    "length > wide",
+    "(length*wide*depth) % 12 == 0",
+    "vol != base",
+    "vol != addtrap",
+    "vol != surftrap",
+    "base != addtrap",
+    "base != surftrap",
+    "addtrap != surftrap"
+   ],
+   "words": {
+    "container": [
+     "container",
+     "bin",
+     "trough"
+    ],
+    "material": [
+     "sand",
+     "gravel",
+     "grain"
+    ]
+   },
+   "unknown": "v",
+   "givens": [
+    "v = {length}*{wide}*({depth}/12)"
+   ],
+   "key": "vol",
+   "question": "The rectangular base of an open {container} has a length that is {ratio} times its width. The perimeter of the base is {perimeter} feet. The {container} contains {material} to a uniform depth of {depth} inches. What is the volume of the {material}, in cubic feet?",
+   "solution": [
+    "2*w + 2*({ratio}*w) = {perimeter}",
+    "w = {wide}",
+    "l = {ratio}*{wide} = {length}",
+    "v = {length}*{wide}*({depth}/12)",
+    "v = {key}"
+   ],
+   "faster": "Use the perimeter and ratio to get the base dimensions, convert the depth to feet, and multiply the three dimensions.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "vol.added_dimensions",
+     "wrong_givens": [
+      "v = {length} + {wide} + {depth}/12"
+     ],
+     "why": "This adds the length, width, and converted depth, but adding linear measurements does not produce cubic feet.",
+     "corrected": "After finding the base dimensions, use v = {length}*{wide}*({depth}/12)."
+    },
+    {
+     "misconception": "vol.base_area_only",
+     "wrong_givens": [
+      "v = {length}*{wide}"
+     ],
+     "why": "{length}*{wide} is the area of the rectangular base in square feet, not the volume of the material.",
+     "corrected": "Multiply the base area by the converted depth: v = {length}*{wide}*({depth}/12)."
+    },
+    {
+     "misconception": "vol.surface_for_volume",
+     "wrong_givens": [
+      "v = 2*({length}*{wide} + {length}*({depth}/12) + {wide}*({depth}/12))"
+     ],
+     "why": "This uses a surface-area expression that combines face areas instead of measuring how much three-dimensional space the material occupies.",
+     "corrected": "Volume is the product of the three perpendicular dimensions: v = {length}*{wide}*({depth}/12)."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "vol.added_dimensions",
+     "vol.base_area_only",
+     "vol.surface_for_volume"
+    ],
+    "differs_from": "boxvol",
+    "spec_sha256": "259a5374b723528fb1311a82e63cc91daac7e368abf6ae775f6874cdcfdeb09b"
+   }
+  },
+  {
+   "name": "g_cylvol_gre_8a9c",
+   "cartridge": "gre_quant",
+   "skill": "solids",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "r": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "x": {
+     "int": [
+      4,
+      28
+     ]
+    }
+   },
+   "derived": {
+    "d": "2*r",
+    "r2": "r*r",
+    "cap": "r2*x"
+   },
+   "constraints": [
+    "x % 4 == 0",
+    "cap % (d*d) == 0",
+    "cap / (d*d) != x",
+    "cap / r != x",
+    "cap / (d*d) != cap / r"
+   ],
+   "words": {
+    "object": [
+     "water dispenser",
+     "storage canister",
+     "paint reservoir",
+     "grain hopper"
+    ]
+   },
+   "unknown": "h",
+   "givens": [
+    "{r2}*h = {cap}"
+   ],
+   "key": "x",
+   "question": "A {object} is shaped like a right circular cylinder. The inside diameter of its base is {d} inches, and it is designed to hold {cap}π cubic inches. What inside height, in inches, must the {object} have?",
+   "solution": [
+    "r = {d}/2 = {r}",
+    "π({r})^2h = {cap}π",
+    "{r2}h = {cap}",
+    "h = {x}"
+   ],
+   "faster": "Halve the diameter first, then divide the π-free volume coefficient by the square of that radius.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "vol.diameter_as_radius",
+     "wrong_givens": [
+      "{d}**2*h = {cap}"
+     ],
+     "why": "This treats the {d}-inch diameter as if it were the radius; the formula needs half the diameter.",
+     "corrected": "r = {d}/2 = {r}, so {r2}h = {cap}."
+    },
+    {
+     "misconception": "vol.radius_not_squared",
+     "wrong_givens": [
+      "{r}*h = {cap}"
+     ],
+     "why": "This uses πrh instead of πr²h; in the cylinder volume formula, the radius factor must be squared.",
+     "corrected": "Use π({r})²h, so {r2}h = {cap}."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "vol.diameter_as_radius",
+     "vol.radius_not_squared"
+    ],
+    "differs_from": "cylvol",
+    "spec_sha256": "7333e38ffdef8af328ba1a348b586cf2fd938b258b04aaa1b4a4fc7485aa7bec"
+   }
+  },
+  {
+   "name": "g_union_gre_56bb",
+   "cartridge": "gre_quant",
+   "skill": "statistics_sets",
+   "answer_format": "numeric_entry",
+   "params": {
+    "a": {
+     "int": [
+      20,
+      80
+     ]
+    },
+    "b": {
+     "int": [
+      15,
+      75
+     ]
+    },
+    "c": {
+     "int": [
+      5,
+      30
+     ]
+    },
+    "n": {
+     "int": [
+      90,
+      180
+     ]
+    }
+   },
+   "derived": {
+    "u": "a + b - c"
+   },
+   "constraints": [
+    "c < a",
+    "c < b",
+    "n - a - b >= 5",
+    "a != b",
+    "n - u >= 1",
+    "n - a - b + c != n - a - b",
+    "n - a - b + c != n - a - b + 2*c",
+    "n - a - b != n - a - b + 2*c"
+   ],
+   "words": {
+    "items": [
+     "shipments",
+     "applications",
+     "work orders"
+    ],
+    "flaga": [
+     "missing barcodes",
+     "incomplete signatures",
+     "incorrect weights"
+    ],
+    "flagb": [
+     "late scans",
+     "mismatched addresses",
+     "blank fields"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "x + ({a} + {b} - {c}) = {n}"
+   ],
+   "key": "n - u",
+   "question": "During an audit of {n} {items}, {a} were flagged for {flaga}, {b} were flagged for {flagb}, and {c} were flagged for both issues. How many were not flagged for either reason?",
+   "solution": [
+    "x + ({a} + {b} - {c}) = {n}",
+    "x = {n} - ({a} + {b} - {c})",
+    "x = {key}"
+   ],
+   "faster": "Find the number flagged for at least one issue by using {a} + {b} - {c}, then subtract that from {n}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "sets.overlap_not_subtracted",
+     "wrong_givens": [
+      "x + ({a} + {b}) = {n}"
+     ],
+     "why": "The {c} {items} flagged for both issues are included in the {a} and again in the {b}, so the flagged total is too large.",
+     "corrected": "Use {a} + {b} - {c} for the number flagged for at least one issue."
+    },
+    {
+     "misconception": "sets.overlap_subtracted_twice",
+     "wrong_givens": [
+      "x + ({a} + {b} - 2*{c}) = {n}"
+     ],
+     "why": "Subtracting {c} two times removes the shared {items} from both category counts.",
+     "corrected": "From {a} + {b}, subtract the overlap once: {a} + {b} - {c}."
+    }
+   ],
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "sets.overlap_not_subtracted",
+     "sets.overlap_subtracted_twice"
+    ],
+    "differs_from": "union",
+    "spec_sha256": "5c58d34f0c11960d2ee5cf9669cbcaea4ecf26cc8d88a6d8007cf0b9936ac0c0"
+   }
+  },
+  {
+   "name": "g_trisum_gre_83cb",
+   "cartridge": "gre_quant",
+   "skill": "triangles",
+   "answer_format": "numeric_entry",
+   "params": {
+    "a": {
+     "int": [
+      35,
+      85
+     ]
+    },
+    "b": {
+     "int": [
+      25,
+      75
+     ]
+    },
+    "d": {
+     "choice": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "m": {
+     "choice": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      15
+     ]
+    },
+    "x": {
+     "int": [
+      3,
+      14
+     ]
+    }
+   },
+   "derived": {
+    "third": "180 - a - b",
+    "dthird": "d*(180 - a - b)",
+    "c": "d*(180 - a - b) - m*x",
+    "mx": "m*x"
+   },
+   "constraints": [
+    "third >= 35 and third <= 90",
+    "c >= 5 and c <= 400",
+    "(d*b) % m == 0",
+    "(180*d) % m == 0",
+    "(d*b) / m > 0",
+    "(180*d) / m > 0",
+    "(d*b) / m != (180*d) / m"
+   ],
+   "words": {
+    "item": [
+     "support plate",
+     "glass insert",
+     "roof panel",
+     "metal bracket"
+    ]
+   },
+   "unknown": "t",
+   "givens": [
+    "{a} + {b} + ({m}*t + {c})/{d} = 180"
+   ],
+   "key": "x",
+   "question": "A specification sheet for a triangular {item} lists its three interior-angle measures, in degrees, as {a}, {b}, and ({m}t + {c})/{d}. If the sheet is accurate, what is the value of t?",
+   "solution": [
+    "{a} + {b} + ({m}t + {c})/{d} = 180",
+    "({m}t + {c})/{d} = {third}",
+    "{m}t + {c} = {dthird}",
+    "{m}t = {mx}",
+    "t = {x}"
+   ],
+   "faster": "Subtract the two fixed angles from 180 to get the third angle, then solve the fractional linear expression for t.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "angle.subtracted_one",
+     "wrong_givens": [
+      "{a} + ({m}*t + {c})/{d} = 180"
+     ],
+     "why": "This uses the {a}-degree angle but leaves out the {b}-degree angle from the triangle's angle total.",
+     "corrected": "Both fixed angles must be included: {a} + {b} + ({m}t + {c})/{d} = 180."
+    },
+    {
+     "misconception": "angle.sum_360",
+     "wrong_givens": [
+      "{a} + {b} + ({m}*t + {c})/{d} = 360"
+     ],
+     "why": "The total of the interior angles of a triangle is 180 degrees, not 360 degrees.",
+     "corrected": "Use {a} + {b} + ({m}t + {c})/{d} = 180."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "angle.subtracted_one",
+     "angle.sum_360"
+    ],
+    "differs_from": "trisum",
+    "spec_sha256": "ee7aa193fe7a60c1e019cf0ff3cbbb4cf06e64670e2e274a26e41d331029ee78"
+   }
+  },
+  {
+   "name": "g_qc_gre_34e9",
+   "cartridge": "gre_quant",
+   "skill": "algebraic_comparison",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "k": {
+     "int": [
+      3,
+      12
+     ]
+    }
+   },
+   "derived": {
+    "sq": "k*k",
+    "neg": "-k",
+    "least": "-2*k"
+   },
+   "constraints": [
+    "k > 0",
+    "least != 0"
+   ],
+   "words": {
+    "object": [
+     "marker",
+     "token",
+     "pin",
+     "bead"
+    ],
+    "line": [
+     "number line",
+     "coordinate line"
+    ]
+   },
+   "unknown": "d",
+   "givens": [
+    "d = -2*{k}"
+   ],
+   "key": "least",
+   "question": "A {object} is placed on a {line}. The square of its coordinate is {sq}. What is the least possible value of the coordinate of the {object} minus {k}?",
+   "solution": [
+    "t^2 = {sq}",
+    "t = {k} or t = -{k}",
+    "t - {k} = 0 or -2*{k}",
+    "d = {key}"
+   ],
+   "faster": "Use both square roots of {sq}, then choose the smaller resulting difference.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "qc.assumed_positive",
+     "wrong_givens": [
+      "d = 0"
+     ],
+     "why": "This uses only the positive coordinate {k}, but a coordinate whose square is {sq} could also be negative.",
+     "corrected": "The smaller case is -{k} - {k} = -2*{k}."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "qc.assumed_positive"
+    ],
+    "differs_from": "qc",
+    "spec_sha256": "9874caad22f4c9e97432c3c49eb10f6efe4398a6cb90da91ee2982226dedd508"
+   }
+  },
+  {
+   "name": "g_dishare_gre_47a3",
+   "cartridge": "gre_quant",
+   "skill": "data_interpretation",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "c": {
+     "int": [
+      8,
+      30
+     ]
+    },
+    "k": {
+     "choice": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+     ]
+    },
+    "a": {
+     "int": [
+      5,
+      80
+     ]
+    },
+    "b": {
+     "int": [
+      5,
+      80
+     ]
+    }
+   },
+   "derived": {
+    "rest": "k*c",
+    "d": "k*c - a - b",
+    "total": "k*c + c"
+   },
+   "constraints": [
+    "a + b < k*c",
+    "d >= 5",
+    "total <= 300",
+    "360*c % total == 0",
+    "360*c % rest == 0",
+    "360*c / total != 360*c / rest"
+   ],
+   "words": {
+    "topica": [
+     "drawing",
+     "navigation",
+     "budgeting",
+     "photography"
+    ],
+    "topicb": [
+     "coding",
+     "first-aid",
+     "gardening",
+     "design"
+    ]
+   },
+   "unknown": "z",
+   "givens": [
+    "z/360 = {c}/{total}"
+   ],
+   "key": "360*c / total",
+   "question": "At a community center, each attendee chose whether to join a {topica} session and whether to join a {topicb} session. The table shows the results.\n\n|  | Joined {topicb} | Did not join {topicb} |\n|---|---:|---:|\n| Joined {topica} | {c} | {a} |\n| Did not join {topica} | {b} | {d} |\n\nIf these data are displayed in a circle graph, how many degrees should the sector for attendees who joined both sessions measure?",
+   "solution": [
+    "{c} + {a} + {b} + {d} = {total}",
+    "z/360 = {c}/{total}",
+    "z = 360*{c}/{total}",
+    "z = {key}"
+   ],
+   "faster": "For a circle graph, multiply 360 by the part divided by the total.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "di.part_over_other",
+     "wrong_givens": [
+      "z/360 = {c}/{rest}"
+     ],
+     "why": "The denominator {rest} counts the attendees who did not join both sessions, but a sector in a circle graph must be based on all {total} attendees.",
+     "corrected": "Use the total: z/360 = {c}/{total}."
+    }
+   ],
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "di.part_over_other"
+    ],
+    "differs_from": "dishare",
+    "spec_sha256": "c6ce955b1f03edbcbe7ef17788e8839261cff11a261034beafea431526394438"
+   }
+  },
+  {
+   "name": "g_rem_gre_1373",
+   "cartridge": "gre_quant",
+   "skill": "integers_divisibility",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "d": {
+     "int": [
+      5,
+      12
+     ]
+    },
+    "a": {
+     "int": [
+      2,
+      11
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      11
+     ]
+    }
+   },
+   "derived": {
+    "raw": "a*b",
+    "q": "(a*b)//d",
+    "ans": "(a*b)%d"
+   },
+   "constraints": [
+    "a < d",
+    "b < d",
+    "raw > d",
+    "ans > 0",
+    "raw != ans"
+   ],
+   "words": {
+    "object": [
+     "entries",
+     "labels",
+     "tickets"
+    ]
+   },
+   "unknown": "r",
+   "givens": [
+    "{raw} = {d}*{q} + r"
+   ],
+   "key": "ans",
+   "question": "For two positive integers x and y, the table shows their remainders when divided by {d}.\n\nInteger | Remainder\nx | {a}\ny | {b}\n\nWhat is the remainder when the product xy is divided by {d}?",
+   "solution": [
+    "xy has the same remainder as {a}*{b} when divided by {d}",
+    "{a}*{b} = {raw}",
+    "{raw} = {d}*{q} + r",
+    "r = {ans}"
+   ],
+   "faster": "Multiply the two remainders, then reduce the result modulo {d}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "rem.not_reduced",
+     "wrong_givens": [
+      "r = {raw}"
+     ],
+     "why": "The product of the two remainders is {raw}, but a remainder after division by {d} must be less than {d}.",
+     "corrected": "Reduce {raw} by whole multiples of {d}: {raw} = {d}*{q} + {ans}."
+    }
+   ],
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "rem.not_reduced"
+    ],
+    "differs_from": "rem",
+    "spec_sha256": "5a0c85752ef4d81655120e6d3416686c28741b1a085a2b4000e3cf4089dfdc6c"
+   }
+  },
+  {
+   "name": "g_median_gre_1db1",
+   "cartridge": "gre_quant",
+   "skill": "median_mode_range",
+   "answer_format": "numeric_entry",
+   "params": {
+    "p": {
+     "int": [
+      4,
+      30
+     ]
+    },
+    "q": {
+     "int": [
+      10,
+      45
+     ]
+    },
+    "b": {
+     "int": [
+      20,
+      70
+     ]
+    },
+    "v": {
+     "int": [
+      25,
+      85
+     ]
+    },
+    "r": {
+     "int": [
+      35,
+      100
+     ]
+    },
+    "s": {
+     "int": [
+      40,
+      110
+     ]
+    }
+   },
+   "derived": {
+    "avg": "(b + v) // 2",
+    "bad": "b + v - s"
+   },
+   "constraints": [
+    "p < q and q < b and b < v and v < r and r < s",
+    "(b + v) % 2 == 0",
+    "bad > 0",
+    "avg != v",
+    "bad != v",
+    "bad != avg"
+   ],
+   "words": {
+    "item": [
+     "samples",
+     "packages",
+     "forms"
+    ],
+    "period": [
+     "shifts",
+     "days",
+     "sessions"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "({b} + n)/2 = {avg}"
+   ],
+   "key": "v",
+   "question": "A lab recorded the numbers of {item} processed in six consecutive {period} as {r}, {p}, n, {s}, {q}, and {b}. The median of the six numbers is {avg}. What is n?",
+   "solution": [
+    "{p} < {q} < {b} < n < {r} < {s}",
+    "({b} + n)/2 = {avg}",
+    "n = 2*{avg} - {b}",
+    "n = {v}"
+   ],
+   "faster": "Use the two central entries after sorting: double the median, then subtract the known central entry.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "median.even_one_middle",
+     "wrong_givens": [
+      "n = {avg}"
+     ],
+     "why": "The median for six values was treated as a single middle entry rather than the average of the third and fourth entries.",
+     "corrected": "({b} + n)/2 = {avg}"
+    },
+    {
+     "misconception": "median.unsorted",
+     "wrong_givens": [
+      "(n + {s})/2 = {avg}"
+     ],
+     "why": "The third and fourth entries in the time-order record were averaged before the values were sorted.",
+     "corrected": "After sorting, the central pair is {b} and n, not n and {s}."
+    }
+   ],
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "median.even_one_middle",
+     "median.unsorted"
+    ],
+    "differs_from": "median",
+    "spec_sha256": "9e6753f11b4c219bd67e3fcf512fb9de9fc6013dd12dae06b342f23a88d210bd"
+   }
+  },
+  {
+   "name": "g_range_gre_6b56",
+   "cartridge": "gre_quant",
+   "skill": "median_mode_range",
+   "answer_format": "numeric_entry",
+   "params": {
+    "b": {
+     "int": [
+      80,
+      160
+     ]
+    },
+    "c": {
+     "int": [
+      12,
+      45
+     ]
+    },
+    "d": {
+     "int": [
+      20,
+      70
+     ]
+    },
+    "f": {
+     "int": [
+      5,
+      40
+     ]
+    }
+   },
+   "derived": {
+    "hi": "b+c",
+    "lo": "b+c-d",
+    "g": "d+f-c",
+    "last": "b+f"
+   },
+   "constraints": [
+    "d > c",
+    "f > 0",
+    "f < c",
+    "b + c - d > 0",
+    "d + f - c > 0",
+    "d != f",
+    "b + c != f"
+   ],
+   "words": {
+    "item": [
+     "storage tank",
+     "reservoir",
+     "water tank"
+    ],
+    "unit": [
+     "gallons",
+     "liters"
+    ]
+   },
+   "unknown": "r",
+   "givens": [
+    "r = ({b}+{c}) - ({b}+{c}-{d})"
+   ],
+   "key": "d",
+   "question": "A gauge on a {item} was read at the start of a shift and after each of three operations. The reading started at {b} {unit}, rose by {c} {unit}, fell by {d} {unit}, and then rose by {g} {unit}. What was the range, in {unit}, of the four gauge readings?",
+   "solution": [
+    "readings: {b}, {b}+{c}={hi}, {hi}-{d}={lo}, {lo}+{g}={last}",
+    "greatest = {hi}, least = {lo}",
+    "r = {hi} - {lo}",
+    "r = {key}"
+   ],
+   "faster": "Track only the highest and lowest readings reached during the operations, then subtract the low reading from the high reading.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "range.gave_max",
+     "wrong_givens": [
+      "r = {hi}"
+     ],
+     "why": "The reading {hi} {unit} is the greatest reading, but the range is not the greatest reading alone.",
+     "corrected": "range = greatest − least = {hi} - {lo} = {key}"
+    },
+    {
+     "misconception": "range.unsorted_ends",
+     "wrong_givens": [
+      "r = {last} - {b}"
+     ],
+     "why": "This uses the closing and opening readings, but those readings are not the greatest and least readings.",
+     "corrected": "range = greatest − least = {hi} - {lo} = {key}"
+    }
+   ],
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "range.gave_max",
+     "range.unsorted_ends"
+    ],
+    "differs_from": "range",
+    "spec_sha256": "f34e8f53c1424835c045b724a6f8cde210f2dba0cc9d9a7727ff7400a6d5052f"
+   }
+  },
+  {
+   "name": "g_vertex_gre_8c99",
+   "cartridge": "gre_quant",
+   "skill": "quadratic_equations",
+   "answer_format": "numeric_entry",
+   "params": {
+    "p": {
+     "int": [
+      3,
+      24
+     ]
+    },
+    "q": {
+     "int": [
+      25,
+      57
+     ]
+    }
+   },
+   "derived": {
+    "t": "p + q",
+    "m": "t / 2",
+    "u": "t",
+    "v": "-t / 2"
+   },
+   "constraints": [
+    "p < q",
+    "t % 2 == 0",
+    "m > 0",
+    "u != m",
+    "v != m",
+    "u != v"
+   ],
+   "words": {
+    "item": [
+     "batches",
+     "lots",
+     "components"
+    ],
+    "place": [
+     "workshop",
+     "fabrication room",
+     "packing station"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "2*n - {t} = 0"
+   ],
+   "key": "m",
+   "question": "The monthly operating cost for a {place} is modeled by a quadratic function of the number n of {item} made, and the coefficient of n^2 is positive. The model gives the same cost for {p} {item} and {q} {item}. According to the model, how many {item} give the minimum cost?",
+   "solution": [
+    "The inputs {p} and {q} have equal outputs, so they are equally far from the vertex.",
+    "n - {p} = {q} - n",
+    "2n = {p} + {q}",
+    "2n = {t}",
+    "n = {m}"
+   ],
+   "faster": "For an upward-opening quadratic, two inputs with the same output have their midpoint at the minimum.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "quad.vertex_forgot_two",
+     "wrong_givens": [
+      "n - {t} = 0"
+     ],
+     "why": "The two equal-cost inputs were added, but their sum is twice the minimizing input, not the minimizing input itself.",
+     "corrected": "2n = {p} + {q} = {t}, so n = {t}/2."
+    },
+    {
+     "misconception": "quad.vertex_sign",
+     "wrong_givens": [
+      "2*n + {t} = 0"
+     ],
+     "why": "Taking the opposite sign puts the minimizing input on the negative side of 0, even though the equal-cost input values are both positive.",
+     "corrected": "A monic quadratic with these equal-output inputs has linear coefficient -{t}, so n = -(-{t})/2 = {t}/2."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "quad.vertex_forgot_two",
+     "quad.vertex_sign"
+    ],
+    "differs_from": "vertex",
+    "spec_sha256": "425a1caeb9bdb100b29b8bcab81d53a0cf2eb28a24c671894700f1f83ee1a717"
+   }
+  },
+  {
+   "name": "g_neither_gre_f66b",
+   "cartridge": "gre_quant",
+   "skill": "statistics_sets",
+   "answer_format": "numeric_entry",
+   "params": {
+    "t": {
+     "int": [
+      80,
+      240
+     ]
+    },
+    "a": {
+     "int": [
+      25,
+      130
+     ]
+    },
+    "b": {
+     "int": [
+      25,
+      130
+     ]
+    },
+    "c": {
+     "int": [
+      5,
+      70
+     ]
+    }
+   },
+   "derived": {
+    "u": "a + b - c",
+    "m": "t - a - b"
+   },
+   "constraints": [
+    "c < a",
+    "c < b",
+    "u < t",
+    "m > 0",
+    "u != t - u",
+    "m != t - u",
+    "m != u"
+   ],
+   "words": {
+    "records": [
+     "commuters",
+     "employees",
+     "members"
+    ],
+    "first": [
+     "bus pass",
+     "parking permit",
+     "shuttle card"
+    ],
+    "second": [
+     "train pass",
+     "garage permit",
+     "bike-share card"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "n + ({a} + {b} - {c}) = {t}"
+   ],
+   "key": "t - u",
+   "question": "A survey table for {records} is partially filled in. The row and column totals are shown.\n\n|  | Used a {second} | Did not use a {second} | Total |\n|---|---:|---:|---:|\n| Used a {first} | {c} |  | {a} |\n| Did not use a {first} |  | n |  |\n| Total | {b} |  | {t} |\n\nWhat is n?",
+   "solution": [
+    "{a} + {b} - {c} = {u}",
+    "n + {u} = {t}",
+    "n = {key}"
+   ],
+   "faster": "Find the complement of the at-least-one total: subtract the overlap once, then subtract that result from {t}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "sets.gave_union",
+     "wrong_givens": [
+      "n = {a} + {b} - {c}"
+     ],
+     "why": "The expression {a} + {b} - {c} counts the records in at least one of the two categories, not the records in the bottom-right table cell.",
+     "corrected": "The bottom-right cell and the at-least-one total together make {t}: n + ({a} + {b} - {c}) = {t}."
+    },
+    {
+     "misconception": "sets.neither_double_count",
+     "wrong_givens": [
+      "n + {a} + {b} = {t}"
+     ],
+     "why": "Adding the two margin totals counts the {c} records in both categories twice.",
+     "corrected": "Use {a} + {b} - {c} for the at-least-one total, so n + ({a} + {b} - {c}) = {t}."
+    }
+   ],
+   "content_area": "Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "sets.gave_union",
+     "sets.neither_double_count"
+    ],
+    "differs_from": "neither",
+    "spec_sha256": "3f4450b49467451bd9d16a3eabb5495b19abf0f5f30edf4f27c02b4e2227f8db"
+   }
+  },
+  {
+   "name": "g_tri_gre_13c6",
+   "cartridge": "gre_quant",
+   "skill": "triangles",
+   "answer_format": "numeric_entry",
+   "params": {
+    "u": {
+     "choice": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "v": {
+     "choice": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "k": {
+     "int": [
+      2,
+      5
+     ]
+    }
+   },
+   "derived": {
+    "m": "k*(u*u - v*v)",
+    "h": "k*(2*u*v)",
+    "b": "2*m",
+    "s": "k*(u*u + v*v)",
+    "sumsq": "m*m + h*h",
+    "per": "b + 2*s",
+    "trapadd": "b + 2*(m + h)",
+    "traproot": "b + 2*sumsq"
+   },
+   "constraints": [
+    "u > v",
+    "m > 0 and h > 0",
+    "per >= 60",
+    "per <= 500",
+    "trapadd != per",
+    "traproot != per",
+    "trapadd != traproot"
+   ],
+   "words": {
+    "object": [
+     "garden marker",
+     "fabric panel",
+     "display panel",
+     "metal bracket"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "p = {b} + 2*sqrt({m}**2 + {h}**2)"
+   ],
+   "key": "per",
+   "question": "An isosceles triangular {object} has a base {b} inches long. A brace from the top vertex to the midpoint of the base is perpendicular to the base and is {h} inches long. What is the perimeter, in inches, of the {object}?",
+   "solution": [
+    "{b}/2 = {m}",
+    "{m}^2 + {h}^2 = {sumsq}",
+    "sqrt({sumsq}) = {s}",
+    "p = {b} + 2*{s}",
+    "p = {per}"
+   ],
+   "faster": "The brace splits the isosceles triangle into two congruent right triangles; find one slanted side from half the base and the height, then add the base.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "pyth.added_legs",
+     "wrong_givens": [
+      "p = {b} + 2*({m} + {h})"
+     ],
+     "why": "The two equal sides are not found by adding the half-base {m} and the height {h}; those perpendicular lengths form a right triangle.",
+     "corrected": "Use {m}^2 + {h}^2 = {sumsq}, so each slanted side is sqrt({sumsq}) = {s}; then p = {b} + 2*{s}."
+    },
+    {
+     "misconception": "pyth.forgot_root",
+     "wrong_givens": [
+      "p = {b} + 2*({m}**2 + {h}**2)"
+     ],
+     "why": "The value {sumsq} is the square of one slanted side, not the side length itself.",
+     "corrected": "Take the square root first: sqrt({sumsq}) = {s}, then p = {b} + 2*{s}."
+    }
+   ],
+   "content_area": "Geometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "pyth.added_legs",
+     "pyth.forgot_root"
+    ],
+    "differs_from": "tri",
+    "spec_sha256": "bf85ddccc379c6e93d1630bab5beef0c6a01ae6d9a253f38ea484b83fb8c8e7f"
+   }
+  },
+  {
+   "name": "g_speed_gre_e7d2",
+   "cartridge": "gre_quant",
+   "skill": "word_problems_arithmetic",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "v": {
+     "int": [
+      34,
+      56
+     ]
+    },
+    "d": {
+     "choice": [
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "t": {
+     "choice": [
+      12,
+      15,
+      18,
+      20,
+      24,
+      30
+     ]
+    }
+   },
+   "derived": {
+    "slow": "v - d",
+    "fast": "v + 2*d",
+    "long": "2*t",
+    "short": "t",
+    "total": "3*t",
+    "weighted": "(v - d)*(2*t) + (v + 2*d)*t",
+    "trapavg": "((v - d) + (v + 2*d))/2"
+   },
+   "constraints": [
+    "v - d >= 20",
+    "v + 2*d <= 80",
+    "d % 2 == 0",
+    "slow < fast",
+    "long > short",
+    "trapavg != v"
+   ],
+   "words": {
+    "vehicle": [
+     "delivery van",
+     "shuttle bus",
+     "survey vehicle",
+     "service truck"
+    ],
+    "record": [
+     "trip log",
+     "route record",
+     "driving log"
+    ]
+   },
+   "unknown": "r",
+   "givens": [
+    "{total}*r = {slow}*{long} + {fast}*{short}"
+   ],
+   "key": "v",
+   "question": "A {record} for a {vehicle} on one continuous route is shown.\n\nPart | Time | Speed\n1 | {long} minutes | {slow} miles per hour\n2 | {short} minutes | {fast} miles per hour\n\nWhat was the average speed, in miles per hour, for the entire route?",
+   "solution": [
+    "{total}r = {slow}({long}) + {fast}({short})",
+    "{total}r = {weighted}",
+    "r = {v}"
+   ],
+   "faster": "The route lasted twice as long at {slow} miles per hour as at {fast} miles per hour, so use (2*{slow} + {fast})/3 = {key}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "speed.averaged_speeds",
+     "wrong_givens": [
+      "2*r = {slow} + {fast}"
+     ],
+     "why": "This treats the two speeds as if they were used for equal amounts of time. The log shows twice as many minutes at {slow} miles per hour as at {fast} miles per hour.",
+     "corrected": "Weight the speeds by the times: r = ({slow}*{long} + {fast}*{short})/({long} + {short})."
+    }
+   ],
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "speed.averaged_speeds"
+    ],
+    "differs_from": "speed",
+    "spec_sha256": "65be8e20ae42cad96b550810019bc7bd51568b2afee0172cb1707ccc76fb9088"
+   }
+  }
+ ],
+ "note": "Transfer families drafted by a model and verified by code (family_spec.verify) and confirmed by a different model. Data, never code. Edit only by re-running prepzy_check.family_gen."
+}

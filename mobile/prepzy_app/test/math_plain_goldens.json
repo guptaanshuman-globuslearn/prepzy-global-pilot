@@ -1,0 +1,657 @@
+{
+ "generated_from": "web/app.html mathText + the JS twin of typesetPlain",
+ "cases": [
+  {
+   "input": "",
+   "expected": ""
+  },
+  {
+   "input": "3^(2x) = 81",
+   "expected": "3²ˣ = 81"
+  },
+  {
+   "input": "2^(x + 1) = 32",
+   "expected": "2ˣ⁺¹ = 32"
+  },
+  {
+   "input": "sqrt(16) + sqrt(x + 1)",
+   "expected": "√(16) + √(x + 1)"
+  },
+  {
+   "input": "sqrt((4*x - 2)^2)",
+   "expected": "√((4·x - 2)²)"
+  },
+  {
+   "input": "a_1 + a_{12} + a_n",
+   "expected": "a₁ + a₁₂ + a_n"
+  },
+  {
+   "input": "x <= 5 and y >= 2",
+   "expected": "x ≤ 5 and y ≥ 2"
+  },
+  {
+   "input": "3*3^((h - 2)/3) = 243",
+   "expected": "3 × 3^((h - 2)/3) = 243"
+  },
+  {
+   "input": "4*x + 2 * 5",
+   "expected": "4·x + 2 × 5"
+  },
+  {
+   "input": "A jacket costs $40 after a 20% discount.",
+   "expected": "A jacket costs $40 after a 20% discount."
+  },
+  {
+   "input": "(x - 7)^2 and f(-2)^3",
+   "expected": "(x - 7)² and f(-2)³"
+  },
+  {
+   "input": "2^(t + 4) and 5^(-1)",
+   "expected": "2^(t + 4) and 5⁻¹"
+  },
+  {
+   "input": "\\frac{1}{2} x^2",
+   "expected": "1/2 x²"
+  },
+  {
+   "input": "a^2+b^2=(4^2+4)/2=10, and ab=(4^2-4)/4=3.",
+   "expected": "a²+b²=(4²+4)/2=10, and ab=(4²-4)/4=3."
+  },
+  {
+   "input": "f(x) = x^2 - 22x + 126 = (x - 11)^2 + 5",
+   "expected": "f(x) = x² - 22x + 126 = (x - 11)² + 5"
+  },
+  {
+   "input": "Remaining area = ((40^2 - 28^2)/8)√3 = 102√3, so n = 102.",
+   "expected": "Remaining area = ((40² - 28²)/8)√3 = 102√3, so n = 102."
+  },
+  {
+   "input": "If (a^4)^3 × a^1 = a^p, what is p?",
+   "expected": "If (a⁴)³ × a¹ = a^p, what is p?"
+  },
+  {
+   "input": "y = (x + 2)^2 + 1",
+   "expected": "y = (x + 2)² + 1"
+  },
+  {
+   "input": "x^2 - 12x - 28 = 0",
+   "expected": "x² - 12x - 28 = 0"
+  },
+  {
+   "input": "p = (48/6)*(6*4)",
+   "expected": "p = (48/6)·(6 × 4)"
+  },
+  {
+   "input": "x = (7*77)/7 = 77",
+   "expected": "x = (7 × 77)/7 = 77"
+  },
+  {
+   "input": "3*2t = 48*(3+4)",
+   "expected": "3 × 2t = 48·(3+4)"
+  },
+  {
+   "input": "137 - 3*15 - 36 = 2w",
+   "expected": "137 - 3 × 15 - 36 = 2w"
+  },
+  {
+   "input": "85 - 30 = 5*11",
+   "expected": "85 - 30 = 5 × 11"
+  },
+  {
+   "input": "f(5) = k(5 - 2)^2 + 4(5 + 9)",
+   "expected": "f(5) = k(5 - 2)² + 4(5 + 9)"
+  },
+  {
+   "input": "The expression is 5^2x^2 + (5*3 - 5*8)x + (3^2 - 5*1).",
+   "expected": "The expression is 5²x² + (5 × 3 - 5 × 8)x + (3² - 5 × 1)."
+  },
+  {
+   "input": "h = 80(1 - (9*1)/(2*10)) = 8*10 - 36*1",
+   "expected": "h = 80(1 - (9 × 1)/(2 × 10)) = 8 × 10 - 36 × 1"
+  },
+  {
+   "input": "At an intersection, 5x^2 + 23x + 22 = 3x + k.",
+   "expected": "At an intersection, 5x² + 23x + 22 = 3x + k."
+  },
+  {
+   "input": "p = (195 - 6)/(2*0.75*1.2) = 105.",
+   "expected": "p = (195 - 6)/(2 × 0.75 × 1.2) = 105."
+  },
+  {
+   "input": "39 = 5x + (34 - 5*28), so 39 - 34 = 5(x - 28)",
+   "expected": "39 = 5x + (34 - 5 × 28), so 39 - 34 = 5(x - 28)"
+  },
+  {
+   "input": "(p/100)*25 = 27",
+   "expected": "(p/100)·25 = 27"
+  },
+  {
+   "input": "Area = πr^2 = 3721π",
+   "expected": "Area = πr² = 3721π"
+  },
+  {
+   "input": "3p = 39 + 3 - 12 = 3*10",
+   "expected": "3p = 39 + 3 - 12 = 3 × 10"
+  },
+  {
+   "input": "y = 3*18",
+   "expected": "y = 3 × 18"
+  },
+  {
+   "input": "p*95=31",
+   "expected": "p·95=31"
+  },
+  {
+   "input": "Expand the given equation: x^2 - 3^2 = x^2 - 2(6)x + 6^2 + 111.",
+   "expected": "Expand the given equation: x² - 3² = x² - 2(6)x + 6² + 111."
+  },
+  {
+   "input": "The given inequality becomes 5(y^2 - 64) > 4(64).",
+   "expected": "The given inequality becomes 5(y² - 64) > 4(64)."
+  },
+  {
+   "input": "18 = 11*1 + 7",
+   "expected": "18 = 11 × 1 + 7"
+  },
+  {
+   "input": "(2/5)*(21/c) + (3/5)*(6/c) + 5/c = 1",
+   "expected": "(2/5)·(21/c) + (3/5)·(6/c) + 5/c = 1"
+  },
+  {
+   "input": "((5x+6)^2 - (5x-6)^2)/2 = (4(5)(6)x)/2",
+   "expected": "((5x+6)² - (5x-6)²)/2 = (4(5)(6)x)/2"
+  },
+  {
+   "input": "At the maximum, F(8) = 184, so k = 184 - 2(8)^2.",
+   "expected": "At the maximum, F(8) = 184, so k = 184 - 2(8)²."
+  },
+  {
+   "input": "The inspection number is 137^2 - 123^2.",
+   "expected": "The inspection number is 137² - 123²."
+  },
+  {
+   "input": "If x >= 24, the median is (13 + 24)/2, so (x + 42)/4 = (13 + 24)/2 and x = 32.",
+   "expected": "If x ≥ 24, the median is (13 + 24)/2, so (x + 42)/4 = (13 + 24)/2 and x = 32."
+  },
+  {
+   "input": "If sqrt((4^(x + 2) * 8^2)/2^4) = 2^12, what is x?",
+   "expected": "If √((4ˣ⁺²·8²)/2⁴) = 2¹2, what is x?"
+  },
+  {
+   "input": "(a^3)^2 = a^6",
+   "expected": "(a³)² = a⁶"
+  },
+  {
+   "input": "2^((2x + 2*2 + 3*4 - 6)/2) = 2^20",
+   "expected": "2^((2x + 2 × 2 + 3 × 4 - 6)/2) = 2²0"
+  },
+  {
+   "input": "r((7*36 + 2*54)/(60*2)) = 330",
+   "expected": "r((7 × 36 + 2 × 54)/(60 × 2)) = 330"
+  },
+  {
+   "input": "If 7 foil swatches are chosen, the count is C(11,7)C(37,2) = 330*666 = 219780.",
+   "expected": "If 7 foil swatches are chosen, the count is C(11,7)C(37,2) = 330 × 666 = 219780."
+  },
+  {
+   "input": "S(q) = -8q^2 + mq + 25, so A = -8 and B = m.",
+   "expected": "S(q) = -8q² + mq + 25, so A = -8 and B = m."
+  },
+  {
+   "input": "If 7 foil swatches are chosen, the count is C(10,7)C(31,2) = 120*465 = 55800.",
+   "expected": "If 7 foil swatches are chosen, the count is C(10,7)C(31,2) = 120 × 465 = 55800."
+  },
+  {
+   "input": "56^2 - 4(q)(196) = 0",
+   "expected": "56² - 4(q)(196) = 0"
+  },
+  {
+   "input": "At an intersection, 4x^2 + 22x + 56 = 6x + k.",
+   "expected": "At an intersection, 4x² + 22x + 56 = 6x + k."
+  },
+  {
+   "input": "Trapezoid area = ((10+8)*7)/2",
+   "expected": "Trapezoid area = ((10+8)·7)/2"
+  },
+  {
+   "input": "After the delivery, the stock was 204*125/100 = 255.",
+   "expected": "After the delivery, the stock was 204 × 125/100 = 255."
+  },
+  {
+   "input": "a^16 × a^4 = a^20",
+   "expected": "a¹6 × a⁴ = a²0"
+  },
+  {
+   "input": "y = 86 + 2*8",
+   "expected": "y = 86 + 2 × 8"
+  },
+  {
+   "input": "t^2 + 48^2 = 80^2",
+   "expected": "t² + 48² = 80²"
+  },
+  {
+   "input": "(32 - (29*2/7))*z = 29*20 + 32*13",
+   "expected": "(32 - (29 × 2/7))·z = 29 × 20 + 32 × 13"
+  },
+  {
+   "input": "x^2 - 6x - 16 = 0",
+   "expected": "x² - 6x - 16 = 0"
+  },
+  {
+   "input": "(180 - 2*x)/(4 + 1) + x + 111 = 180",
+   "expected": "(180 - 2·x)/(4 + 1) + x + 111 = 180"
+  },
+  {
+   "input": "r((3*42 + 2*57)/(60*2)) = 136",
+   "expected": "r((3 × 42 + 2 × 57)/(60 × 2)) = 136"
+  },
+  {
+   "input": "Let u = 2x - 5; then |u| = u^2 + 7u + 16.",
+   "expected": "Let u = 2x - 5; then |u| = u² + 7u + 16."
+  },
+  {
+   "input": "(z + 20)^2 = 0",
+   "expected": "(z + 20)² = 0"
+  },
+  {
+   "input": "For some constant k, let f(x) = k(x - 5)^2 + 54(x + 5). The expression f(x) - f(4) has x + 3 as a factor. What is the value of k?",
+   "expected": "For some constant k, let f(x) = k(x - 5)² + 54(x + 5). The expression f(x) - f(4) has x + 3 as a factor. What is the value of k?"
+  },
+  {
+   "input": "area = (1/2)*(theta*4)*(2r - 4) = 19*(2r - 4)/2",
+   "expected": "area = (1/2)·(theta·4)·(2r - 4) = 19·(2r - 4)/2"
+  },
+  {
+   "input": "r^2 = 24^2 + 32^2",
+   "expected": "r² = 24² + 32²"
+  },
+  {
+   "input": "Let N = 2^3*3^5*13^3. How many positive factors of N are divisible by 12 but not divisible by 18?",
+   "expected": "Let N = 2³ × 3⁵ × 13³. How many positive factors of N are divisible by 12 but not divisible by 18?"
+  },
+  {
+   "input": "The quadratic function f is defined by f(x) = x^2 - 24x + 149, and the linear function g is defined by g(x) = 2x + k. If f(g(2)) = 5, what is the value of k?",
+   "expected": "The quadratic function f is defined by f(x) = x² - 24x + 149, and the linear function g is defined by g(x) = 2x + k. If f(g(2)) = 5, what is the value of k?"
+  },
+  {
+   "input": "10*(2r - 8)/2 = 130",
+   "expected": "10·(2r - 8)/2 = 130"
+  },
+  {
+   "input": "((4-1)60/(100*4))n = 1620 - 360 = 1260.",
+   "expected": "((4-1)60/(100 × 4))n = 1620 - 360 = 1260."
+  },
+  {
+   "input": "30 × 10^7",
+   "expected": "30 × 10⁷"
+  },
+  {
+   "input": "A meter's reading R is modeled by R = 2(2)^(t - 3) + 48, where t is the number of seconds after the meter is turned on. When R = 64, what is the value of t?",
+   "expected": "A meter's reading R is modeled by R = 2(2)^(t - 3) + 48, where t is the number of seconds after the meter is turned on. When R = 64, what is the value of t?"
+  },
+  {
+   "input": "New total = 26*71.",
+   "expected": "New total = 26 × 71."
+  },
+  {
+   "input": "At t = 121 = 11^2, h = 2*11 = 22",
+   "expected": "At t = 121 = 11², h = 2 × 11 = 22"
+  },
+  {
+   "input": "For qz^2 + 60z + 180 = 0: a = q, b = 60, c = 180",
+   "expected": "For qz² + 60z + 180 = 0: a = q, b = 60, c = 180"
+  },
+  {
+   "input": "Quantity A = (x + 6)^2 - (x - 6)^2 = 4(6)x = 4(6)(15) = 360.",
+   "expected": "Quantity A = (x + 6)² - (x - 6)² = 4(6)x = 4(6)(15) = 360."
+  },
+  {
+   "input": "f(-3) = k(-3 - 5)^2 + 54(-3 + 5)",
+   "expected": "f(-3) = k(-3 - 5)² + 54(-3 + 5)"
+  },
+  {
+   "input": "5t = 205 - 60 + 2*5",
+   "expected": "5t = 205 - 60 + 2 × 5"
+  },
+  {
+   "input": "n = 15750*(100*8)/((8-1)*75).",
+   "expected": "n = 15750·(100 × 8)/((8-1)·75)."
+  },
+  {
+   "input": "2^5 × 2^2 = 2^7",
+   "expected": "2⁵ × 2² = 2⁷"
+  },
+  {
+   "input": "23*(2r - 4)/2 = 322",
+   "expected": "23·(2r - 4)/2 = 322"
+  },
+  {
+   "input": "46 = 2x + (44 - 2*22), so 46 - 44 = 2(x - 22)",
+   "expected": "46 = 2x + (44 - 2 × 22), so 46 - 44 = 2(x - 22)"
+  },
+  {
+   "input": "7*(2*B + 6*P) - 2*(7*B + 3*P) = 7*112 - 2*86",
+   "expected": "7·(2·B + 6·P) - 2·(7·B + 3·P) = 7 × 112 - 2 × 86"
+  },
+  {
+   "input": "At y = 1, f(x) = (1^3 - 3(1))/2 + 6 = 5.",
+   "expected": "At y = 1, f(x) = (1³ - 3(1))/2 + 6 = 5."
+  },
+  {
+   "input": "d^2 = 12^2 + 5^2 = 144 + 25 = 169",
+   "expected": "d² = 12² + 5² = 144 + 25 = 169"
+  },
+  {
+   "input": "Since 7 < 476225/66960 <= 8, p = 8.",
+   "expected": "Since 7 < 476225/66960 ≤ 8, p = 8."
+  },
+  {
+   "input": "0.60*0.50*(30h+60) = 252",
+   "expected": "0.60 × 0.50·(30h+60) = 252"
+  },
+  {
+   "input": "If (a^2)^3 × a^5 = a^p, what is p?",
+   "expected": "If (a²)³ × a⁵ = a^p, what is p?"
+  },
+  {
+   "input": "3x = 3*36",
+   "expected": "3x = 3 × 36"
+  },
+  {
+   "input": "(a-b)^2=9=a^2-2ab+b^2.",
+   "expected": "(a-b)²=9=a²-2ab+b²."
+  },
+  {
+   "input": "The quadratic function f is defined by f(x) = x^2 - 18x + 85, and the linear function g is defined by g(x) = 2x + k. If f(g(5)) = 4, what is the value of k?",
+   "expected": "The quadratic function f is defined by f(x) = x² - 18x + 85, and the linear function g is defined by g(x) = 2x + k. If f(g(5)) = 4, what is the value of k?"
+  },
+  {
+   "input": "If (y^5)^3 × y^4 = y^p, what is p?",
+   "expected": "If (y⁵)³ × y⁴ = y^p, what is p?"
+  },
+  {
+   "input": "What is (3 × 10^9)(6 × 10^3) written in scientific notation?",
+   "expected": "What is (3 × 10⁹)(6 × 10³) written in scientific notation?"
+  },
+  {
+   "input": "((6/7)*z + 35)/(z - 28) = 11/3",
+   "expected": "((6/7)·z + 35)/(z - 28) = 11/3"
+  },
+  {
+   "input": "3 × 10^12",
+   "expected": "3 × 10¹2"
+  },
+  {
+   "input": "After the change, the counts are (2/4)*z + 7 and z - 8.",
+   "expected": "After the change, the counts are (2/4)·z + 7 and z - 8."
+  },
+  {
+   "input": "Quantity B factors as x^2 + 2(2)x + (2)^2 = (x + 2)^2.",
+   "expected": "Quantity B factors as x² + 2(2)x + (2)² = (x + 2)²."
+  },
+  {
+   "input": "For Rod R, n = 4^2(100·3).",
+   "expected": "For Rod R, n = 4²(100·3)."
+  },
+  {
+   "input": "z = 7*(3*35 + 11*28)/(11*7 - 3*6) = 49",
+   "expected": "z = 7·(3 × 35 + 11 × 28)/(11 × 7 - 3 × 6) = 49"
+  },
+  {
+   "input": "Divide by 8: h = 152*19/8 = 361.",
+   "expected": "Divide by 8: h = 152 × 19/8 = 361."
+  },
+  {
+   "input": "If (y^4)^2 × y^1 = y^p, what is p?",
+   "expected": "If (y⁴)² × y¹ = y^p, what is p?"
+  },
+  {
+   "input": "(k+2)/(-28) = 6/(2*6)",
+   "expected": "(k+2)/(-28) = 6/(2 × 6)"
+  },
+  {
+   "input": "The product (3x + 2)(x + 4) can be written as 3x^2 + px + q, where p and q are constants. Let s = p + q. What is the value of s?",
+   "expected": "The product (3x + 2)(x + 4) can be written as 3x² + px + q, where p and q are constants. Let s = p + q. What is the value of s?"
+  },
+  {
+   "input": "Quantity B factors as x^2 + 2(8)x + (8)^2 = (x + 8)^2.",
+   "expected": "Quantity B factors as x² + 2(8)x + (8)² = (x + 8)²."
+  },
+  {
+   "input": "Total of the remaining 4 readings = 4*52 = 208.",
+   "expected": "Total of the remaining 4 readings = 4 × 52 = 208."
+  },
+  {
+   "input": "The expression is 5^2x^2 + (5*3 - 3*6)x + (3^2 - 3*8).",
+   "expected": "The expression is 5²x² + (5 × 3 - 3 × 6)x + (3² - 3 × 8)."
+  },
+  {
+   "input": "60 + (4 - 2)t - 2*4 = 114",
+   "expected": "60 + (4 - 2)t - 2 × 4 = 114"
+  },
+  {
+   "input": "The sprouted barley amount is 9*40 = 9*40 percent-parts.",
+   "expected": "The sprouted barley amount is 9 × 40 = 9 × 40 percent-parts."
+  },
+  {
+   "input": "12 <= |3x - 19| < 25",
+   "expected": "12 ≤ |3x - 19| < 25"
+  },
+  {
+   "input": "(h - 1)*(1/8 + 1/13) = 1 - 1/8",
+   "expected": "(h - 1)·(1/8 + 1/13) = 1 - 1/8"
+  },
+  {
+   "input": "Since 75 = 25·3, compare 9^2(100·3) with 9^2(25·3).",
+   "expected": "Since 75 = 25·3, compare 9²(100·3) with 9²(25·3)."
+  },
+  {
+   "input": "-3*x^2 + 42*x + 10 = 157",
+   "expected": "-3·x² + 42·x + 10 = 157"
+  },
+  {
+   "input": "S(q) = -6q^2 + mq + 26, so A = -6 and B = m.",
+   "expected": "S(q) = -6q² + mq + 26, so A = -6 and B = m."
+  },
+  {
+   "input": "2(4x + 4*2) = 5*88 - (88 - 40)",
+   "expected": "2(4x + 4 × 2) = 5 × 88 - (88 - 40)"
+  },
+  {
+   "input": "45/100*t + 22 = 85/100*t",
+   "expected": "45/100·t + 22 = 85/100·t"
+  },
+  {
+   "input": "Since 50 = 25·2, compare 8^2(100·2) with 8^2(25·2).",
+   "expected": "Since 50 = 25·2, compare 8²(100·2) with 8²(25·2)."
+  },
+  {
+   "input": "x^2 + 5x - 14 = 0",
+   "expected": "x² + 5x - 14 = 0"
+  },
+  {
+   "input": "Order total after the increase = 9*502.2",
+   "expected": "Order total after the increase = 9 × 502.2"
+  },
+  {
+   "input": "Let z be the initial number of black tiles, so the initial number of white tiles is (3/6)*z.",
+   "expected": "Let z be the initial number of black tiles, so the initial number of white tiles is (3/6)·z."
+  },
+  {
+   "input": "Time after the setting changes is (12*18)/12 = 18",
+   "expected": "Time after the setting changes is (12 × 18)/12 = 18"
+  },
+  {
+   "input": "A positive factor of N is 2^i*3^j*11^k, where 0 <= i <= 6, 0 <= j <= 6, and 0 <= k <= 5.",
+   "expected": "A positive factor of N is 2^i·3^j·11^k, where 0 ≤ i ≤ 6, 0 ≤ j ≤ 6, and 0 ≤ k ≤ 5."
+  },
+  {
+   "input": "4.8 × 10^13",
+   "expected": "4.8 × 10¹3"
+  },
+  {
+   "input": "The cut from the other categories is (24/100)*75 = 18.",
+   "expected": "The cut from the other categories is (24/100)·75 = 18."
+  },
+  {
+   "input": "Multiples of 6 among the factors: 4*3*(5+1) = 72.",
+   "expected": "Multiples of 6 among the factors: 4 × 3·(5+1) = 72."
+  },
+  {
+   "input": "(15+13)s = (13+1)*15*73 - (15-1)*13*67 - 3(15-1)(13+1)",
+   "expected": "(15+13)s = (13+1)·15 × 73 - (15-1)·13 × 67 - 3(15-1)(13+1)"
+  },
+  {
+   "input": "If (a^2)^4 × a^2 = a^p, what is p?",
+   "expected": "If (a²)⁴ × a² = a^p, what is p?"
+  },
+  {
+   "input": "-2*x^2 + 12*x + 25 = 43",
+   "expected": "-2·x² + 12·x + 25 = 43"
+  },
+  {
+   "input": "L = sqrt(48^2 + 20^2) = 52",
+   "expected": "L = √(48² + 20²) = 52"
+  },
+  {
+   "input": "Thus Quantity A is 3^(m + 2) * 3^1.",
+   "expected": "Thus Quantity A is 3^(m + 2)·3¹."
+  },
+  {
+   "input": "area = 7*x*(4*x - 3) + 5*(4*x - 3)",
+   "expected": "area = 7·x·(4·x - 3) + 5·(4·x - 3)"
+  },
+  {
+   "input": "The total for all seven days, in quarter-liter units, is 7*25.",
+   "expected": "The total for all seven days, in quarter-liter units, is 7 × 25."
+  },
+  {
+   "input": "v = 64*150**2/100**2",
+   "expected": "v = 64 × 150··2/100··2"
+  },
+  {
+   "input": "(x + 10)^2 = x^2 + 2*10x + 10^2",
+   "expected": "(x + 10)² = x² + 2 × 10x + 10²"
+  },
+  {
+   "input": "So ((100 - 25)(100 - 25) + 25*75)/10000*n = 2700.",
+   "expected": "So ((100 - 25)(100 - 25) + 25 × 75)/10000·n = 2700."
+  },
+  {
+   "input": "(75 - 12 - 2*29)h = (29 - 12)*10 = 170.",
+   "expected": "(75 - 12 - 2 × 29)h = (29 - 12)·10 = 170."
+  },
+  {
+   "input": "Since 1 hour is 60 minutes, h=60*1/3=20 kilowatt-hours per hour.",
+   "expected": "Since 1 hour is 60 minutes, h=60 × 1/3=20 kilowatt-hours per hour."
+  },
+  {
+   "input": "5x = 37 - 3*3 + 16 + 1",
+   "expected": "5x = 37 - 3 × 3 + 16 + 1"
+  },
+  {
+   "input": "area in H = (2*6)*12 = 144",
+   "expected": "area in H = (2 × 6)·12 = 144"
+  },
+  {
+   "input": "x - 16000 = (120/100)*(50/100)*x",
+   "expected": "x - 16000 = (120/100)·(50/100)·x"
+  },
+  {
+   "input": "Set the equations equal: (x - 4)^2 = 10x - 61.",
+   "expected": "Set the equations equal: (x - 4)² = 10x - 61."
+  },
+  {
+   "input": "(x - 4)^2 = 0",
+   "expected": "(x - 4)² = 0"
+  },
+  {
+   "input": "2x = 2*12 - 2*2 - 3*2 + 4",
+   "expected": "2x = 2 × 12 - 2 × 2 - 3 × 2 + 4"
+  },
+  {
+   "input": "0.60*0.50*(10h+20) = 54",
+   "expected": "0.60 × 0.50·(10h+20) = 54"
+  },
+  {
+   "input": "-2t^2 + 32t - 128 = 0",
+   "expected": "-2t² + 32t - 128 = 0"
+  },
+  {
+   "input": "2(2)^(t - 2) = 32 - 24 = 8",
+   "expected": "2(2)^(t - 2) = 32 - 24 = 8"
+  },
+  {
+   "input": "(a^5)^4 = a^20",
+   "expected": "(a⁵)⁴ = a²0"
+  },
+  {
+   "input": "h/56 = 1 - (3*1)/7 - (3*1)/(2*7)",
+   "expected": "h/56 = 1 - (3 × 1)/7 - (3 × 1)/(2 × 7)"
+  },
+  {
+   "input": "2^(t + 4) = 128/2",
+   "expected": "2^(t + 4) = 128/2"
+  },
+  {
+   "input": "area = 30*x^2 + (24 - 15)*x - 12",
+   "expected": "area = 30·x² + (24 - 15)·x - 12"
+  },
+  {
+   "input": "Since N has no prime factors except 2, 3, and p, write N = 2^3*3^1*p^k.",
+   "expected": "Since N has no prime factors except 2, 3, and p, write N = 2³ × 3¹·p^k."
+  },
+  {
+   "input": "8*12 + 8 = 104",
+   "expected": "8 × 12 + 8 = 104"
+  },
+  {
+   "input": "A sensor’s response score S(q) at calibration setting q is modeled by S(q) = -6q^2 + mq + 26. The score is greatest when q = 4. What is the value of m?",
+   "expected": "A sensor’s response score S(q) at calibration setting q is modeled by S(q) = -6q² + mq + 26. The score is greatest when q = 4. What is the value of m?"
+  },
+  {
+   "input": "Circle A center = (9, 2), radius = sqrt(729) = 27; circle B center = (25, m), radius = sqrt(49) = 7",
+   "expected": "Circle A center = (9, 2), radius = √(729) = 27; circle B center = (25, m), radius = √(49) = 7"
+  },
+  {
+   "input": "For a positive number q not equal to 1, q^(3x) * sqrt(q^18) / q^12 = q^33. What is the value of x?",
+   "expected": "For a positive number q not equal to 1, q³ˣ·√(q¹8) / q¹2 = q³3. What is the value of x?"
+  },
+  {
+   "input": "x = (2+7)(4*56 + 5*47)/(5*7 - 4*2)",
+   "expected": "x = (2+7)(4 × 56 + 5 × 47)/(5 × 7 - 4 × 2)"
+  },
+  {
+   "input": "r^2 + 15^2 = 17^2",
+   "expected": "r² + 15² = 17²"
+  },
+  {
+   "input": "The second lot's total thickness is (4+4)*19 = (4+4)*19 millimeters.",
+   "expected": "The second lot's total thickness is (4+4)·19 = (4+4)·19 millimeters."
+  },
+  {
+   "input": "0 <= 8 < 12",
+   "expected": "0 ≤ 8 < 12"
+  },
+  {
+   "input": "If r is the annual percent decrease, then ((100-r)/100)^3 = 64/1000.",
+   "expected": "If r is the annual percent decrease, then ((100-r)/100)³ = 64/1000."
+  },
+  {
+   "input": "6x = 144 + (18 - 6)*3",
+   "expected": "6x = 144 + (18 - 6)·3"
+  },
+  {
+   "input": "12 × 1.5^2 = 27",
+   "expected": "12 × 1.5² = 27"
+  },
+  {
+   "input": "2^((x - 3)/2) = 2^(4)*2^((33 - 3)/2)",
+   "expected": "2^((x - 3)/2) = 2⁴·2^((33 - 3)/2)"
+  },
+  {
+   "input": "60% of 160 = (60/100)*160",
+   "expected": "60% of 160 = (60/100)·160"
+  }
+ ]
+}

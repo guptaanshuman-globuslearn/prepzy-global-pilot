@@ -1,0 +1,1 @@
+{"payload": {"variables": {"p": "the number to solve for"}, "equations": ["sqrt(3*p + 13) = 10"], "target": "p"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1267, "output_tokens": 38, "usd": "0.0037375", "at": "2026-11-19T08:21:32+00:00"}}

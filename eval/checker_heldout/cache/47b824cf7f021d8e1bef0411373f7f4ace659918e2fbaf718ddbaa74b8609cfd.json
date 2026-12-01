@@ -1,0 +1,1 @@
+{"payload": {"lines": ["2^5 \\times 2^3 = 2^8 = 256", "256 - 2^6 = 2^{8-6} = 4", "Answer: 4"], "what_changed": "At line 2, subtraction was incorrectly handled by subtracting the exponents."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 199, "output_tokens": 195, "usd": "0.00102675", "at": "2026-11-19T08:18:22+00:00"}}

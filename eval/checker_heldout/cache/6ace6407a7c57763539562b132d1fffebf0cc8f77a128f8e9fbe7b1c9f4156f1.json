@@ -1,0 +1,1 @@
+{"payload": {"lines": ["h(t)=-16(t^2-3t)+4", "=-16\\big((t-1.5)^2-2.25\\big)+4", "=-16(t-1.5)^2+40", "The squared part is smallest when t-1.5=0, so t=1.5", "Answer: 1.5 seconds"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 134, "output_tokens": 148, "usd": "0.0007665", "at": "2026-11-19T08:09:12+00:00"}}

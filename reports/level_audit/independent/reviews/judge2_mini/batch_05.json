@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-8c616d96",
+  "my_answer": "6",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step vertex/time-from-quadratic item; clearly easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-a83bded4",
+  "my_answer": "B, C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct table lookup with one comparison; below GRE Quant level."
+ },
+ {
+  "id": "Q-c46bbcce",
+  "my_answer": "73",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step Pythagorean theorem item; much easier than a typical GRE Quant question."
+ },
+ {
+  "id": "Q-f888c771",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step QC on a square root sign issue; far easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-7ed5fd82",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-step arithmetic word problem; also has a grammar error ('they employees')."
+ },
+ {
+  "id": "Q-17ed21ec",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-step percent equation drill; answer is $70.00, and the stem has a minor formatting issue with spacing before the comma in $72.72."
+ },
+ {
+  "id": "Q-a270f7ae",
+  "my_answer": "24",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean calculation; trivially below GRE Quant level."
+ },
+ {
+  "id": "Q-da39821f",
+  "my_answer": "8",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step modular arithmetic; much easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-519b9760",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires combining cylinder and hemisphere volumes; standard GRE geometry at normal difficulty."
+ },
+ {
+  "id": "Q-fb18303b",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; correct remainder is 4, which is choice C, but the item is below exam level."
+ },
+ {
+  "id": "Q-cf1655cc",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Direct cylinder volume computation: πr^2h with r=3 and h=6 gives 54π; this is a single-step geometry drill, below GRE Quant level."
+ },
+ {
+  "id": "Q-b47d6fb1",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single-step difference of squares yields 1152, whose greatest prime factor is 3, but 3 is not among the choices; stem has a typo and the item is invalid as written."
+ },
+ {
+  "id": "Q-6a27449d",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step QC with a given sign condition; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-a7537410",
+  "my_answer": "19",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step arithmetic mean problem, easier than real GRE Quant."
+ },
+ {
+  "id": "Q-f8ce24b0",
+  "my_answer": "104",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step Pythagorean theorem; straightforward drill-style item, below GRE Quant level."
+ },
+ {
+  "id": "Q-1dc7a80d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step rate calculation; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-62ee6ed1",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step geometry: circumference gives r=3, so V=πr^2h=81π; correct choice is B."
+ },
+ {
+  "id": "Q-78e8843f",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic; too easy for GRE Quant."
+ },
+ {
+  "id": "Q-ca70d566",
+  "my_answer": "95",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step Pythagorean theorem calculation; below GRE level."
+ },
+ {
+  "id": "Q-1cb79dd6",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step overlap count: 23+24-2·7 = 33? Actually exactly one = (23-7)+(24-7)=33, so B; item is drill-like and below GRE level."
+ },
+ {
+  "id": "Q-3d783f71",
+  "my_answer": "13",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear equation with one step of setup; below GRE Quant exam level."
+ },
+ {
+  "id": "Q-091fa46a",
+  "my_answer": "20",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step table sum difference: 550 vs 530, so 20; too easy for GRE Quant."
+ },
+ {
+  "id": "Q-cf06e9b4",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent gain computation; well below GRE Quant exam level."
+ },
+ {
+  "id": "Q-5bebb1d3",
+  "my_answer": "27",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-skill ratio setup leading to one linear equation; clearly easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-f4adbace",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step quadratic root comparison; trivial GRE Quant QC."
+ }
+]

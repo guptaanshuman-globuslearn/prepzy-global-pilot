@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let a be the number of adult tickets and s the number of student tickets.", "a + s = 54, so s = 54 - a.", "12a + 7(54 - a) = 508.", "5a = 130, so a = 26.", "Answer: 26"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 122, "output_tokens": 131, "usd": "0.000681", "at": "2026-11-19T08:19:13+00:00"}}

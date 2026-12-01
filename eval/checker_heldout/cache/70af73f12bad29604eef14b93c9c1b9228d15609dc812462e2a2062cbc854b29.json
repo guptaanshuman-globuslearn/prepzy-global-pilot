@@ -1,0 +1,1 @@
+{"payload": {"work": "Rearrange: 4n^2-20n=11n-55 -> 4n^2-31n+55=0. Factor: (4n-11)(n-5)=0, so n=11/4 or n=5. The smaller solution is 11/4.", "answer": "11/4"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 66, "output_tokens": 80, "usd": "0.001365", "at": "2026-11-19T08:05:10+00:00"}}

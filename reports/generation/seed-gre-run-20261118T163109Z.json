@@ -1,0 +1,198 @@
+{
+ "seeds": 24,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "14",
+ "ids": [
+  "gre-seed-005",
+  "gre-seed-006",
+  "gre-seed-007",
+  "gre-seed-009",
+  "gre-seed-010",
+  "gre-seed-015",
+  "gre-seed-017",
+  "gre-seed-018",
+  "gre-seed-022",
+  "gre-seed-024",
+  "gre-seed-025",
+  "gre-seed-026",
+  "gre-seed-027",
+  "gre-seed-029",
+  "gre-seed-031",
+  "gre-seed-032",
+  "gre-seed-033",
+  "gre-seed-038",
+  "gre-seed-040",
+  "gre-seed-041",
+  "gre-seed-042",
+  "gre-seed-043",
+  "gre-seed-045",
+  "gre-seed-047"
+ ],
+ "accepted": 6,
+ "rejected": 18,
+ "spend_usd": "8.4536",
+ "drafter_snapshots": {
+  "luna": "gpt-6-luna",
+  "hard": "gpt-5.5-2026-04-23"
+ },
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed_id": "gre-seed-005",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-006",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "exactly 3 traps: every wrong option (3 of the 4 fixed choices) needs its own named misconception"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-009",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "35 of 200 draws failed: QCError: wording: '1q' (x35)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-015",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-017",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-022",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: no value of the variables satisfies the givens (vacuous) (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-024",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "exactly 3 traps: every wrong option (3 of the 4 fixed choices) needs its own named misconception"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-025",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "exactly 3 traps: every wrong option (3 of the 4 fixed choices) needs its own named misconception"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-026",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 3 different questions in 200 draws: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-027",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-029",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 7 different questions in 200 draws: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-031",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: measured band 2 is below the target band 3 (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-033",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-038",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-041",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 1 different questions in 200 seeds: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-042",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: bad derived name 'trap_wrong_equal_sides'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-043",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-045",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  }
+ ]
+}

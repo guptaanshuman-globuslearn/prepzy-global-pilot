@@ -1,0 +1,327 @@
+[
+ {
+  "id": "Q-8f398515",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A storage service charges a $8 reservation fee plus $4 for each of the boxes stored. A one-time credit of $4 is applied, and the final bill is $64. How many boxes were stored?",
+  "choices": {
+   "A": "19",
+   "B": "60",
+   "C": "15",
+   "D": "17",
+   "E": "13"
+  }
+ },
+ {
+  "id": "Q-f966306d",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a data check, a signal measure is defined as N = sqrt((2^12)(2^8))/2^2. If N = 2^x, what is x?",
+  "choices": {
+   "A": "8",
+   "B": "18",
+   "C": "12",
+   "D": "46",
+   "E": "9"
+  }
+ },
+ {
+  "id": "Q-9e364f67",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (a^2)^4 × a^2 = a^p, what is p?",
+  "choices": {
+   "A": "8",
+   "B": "16",
+   "C": "11",
+   "D": "10",
+   "E": "9"
+  }
+ },
+ {
+  "id": "Q-3afc7e7a",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A printing unit processes 60 cards every 10 seconds. At this constant rate, how many cards does it process in 5 minutes?",
+  "choices": {
+   "A": "108000",
+   "B": "30",
+   "C": "1800",
+   "D": "350",
+   "E": "50"
+  }
+ },
+ {
+  "id": "Q-6602891c",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A shipping log for 5 crates showed an average weight of 33 pounds per crate. Later, one crate that had been entered as 18 pounds was found to actually weigh 38 pounds. What is the correct average weight, in pounds, of the 5 crates?",
+  "choices": {
+   "A": "38",
+   "B": "53",
+   "C": "34",
+   "D": "37",
+   "E": "29"
+  }
+ },
+ {
+  "id": "Q-9cc51318",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An organizer bought 2 standard supply packs and 8 upgraded supply packs. Each upgraded supply pack cost $30 more than each standard supply pack. A shipping charge of $20 was added, and a credit of $40 was subtracted. The final bill was $570. What was the cost, in dollars, of one standard supply pack?",
+  "choices": {
+   "A": "$35",
+   "B": "$53",
+   "C": "$56",
+   "D": "$37",
+   "E": "$27"
+  }
+ },
+ {
+  "id": "Q-10e7a8fe",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A service center updates its inventory record every 9 days and its equipment record every 24 days. Both records were updated today. A follow-up audit is scheduled 6 days after the next day on which both records are updated together. What is the remainder when the number of days from today to the follow-up audit is divided by 7?",
+  "choices": {
+   "A": "5",
+   "B": "4",
+   "C": "78",
+   "D": "2",
+   "E": "1"
+  }
+ },
+ {
+  "id": "Q-09ca84f5",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Pipe X fills a tank in 5 hours and pipe Y fills it in 20 hours. Working together, how many hours do they take to fill the tank?",
+  "choices": {
+   "A": "4",
+   "B": "12.5",
+   "C": "5",
+   "D": "3",
+   "E": "25"
+  }
+ },
+ {
+  "id": "Q-9c3026b7",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A college has 10 basketball players. A 5-member team and a captain will be selected out of these 10 players. How many different selections can be made?",
+  "choices": {
+   "A": "1360",
+   "B": "1380",
+   "C": "1280",
+   "D": "1260",
+   "E": "1460"
+  }
+ },
+ {
+  "id": "Q-e6944cd3",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An office supply order includes 4 identical kits and 16 loose clips. Each kit contains 8 blue clips and n gray clips. The entire order contains 64 clips. What is n?",
+  "choices": {
+   "A": "10",
+   "B": "8",
+   "C": "4",
+   "D": "12",
+   "E": "20"
+  }
+ },
+ {
+  "id": "Q-17ff0c38",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A document service prints 5 identical copies of a training guide. There is a single setup fee of $25. For each copy, the first 15 pages cost $3 per page, and each page after the first 15 pages costs $1 per page. A 20% handling surcharge is then added to the entire pre-surcharge bill. If the final bill is $480 and each copy has more than 15 pages, how many pages are in each copy?",
+  "choices": {
+   "A": "45",
+   "B": "75",
+   "C": "25",
+   "D": "61",
+   "E": "55"
+  }
+ },
+ {
+  "id": "Q-e69858c8",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A practice quiz has 5 extended-response questions and 10 short-response questions. Each extended-response question is worth 6 more points than each short-response question. The quiz is worth 210 points total. How many points is each short-response question worth?",
+  "choices": {
+   "A": "12",
+   "B": "8",
+   "C": "36",
+   "D": "14",
+   "E": "10"
+  }
+ },
+ {
+  "id": "Q-dda2e5d1",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Calculate the percentage gain of a merchant who purchased 90 kg of oranges for Rs. 450 and sold the whole lot at the rate of Rs. 7.50 per kg.",
+  "choices": {
+   "A": "50 %",
+   "B": "60 %",
+   "C": "55 %",
+   "D": "70 %",
+   "E": "58%"
+  }
+ },
+ {
+  "id": "Q-cb04b031",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Jerry purchased a 1-year $5,000 bond that paid an annual interest rate of 12% compounded every six months. How much interest had this bond accrued at maturity?",
+  "choices": {
+   "A": "$5102",
+   "B": "$618",
+   "C": "$216",
+   "D": "$202",
+   "E": "$200"
+  }
+ },
+ {
+  "id": "Q-9d54cffc",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "The ratio of A’s and B’s salary is 9 : 4. If A’s salary is increased by 15%, then his total salary becomes 5175. What is the salary of B?",
+  "choices": {
+   "A": "2000",
+   "B": "4,000",
+   "C": "4,500",
+   "D": "2,500",
+   "E": "None of these"
+  }
+ },
+ {
+  "id": "Q-41e9fa0f",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A facility plan has a regular sign-up fee equal to 4 times its regular monthly fee plus $120. During a promotion, the sign-up fee is reduced by 50% and each monthly fee is reduced by 40%. After those reductions, a 25% surcharge is added to the total. If a customer paid $1275 for the reduced sign-up fee and 10 reduced monthly fees, what is the regular monthly fee?",
+  "choices": {
+   "A": "$205",
+   "B": "$120",
+   "C": "$135",
+   "D": "$790/7",
+   "E": "$151.875"
+  }
+ },
+ {
+  "id": "Q-55065887",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Before a process change, a assembly room produced 37800 parts per month, of which some were flagged and the rest were accepted. After the process change, the number of flagged parts was 20% lower, the number of accepted parts was 60% higher, and the total number of parts was 50% higher. How many parts were flagged per month before the process change?",
+  "choices": {
+   "A": "18900",
+   "B": "33075",
+   "C": "9450",
+   "D": "4725",
+   "E": "12600"
+  }
+ },
+ {
+  "id": "Q-cdce8816",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "For a calibration setting x, a meter's output is defined as sqrt(2^(2x + 8))/2^2. If the output is 2^10, what is x?",
+  "choices": {
+   "A": "24",
+   "B": "8",
+   "C": "2",
+   "D": "16",
+   "E": "7"
+  }
+ },
+ {
+  "id": "Q-78f08f00",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A work team processed an average of 15 orders per week for the first 2 weeks of a project. For the next 3 weeks, the team processed an average of r orders per week. If the average for all 5 weeks was 18 orders per week, what is r?",
+  "choices": {
+   "A": "21",
+   "B": "25",
+   "C": "20",
+   "D": "8",
+   "E": "12"
+  }
+ },
+ {
+  "id": "Q-5d3e508a",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 9, the remainder is 8. What is the remainder when n + 8 is divided by 9?",
+  "choices": {
+   "A": "7",
+   "B": "16",
+   "C": "8",
+   "D": "6",
+   "E": "14"
+  }
+ },
+ {
+  "id": "Q-0128a8ce",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A supply shelf has 7 sealed cartons with 13 markers in each carton and 4 additional loose markers. The markers will be put into packets of 5. After as many complete packets as possible are made, how many markers will be left over?",
+  "choices": {
+   "A": "4",
+   "B": "1",
+   "C": "5",
+   "D": "0",
+   "E": "19"
+  }
+ },
+ {
+  "id": "Q-d134d47b",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a survey of students, each student selected from a list of 10 songs the 2 songs that the student liked best. If each song was selected 5 times, how many students were surveyed?",
+  "choices": {
+   "A": "96",
+   "B": "48",
+   "C": "32",
+   "D": "25",
+   "E": "18"
+  }
+ },
+ {
+  "id": "Q-8544134b",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 8. What is the remainder when n + 5 is divided by 10?",
+  "choices": {
+   "A": "4",
+   "B": "3",
+   "C": "5",
+   "D": "8",
+   "E": "13"
+  }
+ },
+ {
+  "id": "Q-e054e5f6",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 11, the remainder is 9. What is the remainder when n + 10 is divided by 11?",
+  "choices": {
+   "A": "9",
+   "B": "19",
+   "C": "10",
+   "D": "8",
+   "E": "7"
+  }
+ },
+ {
+  "id": "Q-8f6d4f6e",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A document service prints 3 identical copies of a technical packet. There is a single setup fee of $15. For each copy, the first 20 pages cost $3 per page, and each page after the first 20 pages costs $1 per page. A 20% handling surcharge is then added to the entire pre-surcharge bill. If the final bill is $342 and each copy has more than 20 pages, how many pages are in each copy?",
+  "choices": {
+   "A": "60",
+   "B": "90",
+   "C": "30",
+   "D": "50",
+   "E": "69"
+  }
+ }
+]

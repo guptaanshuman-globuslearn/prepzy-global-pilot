@@ -1,0 +1,1 @@
+{"payload": {"variables": {}, "equations": [], "target": "10*12 - (4*1 + 5*10)"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1283, "output_tokens": 550, "usd": "0.022915", "at": "2026-11-19T08:23:18+00:00"}}

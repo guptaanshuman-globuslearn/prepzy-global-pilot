@@ -1,0 +1,1 @@
+{"payload": {"lines": ["5 \u00d7 86 = 430", "84 + 91 + 79 + 88 = 342", "430 \u2212 342 = 88", "Answer: 88"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 128, "output_tokens": 101, "usd": "0.0005505", "at": "2026-11-19T08:08:42+00:00"}}

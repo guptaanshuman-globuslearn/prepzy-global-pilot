@@ -1,0 +1,336 @@
+[
+ {
+  "id": "Q-ed44dfd6",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A right triangle has legs of length 4 and 3. What is the length of the hypotenuse?"
+ },
+ {
+  "id": "Q-3f6bf363",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "What is the sum of the solutions of x² − 1x + 0 = 0?"
+ },
+ {
+  "id": "Q-5cc6b743",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A trapezoidal tile has two parallel sides. The longer parallel side is 8 inches longer than the shorter parallel side. The height is 4 inches, and the area is 104 square inches. What is the length, in inches, of the longer parallel side?",
+  "choices": {
+   "A": "22",
+   "B": "30",
+   "C": "26",
+   "D": "44",
+   "E": "17"
+  }
+ },
+ {
+  "id": "Q-e1dde505",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "By what percent did the number of books borrowed at Glenn change from 2023 to 2024? (Fictional library network: books borrowed (hundreds), set 4)",
+  "choices": {
+   "A": "-80%",
+   "B": "80%",
+   "C": "44.44%",
+   "D": "180%",
+   "E": "60%"
+  },
+  "data": {
+   "table": {
+    "caption": "Fictional library network: books borrowed (hundreds)",
+    "headers": [
+     "Branch",
+     "2023",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Brook",
+      "110",
+      "145"
+     ],
+     [
+      "Easton",
+      "95",
+      "165"
+     ],
+     [
+      "Calder",
+      "300",
+      "295"
+     ],
+     [
+      "Glenn",
+      "75",
+      "135"
+     ],
+     [
+      "Delph",
+      "60",
+      "50"
+     ]
+    ]
+   },
+   "alt": "Bar chart: Fictional library network: books borrowed (hundreds). Categories Brook, Easton, Calder, Glenn, Delph; series 2023, 2024. The data table below lists every value."
+  }
+ },
+ {
+  "id": "Q-261652e7",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "To the nearest whole percent, Delph's 2024 value was what percent of the 2024 total for all five categories? (Fictional brewery: barrels shipped (hundreds) by depot, set 1)",
+  "choices": {
+   "A": "13%",
+   "B": "3%",
+   "C": "16%",
+   "D": "27%",
+   "E": "8%"
+  },
+  "data": {
+   "table": {
+    "caption": "Fictional brewery: barrels shipped (hundreds) by depot",
+    "headers": [
+     "Depot",
+     "2023",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Easton",
+      "70",
+      "100"
+     ],
+     [
+      "Calder",
+      "175",
+      "165"
+     ],
+     [
+      "Hayle",
+      "125",
+      "140"
+     ],
+     [
+      "Delph",
+      "70",
+      "45"
+     ],
+     [
+      "Fairley",
+      "100",
+      "100"
+     ]
+    ]
+   },
+   "alt": "Bar chart: Fictional brewery: barrels shipped (hundreds) by depot. Categories Easton, Calder, Hayle, Delph, Fairley; series 2023, 2024. The data table below lists every value."
+  }
+ },
+ {
+  "id": "Q-613b122f",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A print shop has 16 standard postcards and 10 oversized postcards in one bin. Among the standard postcards, 11 have a gloss finish; among the oversized postcards, 6 have a gloss finish. If one postcard is selected at random from the bin, what is the probability that it does not have a gloss finish?"
+ },
+ {
+  "id": "Q-a895ec58",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A number q is entered into a check that accepts it only when 3q^2 - 72q + 432 = 0. What value of q is accepted?",
+  "choices": {
+   "A": "12",
+   "B": "6",
+   "C": "24",
+   "D": "144",
+   "E": "-12"
+  }
+ },
+ {
+  "id": "Q-495479f6",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A price is increased by 10% and the new price is then decreased by 20%. By what percent has the original price changed overall? (Use a negative number for a decrease.)"
+ },
+ {
+  "id": "Q-0dd054f5",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "An isosceles trapezoid has height 18, each of its two nonparallel sides has length 30, and its area is 1620. What is the length of the shorter base?"
+ },
+ {
+  "id": "Q-0c2fc811",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 7. What is the remainder when n + 6 is divided by 10?",
+  "choices": {
+   "A": "3",
+   "B": "7",
+   "C": "13",
+   "D": "6",
+   "E": "4"
+  }
+ },
+ {
+  "id": "Q-b9253c05",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: x > 0 and x² = 25. Quantity A: x. Quantity B: 5.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-6f53bc06",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A set of 10 measurements has a mean of 69. When the smallest and largest measurements are removed, the mean of the remaining measurements is 72. If the largest measurement is 82 greater than the smallest measurement, what is the largest measurement?",
+  "choices": {
+   "A": "196",
+   "B": "57",
+   "C": "26",
+   "D": "98",
+   "E": "16"
+  }
+ },
+ {
+  "id": "Q-2f725450",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An exam is given in a certain class. The average (arithmetic mean) of the highest score and the lowest score is equal to x. If the average score for the entire class is equal to y and there are z students in the class, where z > 5, then in terms of x, y, and z, what is the average score for the class excluding the highest and lowest scorers?",
+  "choices": {
+   "A": "(zy – 2x)/z",
+   "B": "(zy – 2)/z",
+   "C": "(zx – y)/(z – 2)",
+   "D": "(zy – 2x)/(z -2)",
+   "E": "(zy – x)/(z + 2)"
+  }
+ },
+ {
+  "id": "Q-9e12b0a6",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 3x + 1 = 22. Quantity A: x. Quantity B: 6.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-a91564a4",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The height, in feet, of a small model rocket t seconds after launch is modeled by H(t) = -2t^2 + 20t + 40. The rocket reaches its greatest height of 90 feet. At what time t, in seconds, does it reach that height?"
+ },
+ {
+  "id": "Q-9f7f7b39",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A shop sells only product A and product B. In June, revenue from product A was 20% of the combined June revenue from the two products. From June to July, the number of units of product A sold increased by 15% while its price per unit decreased by 5%. Over the same period, the number of units of product B sold decreased by 10% while its price per unit increased by 15%. By what percent did the combined revenue from the two products increase from June to July?"
+ },
+ {
+  "id": "Q-9ea80ddd",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 5x + 11 = 31. Quantity A: x. Quantity B: 3.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-86385988",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 4 numbers is 11. 3 of the numbers are 12, 10 and 8. What is the remaining number?"
+ },
+ {
+  "id": "Q-ed8abf11",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a cabinet, the ratio of green binders to yellow binders was 15:3. Then 75 yellow binders were added. Afterward, the ratio of green binders to all binders in the cabinet was 10:17. How many green binders were in the cabinet before the yellow binders were added?",
+  "choices": {
+   "A": "45",
+   "B": "150",
+   "C": "300",
+   "D": "50",
+   "E": "30"
+  }
+ },
+ {
+  "id": "Q-abc16679",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "In a survey of 51 visitors to an art gallery, 8 visitors visited neither the sculpture hall nor the photography hall. Of the visitors surveyed, 28 visited the sculpture hall and 37 visited exactly one of the two halls. How many visitors visited the photography hall?"
+ },
+ {
+  "id": "Q-6ebcb52b",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A holding tank was 25% full. Then 3925 gallons were pumped in and 175 gallons were drained out, leaving the tank 50% full. What is the capacity of the tank, in gallons?",
+  "choices": {
+   "A": "15000",
+   "B": "15700",
+   "C": "-15000",
+   "D": "150",
+   "E": "5000"
+  }
+ },
+ {
+  "id": "Q-ce184d1f",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 9, the remainder is 2. What is the remainder when n + 11 is divided by 9?",
+  "choices": {
+   "A": "13",
+   "B": "2",
+   "C": "3",
+   "D": "5",
+   "E": "4"
+  }
+ },
+ {
+  "id": "Q-7b593ba5",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 4x + 9 = 21. Quantity A: x. Quantity B: 4.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-a70b205a",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Gina and Tina's average grade is 23 points higher than Tina's grade. What is the difference between their grades?",
+  "choices": {
+   "A": "46.",
+   "B": "23.",
+   "C": "16.",
+   "D": "15",
+   "E": "11.5"
+  }
+ },
+ {
+  "id": "Q-bc212ec4",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A jeep travels a certain distance taking 6 hours in the forward journey. During the return journey, it increased its speed by 12km/hr and took 4 hours. What is the distance travelled by the jeep?",
+  "choices": {
+   "A": "126km",
+   "B": "144km",
+   "C": "127km",
+   "D": "228km",
+   "E": "128km"
+  }
+ }
+]

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1040" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F1E1B"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker>
+<style>
+.t{font-size:15px;fill:#1F1E1B}.s{font-size:12.5px;fill:#4b4a45}.h{font-size:22px;font-weight:700;fill:#1F1E1B}.l{font-size:13px;font-weight:700;fill:#1E3A6E;letter-spacing:.06em}
+.box{fill:#FFFFFF;stroke:#1F1E1B;stroke-width:1.5;rx:10}.st{fill:#EAF0FB;stroke:#1E3A6E;stroke-width:2;rx:12}.ok{fill:#E5F4E4;stroke:#2E7D32;stroke-width:2;rx:12}
+.bad{fill:#FBEBEB;stroke:#B3261E;stroke-width:1.5;rx:10}.imp{fill:#FFF6D6;stroke:#B58900;stroke-width:1.5;rx:10}.lane{fill:#FAF9F5;stroke:#D9D6CB;rx:14}
+.ar{stroke:#1F1E1B;stroke-width:1.6;fill:none;marker-end:url(#a)}.rd{stroke:#B3261E;stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#r)}
+</style></defs>
+<rect width="1500" height="1040" fill="#FFFFFF"/>
+<text x="30" y="40" class="h">Prepzy remediation logic: how a mistake becomes "mastered" (as built, v0.22.1-dev after Session 2)</text>
+<text x="30" y="62" class="s">Code decides every state change. Models only draft families and propose diagnoses; code must reproduce them. Source: learning.py (rules le-2026-11-16.4), family_spec.py, diagnosis overlay, guided.py.</text>
+
+<rect x="20" y="80" width="1460" height="150" class="lane"/><text x="36" y="102" class="l">1  EVIDENCE IN (one path for every input)</text>
+<rect x="40" y="116" width="210" height="96" class="box"/><text x="52" y="140" class="t">Inputs</text><text x="52" y="160" class="s">practice answer · typed or photo</text><text x="52" y="176" class="s">check · writing pad · guided solve</text><text x="52" y="192" class="s">fix-loop answer · mock section</text>
+<rect x="300" y="116" width="250" height="96" class="box"/><text x="312" y="140" class="t">learning.observe()</text><text x="312" y="160" class="s">idempotent key per logical attempt</text><text x="312" y="176" class="s">items served once; 2nd answer = 409</text><text x="312" y="192" class="s">hint logged server-side → not independent</text>
+<rect x="600" y="116" width="250" height="96" class="box"/><text x="612" y="140" class="t">learning_events (ledger)</text><text x="612" y="160" class="s">append-only, never UPDATE</text><text x="612" y="176" class="s">item version, family, rules version</text><text x="612" y="192" class="s">mistakes table = rebuildable projection</text>
+<rect x="900" y="116" width="260" height="96" class="box"/><text x="912" y="140" class="t">Wrong answer?  No → stop</text><text x="912" y="160" class="s">Right answers update practice estimate</text><text x="912" y="176" class="s">and advance an open pattern only if</text><text x="912" y="192" class="s">fresh, independent and not same generator</text>
+<path class="ar" d="M250,164 L300,164"/><path class="ar" d="M550,164 L600,164"/><path class="ar" d="M850,164 L900,164"/>
+
+<rect x="20" y="245" width="1460" height="200" class="lane"/><text x="560" y="267" class="l">2  DIAGNOSE (never name a misconception without evidence)</text>
+<rect x="40" y="283" width="240" height="140" class="box"/><text x="52" y="306" class="t">Matches a known trap?</text><text x="52" y="326" class="s">Yes, 1 item → SUSPECTED</text><text x="52" y="342" class="s">(a guess hits a trap 1 in 4)</text><text x="52" y="366" class="s">Same pattern, 2 different items,</text><text x="52" y="382" class="s">independent → CONFIRMED</text><text x="52" y="406" class="s">Proven wrong step → CONFIRMED</text>
+<rect x="330" y="283" width="260" height="140" class="box"/><text x="342" y="306" class="t">No trap match → UNCLASSIFIED</text><text x="342" y="326" class="s">Recorded against the skill only.</text><text x="342" y="346" class="s">Session 2 overlay: GPT proposes a</text><text x="342" y="362" class="s">misconception; code accepts it only</text><text x="342" y="378" class="s">if the rule reproduces the wrong</text><text x="342" y="394" class="s">answer. Still "suspected" until</text><text x="342" y="410" class="s">corroborated.</text>
+<rect x="640" y="283" width="260" height="140" class="box"/><text x="652" y="306" class="t">Hints (server-logged ladder)</text><text x="652" y="326" class="s">key idea → method → next step →</text><text x="652" y="342" class="s">full solution, only on request.</text><text x="652" y="366" class="s">A hinted answer is recorded but</text><text x="652" y="382" class="s">never corroborates a pattern.</text><text x="652" y="406" class="s">Repair step: optional, never mastery.</text>
+<rect x="950" y="283" width="500" height="140" class="box"/><text x="962" y="306" class="t">Pattern wording shown to the student</text><text x="962" y="326" class="s">seen once · seen twice · recurring · came back · skill gap</text><text x="962" y="350" class="s">Patterns resting on a pulled question are qualified,</text><text x="962" y="366" class="s">not counted against the student, until restored.</text><text x="962" y="390" class="s">Questions from the same generator are not independent</text><text x="962" y="406" class="s">evidence for each other.</text>
+<path class="ar" d="M1030,212 L1030,238 L160,238 L160,283"/>
+
+<rect x="20" y="460" width="1460" height="330" class="lane"/><text x="36" y="482" class="l">3  REMEDIATE (every step uses a fresh item the student has not seen)</text>
+<rect x="40" y="515" width="150" height="70" class="st"/><text x="52" y="545" class="t">detected</text><text x="52" y="565" class="s">one wrong answer</text>
+<rect x="235" y="515" width="150" height="70" class="st"/><text x="247" y="545" class="t">diagnosed</text><text x="247" y="565" class="s">pattern confirmed</text>
+<rect x="430" y="515" width="170" height="70" class="st"/><text x="442" y="545" class="t">practising</text><text x="442" y="565" class="s">fresh twins, same trap</text>
+<rect x="645" y="515" width="150" height="70" class="st"/><text x="657" y="545" class="t">review_due</text><text x="657" y="565" class="s">after 2 correct, +3 days</text>
+<rect x="840" y="515" width="190" height="70" class="st"/><text x="852" y="545" class="t">provisionally_mastered</text><text x="852" y="565" class="s">correct twin on/after due date</text>
+<rect x="1075" y="515" width="170" height="70" class="ok"/><text x="1087" y="545" class="t">MASTERED</text><text x="1087" y="565" class="s">correct transfer item</text>
+<rect x="1290" y="515" width="170" height="70" class="bad"/><text x="1302" y="545" class="t">reopened</text><text x="1302" y="565" class="s">recurs → new episode</text>
+<path class="ar" d="M190,550 L235,550"/><path class="ar" d="M385,550 L430,550"/><path class="ar" d="M600,550 L645,550"/><path class="ar" d="M795,550 L840,550"/><path class="ar" d="M1030,550 L1075,550"/><path class="ar" d="M1245,550 L1290,550"/>
+<text x="610" y="508" class="s">2 consecutive independent correct twins</text>
+<text x="1040" y="508" class="s">transfer = different family, same trap</text>
+<path class="ar" d="M1375,585 L1375,640 L515,640 L515,585"/><text x="880" y="632" class="s">recurrence after mastery reopens the record</text>
+<path class="rd" d="M720,585 L720,690 L520,690 L520,588"/><text x="545" y="710" class="s" style="fill:#B3261E">ANY wrong answer at review or transfer → back to practising (2 new twins, then a new review)</text>
+<rect x="40" y="735" width="1420" height="42" class="bad"/><text x="52" y="754" class="t">No transfer family for the pattern → record stops at "fixed on fresh questions" (never claimed as mastered). 141 of 155 maths patterns have one; 14 are named gaps that fail the build if they grow.</text><text x="52" y="770" class="s">Mastery wording also says whether the transfer was shown with checked working or final answers only.</text>
+
+<rect x="20" y="805" width="1460" height="215" class="imp"/><text x="36" y="828" class="l" style="fill:#7a5c00">4  WHAT TO IMPROVE NEXT (for the dev team)</text>
+<text x="40" y="852" class="t">①  "Mastered" is never re-tested. Add an expanding retention schedule after mastery (about 7, 21 and 60 days) that reopens on failure.</text>
+<text x="40" y="874" class="t">②  Only a perfect simulated learner is tested. Add a noisy learner (guesses, slips, partial learning) and report false-mastery rate and time to mastery.</text>
+<text x="40" y="896" class="t">③  Review is a fixed +3 days and one check. Make the interval depend on the evidence strength and handle overdue reviews for dormant students (re-entry).</text>
+<text x="40" y="918" class="t">④  Close the 14 named gaps (inequalities, quantitative comparison, data tables) and every pattern whose only family is single-step.</text>
+<text x="40" y="940" class="t">⑤  Level mismatch: banks are mostly grade 8 to 10 single-step templates (GSM8K, "Solve for x"), so the loop trains on questions below exam level. Fix the bank before tuning the loop.</text>
+<text x="40" y="962" class="t">⑥  Treat typed-answer errors: many SPR mistakes match no trap. Expand diagnosis (checker first wrong step, overlay) and report the unclassified share per exam.</text>
+<text x="40" y="984" class="t">⑦  Thresholds (2 twins, 3 days, 1 transfer) are untuned guesses. Calibrate against real outcomes (recurrence at 14/30 days) once consented data exists.</text>
+<text x="40" y="1006" class="t">⑧  Show the student the stage ("2 of 3 done, one transfer check left") on Today and in My learning, from the same state, so UI and engine never disagree.</text>
+</svg>

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "number of adult tickets sold", "s": "number of student tickets sold"}, "equations": ["18*a + 11*s = 400", "a + s > 25"], "target": "a"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1313, "output_tokens": 51, "usd": "0.00121425", "at": "2026-11-19T08:21:21+00:00"}}

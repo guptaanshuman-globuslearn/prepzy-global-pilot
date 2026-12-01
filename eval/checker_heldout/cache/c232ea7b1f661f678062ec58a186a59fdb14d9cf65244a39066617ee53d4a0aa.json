@@ -1,0 +1,1 @@
+{"payload": {"variables": {"m": "machine output after t hours", "t": "time in hours"}, "equations": ["m = 24000*(3/4)**t", "t = 2"], "target": "m"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1279, "output_tokens": 286, "usd": "0.014975", "at": "2026-11-19T08:25:05+00:00"}}

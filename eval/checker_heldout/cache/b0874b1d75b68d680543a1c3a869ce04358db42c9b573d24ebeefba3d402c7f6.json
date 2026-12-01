@@ -1,0 +1,1 @@
+{"payload": {"work": "Use (t + 1/t)^2 = t^2 + 2 + 1/t^2. Since t + 1/t = 5, we get 25 = t^2 + 2 + 1/t^2, so t^2 + 1/t^2 = 23. This exceeds 20 by 23 - 20 = 3.", "answer": "3"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 68, "output_tokens": 92, "usd": "0.00155", "at": "2026-11-19T08:05:33+00:00"}}

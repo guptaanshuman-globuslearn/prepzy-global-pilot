@@ -1,0 +1,1 @@
+{"payload": {"lines": ["25^(x + 1) = 125^(2x - 1)", "5^(2x + 2) = 5^(6x - 3)", "2x + 2 = 6x - 3", "5 = 4x", "Answer: 5/4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 111, "output_tokens": 146, "usd": "0.00074025", "at": "2026-11-19T08:18:32+00:00"}}

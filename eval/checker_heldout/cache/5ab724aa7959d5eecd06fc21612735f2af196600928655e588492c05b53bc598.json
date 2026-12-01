@@ -1,0 +1,1 @@
+{"payload": {"work": "French only = 12 - 4 = 8. German only = 9 - 4 = 5. Taking exactly one of the two = 8 + 5 = 13. Probability = 13 out of 25.", "answer": "13/25"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 93, "output_tokens": 64, "usd": "0.0011925", "at": "2026-11-19T08:05:22+00:00"}}

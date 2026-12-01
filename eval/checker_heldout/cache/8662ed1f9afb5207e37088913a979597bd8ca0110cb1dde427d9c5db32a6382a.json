@@ -1,0 +1,1 @@
+{"payload": {"lines": ["h(4)=\\frac{a+4}{2}", "\\frac{h(4)+a}{h(4)-2}=4", "3h(4)=a+8", "\\frac{3(a+4)}{2}=a+8", "3a+12=2a+16", "a=4", "Answer: 4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 125, "output_tokens": 222, "usd": "0.00109275", "at": "2026-11-19T08:08:59+00:00"}}

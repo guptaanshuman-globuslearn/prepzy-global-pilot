@@ -1,0 +1,13 @@
+{
+  "tenants": [
+    {
+      "id": "acme-coaching",
+      "name": "Acme Coaching (example)",
+      "key_sha256": "replace with: python -c \"import hashlib;print(hashlib.sha256(b'YOUR-KEY').hexdigest())\"",
+      "cartridges": ["sat_math", "gmat_quant", "gmat_di"],
+      "private_dir": null,
+      "per_minute": 120,
+      "handoff_url": null
+    }
+  ]
+}

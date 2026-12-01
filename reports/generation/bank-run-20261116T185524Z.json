@@ -1,0 +1,170 @@
+{
+ "targets": 96,
+ "already_saved": 0,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "35",
+ "accepted": 73,
+ "rejected": 23,
+ "spend_usd": "34.5244",
+ "rejections": [
+  {
+   "slug": "g_xgre_02424e_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 13 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgre_3fa0e9_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 2 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgre_894bc6_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 12 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgre_44a6e8_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_722808_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_bd118a_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_26d0fd_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_2ac7d3_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_ab7474_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 6 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgre_d1f41d_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: UnsafeExpressionError: could not parse: SyntaxError (x200)"
+   ]
+  },
+  {
+   "slug": "g_xgre_8eefca_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_4f56bd_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "slug": "g_xgre_a87ba5_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 8 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "slug": "g_xgre_4dfc9f_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: solution: unfilled or stray brace (x200)"
+   ]
+  },
+  {
+   "slug": "g_xgre_372df3_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_dfe8cb_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_1d2940_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "slug": "g_xgre_bc40cc_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_39f518_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xgre_7f84a2_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: solution: unknown placeholder {twon} (x200)"
+   ]
+  },
+  {
+   "slug": "g_xgre_fb7921_b1",
+   "budget": "cap 35 USD: spent 34.7137, this call could cost 0.3718",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "slug": "g_xgre_25bb87_b3",
+   "budget": "cap 35 USD: spent 34.7137, this call could cost 0.3693",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "slug": "g_xgre_c4b26a_b3",
+   "budget": "cap 35 USD: spent 34.7137, this call could cost 0.3692",
+   "error": null,
+   "last_errors": null
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "gmat_di",
+  "name": "GMAT Data Insights",
+  "exam": "GMAT",
+  "version": "2026.11-v15",
+  "source_note": "Original Data Insights items in all five question types. Data Sufficiency keys by prepzy_check.ds; Table Analysis, Graphics Interpretation, Two-Part Analysis and Multi-Source Reasoning keys computed from the displayed data by prepzy_check.data_insights. Not official GMAC items.",
+  "content_areas": [
+    "Data Sufficiency",
+    "Table Analysis",
+    "Graphics Interpretation",
+    "Two-Part Analysis",
+    "Multi-Source Reasoning"
+  ],
+  "answer_formats": [
+    "data_sufficiency",
+    "multi_blank_choice",
+    "multiple_choice_one"
+  ],
+  "skills": {
+    "ds_algebra": {
+      "name": "Data sufficiency: algebra",
+      "content_area": "Data Sufficiency"
+    },
+    "ds_arithmetic": {
+      "name": "Data sufficiency: arithmetic",
+      "content_area": "Data Sufficiency"
+    },
+    "di_table_analysis": {
+      "name": "Table Analysis",
+      "content_area": "Table Analysis"
+    },
+    "di_graphics": {
+      "name": "Graphics Interpretation",
+      "content_area": "Graphics Interpretation"
+    },
+    "di_two_part": {
+      "name": "Two-Part Analysis",
+      "content_area": "Two-Part Analysis"
+    },
+    "di_msr": {
+      "name": "Multi-Source Reasoning",
+      "content_area": "Multi-Source Reasoning"
+    }
+  }
+}

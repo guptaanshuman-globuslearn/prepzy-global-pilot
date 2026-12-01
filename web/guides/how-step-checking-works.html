@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Prepzy checks maths working step by step</title>
+<meta name="description" content="How Prepzy re-derives each line of your working with code, marks the first step it can prove wrong, and says &quot;take another look&quot; when it cannot prove it.">
+<link rel="canonical" href="{{BASE_URL}}/guides/how-step-checking-works">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prepzy Global">
+<meta property="og:title" content="How Prepzy checks maths working step by step">
+<meta property="og:description" content="How Prepzy re-derives each line of your working with code, marks the first step it can prove wrong, and says &quot;take another look&quot; when it cannot prove it.">
+<meta property="og:url" content="{{BASE_URL}}/guides/how-step-checking-works">
+<meta property="og:image" content="{{BASE_URL}}/assets/og/guide.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prepzy guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Prepzy checks maths working step by step">
+<meta name="twitter:description" content="How Prepzy re-derives each line of your working with code, marks the first step it can prove wrong, and says &quot;take another look&quot; when it cannot prove it.">
+<meta name="twitter:image" content="{{BASE_URL}}/assets/og/guide.png">
+<meta name="twitter:image:alt" content="Prepzy guide">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=561b4674b5">
+<script src="/assets/site.js?v=09e1ce8524"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{BASE_URL}}/#org",
+  "name": "GlobusLearn Services India Private Limited",
+  "legalName": "GlobusLearn Services India Private Limited",
+  "alternateName": "Prepzy Global",
+  "brand": {
+    "@type": "Brand",
+    "name": "Prepzy Global"
+  },
+  "url": "{{BASE_URL}}/home",
+  "logo": "{{BASE_URL}}/icons/icon-512.png",
+  "email": "contact@prepzy.ai",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "First Floor, SCF 27, Phase IX, Sector 63",
+    "addressLocality": "Mohali",
+    "addressRegion": "Punjab",
+    "postalCode": "160062",
+    "addressCountry": "IN"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CIN (India)",
+    "value": "U85500PB2024PTC060905"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@prepzy.ai",
+    "availableLanguage": [
+      "en"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{BASE_URL}}/home"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "{{BASE_URL}}/guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How Prepzy checks your working, step by step",
+      "item": "{{BASE_URL}}/guides/how-step-checking-works"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does an AI model decide whether my step is wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Verdicts and answer keys are decided by code: symbolic maths, arithmetic checks and stored keys. An AI model may help explain a mistake in words, but nothing it says can create a proof or change the final-answer comparison."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"take another look\" mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means Prepzy could not prove the line right or wrong, so it gives no verdict on it and asks you to re-check. Prepzy is built to fail closed: declining to judge is preferred to guessing."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "{{BASE_URL}}/guides/how-step-checking-works#page",
+  "name": "How Prepzy checks maths working step by step",
+  "url": "{{BASE_URL}}/guides/how-step-checking-works",
+  "description": "How Prepzy re-derives each line of your working with code, marks the first step it can prove wrong, and says \"take another look\" when it cannot prove it.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "{{BASE_URL}}/#site"
+  },
+  "publisher": {
+    "@id": "{{BASE_URL}}/#org"
+  },
+  "dateModified": "2026-11-20",
+  "headline": "How Prepzy checks your working, step by step",
+  "author": {
+    "@id": "{{BASE_URL}}/#org"
+  },
+  "datePublished": "2026-11-10",
+  "mainEntityOfPage": "{{BASE_URL}}/guides/how-step-checking-works",
+  "image": "{{BASE_URL}}/assets/og/guide.png"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="/home" aria-label="Prepzy Global home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<nav class="nav" aria-label="Main">
+<span class="nav-links"><a class="l" href="/home#how">How it works</a><a class="l" href="/exams">Exams</a><a class="l" href="/how-we-verify">How we verify</a><a class="l" href="/home#pricing">Pricing</a><a class="l" href="/guides">Guides</a><a class="l" href="/home#faq">FAQ</a></span>
+<a class="btn sm" href="{{APP_URL}}/">Open the app</a>
+<button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div><a href="/home#how">How it works</a><a href="/exams">Exams</a><a href="/how-we-verify">How we verify</a><a href="/home#pricing">Pricing</a><a href="/guides">Guides</a><a href="/home#faq">FAQ</a></div></details>
+</nav>
+</div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/home">Home</a></li><li><a href="/guides">Guides</a></li><li aria-current="page">How Prepzy checks your working, step by step</li></ol></div></nav><main id="main">
+<article class="wrap doc">
+<p class="eyebrow">Guide</p>
+<h1>How Prepzy checks your working, step by step</h1>
+<p class="updated small muted">Last updated <time datetime="2026-11-20">20 November 2026</time> &middot; Published by GlobusLearn Services India Private Limited</p>
+<p class="answer lede">Prepzy reads your working line by line and uses code to test whether each line follows from the one before it, from the question&#x27;s givens and from a stored answer key. It marks the earliest line it can prove wrong and leaves the lines after it unmarked. If it cannot prove a line right or wrong, it says &quot;take another look&quot; and gives no verdict. An AI model may explain a mistake in words, but it never decides a verdict or an answer key.</p>
+<p class="entity">Prepzy (Prepzy Global) is an exam-practice web app from GlobusLearn Services India Private Limited that checks a student&#x27;s written maths working with code, marks the first step it can prove wrong, and then drills that exact mistake with fresh questions with a code-checked answer key until it is mastered.</p>
+<h2>What counts as proof</h2><p>A line is proved wrong in one of a few ways: it does not follow from the previous line (code finds a value that makes one line true and the other false); a plain calculation is false, such as 7 × 8 = 54; the first line contradicts the question&#x27;s givens; a line that uses the unknowns is false at the known answer; or a claimed identity fails for some value.</p><p>Lines can also be proved true, by the same checks. Proven-true lines are what let Prepzy say that a later wrong line is the first mistake rather than a consequence of an earlier one.</p><p>A line that holds at the answer key&#x27;s values is never called wrong, because the key encodes the question&#x27;s conventions (lengths are positive, angles are in degrees).</p><h2>Why only the first wrong step</h2><p>Once a line is wrong, everything after it is built on a false statement, so marking later lines would mostly repeat the same mistake. Prepzy points at the first line it can prove wrong, names the likely misconception when it can, and gives you a fresh question that targets it.</p><h2>When the answer is wrong but no line is proved wrong</h2><p>The verdict is still &quot;incorrect&quot; because the final answer is compared with the key. Prepzy then says plainly &quot;I can&#x27;t pin down the line&quot; and does not circle one. You are offered three next steps: compare your lines with the worked steps, try a similar question, or ask Prepzy about it. A line may be offered as &quot;take another look&quot;, never as a proof. Shortcuts such as plugging in numbers, backsolving and estimation count as valid working when the arithmetic is true or the answer is right.</p><h2>Photos and handwriting</h2><p>Typed working is the supported way to use the working check today. Photo and handwriting input is limited: it is not open to every account yet, and handwriting accuracy has not been measured. Where it is switched on for you, you see the text it read and correct it before anything is checked, and the photo is not kept.</p><h2>How well it works, and the limits</h2><p>Finding the exact line is the hard part, and Prepzy does it less often than it can tell that an answer is wrong: see How we verify for the measured rates. On Prepzy&#x27;s synthetic release benchmark (template-generated questions with typed working and seeded errors), no wrong verdicts and no correct steps marked wrong were observed in any slice; the trust page lists every slice with its sample size and 95% bound. That benchmark does not measure real photos, handwriting or real exam wording, where Prepzy will decline to judge more often.</p><p>The working check runs today on SAT Math, GRE Quant and GMAT Quant. ACT Math is coming soon.</p>
+<h2>Questions</h2>
+<div class="faq"><details><summary>Does an AI model decide whether my step is wrong?</summary><div class="ans"><p>No. Verdicts and answer keys are decided by code: symbolic maths, arithmetic checks and stored keys. An AI model may help explain a mistake in words, but nothing it says can create a proof or change the final-answer comparison.</p></div></details><details><summary>What does &quot;take another look&quot; mean?</summary><div class="ans"><p>It means Prepzy could not prove the line right or wrong, so it gives no verdict on it and asks you to re-check. Prepzy is built to fail closed: declining to judge is preferred to guessing.</p></div></details></div>
+<h2>Exam hubs</h2>
+<div class="related"><a href="/exams/sat">SAT</a><a href="/exams/gre">GRE</a><a href="/exams/gmat">GMAT</a></div>
+<h2>More guides</h2>
+<ul><li><a href="/guides/fix-repeated-math-mistakes">How to fix repeated maths mistakes on the SAT, GRE and GMAT</a></li><li><a href="/trust">Published error rates and their limits</a></li><li><a href="/facts">Prepzy fact sheet</a></li></ul>
+<div class="cta-row"><a class="btn" href="{{APP_URL}}/">Try it in the app</a></div>
+</article>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="/home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<p class="muted">{{COPY:footer_tagline}}</p>
+<address>GlobusLearn Services India Private Limited<br>First Floor, SCF 27, Phase IX, Sector 63, Mohali, Punjab 160062, India<br>CIN U85500PB2024PTC060905<br>GSTIN 03AALCG0755A1Z5<br>
+<a href="mailto:contact@prepzy.ai">contact@prepzy.ai</a></address>
+</div>
+<div><h2>Exams</h2><ul><li><a href="/exams">All exams</a></li><li><a href="/exams/sat">SAT</a></li><li><a href="/exams/act">ACT</a></li><li><a href="/exams/gre">GRE</a></li><li><a href="/exams/gmat">GMAT</a></li><li><a href="/exams/lsat">LSAT</a></li><li><a href="/exams/ielts">IELTS</a></li><li><a href="/exams/toefl">TOEFL</a></li></ul></div>
+<div><h2>Product</h2><ul>
+<li><a href="/home#how">How it works</a></li><li><a href="/how-we-verify">How we verify</a></li><li><a href="/trust">Why trust us</a></li>
+<li><a href="/facts">Fact sheet</a></li><li><a href="/guides/how-step-checking-works">How Prepzy checks your working</a></li><li><a href="/guides/fix-repeated-math-mistakes">How to fix repeated maths mistakes on the SAT</a></li>
+<li><a href="/home#pricing">Pricing</a></li><li><a href="/home#institutes">For institutes</a></li>
+<li><a href="/home#faq">FAQ</a></li><li><a href="{{APP_URL}}/">Open the app</a></li></ul></div>
+<div><h2>Legal</h2><ul>
+<li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/terms">Terms of use</a></li>
+<li><a href="/legal/refund">Refund policy</a></li><li><a href="/legal/guardian-consent">Guardian consent</a></li>
+<li><a href="mailto:contact@prepzy.ai">Grievances: contact@prepzy.ai</a></li></ul></div>
+</div>
+<p class="fine">Prepzy is independent and is not affiliated with, sponsored by or endorsed by the College Board, ACT, ETS, GMAC, LSAC or the IELTS partners (British Council, IDP IELTS and Cambridge University Press &amp; Assessment). SAT, ACT, GRE, GMAT, LSAT, IELTS, TOEFL and other exam names are trademarks of their respective owners and are used only to say which exams Prepzy helps you practise for. Practice scores are estimates, never official scores. Accuracy figures are from a synthetic benchmark on typed working. &copy; GlobusLearn Services India Private Limited.</p>
+</div>
+</footer>
+</body>
+</html>

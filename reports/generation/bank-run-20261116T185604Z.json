@@ -1,0 +1,138 @@
+{
+ "targets": 91,
+ "already_saved": 5,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "40",
+ "accepted": 72,
+ "rejected": 19,
+ "spend_usd": "28.6241",
+ "rejections": [
+  {
+   "slug": "g_xsat_39b15e_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_4116e6_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_fca2e0_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "slug": "g_xsat_85d980_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_909b84_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_ff1690_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_b3bed7_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: an equation needs exactly one '=': 101+6*m < 47+12*m (x2); SpecError: an equation needs exactly one '=': 171+4*m < 35+12*m (x1); SpecError: an equation needs exactly one '=': 159+7*m < 55+15*m (x1); SpecError: an equation needs exactly one '=': 68+5*m < 13+10*m (x1)"
+   ]
+  },
+  {
+   "slug": "g_xsat_317395_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_c2019e_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "slug": "g_xsat_f2c4bd_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_5bf2e0_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "140 of 200 seeds failed: SpecError: wording: '1x' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x140)"
+   ]
+  },
+  {
+   "slug": "g_xsat_2afa26_b2",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_053f50_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "slug": "g_xsat_263350_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "19 of 200 seeds failed: SpecError: wording: '1x' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x19)"
+   ]
+  },
+  {
+   "slug": "g_xsat_129ba8_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_d35f45_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_ea6b91_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_63befb_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_6b1814_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  }
+ ]
+}

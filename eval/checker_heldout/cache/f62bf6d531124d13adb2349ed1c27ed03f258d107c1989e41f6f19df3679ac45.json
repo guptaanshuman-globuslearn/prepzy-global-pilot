@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "x-value where the line crosses the x-axis"}, "equations": ["(-3, 10)", "(5, -14)"], "target": "x"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1278, "output_tokens": 44, "usd": "0.0011565", "at": "2026-11-19T08:23:34+00:00"}}

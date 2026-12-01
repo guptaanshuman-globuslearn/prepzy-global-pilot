@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-8f398515",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": ""
+ },
+ {
+  "id": "Q-f966306d",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step exponent drill"
+ },
+ {
+  "id": "Q-9e364f67",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step exponent rule"
+ },
+ {
+  "id": "Q-3afc7e7a",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step rate"
+ },
+ {
+  "id": "Q-6602891c",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step average correction"
+ },
+ {
+  "id": "Q-9cc51318",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Linear equation with fees/credit, 3 steps"
+ },
+ {
+  "id": "Q-10e7a8fe",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "LCM 72, +6=78, mod 7=1; LCM plus remainder"
+ },
+ {
+  "id": "Q-09ca84f5",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step combined work rate"
+ },
+ {
+  "id": "Q-9c3026b7",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "1260 whether captain is on team or not; C(10,5)*5"
+ },
+ {
+  "id": "Q-e6944cd3",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step linear"
+ },
+ {
+  "id": "Q-17ff0c38",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Piecewise pricing with surcharge, 4 steps"
+ },
+ {
+  "id": "Q-e69858c8",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Simple linear equation"
+ },
+ {
+  "id": "Q-dda2e5d1",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Basic profit percent; Rs. context, inconsistent '50 %' vs '58%' formatting"
+ },
+ {
+  "id": "Q-cb04b031",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Compound interest twice; 6% twice -> 618"
+ },
+ {
+  "id": "Q-9d54cffc",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Two-step percent/ratio; 'None of these' option not GMAT style, comma inconsistency in choices, 'A's and B's' phrasing"
+ },
+ {
+  "id": "Q-41e9fa0f",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": true,
+  "grammar_ok": true,
+  "note": "Key B assumes surcharge included in $1275 (E=151.875 if not); 'paid $1275 for the reduced fees' arguably ambiguous; odd option D"
+ },
+ {
+  "id": "Q-55065887",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Two-equation percent change problem; typo 'a assembly room'"
+ },
+ {
+  "id": "Q-cdce8816",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step exponent equation"
+ },
+ {
+  "id": "Q-78f08f00",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Weighted average, two steps"
+ },
+ {
+  "id": "Q-5d3e508a",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder; near-duplicate of other remainder items"
+ },
+ {
+  "id": "Q-0128a8ce",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step arithmetic remainder"
+ },
+ {
+  "id": "Q-d134d47b",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step counting 10*5/2"
+ },
+ {
+  "id": "Q-8544134b",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder template"
+ },
+ {
+  "id": "Q-e054e5f6",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder template"
+ },
+ {
+  "id": "Q-8f6d4f6e",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Piecewise pricing with surcharge, 4 steps"
+ }
+]

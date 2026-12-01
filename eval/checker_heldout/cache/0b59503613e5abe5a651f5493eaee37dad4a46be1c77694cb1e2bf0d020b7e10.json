@@ -1,0 +1,1 @@
+{"payload": {"lines": ["x^2+h^2=10^2", "(21-x)^2+h^2=17^2", "(21-x)^2-x^2=189", "441-42x=189", "x=6", "h^2=100-36=64", "d_2=2h=16", "A=\\frac12(21)(16)=168", "Answer: 168"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 127, "output_tokens": 272, "usd": "0.00131925", "at": "2026-11-19T08:12:27+00:00"}}

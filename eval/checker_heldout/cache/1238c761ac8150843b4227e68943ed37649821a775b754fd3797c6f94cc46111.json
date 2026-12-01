@@ -1,0 +1,1 @@
+{"payload": {"lines": ["To undo the power of 3/2, raise both sides to the power 2/3: x = 125^(2/3)", "Since the cube root of 125 is 5: x = 5^2", "Answer: 25"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 107, "output_tokens": 130, "usd": "0.00066525", "at": "2026-11-19T08:17:51+00:00"}}

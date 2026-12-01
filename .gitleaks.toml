@@ -1,0 +1,13 @@
+# Secret scan configuration (CI job `secrets`, docs/51). The default gitleaks rules, plus an allowlist for
+# test fixtures that look like credentials on purpose. Add a narrowly matching regex here, never a path.
+title = "prepzy gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "fake credentials used as test fixtures"
+regexes = [
+  # tests/test_observability.py: the log scrubber must remove a JWT-shaped string
+  '''eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.sig_value_here''',
+]

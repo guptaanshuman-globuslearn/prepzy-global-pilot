@@ -1,0 +1,1 @@
+{"payload": {"work": "For h(t)=at^2+bt+c with a<0, the maximum occurs at the vertex t=-b/(2a). Here a=-16 and b=48, so t=-48/(2\u00b7(-16))=48/32=3/2.", "answer": "3/2"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 84, "output_tokens": 71, "usd": "0.001275", "at": "2026-11-19T08:05:13+00:00"}}

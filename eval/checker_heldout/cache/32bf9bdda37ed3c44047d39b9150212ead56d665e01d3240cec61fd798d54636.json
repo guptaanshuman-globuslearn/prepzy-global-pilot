@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Rewrite both sides with base 2:", "(2^-3)^(2x - 1) = (2^4)^(x + 3)", "-3(2x - 1) = 4(x + 3)", "-6x + 3 = 4x + 12", "-10x = 9", "x = -9/10", "Answer: -9/10"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 120, "output_tokens": 179, "usd": "0.0008955", "at": "2026-11-19T08:08:30+00:00"}}

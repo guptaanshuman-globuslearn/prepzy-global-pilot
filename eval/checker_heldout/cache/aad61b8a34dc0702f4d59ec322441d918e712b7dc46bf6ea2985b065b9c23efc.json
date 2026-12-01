@@ -1,0 +1,1 @@
+{"payload": {"lines": ["\\(\\frac1x+\\frac1{x+5}=\\frac16\\)", "\\(6(2x+5)=x(x+5)\\)", "\\(x^2-7x-30=0\\)", "\\((x-10)(x+3)=0\\)", "\\(x=10\\)", "Answer: 10 hours"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 132, "output_tokens": 193, "usd": "0.0009675", "at": "2026-11-19T08:17:54+00:00"}}

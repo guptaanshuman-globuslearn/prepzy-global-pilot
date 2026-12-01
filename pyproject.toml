@@ -1,0 +1,166 @@
+[project]
+name = "prepzy-check"
+version = "0.22.1.dev0"
+description = "Proof-gated step checking, full-length simulations and a cross-exam learner model for SAT, ACT, GRE, GMAT, LSAT, IELTS and TOEFL"
+requires-python = ">=3.11"
+dependencies = [
+    "sympy>=1.12",
+    "pydantic>=2.5",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "python-multipart>=0.0.9",
+    "pillow>=10.0",
+    "scipy>=1.10",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+photos = ["pillow-heif", "opencv-python-headless", "numpy"]
+# v0.22 maths transcription (docs/54): PDF upload and HEIC photos. Also pinned in requirements.lock.
+transcription = ["pypdfium2>=4.30", "pillow-heif>=0.16"]
+postgres = ["psycopg[binary]>=3.1"]    # DATABASE_URL=postgresql://... (db.py)
+sso = ["cryptography>=42"]            # Sign in with Google / Apple (sso.py): RS256 and ES256
+dev = ["pytest>=8.0", "httpx>=0.27", "pyyaml>=6.0"]
+# CI and the regression tiers (docs/51): parallel runs, coverage, lint and the dependency audit
+ci = ["pytest>=8.0", "httpx>=0.27", "pyyaml>=6.0", "pytest-xdist>=3.6", "pytest-cov>=5.0", "ruff==0.17.4", "pip-audit>=2.7",
+      "zxing-cpp>=2.2"]   # QR decoding in the CMS e2e tests (Apache-2.0)
+e2e = ["playwright>=1.45"]
+
+[project.scripts]
+prepzy-check = "prepzy_check.cli:main"
+prepzy-tools = "prepzy_check.tools:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"engine.prompts" = ["*.md"]
+"prepzy_check" = ["migrations/*.sql", "families/*.json", "families/bank/*.json", "families/library/*.json"]   # Session 2: verified transfer families (data)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# the canonical command is plain `python -m pytest`: src/ (the package) and the repository root (whitelabel/,
+# doubt_solver_app/) are importable without setting PYTHONPATH (dev(7) review)
+pythonpath = ["src", "."]
+markers = [
+    "e2e: browser end-to-end tests (Playwright); run with -m e2e",
+    "regression: cross-module regression scenarios (tests/regression, docs/51)",
+    "smoke: the ~10 critical tests of the regression smoke tier (scripts/regression.sh smoke)",
+    "fast: stage 1 (every push): unit, consent, limits, docs/claims, state machine; assigned per file by tests/stages.json, never by hand",
+    "standard: stage 2 (pull requests to main): routes, bank serving, chat with a fake model; assigned per file by tests/stages.json",
+    "nightly: stage 3 (nightly and release): bank and generation verification, mock/adaptive, robustness sweep; assigned per file by tests/stages.json",
+    "quarantine: known-flaky test under investigation; excluded from blocking CI, run in the nightly (docs/51)",
+]
+addopts = "-m 'not e2e and not quarantine'"
+
+# Coverage (pytest --cov). CI enforces a floor (docs/51): the measured total minus one point.
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+skip_empty = true
+precision = 1
+exclude_also = ["if __name__ == .__main__.:", "raise NotImplementedError", "pragma: no cover"]
+
+# Lint (CI job `lint`). A deliberately small, bug-finding rule set: pyflakes, the syntax/statement
+# subset of pycodestyle, bugbear, pylint errors, and the eval/exec ban. Style rules that this codebase
+# breaks on purpose (one-line `a; b` statements, short loop names) are off. Existing findings are listed
+# per file below as a ratchet: remove an entry when the file is cleaned; never add one for new code.
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["web", "cartridges", "content", "reports", "whitelabel", "doubt_solver_app"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "PLE", "S102", "S307"]
+ignore = [
+    "E701", "E702",   # several statements on one line: house style for short guards
+    "E731",           # lambda assignment
+    "E741", "E743",   # ambiguous names (l, I, O) used for maths variables
+    "B008",           # function call in argument default: FastAPI Header()/Depends() idiom
+    "B905",           # zip() without strict=: lengths are checked where they matter
+]
+
+[tool.ruff.lint.per-file-ignores]
+# stand-alone evaluation scripts put the repository on sys.path before importing it
+"scripts/handwriting_eval/*.py" = ["E402"]
+"scripts/probe_checker.py" = ["E402"]
+# pytest fixtures imported from another test module and then requested by name
+"tests/e2e/test_cms_ai_settings.py" = ["F811"]
+"tests/test_v19_ai_jobs_revisions.py" = ["F811"]
+"tests/test_v22_check_lifecycle.py" = ["F811"]
+"tests/test_v22_guided.py" = ["F811"]
+# lint debt at v0.19 (ruff 0.17.4): 119 findings in 69 files, see docs/51 section "Lint"
+"scripts/aqua_v014/b00.py" = ["F841"]
+"scripts/aqua_v014/b01.py" = ["E401"]
+"scripts/aqua_v014/b02.py" = ["E401", "F401", "F841"]
+"scripts/aqua_v014/b03.py" = ["E401", "F841"]
+"scripts/aqua_v014/b04.py" = ["E401", "F401"]
+"scripts/aqua_v014/b05.py" = ["E401"]
+"scripts/aqua_v014/b06.py" = ["E401", "F841"]
+"scripts/aqua_verify_v014.py" = ["E402"]
+"scripts/build_pwa_icons.py" = ["F541"]
+"scripts/build_site.py" = ["F841"]
+"src/engine/pipeline/verifier.py" = ["F841"]
+"src/prepzy_check/act_science.py" = ["F401"]
+"src/prepzy_check/adaptive.py" = ["F401"]
+"src/prepzy_check/analytics.py" = ["F401"]
+"src/prepzy_check/api.py" = ["F401", "F821"]
+"src/prepzy_check/app_routes.py" = ["F401"]
+"src/prepzy_check/data_insights.py" = ["F401", "F541"]
+"src/prepzy_check/db.py" = ["F401"]
+"src/prepzy_check/ds.py" = ["F401"]
+"src/prepzy_check/english_coverage.py" = ["F841"]
+"src/prepzy_check/english_grow_act.py" = ["F401"]
+"src/prepzy_check/english_read_sat.py" = ["F401"]
+"src/prepzy_check/english_reading.py" = ["B007"]
+"src/prepzy_check/ielts_src/reading_1.py" = ["E402"]
+"src/prepzy_check/ielts_tests.py" = ["F841"]
+"src/prepzy_check/intelligence.py" = ["F401"]
+"src/prepzy_check/logic.py" = ["B007", "F841"]
+"src/prepzy_check/lsat_v17_lr.py" = ["F401"]
+"src/prepzy_check/mocks.py" = ["B007", "F401"]
+"src/prepzy_check/offbank_shapes.py" = ["F401", "F541"]
+"src/prepzy_check/practice.py" = ["F601"]
+"src/prepzy_check/review.py" = ["F541"]
+"src/prepzy_check/sqlcompat.py" = ["F541"]
+"src/prepzy_check/templates_more.py" = ["F401"]
+"src/prepzy_check/tools.py" = ["B023"]
+"src/prepzy_check/verbal_v16.py" = ["F401"]
+"src/prepzy_global/mastery.py" = ["F401"]
+"tests/test_auth_lifecycle.py" = ["F401"]
+"tests/test_english.py" = ["E402"]
+"tests/test_english_content.py" = ["F401"]
+"tests/test_english_reading.py" = ["B007", "F841"]
+"tests/test_english_traps.py" = ["F401"]
+"tests/test_erasure.py" = ["F401"]
+"tests/test_exam_specs.py" = ["B007"]
+"tests/test_exam_tutor.py" = ["F401"]
+"tests/test_gmat_section_order.py" = ["F401"]
+"tests/test_guardian_gates.py" = ["F601"]
+"tests/test_ielts_mocks.py" = ["F401", "F841"]
+"tests/test_ielts_validators.py" = ["F401"]
+"tests/test_lsat_logic.py" = ["F401"]
+"tests/test_mail.py" = ["F541", "F841"]
+"tests/test_migrations.py" = ["B017"]
+"tests/test_observability.py" = ["F401"]
+"tests/test_product_tour.py" = ["F401"]
+"tests/test_review_cli.py" = ["F401"]
+"tests/test_site.py" = ["B007"]
+"tests/test_sqlcompat.py" = ["F401"]
+"tests/test_sso.py" = ["F841"]
+"tests/test_targeted_remediation.py" = ["F841"]
+"tests/test_toefl_multistage.py" = ["F841"]
+"tests/test_v15_assistant.py" = ["F401"]
+"tests/test_v15_exams.py" = ["B007", "B017"]
+"tests/test_v16_depth.py" = ["F401"]
+"tests/test_v16_full_tests.py" = ["F401"]
+"tests/test_v16_review.py" = ["B023", "F401"]
+"tests/test_v17_content_act_lsat.py" = ["F841"]
+"tests/test_v17_memory.py" = ["F841"]
+"tests/test_v18_analytics.py" = ["F401"]
+"tests/test_v2.py" = ["F401"]

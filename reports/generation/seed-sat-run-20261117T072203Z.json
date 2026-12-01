@@ -1,0 +1,38 @@
+{
+ "seeds": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "2",
+ "accepted": 0,
+ "rejected": 3,
+ "near_copy_rejections": 0,
+ "spend_usd": "0.0090",
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": null,
+ "rejections": [
+  {
+   "seed": "sat-seed-001",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: bad derived name 'key'"
+   ]
+  },
+  {
+   "seed": "sat-seed-006",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: 0 real solutions (x200)"
+   ]
+  },
+  {
+   "seed": "sat-seed-029",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown must be one letter (not e or i) that is not a parameter"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "shipment ID"}, "equations": [], "search": {"variable": "x", "goal": "least", "conditions": ["x > 50", "x > 0", "Mod(x, 7) = 3"]}}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1279, "output_tokens": 52, "usd": "0.0039775", "at": "2026-11-19T08:22:13+00:00"}}

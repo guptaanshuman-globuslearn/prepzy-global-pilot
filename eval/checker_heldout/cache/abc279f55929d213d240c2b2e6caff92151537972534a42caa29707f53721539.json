@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(2x+7)(x-3)=2x^2+x-21", "Misreading 7 as 8 gives k=2", "Answer: 2"], "what_changed": "At line 2, 7 was misread as 8, so the resulting coefficient and answer are wrong."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 193, "output_tokens": 507, "usd": "0.00242625", "at": "2026-11-19T08:08:14+00:00"}}

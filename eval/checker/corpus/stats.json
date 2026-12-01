@@ -1,0 +1,24 @@
+{
+ "stats": {
+  "sat_math": {
+   "questions": 41,
+   "working": 2057,
+   "correct": 849,
+   "incorrect": 1208
+  },
+  "gre_quant": {
+   "questions": 48,
+   "working": 2808,
+   "correct": 1097,
+   "incorrect": 1711
+  },
+  "gmat_quant": {
+   "questions": 30,
+   "working": 1785,
+   "correct": 693,
+   "incorrect": 1092
+  }
+ },
+ "spend_usd": "0.69404075",
+ "writer_snapshot": "gpt-6-luna"
+}

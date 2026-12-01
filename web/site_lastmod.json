@@ -1,0 +1,78 @@
+{
+  "/exams": {
+    "date": "2026-11-20",
+    "sha": "42ac604016989592"
+  },
+  "/exams/act": {
+    "date": "2026-11-20",
+    "sha": "a84393e332d10073"
+  },
+  "/exams/gmat": {
+    "date": "2026-11-20",
+    "sha": "b0b0dd3b9dd36fac"
+  },
+  "/exams/gre": {
+    "date": "2026-11-30",
+    "sha": "6013361a3e9dbd71"
+  },
+  "/exams/ielts": {
+    "date": "2026-11-20",
+    "sha": "291165f65681b47f"
+  },
+  "/exams/lsat": {
+    "date": "2026-11-20",
+    "sha": "47a588e1970f0072"
+  },
+  "/exams/sat": {
+    "date": "2026-11-20",
+    "sha": "0d259cc71766837d"
+  },
+  "/exams/toefl": {
+    "date": "2026-11-20",
+    "sha": "dbd75e9b8e9d0631"
+  },
+  "/facts": {
+    "date": "2026-11-20",
+    "sha": "337c94487c0cd1a7"
+  },
+  "/guides": {
+    "date": "2026-11-20",
+    "sha": "e4c0d30ca7600e73"
+  },
+  "/guides/fix-repeated-math-mistakes": {
+    "date": "2026-11-20",
+    "sha": "93ec9bed50592e05"
+  },
+  "/guides/how-step-checking-works": {
+    "date": "2026-11-20",
+    "sha": "6120d9585da79833"
+  },
+  "/home": {
+    "date": "2026-12-01",
+    "sha": "0b875f5c63a8b85b"
+  },
+  "/how-we-verify": {
+    "date": "2026-11-20",
+    "sha": "d148f0baa567f117"
+  },
+  "/legal/guardian-consent": {
+    "date": "2026-11-20",
+    "sha": "2c76ab78446a91d2"
+  },
+  "/legal/privacy": {
+    "date": "2026-11-20",
+    "sha": "5a7b8f4c63a00f21"
+  },
+  "/legal/refund": {
+    "date": "2026-11-20",
+    "sha": "2ac2c31d28e69dbf"
+  },
+  "/legal/terms": {
+    "date": "2026-11-20",
+    "sha": "5bbad6f167225ddf"
+  },
+  "/trust": {
+    "date": "2026-11-20",
+    "sha": "24b5182203d6d340"
+  }
+}

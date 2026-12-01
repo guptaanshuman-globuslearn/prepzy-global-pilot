@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "nonzero constant coefficient", "y": "the other solution"}, "equations": ["a*2**2 - 5*2 + 3 = 0", "2 + y = 5/a"], "target": "y"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1284, "output_tokens": 574, "usd": "0.02364", "at": "2026-11-19T08:21:56+00:00"}}

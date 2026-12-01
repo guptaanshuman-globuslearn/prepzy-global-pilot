@@ -1,0 +1,1 @@
+{"payload": {"lines": ["m = (23 - 11)/(5 - 2) = 4", "f(x) = 4x + b", "11 = 4(2) + b, so b = 3", "Answer: 3"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 112, "output_tokens": 91, "usd": "0.0004935", "at": "2026-11-19T08:07:05+00:00"}}

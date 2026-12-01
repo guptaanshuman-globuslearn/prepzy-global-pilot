@@ -1,0 +1,389 @@
+{
+ "request_id": "fixture-0001",
+ "version": "SuperNet-202",
+ "is_printed": false,
+ "is_handwritten": true,
+ "image_width": 1200,
+ "image_height": 900,
+ "auto_rotate_confidence": 0.0001,
+ "auto_rotate_degrees": 0,
+ "confidence": 0.93,
+ "confidence_rate": 0.98,
+ "word_data": [
+  {
+   "type": "text",
+   "text": "Solve",
+   "cnt": [
+    [
+     60,
+     80
+    ],
+    [
+     180,
+     80
+    ],
+    [
+     180,
+     130
+    ],
+    [
+     60,
+     130
+    ]
+   ],
+   "confidence": 0.97,
+   "confidence_rate": 0.99,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "for",
+   "cnt": [
+    [
+     195,
+     82
+    ],
+    [
+     260,
+     82
+    ],
+    [
+     260,
+     128
+    ],
+    [
+     195,
+     128
+    ]
+   ],
+   "confidence": 0.95,
+   "confidence_rate": 0.99,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "x",
+   "cnt": [
+    [
+     275,
+     90
+    ],
+    [
+     300,
+     90
+    ],
+    [
+     300,
+     128
+    ],
+    [
+     275,
+     128
+    ]
+   ],
+   "confidence": 0.62,
+   "confidence_rate": 0.9,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": ":",
+   "cnt": [
+    [
+     305,
+     95
+    ],
+    [
+     315,
+     95
+    ],
+    [
+     315,
+     125
+    ],
+    [
+     305,
+     125
+    ]
+   ],
+   "confidence": 0.9,
+   "confidence_rate": 0.95,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "math",
+   "text": "3 x+5=20",
+   "cnt": [
+    [
+     340,
+     78
+    ],
+    [
+     620,
+     78
+    ],
+    [
+     620,
+     132
+    ],
+    [
+     340,
+     132
+    ]
+   ],
+   "confidence": 0.99,
+   "confidence_rate": 0.999,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "Subtract",
+   "cnt": [
+    [
+     60,
+     200
+    ],
+    [
+     230,
+     200
+    ],
+    [
+     230,
+     250
+    ],
+    [
+     60,
+     250
+    ]
+   ],
+   "confidence": 0.96,
+   "confidence_rate": 0.99,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "5",
+   "cnt": [
+    [
+     245,
+     202
+    ],
+    [
+     270,
+     202
+    ],
+    [
+     270,
+     248
+    ],
+    [
+     245,
+     248
+    ]
+   ],
+   "confidence": 0.93,
+   "confidence_rate": 0.98,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "from",
+   "cnt": [
+    [
+     285,
+     200
+    ],
+    [
+     370,
+     200
+    ],
+    [
+     370,
+     250
+    ],
+    [
+     285,
+     250
+    ]
+   ],
+   "confidence": 0.96,
+   "confidence_rate": 0.99,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "both",
+   "cnt": [
+    [
+     385,
+     200
+    ],
+    [
+     470,
+     200
+    ],
+    [
+     470,
+     250
+    ],
+    [
+     385,
+     250
+    ]
+   ],
+   "confidence": 0.95,
+   "confidence_rate": 0.99,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "sides",
+   "cnt": [
+    [
+     485,
+     200
+    ],
+    [
+     580,
+     200
+    ],
+    [
+     580,
+     250
+    ],
+    [
+     485,
+     250
+    ]
+   ],
+   "confidence": 0.94,
+   "confidence_rate": 0.99,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "math",
+   "text": "3 x=15",
+   "cnt": [
+    [
+     70,
+     320
+    ],
+    [
+     260,
+     320
+    ],
+    [
+     260,
+     372
+    ],
+    [
+     70,
+     372
+    ]
+   ],
+   "confidence": 0.98,
+   "confidence_rate": 0.999,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "diagram",
+   "text": "",
+   "cnt": [
+    [
+     700,
+     300
+    ],
+    [
+     900,
+     300
+    ],
+    [
+     900,
+     450
+    ],
+    [
+     700,
+     450
+    ]
+   ],
+   "confidence": 0.5,
+   "included": true
+  },
+  {
+   "type": "text",
+   "text": "so",
+   "cnt": [
+    [
+     60,
+     440
+    ],
+    [
+     110,
+     440
+    ],
+    [
+     110,
+     480
+    ],
+    [
+     60,
+     480
+    ]
+   ],
+   "confidence": 0.88,
+   "confidence_rate": 0.97,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  },
+  {
+   "type": "math",
+   "text": "x=5",
+   "cnt": [
+    [
+     130,
+     432
+    ],
+    [
+     250,
+     432
+    ],
+    [
+     250,
+     488
+    ],
+    [
+     130,
+     488
+    ]
+   ],
+   "confidence": 0.97,
+   "confidence_rate": 0.999,
+   "is_printed": false,
+   "is_handwritten": true,
+   "included": true
+  }
+ ]
+}

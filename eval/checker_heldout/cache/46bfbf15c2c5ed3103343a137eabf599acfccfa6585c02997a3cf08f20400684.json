@@ -1,0 +1,1 @@
+{"payload": {"lines": ["m-n=3", "2(m+n)=1", "m+n=\\frac12", "2m=\\frac72", "m=\\frac74", "Answer: 7/4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 120, "output_tokens": 131, "usd": "0.0006795", "at": "2026-11-19T08:07:36+00:00"}}

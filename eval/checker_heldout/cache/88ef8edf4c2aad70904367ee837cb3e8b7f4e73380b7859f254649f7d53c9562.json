@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Decrease = 50 - 42 = 8", "Percent decrease = (8 \u00f7 50) \u00d7 100 = 16%", "Answer: 16%"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 112, "output_tokens": 90, "usd": "0.000489", "at": "2026-11-19T08:12:49+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["-2x^2+120x=1600", "x^2-60x+800=0", "(x-20)(x-40)=0", "x=20,40", "Answer: 20"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 133, "output_tokens": 143, "usd": "0.00074325", "at": "2026-11-19T08:07:09+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Median = 14", "(142 + x)/11 = 14", "142 + x = 154", "x = 12", "Answer: 12"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 150, "output_tokens": 157, "usd": "0.000819", "at": "2026-11-19T08:12:37+00:00"}}

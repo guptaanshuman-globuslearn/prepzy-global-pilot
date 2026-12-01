@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-73857e63",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "36/0.6=60; single-step reverse percent"
+ },
+ {
+  "id": "Q-79187855",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "r=13, area 169\u03c0; single formula"
+ },
+ {
+  "id": "Q-c7ab9bcb",
+  "my_answer": "24",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "4x\u00b2+8x+12; bare drill"
+ },
+ {
+  "id": "Q-79820781",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "48/0.6=80; single step, duplicate family of other discount items"
+ },
+ {
+  "id": "Q-babe0004",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x>4 so 5; bare one-variable inequality"
+ },
+ {
+  "id": "Q-bb8869ef",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "25-60-65 triple; one step"
+ },
+ {
+  "id": "Q-00e36220",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "13/22; one step"
+ },
+ {
+  "id": "Q-d7a78177",
+  "my_answer": "242",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "200*1.21; two steps one concept"
+ },
+ {
+  "id": "Q-44890b3c",
+  "my_answer": "1800",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "6/min*300; trivial rate"
+ },
+ {
+  "id": "Q-d25595c2",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "single FOIL expansion"
+ },
+ {
+  "id": "Q-fbf20e21",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=18,2 sum 20; bare absolute value"
+ },
+ {
+  "id": "Q-4d7b0968",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x>2 so 3; bare drill"
+ },
+ {
+  "id": "Q-8e40bfb9",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x>2 so 3; bare drill"
+ },
+ {
+  "id": "Q-48797f14",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "5/7; one step"
+ },
+ {
+  "id": "Q-2ecaaec0",
+  "my_answer": "85",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "rate 4/day, 61+24; two easy steps"
+ },
+ {
+  "id": "Q-68f8b5fa",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "72/0.9=80; single step"
+ },
+ {
+  "id": "Q-96626fb5",
+  "my_answer": "70",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "R(62)=2^13.5, need 4x so t+8=70; exponential reasoning, some insight"
+ },
+ {
+  "id": "Q-be0ce136",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=-4,-14 sum -18; bare absolute value"
+ },
+ {
+  "id": "Q-4a2624a2",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "factor (x+9)(x-5); bare quadratic"
+ },
+ {
+  "id": "Q-8d6f4233",
+  "my_answer": "840",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "needs Pythagorean for base offset 8, long base 64, then area; multi-step geometry"
+ },
+ {
+  "id": "Q-c4ed9e7e",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x>3 so 4; bare drill"
+ },
+ {
+  "id": "Q-34a108fb",
+  "my_answer": "40/81",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "conditional probability in context, 40 vs 41 morning; 3 steps"
+ },
+ {
+  "id": "Q-cde721d5",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "315/1.5=210; single step"
+ },
+ {
+  "id": "Q-47f2dd01",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "180/0.6=300; single step"
+ },
+ {
+  "id": "Q-4546145d",
+  "my_answer": "0",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "a=6,b=-8,c=2 sum 0; bare drill"
+ }
+]

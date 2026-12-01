@@ -1,0 +1,1 @@
+{"payload": {"lines": ["2(2)^2+2b+18=0", "2b=-26", "b=-13", "2x^2-13x+18=0", "x_1x_2=\\frac{18}{2}=9", "2x_2=9", "Answer: \\frac{9}{2}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 117, "output_tokens": 132, "usd": "0.00068175", "at": "2026-11-19T08:07:35+00:00"}}

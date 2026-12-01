@@ -1,0 +1,1 @@
+{"payload": {"work": "Let student ticket cost be s and adult ticket cost be s+8. Then 3(s+8)+5s=88, so 8s+24=88, hence 8s=64 and s=8.", "answer": "8"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 81, "output_tokens": 60, "usd": "0.0011025", "at": "2026-11-19T08:05:56+00:00"}}

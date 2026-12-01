@@ -1,0 +1,1 @@
+{"payload": {"lines": ["\u221b(2^m \u00b7 32) = 16 \u00b7 \u2074\u221a(2^m)", "2^((m+5)/3) = 2^(4 + m/4)", "(m+5)/3 = 4 + m/4", "4m + 20 = 48 + 3m", "m = 28", "Answer: 28"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 125, "output_tokens": 198, "usd": "0.00098475", "at": "2026-11-19T08:17:11+00:00"}}

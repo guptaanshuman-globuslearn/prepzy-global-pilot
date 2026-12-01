@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x+25)+(2x+5)+3x=180", "6x+30=180", "6x=150", "x=25", "Answer: 25"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 122, "output_tokens": 107, "usd": "0.000573", "at": "2026-11-19T08:10:53+00:00"}}

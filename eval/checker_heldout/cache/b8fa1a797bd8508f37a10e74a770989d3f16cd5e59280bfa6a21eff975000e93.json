@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "number of measurements"}, "equations": ["(sum - 112) / n = 64", "(sum - 76) / n = 61"], "target": "n"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1292, "output_tokens": 48, "usd": "0.001185", "at": "2026-11-19T08:22:38+00:00"}}

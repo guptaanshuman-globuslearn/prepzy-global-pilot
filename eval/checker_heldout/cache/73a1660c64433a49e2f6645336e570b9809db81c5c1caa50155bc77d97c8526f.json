@@ -1,0 +1,1 @@
+{"payload": {"lines": ["10x-15-4x>3x+7", "6x-15>3x+7", "3x>22", "x>\\frac{22}{3}", "Answer: \\frac{22}{3}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 123, "output_tokens": 110, "usd": "0.00058725", "at": "2026-11-19T08:08:29+00:00"}}

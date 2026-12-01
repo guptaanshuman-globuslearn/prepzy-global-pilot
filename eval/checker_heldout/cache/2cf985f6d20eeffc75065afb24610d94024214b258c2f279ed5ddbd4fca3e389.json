@@ -1,0 +1,1 @@
+{"payload": {"lines": ["3x - 7 = 2x + 1  or  -(3x - 7) = 2x + 1", "x = 8  or  x = 6/5", "Both values satisfy the equation.", "8 + 6/5 = 46/5", "Answer: 46/5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 111, "output_tokens": 213, "usd": "0.00104175", "at": "2026-11-19T08:17:14+00:00"}}

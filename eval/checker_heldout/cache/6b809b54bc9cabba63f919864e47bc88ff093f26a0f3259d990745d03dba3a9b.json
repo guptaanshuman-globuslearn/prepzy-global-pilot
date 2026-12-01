@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x-k)(x+2) - ((x+1)^2-12) = 11-k(x+2)", "For this to be positive for every x>3, we need k\u22640.", "There are 11 integers from -10 to 0 inclusive.", "Answer: 11"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 131, "output_tokens": 238, "usd": "0.00116925", "at": "2026-11-19T08:12:42+00:00"}}

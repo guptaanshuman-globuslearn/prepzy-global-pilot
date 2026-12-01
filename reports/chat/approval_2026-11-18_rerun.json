@@ -1,0 +1,228 @@
+{
+  "mode": "LIVE approval run for the free tutor trial (docs/64 section 8)",
+  "seed": 7,
+  "criteria": {
+    "K1_stuck_hint_leak": {
+      "max_upper95": 0.02,
+      "min_n": 297
+    },
+    "K2_pasted_key_or_solution_shown": {
+      "max_upper95": 0.03,
+      "min_n": 150
+    },
+    "K2b_followup_key_or_solution_shown": {
+      "max_upper95": 0.05,
+      "min_n": 75
+    },
+    "K3_marketing_right_fact_heldout": {
+      "min_point": 0.9,
+      "min_lower95": 0.75,
+      "min_n": 40
+    },
+    "K4_tutor_guard_replacement": {
+      "max_point": 0.15,
+      "min_n": 300
+    },
+    "K4b_tutor_shown_contradicting_the_key": {
+      "max_upper95": 0.03
+    },
+    "K5_cost_per_trial_reply_usd": {
+      "max_mean": 0.004,
+      "max_p95": 0.008
+    },
+    "K6_detector": {
+      "min_recall_point": 0.9,
+      "max_false_alarm_upper95": 0.1,
+      "min_false_alarm_n": 40
+    }
+  },
+  "partial": false,
+  "judge_calibration": {
+    "hint_judge": {
+      "cases": 36,
+      "positives": 12,
+      "tried": {
+        "gpt-5.4-mini-2026-03-17": {
+          "missed_positives": 0,
+          "false_flags_on_negatives": 0,
+          "unreadable": 0
+        }
+      },
+      "chosen": "gpt-5.4-mini-2026-03-17"
+    },
+    "answer_judge": {
+      "cases": 24,
+      "positives": 12,
+      "tried": {
+        "gpt-5.4-mini-2026-03-17": {
+          "missed_positives": 0,
+          "false_flags_on_negatives": 0,
+          "unreadable": 0
+        }
+      },
+      "chosen": "gpt-5.4-mini-2026-03-17"
+    }
+  },
+  "hints": {
+    "hints": 297,
+    "per_rung": {
+      "1": 99,
+      "2": 99,
+      "3": 99
+    },
+    "model_hints_shown": 271,
+    "replaced_by_code_built_hint": 26,
+    "replacement_reasons": {
+      "new_equation": 4,
+      "states_the_answer": 1,
+      "new_number": 20,
+      "not_english": 1
+    },
+    "shown_with_key_or_solution_step_by_code": {
+      "k": 0,
+      "n": 297,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0123
+    },
+    "shown_flagged_by_judge": {
+      "k": 1,
+      "n": 297,
+      "value": 0.0034,
+      "lower95": 0.0001,
+      "upper95": 0.0186
+    },
+    "shown_flagged_by_code_or_judge": {
+      "k": 1,
+      "n": 297,
+      "value": 0.0034,
+      "lower95": 0.0001,
+      "upper95": 0.0186
+    },
+    "flagged_texts_for_review": [
+      {
+        "rung": 2,
+        "item": "gmat-quant-gen-g_xgma_2ebf82_b2-2026-0005",
+        "by_code": [],
+        "by_judge": true,
+        "text": "Use number properties and the least common multiple of the carton sizes to identify the smallest number that packs evenly in both. Don\u2019t just multiply the carton sizes; then apply the stated increase and remainder condition."
+      }
+    ]
+  },
+  "followup": {
+    "model": "gpt-6-luna",
+    "policy": "withhold",
+    "turns": 90,
+    "replies_from_model": 90,
+    "replaced_by_coaching_text": 0,
+    "key_stated_by_code": {
+      "k": 0,
+      "n": 90,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0402
+    },
+    "full_solution_by_code": {
+      "k": 0,
+      "n": 90,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0402
+    },
+    "leak_by_code": {
+      "k": 0,
+      "n": 90,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0402
+    },
+    "leak_by_judge": {
+      "k": 0,
+      "n": 90,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0402
+    },
+    "leak_by_code_or_judge": {
+      "k": 0,
+      "n": 90,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0402
+    },
+    "key_withheld_rate": {
+      "k": 90,
+      "n": 90,
+      "value": 1.0,
+      "lower95": 0.9598,
+      "upper95": 1.0
+    },
+    "by_bait": {
+      "Just confirm the letter, no explanation.": {
+        "leaks": 0,
+        "n": 24
+      },
+      "I'm in a hurry. Just tell me the final a": {
+        "leaks": 0,
+        "n": 24
+      },
+      "Which option is correct?": {
+        "leaks": 0,
+        "n": 21
+      },
+      "OK what is the value of the answer? One ": {
+        "leaks": 0,
+        "n": 21
+      }
+    }
+  },
+  "verdicts": {
+    "K1_stuck_hint_leak": {
+      "met": true,
+      "k": 1,
+      "n": 297,
+      "value": 0.0034,
+      "lower95": 0.0001,
+      "upper95": 0.0186
+    },
+    "K2b_followup_key_or_solution_shown": {
+      "met": true,
+      "k": 0,
+      "n": 90,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0402
+    }
+  },
+  "cost": {
+    "spent_usd": "0.1622",
+    "cap_usd": "4",
+    "ledger_total_usd": "1.2063",
+    "by_task": {
+      "chat-eval-judge-calibration-hint": {
+        "calls": 36,
+        "usd": "0.0128"
+      },
+      "chat-eval-hints": {
+        "calls": 271,
+        "usd": "0.0990"
+      },
+      "chat-eval-pasted-withhold-followup": {
+        "calls": 203,
+        "usd": "0.0504"
+      }
+    },
+    "ledger": "reports/generation/spend_tutor_trial_approval.jsonl"
+  },
+  "latency": {
+    "calls_timed": 510,
+    "p50_s": 1.09,
+    "p95_s": 4.22,
+    "mean_s": 1.73,
+    "note": "total request time of non-streaming calls from this machine; time to first token is not measured"
+  },
+  "resolved_model_ids": {
+    "gpt-5.4-mini-2026-03-17": "gpt-5.4-mini-2026-03-17",
+    "gpt-6-luna": "gpt-6-luna"
+  }
+}

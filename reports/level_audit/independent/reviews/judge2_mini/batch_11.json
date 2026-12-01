@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-23326670",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires a percent-change setup with totals held constant; standard GMAT Quant difficulty."
+ },
+ {
+  "id": "Q-57cba352",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule problem; easier than GMAT Quant exam level."
+ },
+ {
+  "id": "Q-d4f7caae",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation; very easy drill-level GMAT Quant."
+ },
+ {
+  "id": "Q-c9b97268",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable weighted average; one short equation and direct solve, easier than GMAT Quant."
+ },
+ {
+  "id": "Q-bea1a69d",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rules; easier than GMAT Quant level."
+ },
+ {
+  "id": "Q-517efdc9",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; easier than GMAT Quant exam level."
+ },
+ {
+  "id": "Q-e3e82e7d",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step arithmetic (9×7+4, then mod 5), clearly easier than GMAT Quant."
+ },
+ {
+  "id": "Q-44c17136",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Work-rate arithmetic is a single concept with a direct setup; the item is shorter and easier than GMAT Quant."
+ },
+ {
+  "id": "Q-b5537a20",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder fact; well below GMAT Quant level."
+ },
+ {
+  "id": "Q-a684ebd9",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step ratio calculation; well below GMAT Quant level."
+ },
+ {
+  "id": "Q-67ec1783",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept exponent manipulation with a direct equation; easier than typical GMAT Quant."
+ },
+ {
+  "id": "Q-6242dbf9",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule; much easier than GMAT Quant average."
+ },
+ {
+  "id": "Q-d4fb2cbc",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step weighted average problem; easier than typical GMAT Quant."
+ },
+ {
+  "id": "Q-a2f445a7",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept exponent manipulation; one short chain of steps, so below GMAT Quant level."
+ },
+ {
+  "id": "Q-7d450fcf",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder shift; trivially below GMAT Quant level."
+ },
+ {
+  "id": "Q-5c225d9c",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exponent rule; too easy for GMAT Quant."
+ },
+ {
+  "id": "Q-586bb6ef",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Solve totals: 8×42=336, remaining 7 average 37 gives 259, so greatest = 77; least = 13; remaining 6 sum = 246, average = 41."
+ },
+ {
+  "id": "Q-62378a4a",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step weighted-average setup; straightforward GMAT arithmetic drill, below exam level."
+ },
+ {
+  "id": "Q-f34baccd",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires setting up two averages and a third average; standard GMAT Quant data/word-problem difficulty."
+ },
+ {
+  "id": "Q-84ed8909",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percentage setup; easier than GMAT Quant typical."
+ },
+ {
+  "id": "Q-0a9d97d1",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step percent calculation; straightforward drill-like GMAT Quant item."
+ },
+ {
+  "id": "Q-a85fd3ba",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Straight proportionality chain with a single arithmetic path; easier than GMAT Quant exam level."
+ },
+ {
+  "id": "Q-2a079401",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; easier than GMAT Quant target."
+ },
+ {
+  "id": "Q-d7077c2f",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step weighted average; straightforward GMAT Quant drill, easier than exam level."
+ },
+ {
+  "id": "Q-bf2efc53",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder shift; easier than GMAT Quant."
+ }
+]

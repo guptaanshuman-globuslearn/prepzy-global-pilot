@@ -1,0 +1,70 @@
+{
+ "seeds": 9,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "3.4",
+ "ids": [
+  "gre-seed-042",
+  "gre-seed-044",
+  "gre-seed-046",
+  "gre-seed-047",
+  "gre-seed-055",
+  "gre-seed-058",
+  "gre-seed-095",
+  "gre-seed-096",
+  "gre-seed-099"
+ ],
+ "accepted": 4,
+ "rejected": 5,
+ "spend_usd": "2.2919",
+ "drafter_snapshots": {
+  "luna": "gpt-6-luna",
+  "hard": "gpt-5.5-2026-04-23"
+ },
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed_id": "gre-seed-042",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "10 of 200 seeds failed: SpecError: the trap for gen.triangles.reversed_angle_difference does not grade to it (x10)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-044",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-046",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: not allowed in '({m} + {n})/2 != s/c': Set"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-047",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-058",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 6 different questions in 200 seeds: widen the parameters or words"
+   ],
+   "skipped": null
+  }
+ ]
+}

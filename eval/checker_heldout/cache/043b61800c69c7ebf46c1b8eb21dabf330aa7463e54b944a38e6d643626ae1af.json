@@ -1,0 +1,1 @@
+{"payload": {"variables": {"s": "number of standard packets", "d": "number of deluxe packets"}, "equations": ["d = s + 3", "4*s + 7*d <= 146"], "target": "s + d"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1305, "output_tokens": 57, "usd": "0.00123525", "at": "2026-11-19T08:21:32+00:00"}}

@@ -1,0 +1,888 @@
+{
+ "families": [],
+ "note": "Provenance of families generated from abstract seed specs (prepzy_check.seed_gen_sat): the seed, the free source, the transformation, the models and the resolved drafter snapshot. Items are model-generated and code-verified; none is human-verified, official or a real exam question.",
+ "provenance": {
+  "g_xsat_s006_b3": {
+   "seed_id": "sat-seed-006",
+   "source_name": "test-ninjas.com: SAT hardest math questions",
+   "source_url": "https://test-ninjas.com/sat-hardest-math-questions",
+   "transformation_note": "The item requires identifying proportional coefficient rows, solving for a parameter, and checking that the constant terms prevent the lines from coinciding.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "linear_systems",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s003_b2": {
+   "seed_id": "sat-seed-003",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "The item combines a contextual setup with clearing denominators, distributing, collecting terms, and isolating the variable.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "linear_equations_one_variable",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s004_b2": {
+   "seed_id": "sat-seed-004",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "The item combines undoing a scaled linear expression with isolating the variable in a short contextual model.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "linear_equations_one_variable",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s007_b3": {
+   "seed_id": "sat-seed-007",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "The item combines ratio-based table entries, a two-equation system, and a conditional probability whose denominator must match the stated condition.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "linear_systems",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s009_b2": {
+   "seed_id": "sat-seed-009",
+   "source_name": "Target Test Prep: Digital SAT math questions",
+   "source_url": "https://sat.blog.targettestprep.com/digital-sat-math-questions/",
+   "transformation_note": "The item combines a geometric perimeter relation with a width-height difference, requiring students to form and solve a linear system while interpreting the requested dimension.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "linear_systems",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s013_b2": {
+   "seed_id": "sat-seed-013",
+   "source_name": "UWorld College Prep: exam-like SAT math questions",
+   "source_url": "https://collegeprep.uworld.com/?p=69950",
+   "transformation_note": "The item combines finding a linear rate from two readings with converting its time unit, requiring setup and multiple reasoning steps.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "linear_functions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s014_b2": {
+   "seed_id": "sat-seed-014",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 5",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-5.html",
+   "transformation_note": "The item combines slope from two observations, constructing a linear model, and solving for an input from a target output.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "linear_functions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s015_b2": {
+   "seed_id": "sat-seed-015",
+   "source_name": "Target Test Prep: Digital SAT math questions",
+   "source_url": "https://sat.blog.targettestprep.com/digital-sat-math-questions/",
+   "transformation_note": "The item combines a contextual comparison, collecting variable terms on both sides, reversing an inequality after division by a negative, and interpreting the equality point as the switching boundary.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "linear_inequalities",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s018_b3": {
+   "seed_id": "sat-seed-018",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 5",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-5.html",
+   "transformation_note": "Completing the square, undoing a scale and offset, and applying the positive-domain condition make this a multistep quadratic problem.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s022_b3": {
+   "seed_id": "sat-seed-022",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 9 (advanced)",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-9-advanced.html",
+   "transformation_note": "The student must locate a quadratic's vertex, connect a horizontal tangent to the maximum value, and work backward to find an unknown coefficient.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s024_b2": {
+   "seed_id": "sat-seed-024",
+   "source_name": "UWorld College Prep: exam-like SAT math questions",
+   "source_url": "https://collegeprep.uworld.com/?p=69950",
+   "transformation_note": "Inferring the symmetry axis from equal function values before reflecting a root combines setup and multiple quadratic-symmetry steps at the target band.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s025_b2": {
+   "seed_id": "sat-seed-025",
+   "source_name": "LearnQ blog: digital SAT math practice",
+   "source_url": "https://blogs.learnq.ai/?p=3441",
+   "transformation_note": "The item combines interpreting a quadratic’s vertex with solving for an unknown coefficient in a short context.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s026_b3": {
+   "seed_id": "sat-seed-026",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "The item combines factoring a quadratic in an absolute-value expression, generating both signed branches, and multiplying four solutions.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s027_b3": {
+   "seed_id": "sat-seed-027",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "The item requires an affine substitution, sign-based casework, discriminant analysis, and recognition of a repeated root.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s020_b3": {
+   "seed_id": "sat-seed-020",
+   "source_name": "test-ninjas.com: SAT hardest math questions",
+   "source_url": "https://test-ninjas.com/sat-hardest-math-questions",
+   "transformation_note": "The item combines rearranging an intersection equation with the repeated-root discriminant condition to determine an unknown line parameter.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s028_b3": {
+   "seed_id": "sat-seed-028",
+   "source_name": "test-ninjas.com: SAT hardest math questions",
+   "source_url": "https://test-ninjas.com/sat-hardest-math-questions",
+   "transformation_note": "The item requires canceling a shared starting level, recovering an annual factor with a root, and converting that factor to a percent decrease.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "exponential_equations",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-17"
+  },
+  "g_xsat_s019_b3": {
+   "seed_id": "sat-seed-019",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 5",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-5.html",
+   "transformation_note": "The item combines equating two nonlinear-function rules, shifting and factoring a quadratic, and converting both roots back before computing the requested sum.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s038_b3": {
+   "seed_id": "sat-seed-038",
+   "source_name": "LearnQ blog: hardest SAT math questions",
+   "source_url": "https://blogs.learnq.ai/hardest-sat-math-question",
+   "transformation_note": "Recovering both the sum of squares and the product from symmetric information before applying the sum-of-cubes identity makes this a multi-step advanced item.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "equivalent_expressions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s039_b2": {
+   "seed_id": "sat-seed-039",
+   "source_name": "LearnQ blog: hardest SAT math questions",
+   "source_url": "https://blogs.learnq.ai/hardest-sat-math-question",
+   "transformation_note": "The item combines a binomial identity with substitution and careful sign handling to produce a single numerical response.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "equivalent_expressions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s034_b2": {
+   "seed_id": "sat-seed-034",
+   "source_name": "UWorld College Prep: exam-like SAT math questions",
+   "source_url": "https://collegeprep.uworld.com/?p=69950",
+   "transformation_note": "The item combines binomial expansion, constant-term verification, and coefficient matching to identify an adjustable term in a short context.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "equivalent_expressions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s031_b2": {
+   "seed_id": "sat-seed-031",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "The item combines exponent laws with substitution of a linear relation, requiring several linked steps before the unknown can be determined.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "exponential_equations",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s040_b3": {
+   "seed_id": "sat-seed-040",
+   "source_name": "test-ninjas.com: SAT hardest math questions",
+   "source_url": "https://test-ninjas.com/sat-hardest-math-questions",
+   "transformation_note": "The item requires reversing two successive percentage changes and a fixed charge, while also accounting for the number of identical items.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "percentages",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s043_b3": {
+   "seed_id": "sat-seed-043",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 5",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-5.html",
+   "transformation_note": "Working backward through two percentage changes and two fixed stock adjustments makes this a multi-step percent-change problem with an indirect starting-value unknown.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "percentages",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s021_b2": {
+   "seed_id": "sat-seed-021",
+   "source_name": "Target Test Prep: Digital SAT math questions",
+   "source_url": "https://sat.blog.targettestprep.com/digital-sat-math-questions/",
+   "transformation_note": "The item combines modeling a target-value equation with factoring a quadratic and using the zero-product property in a short, multi-step setting.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "quadratics",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s041_b2": {
+   "seed_id": "sat-seed-041",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "The student must model two successive percentage reductions on a linear inventory expression before solving for the requested count.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "percentages",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s052_b2": {
+   "seed_id": "sat-seed-052",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 9 (advanced)",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-9-advanced.html",
+   "transformation_note": "The item requires tracking unequal group sizes, combining their totals, and dividing by the overall count.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "center_spread",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s056_b2": {
+   "seed_id": "sat-seed-056",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "The conditional, without-replacement setup requires updating the contents and total before computing the probability.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "probability",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s055_b3": {
+   "seed_id": "sat-seed-055",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "Recovering the card counts before summing dependent-draw paths makes this a multistep reverse-conditional probability problem at the advanced band.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "probability",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s060_b3": {
+   "seed_id": "sat-seed-060",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "The item requires recognizing the tangent right triangles and using the perimeter and hypotenuse together to recover their leg product before finding the kite's area.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "right_triangles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s067_b3": {
+   "seed_id": "sat-seed-067",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "The item combines a missing-leg calculation with similarity and an indirect scale factor, requiring several linked steps before the requested trigonometric ratio.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "trigonometry",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s062_b2": {
+   "seed_id": "sat-seed-062",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "The item combines a shadow-length calculation with a similarity proportion, requiring several setup and solving steps at the core SAT level.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "right_triangles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s061_b2": {
+   "seed_id": "sat-seed-061",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "The item requires identifying corresponding sides in similar right triangles and expressing the full vertical leg as a sum before solving.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "right_triangles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s068_b2": {
+   "seed_id": "sat-seed-068",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "The item combines a contextual right-triangle setup with sine, the Pythagorean theorem, and a cosine ratio, requiring several linked steps.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "trigonometry",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s073_b3": {
+   "seed_id": "sat-seed-073",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "The item combines completing the square with a geometric relationship and an indirect area calculation, requiring several linked steps.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "circles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s076_b2": {
+   "seed_id": "sat-seed-076",
+   "source_name": "Target Test Prep: Digital SAT math questions",
+   "source_url": "https://sat.blog.targettestprep.com/digital-sat-math-questions/",
+   "transformation_note": "The student must combine a linear-pair relationship with the exterior angle theorem before solving a multi-step linear equation.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "lines_angles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s079_b2": {
+   "seed_id": "sat-seed-079",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "It combines a parallel-line supplementary-angle relationship with the triangle angle sum and a linear equation.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "lines_angles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s035_b3": {
+   "seed_id": "sat-seed-035",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 9 (advanced)",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-9-advanced.html",
+   "transformation_note": "This is exam-level because it combines a hidden difference-of-cubes quotient, distribution with a subtraction, coefficient matching, and an indirect coefficient sum.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "equivalent_expressions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s037_b3": {
+   "seed_id": "sat-seed-037",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "This is exam-level because it combines coefficient interpretation with the hidden difference-of-squares identity for two unknown linear expressions.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "equivalent_expressions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s044_b3": {
+   "seed_id": "sat-seed-044",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "This is exam-level because it combines mixed-time conversion, proportional scaling, conversion to booking blocks, and an indirect least-whole-number requirement.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "ratios_rates",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s054_b3": {
+   "seed_id": "sat-seed-054",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "This is exam-level because it combines the even-number median rule with a mean equation built from linear expressions and requires solving after simplifying several terms.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "center_spread",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s058_b3": {
+   "seed_id": "sat-seed-058",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "This is exam-level because it combines a two-way table reconstruction using a sum-and-difference relationship with a conditional probability calculation.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "probability",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s045_b3": {
+   "seed_id": "sat-seed-045",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "This is exam-level because it combines a rate-unit conversion, an average-number model, comparison of two quantities, and percent change with the original quantity as the base.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "ratios_rates",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s083_b3": {
+   "seed_id": "sat-seed-083",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "This is exam-level because it combines derivative-based extrema, horizontal-line intersections of a cubic, and an integer constraint to identify the only possible value.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "nonlinear_functions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s081_b3": {
+   "seed_id": "sat-seed-081",
+   "source_name": "test-ninjas.com: SAT hardest math questions",
+   "source_url": "https://test-ninjas.com/sat-hardest-math-questions",
+   "transformation_note": "This is exam-level because it combines the factor theorem with an indirect polynomial expression f(x) - f(s), nonlinear substitution, cancellation, and solving for a parameter.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "nonlinear_functions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s051_b2": {
+   "seed_id": "sat-seed-051",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-1.html",
+   "transformation_note": "The item combines weighted means with solving for an unknown subgroup mean, requiring students to set up the relationship before computing.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "center_spread",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s048_b2": {
+   "seed_id": "sat-seed-048",
+   "source_name": "AnalyzeMath: Digital SAT Math Practice Test 5",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/practice-test-5.html",
+   "transformation_note": "The item combines ratio scaling with a changing mixture and requires setting up the target relationship before solving.",
+   "drafter": "gpt-6-luna",
+   "drafter_snapshot": "gpt-6-luna",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 2,
+   "skill": "ratios_rates",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s011_b3": {
+   "seed_id": "sat-seed-011",
+   "source_name": "Yocket Prep: hardest SAT math questions",
+   "source_url": "https://prep.yocket.com/sat/hardest-sat-math-questions",
+   "transformation_note": "This is exam-level because it combines a linear rate, two unit conversions, and an indirectly defined input value before solving.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "linear_functions",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s059_b3": {
+   "seed_id": "sat-seed-059",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "This is exam-level because it combines an indirect radius and hypotenuse setup with the tangent-radius right angle, the Pythagorean theorem, and triangle area.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "right_triangles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  },
+  "g_xsat_s075_b3": {
+   "seed_id": "sat-seed-075",
+   "source_name": "AnalyzeMath: Digital SAT Hard Grid-In Practice Set 1",
+   "source_url": "https://www.analyzemath.com/digital-sat-math/hard-grid-in-practice-1.html",
+   "transformation_note": "This is exam-level because it combines reading circle equations, internal tangency structure, the distance formula, and a sign choice from a hidden geometric constraint.",
+   "drafter": "gpt-5.5-2026-04-23",
+   "drafter_snapshot": "gpt-5.5-2026-04-23",
+   "confirmer": "gpt-5.4-2026-03-05",
+   "confirmer_snapshot": "gpt-5.4-2026-03-05",
+   "target_band": 3,
+   "skill": "circles",
+   "label": "model-generated, code-verified",
+   "near_copy_gate": {
+    "max_shingle_overlap": 0.1,
+    "items_checked": 40
+   },
+   "created": "2026-11-18"
+  }
+ }
+}

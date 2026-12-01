@@ -1,0 +1,1 @@
+{"payload": {"lines": ["2^{x+1}+2^{2-x}=9", "2\\cdot2^x+\\frac{4}{2^x}=9", "t=2^x>1", "2t^2-9t+4=0", "(2t-1)(t-4)=0", "t=4", "2^x=4", "x=2", "Answer: 2"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 117, "output_tokens": 174, "usd": "0.00087075", "at": "2026-11-19T08:07:28+00:00"}}

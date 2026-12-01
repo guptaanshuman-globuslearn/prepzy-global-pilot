@@ -1,0 +1,48 @@
+{
+ "seeds_total": 55,
+ "to_run": 3,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "4",
+ "accepted": 0,
+ "rejected": [
+  {
+   "seed_id": "gmat-seed-004",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 4 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-018",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-019",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  }
+ ],
+ "gate_stats": {
+  "gmat-seed-018": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-019": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  }
+ },
+ "near_copy_rejected_seeds": [],
+ "drafter_snapshot": "gpt-5.5-2026-04-23",
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "spend_usd": "0.8800"
+}

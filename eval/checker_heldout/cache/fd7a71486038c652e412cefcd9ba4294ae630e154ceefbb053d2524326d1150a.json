@@ -1,0 +1,1 @@
+{"payload": {"variables": {"c": "number of classes"}, "equations": ["18 + 12*c = 90"], "target": "c"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1288, "output_tokens": 33, "usd": "0.0011145", "at": "2026-11-19T08:20:32+00:00"}}

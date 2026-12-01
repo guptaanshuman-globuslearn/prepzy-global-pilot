@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-ed44dfd6",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare 3-4-5, one step."
+ },
+ {
+  "id": "Q-3f6bf363",
+  "my_answer": "1",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Trivial drill; awkward '1x + 0' notation."
+ },
+ {
+  "id": "Q-5cc6b743",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Trapezoid area, two steps, one concept."
+ },
+ {
+  "id": "Q-e1dde505",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single percent change from table; stem carries stray '(Fictional... set 4)' label."
+ },
+ {
+  "id": "Q-261652e7",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Sum five numbers then divide; stem has stray set label; 45/550=8.2%."
+ },
+ {
+  "id": "Q-613b122f",
+  "my_answer": "9/26",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two simple steps, no real insight."
+ },
+ {
+  "id": "Q-a895ec58",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Divide by 3, perfect square; double-root drill."
+ },
+ {
+  "id": "Q-495479f6",
+  "my_answer": "-12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Classic successive percent, 2 steps."
+ },
+ {
+  "id": "Q-0dd054f5",
+  "my_answer": "66",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Area plus Pythagorean offset; 3 steps."
+ },
+ {
+  "id": "Q-0c2fc811",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic."
+ },
+ {
+  "id": "Q-b9253c05",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=5 immediate."
+ },
+ {
+  "id": "Q-6f53bc06",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Sums of means then system; 3 steps."
+ },
+ {
+  "id": "Q-2f725450",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Standard symbolic average problem."
+ },
+ {
+  "id": "Q-9e12b0a6",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Solve one-step linear equation (x=7)."
+ },
+ {
+  "id": "Q-a91564a4",
+  "my_answer": "5",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Vertex formula one step; greatest height given is redundant."
+ },
+ {
+  "id": "Q-9f7f7b39",
+  "my_answer": "4.65",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Multi-step weighted percent change."
+ },
+ {
+  "id": "Q-9ea80ddd",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=4, 4>3, trivial one-step."
+ },
+ {
+  "id": "Q-86385988",
+  "my_answer": "14",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step mean drill."
+ },
+ {
+  "id": "Q-ed8abf11",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Ratio with added quantity; 3-4 steps."
+ },
+ {
+  "id": "Q-abc16679",
+  "my_answer": "21",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Overlapping sets with exactly-one; 3 steps."
+ },
+ {
+  "id": "Q-6ebcb52b",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-step linear in context; distractor -15000 implausible."
+ },
+ {
+  "id": "Q-ce184d1f",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step remainder arithmetic."
+ },
+ {
+  "id": "Q-7b593ba5",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=3, trivial."
+ },
+ {
+  "id": "Q-a70b205a",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "One-step; choices have inconsistent trailing periods."
+ },
+ {
+  "id": "Q-bc212ec4",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single equation d=6v=4(v+12); two steps, basic."
+ }
+]

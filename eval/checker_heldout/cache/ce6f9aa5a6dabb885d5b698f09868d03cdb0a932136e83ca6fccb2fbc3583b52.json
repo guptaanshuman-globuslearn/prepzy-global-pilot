@@ -1,0 +1,1 @@
+{"payload": {"work": "Let width be w and length be 2w-1. Perimeter is 2(l+w)=70, so l+w=35. Then (2w-1)+w=35 => 3w-1=35 => 3w=36 => w=12.", "answer": "12"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 67, "output_tokens": 71, "usd": "0.0012325", "at": "2026-11-19T08:05:27+00:00"}}

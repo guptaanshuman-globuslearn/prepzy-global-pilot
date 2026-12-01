@@ -1,0 +1,19 @@
+# Runtime (Python 3.11+; tested on 3.12)
+sympy>=1.12
+pydantic>=2.5
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+pillow>=10.0           # photo validation before a reader sees it (engine/pipeline/reader.py)
+scipy>=1.10            # confidence bounds (stats.py)
+httpx>=0.27            # model providers (engine/providers/http.py)
+
+# Optional
+# psycopg[binary]>=3.1  # PostgreSQL via DATABASE_URL (db.py); SQLite needs nothing
+# cryptography>=42     # Sign in with Google / Apple (src/prepzy_check/sso.py); SSO stays off without it
+# pillow-heif          # iPhone HEIC photos
+# opencv-python-headless numpy   # page flattening for photos (VisionLLMReader(enhance=True))
+
+# Tests
+pytest>=8.0
+httpx>=0.27            # FastAPI TestClient

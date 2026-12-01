@@ -1,0 +1,1 @@
+{"payload": {"work": "Range = maximum minus minimum. From 18, 25, 12, 30, 21, 12, 28, the maximum is 30 and the minimum is 12, so range = 30 - 12 = 18.", "answer": "18"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 80, "output_tokens": 65, "usd": "0.001175", "at": "2026-11-19T08:05:36+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Children: 45", "Adults: 55", "New children: 45\u00d71.1 = 49.5", "New adults: 55\u00d70.8 = 44", "Children fraction: 49.5/(49.5+44) = 99/187", "Answer: 99/187"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 134, "output_tokens": 142, "usd": "0.0007395", "at": "2026-11-19T08:14:40+00:00"}}

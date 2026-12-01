@@ -1,0 +1,45 @@
+{
+ "seeds": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "3",
+ "ids": [
+  "gre-seed-005",
+  "gre-seed-040",
+  "gre-seed-097"
+ ],
+ "accepted": 0,
+ "rejected": 3,
+ "spend_usd": "0.0083",
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": null,
+ "rejections": [
+  {
+   "seed_id": "gre-seed-005",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: trap 'at' names a variable the family does not have"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-040",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: no parameters"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-097",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: equation has names other than n: (4^(n+1)*8^(2-n))/(2^3) = 2^(2*k+1) (x200)"
+   ],
+   "skipped": null
+  }
+ ]
+}

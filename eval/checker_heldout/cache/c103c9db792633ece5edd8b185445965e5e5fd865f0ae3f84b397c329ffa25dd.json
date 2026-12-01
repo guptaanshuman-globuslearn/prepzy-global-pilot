@@ -1,0 +1,1 @@
+{"payload": {"lines": ["x^2 - 13x + 36 = (x - 4)(x - 9) = 0", "So x = 4 or x = 9", "Answer: 9"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 110, "output_tokens": 85, "usd": "0.000465", "at": "2026-11-19T08:07:02+00:00"}}

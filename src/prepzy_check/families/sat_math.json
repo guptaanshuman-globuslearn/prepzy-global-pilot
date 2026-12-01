@@ -1,0 +1,2604 @@
+{
+ "families": [
+  {
+   "name": "g_diffsq_sat_da02",
+   "cartridge": "sat_math",
+   "skill": "equivalent_expressions",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      3,
+      9
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      8
+     ]
+    }
+   },
+   "derived": {
+    "aa": "a**2",
+    "bb": "b**2"
+   },
+   "constraints": [
+    "a > b",
+    "aa + b != a + b",
+    "a + bb != a + b",
+    "a - b != a + b",
+    "aa + b != a + bb",
+    "aa + b != a - b",
+    "a + bb != a - b"
+   ],
+   "words": {
+    "object": [
+     "display panel",
+     "window insert",
+     "rectangular mat",
+     "poster board",
+     "sign panel"
+    ],
+    "unit": [
+     "feet",
+     "meters",
+     "inches"
+    ]
+   },
+   "unknown": "u",
+   "givens": [
+    "u = {a} + {b}"
+   ],
+   "key": "a + b",
+   "question": "For values of r that make the side lengths positive, a rectangular {object} has area {aa}r^2 - {bb} square {unit}. One side has length {a}r - {b} {unit}. The other side can be written as cr + d {unit}, where c and d are integers. If u = c + d, what is u?",
+   "solution": [
+    "{aa}r^2 - {bb} = ({a}r)^2 - {b}^2",
+    "{aa}r^2 - {bb} = ({a}r - {b})({a}r + {b})",
+    "c = {a}, d = {b}",
+    "u = c + d = {a} + {b}",
+    "u = {key}"
+   ],
+   "faster": "Recognize the area as X^2 - Y^2; the missing side is the conjugate of the given side.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "diffsq.coefficient_not_rooted",
+     "wrong_givens": [
+      "u = {aa} + {b}"
+     ],
+     "why": "This uses {aa}, the coefficient of r^2, as the coefficient of r in the linear factor.",
+     "corrected": "Since {aa}r^2 = ({a}r)^2, the other side uses coefficient {a}: u = {a} + {b}."
+    },
+    {
+     "misconception": "diffsq.constant_not_rooted",
+     "wrong_givens": [
+      "u = {a} + {bb}"
+     ],
+     "why": "This uses {bb}, the constant term's magnitude in the area expression, as the constant in the linear factor.",
+     "corrected": "Since {bb} = {b}^2, the constant in each linear factor has magnitude {b}: u = {a} + {b}."
+    },
+    {
+     "misconception": "diffsq.squared_binomial",
+     "wrong_givens": [
+      "u = {a} - {b}"
+     ],
+     "why": "This treats the product as if the matching side were the same binomial instead of the binomial that gives no middle term.",
+     "corrected": "The factors must have opposite constant terms: ({a}r - {b})({a}r + {b}), so u = {a} + {b}."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "diffsq.coefficient_not_rooted",
+     "diffsq.constant_not_rooted",
+     "diffsq.squared_binomial"
+    ],
+    "differs_from": "diffsq",
+    "spec_sha256": "8bb0f91a15a60347749d16a5243ab5ee567c770330dabcf75eb0c70ac97819c7"
+   }
+  },
+  {
+   "name": "g_expand_sat_2f6d",
+   "cartridge": "sat_math",
+   "skill": "equivalent_expressions",
+   "answer_format": "multiple_choice",
+   "params": {
+    "m": {
+     "int": [
+      2,
+      9
+     ]
+    },
+    "a": {
+     "int": [
+      2,
+      12
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      12
+     ]
+    }
+   },
+   "derived": {
+    "out": "m*b",
+    "lin": "m*b + a",
+    "con": "a*b",
+    "sum": "a + b"
+   },
+   "constraints": [
+    "a*b != a + b",
+    "m*b + a + a*b != m*b + a + a + b",
+    "m*b + a + a*b != a*b",
+    "m*b + a + a*b != a + b + a*b",
+    "m*b + a + a + b != a*b",
+    "m*b + a + a + b != a + b + a*b",
+    "a*b != a + b + a*b"
+   ],
+   "words": {
+    "item": [
+     "poster",
+     "sign",
+     "banner",
+     "panel"
+    ],
+    "unit": [
+     "inches",
+     "feet"
+    ]
+   },
+   "unknown": "v",
+   "givens": [
+    "v = {m}*{b} + {a} + {a}*{b}"
+   ],
+   "key": "m*b + a + a*b",
+   "question": "A rectangular {item} has width ({m}x + {a}) {unit} and height (x + {b}) {unit}. Its area, in square {unit}, can be written as Ax^2 + Bx + C. What is the value of B + C?",
+   "solution": [
+    "({m}x + {a})(x + {b}) = {m}x^2 + {m}*{b}x + {a}x + {a}*{b}",
+    "{m}x^2 + {m}*{b}x + {a}x + {a}*{b} = {m}x^2 + ({m}*{b} + {a})x + {a}*{b}",
+    "B = {m}*{b} + {a} = {lin} and C = {a}*{b} = {con}",
+    "v = B + C = {key}"
+   ],
+   "faster": "For dimensions (mx + a) and (x + b), B comes from the two x-terms and C comes from the constant product.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "expand.added_constants",
+     "wrong_givens": [
+      "v = {m}*{b} + {a} + ({a} + {b})"
+     ],
+     "why": "This treats the constant term as {a} + {b}; the constant term comes from the product of the two constant parts.",
+     "corrected": "C = {a}*{b} = {con}, while B = {m}*{b} + {a} = {lin}."
+    },
+    {
+     "misconception": "expand.dropped_cross_terms",
+     "wrong_givens": [
+      "v = {a}*{b}"
+     ],
+     "why": "This keeps only the x^2 term and the constant term, so it leaves out the products that create B.",
+     "corrected": "B includes the outer and inner products: {m}*{b} + {a} = {lin}."
+    },
+    {
+     "misconception": "expand.partial_distribution",
+     "wrong_givens": [
+      "v = ({b} + {a}) + {a}*{b}"
+     ],
+     "why": "This counts {m}x times {b} as only {b}x, missing the leading coefficient {m}.",
+     "corrected": "The outer product contributes {m}*{b}x, so B = {m}*{b} + {a} = {lin}."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "expand.added_constants",
+     "expand.dropped_cross_terms",
+     "expand.partial_distribution"
+    ],
+    "differs_from": "expand",
+    "spec_sha256": "7d904e5762cd854bd9358d29e2971372b971b3c3306bcb421df5c997c4e31b05"
+   }
+  },
+  {
+   "name": "g_angsupp_sat_1984",
+   "cartridge": "sat_math",
+   "skill": "lines_angles",
+   "answer_format": "multiple_choice",
+   "params": {
+    "p": {
+     "int": [
+      35,
+      75
+     ]
+    },
+    "q": {
+     "int": [
+      35,
+      75
+     ]
+    }
+   },
+   "derived": {
+    "r": "p + q",
+    "s": "180 - p - q",
+    "t": "p + q - 90"
+   },
+   "constraints": [
+    "p + q > 100",
+    "p + q < 145",
+    "p + q != 135",
+    "180 - p - q > 0",
+    "p + q != 180 - p - q",
+    "p + q != p + q - 90",
+    "180 - p - q != p + q - 90"
+   ],
+   "words": {
+    "object": [
+     "metal bracket",
+     "wooden panel",
+     "cardboard sign",
+     "plastic template"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "x + {s} = 180"
+   ],
+   "key": "r",
+   "question": "A {object} is shaped like triangle ABC. Side BC is extended through C to point D. If angle A measures {p}° and angle B measures {q}°, what is the measure, in degrees, of exterior angle ACD?",
+   "solution": [
+    "180 - {p} - {q} = {s}",
+    "x + {s} = 180",
+    "x = {r}"
+   ],
+   "faster": "The exterior angle of a triangle equals the sum of the two nonadjacent interior angles, so x = {p} + {q} = {r}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "angle.assumed_equal",
+     "wrong_givens": [
+      "x = {s}"
+     ],
+     "why": "The exterior angle was set equal to the interior angle at C, but those adjacent angles form a straight line and are not generally equal.",
+     "corrected": "x + {s} = 180"
+    },
+    {
+     "misconception": "angle.complement_for_supplement",
+     "wrong_givens": [
+      "x + {s} = 90"
+     ],
+     "why": "The adjacent angles at C were treated as complementary; because BC is extended through C, they lie on a straight line.",
+     "corrected": "x + {s} = 180"
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "angle.assumed_equal",
+     "angle.complement_for_supplement"
+    ],
+    "differs_from": "angsupp",
+    "spec_sha256": "86e860047a64361f550738b5545a28b202de436afe038fefeb102c065b75a083"
+   }
+  },
+  {
+   "name": "g_trisum_sat_6b99",
+   "cartridge": "sat_math",
+   "skill": "lines_angles",
+   "answer_format": "student_produced_response",
+   "params": {
+    "a": {
+     "int": [
+      30,
+      80
+     ]
+    },
+    "b": {
+     "int": [
+      30,
+      80
+     ]
+    }
+   },
+   "derived": {
+    "v": "180 - a - b"
+   },
+   "constraints": [
+    "a % 2 == 0",
+    "b % 2 == 0",
+    "a + b < 160",
+    "a + b > 70",
+    "(180 - a - b) % 2 == 0",
+    "(180 - a - b) / 2 > 10",
+    "(180 - a - b) / 2 < 55",
+    "(180 - a - b) / 2 != (180 - a) / 2",
+    "(180 - a - b) / 2 != (360 - a - b) / 2",
+    "(180 - a) / 2 != (360 - a - b) / 2"
+   ],
+   "words": {
+    "object": [
+     "bracket",
+     "tile",
+     "panel",
+     "frame"
+    ],
+    "divider": [
+     "brace",
+     "seam",
+     "rod",
+     "support"
+    ]
+   },
+   "unknown": "z",
+   "givens": [
+    "{a} + {b} + 2*z = 180"
+   ],
+   "key": "(180 - a - b) / 2",
+   "question": "A {object} is in the shape of a triangle. A {divider} from one vertex splits that vertex angle into two congruent angles. The other two interior angles of the triangle measure {a}° and {b}°. If each of the two congruent angles measures z°, what is z?",
+   "solution": [
+    "{a} + {b} + 2z = 180",
+    "2z = 180 - {a} - {b}",
+    "2z = {v}",
+    "z = {key}"
+   ],
+   "faster": "Find the remaining vertex angle after the two listed angles, then halve it.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "angle.subtracted_one",
+     "wrong_givens": [
+      "{a} + 2*z = 180"
+     ],
+     "why": "This uses the {a}° angle and the two equal pieces but leaves out the {b}° angle of the triangle.",
+     "corrected": "{a} + {b} + 2z = 180"
+    },
+    {
+     "misconception": "angle.sum_360",
+     "wrong_givens": [
+      "{a} + {b} + 2*z = 360"
+     ],
+     "why": "This treats the triangle's angle sum as 360°, which is the angle sum for a quadrilateral, not a triangle.",
+     "corrected": "{a} + {b} + 2z = 180"
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "angle.subtracted_one",
+     "angle.sum_360"
+    ],
+    "differs_from": "trisum",
+    "spec_sha256": "11a773d53e52218e588dd3e85c90c1d604611e473036331c923838047bd13cbd"
+   }
+  },
+  {
+   "name": "g_growth_sat_091b",
+   "cartridge": "sat_math",
+   "skill": "nonlinear_functions",
+   "answer_format": "student_produced_response",
+   "params": {
+    "s": {
+     "int": [
+      40,
+      500
+     ]
+    },
+    "pct": {
+     "choice": [
+      20,
+      25,
+      50
+     ]
+    },
+    "t": {
+     "int": [
+      2,
+      3
+     ]
+    }
+   },
+   "derived": {
+    "r": "100 + pct",
+    "f": "r / 100",
+    "pctdec": "pct / 100",
+    "d": "(s * r**t) // (100**t)"
+   },
+   "constraints": [
+    "(s * r**t) % (100**t) == 0",
+    "d > s",
+    "d <= 2000",
+    "r != 100",
+    "r != pct",
+    "r**(t-1) != t * 100**(t-1)",
+    "100 * pct**t != r**(t+1)",
+    "t * 100**t != r**t",
+    "r * 100**(t-1) * t != pct**t"
+   ],
+   "words": {
+    "item": [
+     "target score",
+     "index value",
+     "posted number"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "n*({f})**{t} = {d}"
+   ],
+   "key": "s",
+   "question": "A device updates a {item} once per cycle. At each update, the {item} is increased by {pct}%. After {t} updates, the {item} is {d}. What was the {item} before the first update?",
+   "solution": [
+    "n*({f})**{t} = {d}",
+    "n = {d}/(({f})**{t})",
+    "n = {s}"
+   ],
+   "faster": "Divide the final value by the growth factor for each update: {d}/({f}^{t}).",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "model.extra_step",
+     "wrong_givens": [
+      "n*({f})**({t}+1) = {d}"
+     ],
+     "why": "This treats the value before the first update as if it had already gone through one update; the starting value is at update 0.",
+     "corrected": "After {t} updates, the multiplier is ({f})^{t}, so n({f})^{t} = {d}."
+    },
+    {
+     "misconception": "model.pct_as_factor",
+     "wrong_givens": [
+      "n*({pctdec})**{t} = {d}"
+     ],
+     "why": "The percent {pct}% is not the multiplier for one update.",
+     "corrected": "An increase of {pct}% uses the factor 1 + {pctdec} = {f}."
+    },
+    {
+     "misconception": "model.times_t",
+     "wrong_givens": [
+      "n*({f})*{t} = {d}"
+     ],
+     "why": "This multiplies by the one-update factor and by the number of updates instead of applying the same percent change repeatedly.",
+     "corrected": "The repeated multiplier is ({f})^{t}, not {f}*{t}."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "model.extra_step",
+     "model.pct_as_factor",
+     "model.times_t"
+    ],
+    "differs_from": "growth",
+    "spec_sha256": "dcff555b5b2bdb1affeba087ee98615b0f85938786f818ad7d15554d3b846995"
+   }
+  },
+  {
+   "name": "g_pct_sat_5bce",
+   "cartridge": "sat_math",
+   "skill": "percentages",
+   "answer_format": "multiple_choice",
+   "params": {
+    "p": {
+     "choice": [
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    "a": {
+     "int": [
+      6,
+      80
+     ]
+    }
+   },
+   "derived": {
+    "q": "100 - p",
+    "s": "a*(100 - p)//p",
+    "t": "p*s//100"
+   },
+   "constraints": [
+    "(a*(100 - p)) % p == 0",
+    "(p*s) % 100 == 0",
+    "s >= 12 and s <= 240",
+    "t > 0",
+    "t != a"
+   ],
+   "words": {
+    "item": [
+     "jacket",
+     "lamp",
+     "calculator",
+     "duffel bag",
+     "clock"
+    ],
+    "display": [
+     "clearance tag",
+     "price-check display",
+     "sale label"
+    ]
+   },
+   "unknown": "d",
+   "givens": [
+    "(100 - {p})*d = {p}*{s}"
+   ],
+   "key": "a",
+   "question": "A {display} for a {item} shows \"{p}% off regular price\" and \"shelf price: ${s}.\" How many dollars less than the regular price is the shelf price?",
+   "solution": [
+    "{s} = 100d/{p} - d",
+    "{p}*{s} = 100d - {p}d",
+    "{p}*{s} = (100 - {p})d",
+    "d = {a}"
+   ],
+   "faster": "The shelf price is {q}% of the regular price, so the markdown is {p}/{q} of the shelf price.",
+   "prefix": "$",
+   "traps": [
+    {
+     "misconception": "pct.subtracted_again",
+     "wrong_givens": [
+      "d = ({p}/100)*{s}"
+     ],
+     "why": "This treats the shelf price of ${s} as if it were the regular price and takes {p}% of it.",
+     "corrected": "The {p}% markdown is based on the regular price; if the markdown is d dollars, then (100 - {p})d = {p}*{s}."
+    }
+   ],
+   "content_area": "Problem-Solving and Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "pct.subtracted_again"
+    ],
+    "differs_from": "pct",
+    "spec_sha256": "1b56b5be8d9eb7b8be2d3c6a180a096cef54ebfd1298402cbb821f0eb3f38d0b"
+   }
+  },
+  {
+   "name": "g_probint_sat_1f9b",
+   "cartridge": "sat_math",
+   "skill": "probability",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      18,
+      45
+     ]
+    },
+    "b": {
+     "int": [
+      18,
+      45
+     ]
+    },
+    "c": {
+     "int": [
+      5,
+      17
+     ]
+    },
+    "n": {
+     "int": [
+      70,
+      120
+     ]
+    }
+   },
+   "derived": {
+    "ta": "a - c",
+    "po": "b - c",
+    "ne": "n - a - b + c",
+    "nt": "n - a",
+    "np": "n - b"
+   },
+   "constraints": [
+    "c < a",
+    "c < b",
+    "a != b",
+    "n > a",
+    "n > b",
+    "n - a - b + c > 0",
+    "c / b != c / a",
+    "c / b != c / n",
+    "c / a != c / n"
+   ],
+   "words": {
+    "place": [
+     "recreation center",
+     "community center",
+     "student activity fair",
+     "training center"
+    ],
+    "people": [
+     "participants",
+     "members",
+     "attendees"
+    ],
+    "first": [
+     "robotics session",
+     "drawing workshop",
+     "coding clinic",
+     "photography class"
+    ],
+    "second": [
+     "garden tour",
+     "fitness seminar",
+     "writing lab",
+     "first-aid workshop"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "{b}*p = {c}"
+   ],
+   "key": "c / b",
+   "question": "At a {place}, {n} {people} were classified by whether they registered for the {first} and whether they registered for the {second}. The table shows the results.\n\n|  | Registered for the {second} | Did not register for the {second} | Total |\n|---|---:|---:|---:|\n| Registered for the {first} | {c} | {ta} | {a} |\n| Did not register for the {first} | {po} | {ne} | {nt} |\n| Total | {b} | {np} | {n} |\n\nIf one of the {people} who registered for the {second} is selected at random, what is the probability that the selected person also registered for the {first}?",
+   "solution": [
+    "{b}p = {c}",
+    "p = {c}/{b}"
+   ],
+   "faster": "Use the total for the group named in the condition: among the {b} who registered for the {second}, {c} also registered for the {first}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "prob.used_other_group",
+     "wrong_givens": [
+      "{a}*p = {c}"
+     ],
+     "why": "This divides by the {a} who registered for the {first}, but the selection is restricted to the {b} who registered for the {second}.",
+     "corrected": "Use the {b} {people} in the {second} column: {b}p = {c}."
+    },
+    {
+     "misconception": "prob.wrong_denominator",
+     "wrong_givens": [
+      "{n}*p = {c}"
+     ],
+     "why": "This treats all {n} {people} as possible outcomes, but the phrase who registered for the {second} limits the sample space.",
+     "corrected": "The denominator is the {b} who registered for the {second}, so {b}p = {c}."
+    }
+   ],
+   "content_area": "Problem-Solving and Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "prob.used_other_group",
+     "prob.wrong_denominator"
+    ],
+    "differs_from": "probint",
+    "spec_sha256": "b15868417b78a584c297cd04bfa702a9b5d918ee4a6e27e2b48965b862ad5acb"
+   }
+  },
+  {
+   "name": "g_special_sat_1729",
+   "cartridge": "sat_math",
+   "skill": "right_triangles",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      4,
+      18
+     ]
+    }
+   },
+   "derived": {},
+   "constraints": [
+    "a > 0",
+    "4*a**2 != 3*a**2",
+    "4*a**2 != 2*a**2",
+    "3*a**2 != 2*a**2"
+   ],
+   "words": {
+    "structure": [
+     "post",
+     "mast",
+     "support pole"
+    ],
+    "anchor": [
+     "stake",
+     "ground anchor"
+    ],
+    "unit": [
+     "feet",
+     "yards"
+    ]
+   },
+   "unknown": "q",
+   "givens": [
+    "q = (2*{a})**2"
+   ],
+   "key": "4*a**2",
+   "question": "A straight support cable runs from the top of a vertical {structure} to a {anchor} on level ground. The cable makes a 30° angle with the ground, and the top of the {structure} is {a} {unit} above the ground. If q is the square of the length of the cable, measured in {unit}, what is q?",
+   "solution": [
+    "q = (2*{a})**2",
+    "q = 4*{a}**2",
+    "q = {key}"
+   ],
+   "faster": "The vertical height is opposite the 30° angle, so it is the short leg; the cable is twice that length, then square it.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "tri.long_leg_for_hyp",
+     "wrong_givens": [
+      "q = 3*{a}**2"
+     ],
+     "why": "This treats the cable as if it were the s√3 side. In a 30-60-90 triangle, s√3 is the longer leg, not the hypotenuse.",
+     "corrected": "Since {a} is opposite the 30° angle, the cable is the 2*{a} side, so q = (2*{a})**2."
+    },
+    {
+     "misconception": "tri.used_45",
+     "wrong_givens": [
+      "q = 2*{a}**2"
+     ],
+     "why": "The factor √2 comes from a 45-45-90 triangle, but this triangle has a 30° angle.",
+     "corrected": "Use the 30-60-90 ratio with {a} opposite 30°: q = (2*{a})**2."
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "tri.long_leg_for_hyp",
+     "tri.used_45"
+    ],
+    "differs_from": "special",
+    "spec_sha256": "c2f5516edae40546d15e3d11d46ef5cada7d4b56fd0718bcaf9eaaa381b787ca"
+   }
+  },
+  {
+   "name": "g_trig_sat_4dfc",
+   "cartridge": "sat_math",
+   "skill": "trigonometry",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      4,
+      9
+     ]
+    },
+    "b": {
+     "int": [
+      1,
+      3
+     ]
+    }
+   },
+   "derived": {
+    "v": "2*a*b",
+    "r": "a**2 - b**2",
+    "l": "a**2 + b**2",
+    "vg": "gcd(2*a*b, a**2 + b**2)",
+    "vn": "(2*a*b)//gcd(2*a*b, a**2 + b**2)",
+    "vd": "(a**2 + b**2)//gcd(2*a*b, a**2 + b**2)",
+    "rg": "gcd(a**2 - b**2, a**2 + b**2)",
+    "rn": "(a**2 - b**2)//gcd(a**2 - b**2, a**2 + b**2)",
+    "rd": "(a**2 + b**2)//gcd(a**2 - b**2, a**2 + b**2)",
+    "tg": "gcd(2*a*b, a**2 - b**2)",
+    "tn": "(2*a*b)//gcd(2*a*b, a**2 - b**2)",
+    "td": "(a**2 - b**2)//gcd(2*a*b, a**2 - b**2)"
+   },
+   "constraints": [
+    "a > b",
+    "v > 0",
+    "r > 0",
+    "v < r",
+    "l > r",
+    "vn*rd != rn*vd",
+    "vn*td != tn*vd",
+    "rn*td != tn*rd"
+   ],
+   "words": {
+    "pole": [
+     "flagpole",
+     "light pole",
+     "signpost"
+    ],
+    "point": [
+     "stake",
+     "marker",
+     "ground anchor"
+    ]
+   },
+   "unknown": "s",
+   "givens": [
+    "s = {vn}/{vd}"
+   ],
+   "key": "vn/vd",
+   "question": "A cable runs in a straight line from a {point} on level ground to the top of a vertical {pole}. The cable is {l} feet long, and the {point} is {r} feet from the base of the {pole}. If θ is the angle the cable makes with the ground, what is sin θ?",
+   "solution": [
+    "{l}^2 - {r}^2 = {v}^2",
+    "opposite = {v}",
+    "s = {v}/{l}",
+    "s = {vn}/{vd}"
+   ],
+   "faster": "Find the missing vertical side, {v}, then use sine = opposite/hypotenuse.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "trig.adjacent_over_hyp",
+     "wrong_givens": [
+      "s = {rn}/{rd}"
+     ],
+     "why": "The {r}-foot ground distance is adjacent to θ, so using {r}/{l} gives cosine, not sine.",
+     "corrected": "Use the side opposite θ over the hypotenuse: s = {v}/{l} = {vn}/{vd}."
+    },
+    {
+     "misconception": "trig.opp_over_adj",
+     "wrong_givens": [
+      "s = {tn}/{td}"
+     ],
+     "why": "This divides the opposite side by the adjacent side, which gives tangent, not sine.",
+     "corrected": "Sine divides the opposite side by the hypotenuse: s = {v}/{l} = {vn}/{vd}."
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "trig.adjacent_over_hyp",
+     "trig.opp_over_adj"
+    ],
+    "differs_from": "trig",
+    "spec_sha256": "8775c3a51e2ac2a902d7015182d9f8ece467ee50d31f89d3d2b629f4128c3c41"
+   }
+  },
+  {
+   "name": "g_circle_sat_94cc",
+   "cartridge": "sat_math",
+   "skill": "circles",
+   "answer_format": "multiple_choice",
+   "params": {
+    "x": {
+     "int": [
+      0,
+      8
+     ]
+    },
+    "y": {
+     "int": [
+      0,
+      8
+     ]
+    },
+    "r": {
+     "int": [
+      3,
+      10
+     ]
+    }
+   },
+   "derived": {
+    "d": "2*r",
+    "u": "x+d"
+   },
+   "constraints": [
+    "u <= 30",
+    "r**2 != d",
+    "r**2 != d**2",
+    "d != d**2"
+   ],
+   "words": {
+    "point": [
+     "markers",
+     "points"
+    ],
+    "region": [
+     "garden plot",
+     "display area",
+     "target"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "n = ({d}/2)**2"
+   ],
+   "key": "r**2",
+   "question": "On a coordinate grid, two {point} at ({x}, {y}) and ({u}, {y}) are the endpoints of a diameter of a circular {region}. If n = A/π, where A is the area of the {region}, what is n?",
+   "solution": [
+    "{u} - {x} = {d}",
+    "{d}/2 = {r}",
+    "n = {r}^2",
+    "n = {key}"
+   ],
+   "faster": "Find the horizontal distance between the endpoints, halve it to get the radius, then square it because the question asks for A/π.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "circle.diameter_as_radius",
+     "wrong_givens": [
+      "n = {d}**2"
+     ],
+     "why": "The horizontal distance {d} is the diameter, but it was treated as the radius.",
+     "corrected": "The radius is {d}/2 = {r}, and A/π is the square of the radius."
+    },
+    {
+     "misconception": "circle.used_circumference",
+     "wrong_givens": [
+      "n = 2*({d}/2)"
+     ],
+     "why": "This uses 2πr, the circumference formula, for A before dividing by π.",
+     "corrected": "Area uses πr^2, so A/π = r^2 with r = {r}."
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "circle.diameter_as_radius",
+     "circle.used_circumference"
+    ],
+    "differs_from": "circle",
+    "spec_sha256": "c8dfb771129b97f4c68234b5b664d4def36f8ce8336163f497dec3b80ef1265b"
+   }
+  },
+  {
+   "name": "g_lin2_sat_0e58",
+   "cartridge": "sat_math",
+   "skill": "linear_equations_one_variable",
+   "answer_format": "multiple_choice",
+   "params": {
+    "p": {
+     "int": [
+      20,
+      70
+     ]
+    },
+    "r": {
+     "int": [
+      2,
+      5
+     ]
+    },
+    "x": {
+     "choice": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+     ]
+    }
+   },
+   "derived": {
+    "s": "3*r",
+    "q": "p + 2*r*x",
+    "gap": "2*r*x",
+    "net": "2*r",
+    "sumrate": "4*r",
+    "wrong": "x//2"
+   },
+   "constraints": [
+    "p > 0",
+    "r > 0",
+    "s > r",
+    "q > p",
+    "q <= 250",
+    "gap % sumrate == 0",
+    "wrong > 0",
+    "wrong != x"
+   ],
+   "words": {
+    "space": [
+     "studio",
+     "meeting room",
+     "practice room",
+     "workroom"
+    ]
+   },
+   "unknown": "h",
+   "givens": [
+    "{s}*h + {p} = {r}*h + {q}"
+   ],
+   "key": "x",
+   "question": "A {space} can be rented under either of two plans. Plan A charges a flat fee of ${p} plus ${s} per hour. Plan B charges a flat fee of ${q} plus ${r} per hour. For how many hours of rental would the two plans have the same total cost?",
+   "solution": [
+    "{s}h + {p} = {r}h + {q}",
+    "{s}h - {r}h = {q} - {p}",
+    "{net}h = {gap}",
+    "h = {x}"
+   ],
+   "faster": "The flat-fee difference is ${gap}, and the hourly-rate difference is ${net} per hour, so divide {gap} by {net}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "lin.both_sides_sign",
+     "wrong_givens": [
+      "({s} + {r})*h = {q} - {p}"
+     ],
+     "why": "This adds the hourly-rate terms after moving {r}h to the left side. Moving that term across the equals sign changes its sign.",
+     "corrected": "{s}h - {r}h = {q} - {p}, so {net}h = {gap}."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "lin.both_sides_sign"
+    ],
+    "differs_from": "lin2",
+    "spec_sha256": "89dc78d391b7e8133467dde5e409ee8d7bc5d5b51da7d5b2fdef27a7d16a81bc"
+   }
+  },
+  {
+   "name": "g_median_sat_cc8f",
+   "cartridge": "sat_math",
+   "skill": "center_spread",
+   "answer_format": "student_produced_response",
+   "params": {
+    "a": {
+     "int": [
+      55,
+      75
+     ]
+    },
+    "b": {
+     "int": [
+      76,
+      82
+     ]
+    },
+    "c": {
+     "int": [
+      83,
+      90
+     ]
+    },
+    "m": {
+     "int": [
+      91,
+      100
+     ]
+    },
+    "d": {
+     "int": [
+      105,
+      125
+     ]
+    },
+    "f": {
+     "int": [
+      126,
+      150
+     ]
+    }
+   },
+   "derived": {
+    "v": "2*m - c",
+    "w": "2*m - a"
+   },
+   "constraints": [
+    "a < b",
+    "b < c",
+    "c < m",
+    "c < v",
+    "v < d",
+    "d < f",
+    "m != v",
+    "w != v",
+    "w != m"
+   ],
+   "words": {
+    "place": [
+     "lab",
+     "testing station",
+     "workshop"
+    ],
+    "measure": [
+     "trial times",
+     "signal delays",
+     "reaction times"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "({c} + x)/2 = {m}"
+   ],
+   "key": "v",
+   "question": "A {place} recorded six {measure}, in milliseconds, but one entry was smudged. The entries in the order recorded were {d}, {b}, {a}, x, {f}, and {c}. If the median of the six entries was {m} milliseconds, what was x?",
+   "solution": [
+    "{a} < {b} < {c} < x < {d} < {f}",
+    "({c} + x)/2 = {m}",
+    "{c} + x = {m}*2",
+    "x = {key}"
+   ],
+   "faster": "Order the entries first; with six entries, the median is the average of the third and fourth entries.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "median.even_one_middle",
+     "wrong_givens": [
+      "x = {m}"
+     ],
+     "why": "This treats one middle entry as the median. With six entries, the median is the average of the two middle entries.",
+     "corrected": "({c} + x)/2 = {m}"
+    },
+    {
+     "misconception": "median.unsorted",
+     "wrong_givens": [
+      "({a} + x)/2 = {m}"
+     ],
+     "why": "This uses the two middle positions in the order recorded, but the median is based on the values after they are ordered.",
+     "corrected": "({c} + x)/2 = {m}"
+    }
+   ],
+   "content_area": "Problem-Solving and Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "median.even_one_middle",
+     "median.unsorted"
+    ],
+    "differs_from": "median",
+    "spec_sha256": "d6fd992136235ed8af07602540fa3912be0ee29dec7a99b62f47dc2ae70d60e1"
+   }
+  },
+  {
+   "name": "g_arc_sat_36fd",
+   "cartridge": "sat_math",
+   "skill": "circles",
+   "answer_format": "multiple_choice",
+   "params": {
+    "n": {
+     "int": [
+      4,
+      10
+     ]
+    },
+    "theta": {
+     "choice": [
+      90,
+      180,
+      270
+     ]
+    }
+   },
+   "derived": {
+    "rad": "2*n**2",
+    "arc": "theta*rad/180",
+    "whole": "theta*rad/360",
+    "area": "sqrt(2*rad)"
+   },
+   "constraints": [
+    "n % 2 == 0",
+    "(theta*rad) % 360 == 0",
+    "whole != rad",
+    "area != rad",
+    "whole != area"
+   ],
+   "words": {
+    "arm": [
+     "display arm",
+     "scanner arm",
+     "sprinkler arm"
+    ]
+   },
+   "unknown": "r",
+   "givens": [
+    "({theta}/360)*2*r = {arc}"
+   ],
+   "key": "rad",
+   "question": "A marker at the outer end of a rotating {arm} traces a circular path. During a partial turn of {theta}°, the marker travels {arc}π inches along the path. What is the length, in inches, of the {arm}?",
+   "solution": [
+    "({theta}/360)*2*pi*r = {arc}*pi",
+    "({theta}/360)*2*r = {arc}",
+    "r = {rad}"
+   ],
+   "faster": "Cancel π, then use the fact that the distance traveled is the same fraction of the circumference as the turn is of 360°.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "arc.forgot_fraction",
+     "wrong_givens": [
+      "2*r = {arc}"
+     ],
+     "why": "This treats the {theta}° motion as if it were a complete turn, so {arc}π is set equal to the whole circumference.",
+     "corrected": "Use only {theta}/360 of the circumference: ({theta}/360)*2*pi*r = {arc}*pi."
+    },
+    {
+     "misconception": "arc.used_area",
+     "wrong_givens": [
+      "({theta}/360)*r**2 = {arc}",
+      "r = sqrt(360*{arc}/{theta})"
+     ],
+     "why": "This comes from matching {arc}π to a sector-area expression, ({theta}/360)πr². The distance traveled along the path is an arc length, not an area.",
+     "corrected": "Use arc length: ({theta}/360)*2*pi*r = {arc}*pi."
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "arc.forgot_fraction",
+     "arc.used_area"
+    ],
+    "differs_from": "arc",
+    "spec_sha256": "fef9e7c2e3b0feeef38ca97a59181d213712feeb1b95f4762e3241ca8291cd85"
+   }
+  },
+  {
+   "name": "g_expeq_sat_e83f",
+   "cartridge": "sat_math",
+   "skill": "exponential_equations",
+   "answer_format": "student_produced_response",
+   "params": {
+    "g": {
+     "choice": [
+      2,
+      3,
+      5
+     ]
+    },
+    "a": {
+     "int": [
+      2,
+      6
+     ]
+    },
+    "n": {
+     "int": [
+      4,
+      8
+     ]
+    },
+    "k": {
+     "int": [
+      1,
+      3
+     ]
+    }
+   },
+   "derived": {
+    "pow": "g**n",
+    "total": "a*pow",
+    "ans": "n-k"
+   },
+   "constraints": [
+    "n > k",
+    "ans > 0",
+    "total <= 30000",
+    "ans != n"
+   ],
+   "words": {
+    "device": [
+     "counter",
+     "scanner",
+     "meter"
+    ],
+    "place": [
+     "storage room",
+     "testing bay",
+     "workroom"
+    ],
+    "items": [
+     "labels",
+     "records",
+     "tickets"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "{a}*{g}^(x + {k}) = {total}"
+   ],
+   "key": "ans",
+   "question": "In a {place}, a {device} starts with {a} {items} recorded. The number of recorded {items} is multiplied by {g} each hour. After a run lasting x + {k} hours, the {device} shows {total} recorded {items}. What is the value of x?",
+   "solution": [
+    "{a}*{g}^(x + {k}) = {total}",
+    "{g}^(x + {k}) = {pow}",
+    "{g}^(x + {k}) = {g}^{n}",
+    "x + {k} = {n}",
+    "x = {key}"
+   ],
+   "faster": "Divide by the starting amount, write the result as a power of {g}, then subtract the time shift.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "expeq.shift_ignored",
+     "wrong_givens": [
+      "x = {n}"
+     ],
+     "why": "Matching powers gives x + {k} = {n}; stopping at {n} treats the entire exponent as x.",
+     "corrected": "x = {n} - {k}"
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "expeq.shift_ignored"
+    ],
+    "differs_from": "expeq",
+    "spec_sha256": "bd69677b2348c8add310c812e8261d6e4b0c34a595145c014e0aec5251a1a211"
+   }
+  },
+  {
+   "name": "g_ineq2_sat_8a6e",
+   "cartridge": "sat_math",
+   "skill": "linear_inequalities",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      2,
+      10
+     ]
+    },
+    "k": {
+     "int": [
+      3,
+      8
+     ]
+    },
+    "c": {
+     "int": [
+      30,
+      150
+     ]
+    },
+    "m": {
+     "int": [
+      9,
+      16
+     ]
+    }
+   },
+   "derived": {
+    "ak": "a*k",
+    "b": "c + a*k",
+    "km1": "k - 1"
+   },
+   "constraints": [
+    "m > k",
+    "c - a*(m - k) >= 0",
+    "m - k != k",
+    "m - k != k + 1"
+   ],
+   "words": {
+    "batch": [
+     "packet",
+     "folder",
+     "kit",
+     "bundle"
+    ],
+    "item": [
+     "forms",
+     "labels",
+     "cards"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "n = {k}"
+   ],
+   "key": "k",
+   "question": "A volunteer station has {b} blank {item} at the start of a shift. Each {batch} prepared uses {a} blank {item}. The station must have more than {c} blank {item} left afterward. If a whole number of {batch}s from 0 through {m} could be prepared, how many different whole-number values for the number of {batch}s prepared meet the requirement?",
+   "solution": [
+    "{b} - {a}p > {c}",
+    "-{a}p > -{ak}",
+    "p < {k}",
+    "n = {key}"
+   ],
+   "faster": "The exact-boundary value is {k} {batch}s; because the requirement is strict, count the whole-number values below that starting at 0.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "ineq.flip_forgotten",
+     "wrong_givens": [
+      "n = {m} - {k}"
+     ],
+     "why": "Without reversing the inequality when dividing by -{a}, the condition is treated as p > {k}, which counts values above the boundary instead of below it.",
+     "corrected": "After subtracting {b}, -{a}p > -{ak}; dividing by -{a} reverses the sign, so p < {k}."
+    },
+    {
+     "misconception": "ineq.strict_boundary_kept",
+     "wrong_givens": [
+      "n = {k} + 1"
+     ],
+     "why": "The requirement says more than {c} blank {item}. At {k} {batch}s, exactly {c} blank {item} remain, so that endpoint is not allowed.",
+     "corrected": "Use p < {k}, so the largest allowed whole-number value is {km1}."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "ineq.flip_forgotten",
+     "ineq.strict_boundary_kept"
+    ],
+    "differs_from": "ineq2",
+    "spec_sha256": "26040cd99e5ec41f3cc1aca01998daee6d36470aac8e676af8804c84268d272d"
+   }
+  },
+  {
+   "name": "g_fog_sat_8b69",
+   "cartridge": "sat_math",
+   "skill": "nonlinear_functions",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      2,
+      5
+     ]
+    },
+    "b": {
+     "int": [
+      1,
+      9
+     ]
+    },
+    "c": {
+     "int": [
+      2,
+      8
+     ]
+    },
+    "k": {
+     "choice": [
+      -4,
+      -3,
+      -2,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "derived": {
+    "m": "k**2 + c",
+    "prod": "(a*k + b)*(k**2 + c)",
+    "back": "(a*k + b)**2 + c",
+    "drop": "a*k**2 + b"
+   },
+   "constraints": [
+    "prod != a*m + b",
+    "back != a*m + b",
+    "drop != a*m + b",
+    "prod != back",
+    "prod != drop",
+    "back != drop"
+   ],
+   "words": {
+    "device": [
+     "display",
+     "scanner",
+     "control panel"
+    ]
+   },
+   "unknown": "y",
+   "givens": [
+    "y = {a}*({k}**2 + {c}) + {b}"
+   ],
+   "key": "a*m + b",
+   "question": "A number-processing {device} has two rules set in order. Rule 1 changes an entered number to the square of that number plus {c}. Rule 2 changes its input to {a} times that input plus {b}. If {k} is entered, what number is shown after both rules are applied?",
+   "solution": [
+    "{k}^2 + {c} = {m}",
+    "y = {a}({m}) + {b}",
+    "y = {key}"
+   ],
+   "faster": "Evaluate the first rule completely, then use that result as the input for the second rule.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "func.compose_product",
+     "wrong_givens": [
+      "y = ({a}*{k} + {b})*({k}**2 + {c})"
+     ],
+     "why": "This multiplies the outputs of the two separate rules applied to {k}, rather than using the output of Rule 1 as the input for Rule 2.",
+     "corrected": "Rule 1 gives {m}, so Rule 2 should be y = {a}*{m} + {b}."
+    },
+    {
+     "misconception": "func.composed_backwards",
+     "wrong_givens": [
+      "y = ({a}*{k} + {b})**2 + {c}"
+     ],
+     "why": "This applies Rule 2 to {k} first and then applies Rule 1, reversing the stated order.",
+     "corrected": "The stated order is Rule 1 first, giving {m}, and then Rule 2: y = {a}*{m} + {b}."
+    },
+    {
+     "misconception": "func.inner_constant_dropped",
+     "wrong_givens": [
+      "y = {a}*({k}**2) + {b}"
+     ],
+     "why": "This squares {k} but leaves out the plus {c} part of Rule 1 before applying Rule 2.",
+     "corrected": "The complete Rule 1 output is {k}^2 + {c} = {m}, which is the input for Rule 2."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "func.compose_product",
+     "func.composed_backwards",
+     "func.inner_constant_dropped"
+    ],
+    "differs_from": "fog",
+    "spec_sha256": "903bfcec5929267a1bbe0c3fe6811ab723e8d64124c5af0c16c301a0d9fd0999"
+   }
+  },
+  {
+   "name": "g_radeq_sat_4cab",
+   "cartridge": "sat_math",
+   "skill": "nonlinear_functions",
+   "answer_format": "student_produced_response",
+   "params": {
+    "a": {
+     "int": [
+      2,
+      5
+     ]
+    },
+    "m": {
+     "int": [
+      3,
+      7
+     ]
+    },
+    "k": {
+     "int": [
+      1,
+      5
+     ]
+    }
+   },
+   "derived": {
+    "b": "a*m",
+    "b2": "a*a*m*m",
+    "c": "a*k",
+    "p": "4*a*m",
+    "x": "a*m*m - k"
+   },
+   "constraints": [
+    "k < m",
+    "x >= 5",
+    "x <= 50",
+    "m - k > 0",
+    "a*m*m != x",
+    "m - k != x",
+    "a*m*m + k != x",
+    "a*m*m != m - k",
+    "a*m*m + k != m - k",
+    "a*m*m + k != a*m*m"
+   ],
+   "words": {
+    "object": [
+     "display panel",
+     "floor mosaic",
+     "garden plot",
+     "window insert"
+    ],
+    "unit": [
+     "inches",
+     "feet",
+     "centimeters"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "4*sqrt({a}*n + {c}) = {p}"
+   ],
+   "key": "x",
+   "question": "A square {object} has perimeter {p} {unit}. Its side length, in {unit}, is modeled by sqrt({a}n + {c}), where n is a positive integer. What is the value of n?",
+   "solution": [
+    "4*sqrt({a}n + {c}) = {p}",
+    "sqrt({a}n + {c}) = {b}",
+    "{a}n + {c} = {b2}",
+    "{a}n = {b2} - {c}",
+    "n = {x}"
+   ],
+   "faster": "Divide the perimeter by 4 to get the side length, square it, then subtract {c} and divide by {a}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "rad.forgot_constant",
+     "wrong_givens": [
+      "4*sqrt({a}*n) = {p}"
+     ],
+     "why": "The constant {c} inside the radical was ignored when relating the side length to the perimeter.",
+     "corrected": "After dividing the perimeter by 4, use sqrt({a}n + {c}) = {b}, so {a}n + {c} = {b2}."
+    },
+    {
+     "misconception": "rad.no_square",
+     "wrong_givens": [
+      "{a}*n + {c} = {b}"
+     ],
+     "why": "The radical was treated as if it could be removed without squaring the side length {b}.",
+     "corrected": "Square both sides of sqrt({a}n + {c}) = {b} to get {a}n + {c} = {b2}."
+    },
+    {
+     "misconception": "rad.sign_flip",
+     "wrong_givens": [
+      "{a}*n = {b2} + {c}"
+     ],
+     "why": "The constant {c} was added to the squared side length instead of being moved across with the opposite sign.",
+     "corrected": "From {a}n + {c} = {b2}, subtract {c}: {a}n = {b2} - {c}."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "rad.forgot_constant",
+     "rad.no_square",
+     "rad.sign_flip"
+    ],
+    "differs_from": "radeq",
+    "spec_sha256": "2479b1269109fdb0382727dd24689d9fd1ae25b61e0286edbeaad995acecad90"
+   }
+  },
+  {
+   "name": "g_prob_sat_e529",
+   "cartridge": "sat_math",
+   "skill": "probability",
+   "answer_format": "multiple_choice",
+   "params": {
+    "r": {
+     "int": [
+      5,
+      10
+     ]
+    },
+    "c": {
+     "int": [
+      6,
+      12
+     ]
+    },
+    "a": {
+     "int": [
+      2,
+      10
+     ]
+    },
+    "b": {
+     "int": [
+      2,
+      12
+     ]
+    }
+   },
+   "derived": {
+    "total": "r*c",
+    "shade": "a*b",
+    "clear": "total - shade"
+   },
+   "constraints": [
+    "a <= r",
+    "b <= c",
+    "shade < total",
+    "2*shade > total",
+    "clear > 0",
+    "shade != clear",
+    "shade*shade != clear*total"
+   ],
+   "words": {
+    "figure": [
+     "mosaic",
+     "tile design",
+     "display panel"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "{total}*p = {clear}"
+   ],
+   "key": "clear / total",
+   "question": "A rectangular {figure} is made of {r} rows and {c} columns of congruent small squares. A rectangular block consisting of {a} rows and {b} columns of the small squares is shaded. If one small square from the {figure} is selected at random, what is the probability that the square selected is not shaded?",
+   "solution": [
+    "{r}*{c} = {total}",
+    "{a}*{b} = {shade}",
+    "{total} - {shade} = {clear}",
+    "{total}p = {clear}",
+    "p = {clear}/{total}"
+   ],
+   "faster": "Subtract the shaded squares from the total number of small squares, then divide by the total.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "prob.forgot_complement",
+     "wrong_givens": [
+      "{total}*p = {shade}"
+     ],
+     "why": "This counts the shaded squares as favorable, which answers the probability of selecting a shaded square.",
+     "corrected": "The favorable squares are the unshaded ones: {total} - {shade} = {clear}, so {total}p = {clear}."
+    },
+    {
+     "misconception": "prob.part_over_part",
+     "wrong_givens": [
+      "{shade}*p = {clear}"
+     ],
+     "why": "The denominator was taken to be the number of shaded squares, but the selection is made from all {total} small squares.",
+     "corrected": "Use all small squares as the denominator: {total}p = {clear}."
+    }
+   ],
+   "content_area": "Problem-Solving and Data Analysis",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "prob.forgot_complement",
+     "prob.part_over_part"
+    ],
+    "differs_from": "prob",
+    "spec_sha256": "d15bc95eb80b05026cf68fdf55b8c95b646885131ebbc30a752a7d494917c9c8"
+   }
+  },
+  {
+   "name": "g_quad_sat_a78f",
+   "cartridge": "sat_math",
+   "skill": "quadratics",
+   "answer_format": "student_produced_response",
+   "params": {
+    "p": {
+     "int": [
+      5,
+      18
+     ]
+    },
+    "q": {
+     "int": [
+      1,
+      12
+     ]
+    }
+   },
+   "derived": {
+    "a": "p - q",
+    "c": "p*q"
+   },
+   "constraints": [
+    "p > q + 1",
+    "p != q",
+    "a >= 2",
+    "c > 0"
+   ],
+   "words": {
+    "object": [
+     "model rocket",
+     "toy rocket",
+     "test balloon",
+     "small projectile"
+    ]
+   },
+   "unknown": "t",
+   "givens": [
+    "t - {p} = 0"
+   ],
+   "key": "p",
+   "question": "The height, in feet, of a {object} t seconds after it is launched is modeled by h = -t^2 + {a}t + {c}. According to this model, how many seconds after launch is the height 0?",
+   "solution": [
+    "-t^2 + {a}t + {c} = 0",
+    "t^2 - {a}t - {c} = 0",
+    "(t - {p})(t + {q}) = 0",
+    "t = {p} or t = -{q}",
+    "t = {p}"
+   ],
+   "faster": "Multiply by -1, factor, and use the nonnegative zero that represents time after launch.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "quad.factor_sign_flip",
+     "wrong_givens": [
+      "t - {q} = 0"
+     ],
+     "why": "The binomial signs were reversed, so the positive zero was taken from the wrong factor.",
+     "corrected": "The factors are (t - {p})(t + {q}), so the nonnegative time comes from t - {p} = 0."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "quad.factor_sign_flip"
+    ],
+    "differs_from": "quad",
+    "spec_sha256": "5e2cf5542aea940e194f949927f7bf9619448f736f2516e4ad8a41b888751f22"
+   }
+  },
+  {
+   "name": "g_vertex_sat_bb5b",
+   "cartridge": "sat_math",
+   "skill": "quadratics",
+   "answer_format": "multiple_choice",
+   "params": {
+    "n": {
+     "choice": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36
+     ]
+    }
+   },
+   "derived": {
+    "half": "n // 2",
+    "neg": "0 - n // 2"
+   },
+   "constraints": [
+    "n % 2 == 0",
+    "half > 0",
+    "n != half",
+    "neg != half",
+    "neg != n"
+   ],
+   "words": {
+    "item": [
+     "garden plot",
+     "display panel",
+     "poster board",
+     "rectangular mat"
+    ]
+   },
+   "unknown": "w",
+   "givens": [
+    "{n} - 2*w = 0"
+   ],
+   "key": "half",
+   "question": "A rectangular {item} has one side that is w feet long and an adjacent side that is ({n} − w) feet long. What value of w, in feet, gives the rectangle the greatest possible area?",
+   "solution": [
+    "A = w({n} - w)",
+    "A = -w^2 + {n}w",
+    "{n} - 2w = 0",
+    "w = {half}"
+   ],
+   "faster": "For a fixed sum, the product is greatest when the two factors are equal: w = {n} - w, so w = {half}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "quad.vertex_forgot_two",
+     "wrong_givens": [
+      "{n} - w = 0"
+     ],
+     "why": "Using the coefficient from the linear term as the maximizing input skips the factor of 2 in the vertex calculation.",
+     "corrected": "For A = -w^2 + {n}w, the vertex condition is {n} - 2w = 0, not {n} - w = 0."
+    },
+    {
+     "misconception": "quad.vertex_sign",
+     "wrong_givens": [
+      "2*w + {n} = 0"
+     ],
+     "why": "This uses the opposite sign for the linear coefficient when setting up the vertex condition.",
+     "corrected": "The expanded area is A = -w^2 + {n}w, so the vertex condition is {n} - 2w = 0."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "quad.vertex_forgot_two",
+     "quad.vertex_sign"
+    ],
+    "differs_from": "vertex",
+    "spec_sha256": "18ae817ef61179e7eb9ba6124b5f20f627e38bcb639c007e334eac29d91d5912"
+   }
+  },
+  {
+   "name": "g_pyth_sat_02c4",
+   "cartridge": "sat_math",
+   "skill": "right_triangles",
+   "answer_format": "multiple_choice",
+   "params": {
+    "u": {
+     "int": [
+      3,
+      5
+     ]
+    },
+    "v": {
+     "int": [
+      1,
+      4
+     ]
+    }
+   },
+   "derived": {
+    "a": "u**2 - v**2",
+    "b": "2*u*v",
+    "c": "u**2 + v**2",
+    "sumsq": "a**2 + b**2",
+    "addp": "2*a + 2*b",
+    "rootp": "a + b + sumsq"
+   },
+   "constraints": [
+    "u > v",
+    "a > 0",
+    "b > 0",
+    "a >= 5",
+    "b >= 6",
+    "a != b",
+    "c <= 29",
+    "sumsq == c**2",
+    "addp != a + b + c",
+    "rootp != a + b + c",
+    "addp != rootp"
+   ],
+   "words": {
+    "item": [
+     "fabric panel",
+     "wooden sign",
+     "metal bracket",
+     "display board"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "p = {a} + {b} + {c}"
+   ],
+   "key": "a + b + c",
+   "question": "A {item} is shaped like a right triangle. The two sides that meet at the right angle are {a} inches and {b} inches long. Trim is placed around the entire edge of the {item}. What is the total length, in inches, of the trim?",
+   "solution": [
+    "{a}^2 + {b}^2 = {sumsq}",
+    "hypotenuse = sqrt({sumsq}) = {c}",
+    "p = {a} + {b} + {c}",
+    "p = {key}"
+   ],
+   "faster": "Recognize the Pythagorean triple for the three side lengths, then add all three sides.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "pyth.added_legs",
+     "wrong_givens": [
+      "p = {a} + {b} + ({a} + {b})"
+     ],
+     "why": "This treats the third side as {a} + {b}, but the side opposite the right angle is not found by adding the legs.",
+     "corrected": "The third side satisfies h^2 = {a}^2 + {b}^2 = {sumsq}, so h = {c}; then add all three sides."
+    },
+    {
+     "misconception": "pyth.forgot_root",
+     "wrong_givens": [
+      "p = {a} + {b} + ({a}**2 + {b}**2)"
+     ],
+     "why": "{sumsq} is the square of the third side, not the length of the third side.",
+     "corrected": "Take sqrt({sumsq}) = {c} before using the third side in the perimeter."
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "pyth.added_legs",
+     "pyth.forgot_root"
+    ],
+    "differs_from": "pyth",
+    "spec_sha256": "99661153bd52b90fb3d28aba44f2a5e0e1f463bce52c37a63fb2622544c60b73"
+   }
+  },
+  {
+   "name": "g_trigcos_sat_1731",
+   "cartridge": "sat_math",
+   "skill": "trigonometry",
+   "answer_format": "multiple_choice",
+   "params": {
+    "t": {
+     "int": [
+      4,
+      16
+     ]
+    }
+   },
+   "derived": {
+    "a": "3*t",
+    "b": "4*t",
+    "c": "5*t",
+    "d": "(15*t)//4"
+   },
+   "constraints": [
+    "t % 4 == 0",
+    "(15*t) % 4 == 0",
+    "a != b",
+    "d != a",
+    "d != b",
+    "a > 0",
+    "b > 0",
+    "c > b"
+   ],
+   "words": {
+    "structure": [
+     "ramp",
+     "walkway",
+     "inclined path"
+    ],
+    "platform": [
+     "platform",
+     "landing",
+     "deck"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "x/{c} = {b}/{c}"
+   ],
+   "key": "b",
+   "question": "A straight {structure} is {c} feet long and rises {a} feet from level ground to a {platform}. Let theta be the angle the {structure} makes with level ground. What is the value of {c} cos theta?",
+   "solution": [
+    "x/{c} = {b}/{c}",
+    "x = {b}"
+   ],
+   "faster": "The expression {c} cos theta is the adjacent horizontal component of the slanted length.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "trig.cos_gave_sin",
+     "wrong_givens": [
+      "x/{c} = {a}/{c}"
+     ],
+     "why": "The rise {a} feet is opposite theta, so using {a}/{c} uses sine instead of cosine.",
+     "corrected": "Use the horizontal adjacent side: x/{c} = {b}/{c}."
+    },
+    {
+     "misconception": "trig.cos_gave_tan",
+     "wrong_givens": [
+      "x/{c} = {a}/{b}"
+     ],
+     "why": "The ratio {a}/{b} compares the opposite side to the adjacent side, which is tangent, not cosine.",
+     "corrected": "Cosine compares adjacent to hypotenuse: x/{c} = {b}/{c}."
+    }
+   ],
+   "content_area": "Geometry and Trigonometry",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "trig.cos_gave_sin",
+     "trig.cos_gave_tan"
+    ],
+    "differs_from": "trigcos",
+    "spec_sha256": "509c7d64c6efc8045b8deafd08f6477a37a776f30f54b35c32b6940e89415a32"
+   }
+  },
+  {
+   "name": "g_combine_sat_b51c",
+   "cartridge": "sat_math",
+   "skill": "equivalent_expressions",
+   "answer_format": "student_produced_response",
+   "params": {
+    "a": {
+     "int": [
+      6,
+      12
+     ]
+    },
+    "b": {
+     "int": [
+      5,
+      12
+     ]
+    },
+    "c": {
+     "int": [
+      30,
+      80
+     ]
+    },
+    "d": {
+     "int": [
+      2,
+      5
+     ]
+    },
+    "f": {
+     "int": [
+      2,
+      4
+     ]
+    },
+    "g": {
+     "int": [
+      5,
+      25
+     ]
+    },
+    "v": {
+     "choice": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "derived": {
+    "total": "a*v**2 + b*v + c",
+    "loss": "d*v**2 + f*v + g",
+    "net": "total - loss",
+    "addall": "total + loss",
+    "partial": "a*v**2 + b*v + c - d*v**2 + f*v + g"
+   },
+   "constraints": [
+    "net > 0",
+    "net <= 9999",
+    "addall != net",
+    "partial != net",
+    "addall != partial"
+   ],
+   "words": {
+    "item": [
+     "tiles",
+     "bolts",
+     "labels",
+     "brackets",
+     "washers"
+    ]
+   },
+   "unknown": "z",
+   "givens": [
+    "z = ({a}*{v}**2 + {b}*{v} + {c}) - ({d}*{v}**2 + {f}*{v} + {g})"
+   ],
+   "key": "net",
+   "question": "A storage bin contains {a}n² + {b}n + {c} {item} after a delivery. A removal of {d}n² + {f}n + {g} {item} is then made. For n = {v}, how many {item} remain from that delivery after the removal?",
+   "solution": [
+    "z = ({a}({v})² + {b}({v}) + {c}) - ({d}({v})² + {f}({v}) + {g})",
+    "z = {total} - {loss}",
+    "z = {key}"
+   ],
+   "faster": "Find each count at n = {v}, then subtract the removal count from the delivery count.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "combine.added_brackets",
+     "wrong_givens": [
+      "z = ({a}*{v}**2 + {b}*{v} + {c}) + ({d}*{v}**2 + {f}*{v} + {g})"
+     ],
+     "why": "The removal expression was treated as an additional delivery instead of an amount being taken away.",
+     "corrected": "Use z = ({a}n² + {b}n + {c}) - ({d}n² + {f}n + {g})."
+    },
+    {
+     "misconception": "combine.sign_not_distributed",
+     "wrong_givens": [
+      "z = {a}*{v}**2 + {b}*{v} + {c} - {d}*{v}**2 + {f}*{v} + {g}"
+     ],
+     "why": "The subtraction was applied to the {d}n² term, but the +{f}n and +{g} terms from the removal were not also subtracted.",
+     "corrected": "After the minus sign, the second expression becomes -{d}n² - {f}n - {g}."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "combine.added_brackets",
+     "combine.sign_not_distributed"
+    ],
+    "differs_from": "combine",
+    "spec_sha256": "55958e44115f3ffd9ad90e5553fa3e2bc4cda4a7fec779c9add6b6644ad1830b"
+   }
+  },
+  {
+   "name": "g_linint_sat_3565",
+   "cartridge": "sat_math",
+   "skill": "linear_functions",
+   "answer_format": "multiple_choice",
+   "params": {
+    "s": {
+     "int": [
+      2,
+      8
+     ]
+    },
+    "u": {
+     "choice": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "k": {
+     "int": [
+      1,
+      5
+     ]
+    },
+    "x1": {
+     "int": [
+      6,
+      20
+     ]
+    },
+    "y1": {
+     "int": [
+      30,
+      120
+     ]
+    }
+   },
+   "derived": {
+    "v": "s*u",
+    "x2": "x1 + u*k",
+    "span": "x2 - x1",
+    "add": "s*span",
+    "bad": "y1 + s*(x1 + x2)"
+   },
+   "constraints": [
+    "x2 > x1",
+    "span % u == 0",
+    "y1 + add > 0",
+    "bad != y1 + add",
+    "y1 + add < 250",
+    "bad < 500"
+   ],
+   "words": {
+    "inp": [
+     "calibration setting",
+     "test index",
+     "control value"
+    ],
+    "out": [
+     "meter reading",
+     "output value",
+     "displayed value"
+    ]
+   },
+   "unknown": "r",
+   "givens": [
+    "r = {y1} + ({v}/{u})*({x2} - {x1})"
+   ],
+   "key": "y1 + add",
+   "question": "In a linear model, the {out} increases by {v} whenever the {inp} increases by {u}. When the {inp} is {x1}, the {out} is {y1}. What is the {out} when the {inp} is {x2}?",
+   "solution": [
+    "rate of change = {v}/{u} = {s}",
+    "r = {y1} + {s}({x2} - {x1})",
+    "r = {y1} + {s}({span})",
+    "r = {y1} + {add}",
+    "r = {key}"
+   ],
+   "faster": "The input increases by {span}, which is {k} groups of {u}, so add {k} groups of {v}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "line.intercept_sign",
+     "wrong_givens": [
+      "r = ({v}/{u})*{x2} + ({y1} + ({v}/{u})*{x1})"
+     ],
+     "why": "This uses {y1} + ({v}/{u})({x1}) as the constant term of the linear rule. In y = mx + b, the term mx must be subtracted from y to find b, not added.",
+     "corrected": "b = {y1} - ({v}/{u})({x1}), so r = ({v}/{u})({x2}) + b."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "line.intercept_sign"
+    ],
+    "differs_from": "linint",
+    "spec_sha256": "b9890e50f5f8c839966635e1eacdd939e76c37e83b38bc0682ab0c8cad7b65a2"
+   }
+  },
+  {
+   "name": "g_absval_sat_c0cd",
+   "cartridge": "sat_math",
+   "skill": "nonlinear_functions",
+   "answer_format": "multiple_choice",
+   "params": {
+    "a": {
+     "int": [
+      2,
+      12
+     ]
+    },
+    "b": {
+     "int": [
+      3,
+      15
+     ]
+    },
+    "c": {
+     "int": [
+      1,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "d": "c + b",
+    "lo": "a - b",
+    "hi": "a + b",
+    "na": "-a"
+   },
+   "constraints": [
+    "b > 0",
+    "a != 0",
+    "hi != a",
+    "hi != 0",
+    "hi != na",
+    "na != a"
+   ],
+   "words": {
+    "curve": [
+     "graph",
+     "curve"
+    ]
+   },
+   "unknown": "m",
+   "givens": [
+    "m = (({a}+{b}) + ({a}-{b}))/2"
+   ],
+   "key": "a",
+   "question": "In the xy-plane, the horizontal line y = {d} intersects the {curve} of y = |x - {a}| + {c} at two points, P and Q. What is the x-coordinate of the midpoint of segment PQ?",
+   "solution": [
+    "|x - {a}| + {c} = {d}",
+    "|x - {a}| = {b}",
+    "x = {a} - {b} or x = {a} + {b}",
+    "m = (({a}-{b}) + ({a}+{b}))/2",
+    "m = {a}"
+   ],
+   "faster": "The graph of y = |x - {a}| + {c} is symmetric about x = {a}, so the midpoint of any horizontal chord lies on that vertical line.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "abs.negated_only_x",
+     "wrong_givens": [
+      "m = (({a}+{b}) + (-{a}-{b}))/2"
+     ],
+     "why": "This uses -x - {a} = {b} for the second case, which negates x but does not correctly set x - {a} equal to the negative distance.",
+     "corrected": "The two cases are x - {a} = {b} and x - {a} = -{b}, giving x = {a}+{b} and x = {a}-{b}."
+    },
+    {
+     "misconception": "abs.sign_of_centre",
+     "wrong_givens": [
+      "m = ((-{a}+{b}) + (-{a}-{b}))/2"
+     ],
+     "why": "This treats the absolute-value graph as centered at x = {na} instead of at x = {a}.",
+     "corrected": "For |x - {a}| = {b}, the two x-values are {b} units on either side of {a}: x = {a}-{b} and x = {a}+{b}."
+    },
+    {
+     "misconception": "abs.single_solution",
+     "wrong_givens": [
+      "m = {a}+{b}"
+     ],
+     "why": "This uses only the right-hand intersection and ignores the other intersection needed to form segment PQ.",
+     "corrected": "Use both intersection x-coordinates, {a}-{b} and {a}+{b}, when finding the midpoint."
+    }
+   ],
+   "content_area": "Advanced Math",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "abs.negated_only_x",
+     "abs.sign_of_centre",
+     "abs.single_solution"
+    ],
+    "differs_from": "absval",
+    "spec_sha256": "628663d09ed8a7c5fd18d341e18b3932add8a4cf080245209f0afe287164dbcf"
+   }
+  }
+ ],
+ "note": "Transfer families drafted by a model and verified by code (family_spec.verify) and confirmed by a different model. Data, never code. Edit only by re-running prepzy_check.family_gen."
+}

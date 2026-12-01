@@ -1,0 +1,60 @@
+{
+  "id": "act_english",
+  "name": "ACT English and Reading",
+  "exam": "ACT",
+  "version": "2026.11-coverage1",
+  "source_note": "Original ACT English and Reading starter bank. ACT Writing prompts are stored separately and are not scored until calibrated.",
+  "content_areas": [
+    "Production of Writing",
+    "Knowledge of Language",
+    "Conventions of Standard English",
+    "Reading: Key Ideas and Details",
+    "Reading: Craft and Structure",
+    "Reading: Integration of Knowledge and Ideas"
+  ],
+  "skills": {
+    "act.english.topic_development": {
+      "name": "Topic development and purpose",
+      "content_area": "Production of Writing"
+    },
+    "act.english.organization": {
+      "name": "Organization, unity and cohesion",
+      "content_area": "Production of Writing"
+    },
+    "act.english.precision_concision": {
+      "name": "Precision and concision",
+      "content_area": "Knowledge of Language"
+    },
+    "act.english.style_tone": {
+      "name": "Style and tone consistency",
+      "content_area": "Knowledge of Language"
+    },
+    "act.english.sentence_formation": {
+      "name": "Sentence structure and formation",
+      "content_area": "Conventions of Standard English"
+    },
+    "act.english.punctuation": {
+      "name": "Punctuation",
+      "content_area": "Conventions of Standard English"
+    },
+    "act.english.usage": {
+      "name": "Usage and agreement",
+      "content_area": "Conventions of Standard English"
+    },
+    "act.reading.key_ideas": {
+      "name": "Key ideas and details",
+      "content_area": "Reading: Key Ideas and Details"
+    },
+    "act.reading.craft_structure": {
+      "name": "Craft and structure",
+      "content_area": "Reading: Craft and Structure"
+    },
+    "act.reading.integration": {
+      "name": "Integration of knowledge and ideas",
+      "content_area": "Reading: Integration of Knowledge and Ideas"
+    }
+  },
+  "answer_formats": [
+    "multiple_choice_one"
+  ]
+}

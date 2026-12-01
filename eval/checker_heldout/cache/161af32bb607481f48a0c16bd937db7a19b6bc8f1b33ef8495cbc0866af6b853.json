@@ -1,0 +1,1 @@
+{"payload": {"variables": {"t": "number of tulips", "r": "number of roses"}, "equations": ["t/r = 7/4", "t - r = 33"], "target": "t + r"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1287, "output_tokens": 117, "usd": "0.009945", "at": "2026-11-19T08:25:53+00:00"}}

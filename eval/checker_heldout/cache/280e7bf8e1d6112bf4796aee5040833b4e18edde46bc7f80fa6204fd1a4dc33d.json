@@ -1,0 +1,1 @@
+{"payload": {"work": "Use a weighted average: total age = 14\u00d732 + 21\u00d727 = 448 + 567 = 1015. Total members = 35. Average = 1015/35 = 29.", "answer": "29"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 87, "output_tokens": 58, "usd": "0.0010875", "at": "2026-11-19T08:05:47+00:00"}}

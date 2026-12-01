@@ -1,0 +1,1 @@
+{"payload": {"lines": ["4x+7(x+3)\u2264146", "11x+21\u2264146", "x\u226411", "2x+3=25", "Answer: 25"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 144, "output_tokens": 116, "usd": "0.00063", "at": "2026-11-19T08:08:48+00:00"}}

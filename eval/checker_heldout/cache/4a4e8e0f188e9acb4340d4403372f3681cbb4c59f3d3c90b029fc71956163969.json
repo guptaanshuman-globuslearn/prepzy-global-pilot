@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "middle integer"}, "equations": ["x - 2 = middle integer minus 2?"]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1273, "output_tokens": 31, "usd": "0.00109425", "at": "2026-11-19T08:21:29+00:00"}}

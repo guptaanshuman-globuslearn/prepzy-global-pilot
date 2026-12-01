@@ -1,0 +1,1 @@
+{"payload": {"lines": ["The correction reduced the total by 112 - 76 = 36.", "So the new total is 64n - 36, and also 61n.", "64n - 36 = 61n", "3n = 36", "n = 12", "Answer: 12"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 132, "output_tokens": 156, "usd": "0.000801", "at": "2026-11-19T08:12:41+00:00"}}

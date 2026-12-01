@@ -1,0 +1,1 @@
+{"payload": {"work": "Factor the quadratic: x^2 - 9x + 20 = (x-4)(x-5)=0, so the solutions are 4 and 5. The greater solution is 5.", "answer": "5"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 65, "output_tokens": 56, "usd": "0.0010025", "at": "2026-11-19T08:05:27+00:00"}}

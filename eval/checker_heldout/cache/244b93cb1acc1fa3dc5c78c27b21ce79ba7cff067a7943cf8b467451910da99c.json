@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "a positive integer less than 500"}, "equations": [], "target": "count_multiples(2,1,499) - count_multiples(10,1,499)"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1279, "output_tokens": 50, "usd": "0.0039475", "at": "2026-11-19T08:21:44+00:00"}}

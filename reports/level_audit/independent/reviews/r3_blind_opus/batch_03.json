@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-73857e63",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse discount"
+ },
+ {
+  "id": "Q-79187855",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "area from diameter"
+ },
+ {
+  "id": "Q-c7ab9bcb",
+  "my_answer": "24",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "polynomial subtraction"
+ },
+ {
+  "id": "Q-79820781",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse discount"
+ },
+ {
+  "id": "Q-babe0004",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ },
+ {
+  "id": "Q-bb8869ef",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Pythagorean triple diagonal"
+ },
+ {
+  "id": "Q-00e36220",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability"
+ },
+ {
+  "id": "Q-d7a78177",
+  "my_answer": "242",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "compound growth"
+ },
+ {
+  "id": "Q-44890b3c",
+  "my_answer": "1800",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "rate with unit conversion"
+ },
+ {
+  "id": "Q-d25595c2",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "binomial expansion"
+ },
+ {
+  "id": "Q-fbf20e21",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "absolute value equation"
+ },
+ {
+  "id": "Q-4d7b0968",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ },
+ {
+  "id": "Q-8e40bfb9",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ },
+ {
+  "id": "Q-48797f14",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability"
+ },
+ {
+  "id": "Q-2ecaaec0",
+  "my_answer": "85",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear growth rate 4/day"
+ },
+ {
+  "id": "Q-68f8b5fa",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse discount"
+ },
+ {
+  "id": "Q-96626fb5",
+  "my_answer": "70",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponential factor 4 means +8"
+ },
+ {
+  "id": "Q-be0ce136",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "absolute value sum"
+ },
+ {
+  "id": "Q-4a2624a2",
+  "my_answer": "5",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "factor quadratic"
+ },
+ {
+  "id": "Q-8d6f4233",
+  "my_answer": "840",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "isosceles trapezoid with 8-15-17"
+ },
+ {
+  "id": "Q-c4ed9e7e",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ },
+ {
+  "id": "Q-34a108fb",
+  "my_answer": "40/81",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "conditional probability from two groups"
+ },
+ {
+  "id": "Q-cde721d5",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent"
+ },
+ {
+  "id": "Q-47f2dd01",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse discount"
+ },
+ {
+  "id": "Q-4546145d",
+  "my_answer": "0",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "polynomial subtraction"
+ }
+]

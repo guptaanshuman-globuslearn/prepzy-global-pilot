@@ -1,0 +1,1 @@
+case_id,labeller_id,rubric_version,exam,input_type,question_id,final_answer_correct,verdict,first_wrong_line,alt_first_wrong_line,multiple_errors,other_wrong_lines,error_type_primary,error_type_secondary,misconception_text,gap_lines,unclear_lines,confidence_1_3,minutes_spent,note

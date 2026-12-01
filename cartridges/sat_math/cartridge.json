@@ -1,0 +1,103 @@
+{
+  "id": "sat_math",
+  "name": "SAT Math (digital SAT)",
+  "exam": "SAT",
+  "version": "2026.11-ref1",
+  "source_note": "Original practice items written for this reference package in the style of the exam. They are not official College Board or ETS questions. Replace or extend with your own licensed bank (docs/03_CARTRIDGES.md).",
+  "content_areas": [
+    "Algebra",
+    "Advanced Math",
+    "Problem-Solving and Data Analysis",
+    "Geometry and Trigonometry"
+  ],
+  "answer_formats": [
+    "multiple_choice",
+    "student_produced_response"
+  ],
+  "skills": {
+    "linear_equations_one_variable": {
+      "name": "Linear equations in one variable",
+      "content_area": "Algebra"
+    },
+    "linear_systems": {
+      "name": "Systems of two linear equations",
+      "content_area": "Algebra"
+    },
+    "linear_functions": {
+      "name": "Linear functions",
+      "content_area": "Algebra"
+    },
+    "linear_inequalities": {
+      "name": "Linear inequalities",
+      "content_area": "Algebra"
+    },
+    "linear_equations_two_variables": {
+      "name": "Linear equations in two variables",
+      "content_area": "Algebra"
+    },
+    "quadratics": {
+      "name": "Quadratic equations",
+      "content_area": "Advanced Math"
+    },
+    "exponential_equations": {
+      "name": "Exponents and exponential equations",
+      "content_area": "Advanced Math"
+    },
+    "nonlinear_functions": {
+      "name": "Nonlinear functions",
+      "content_area": "Advanced Math"
+    },
+    "equivalent_expressions": {
+      "name": "Equivalent expressions",
+      "content_area": "Advanced Math"
+    },
+    "percentages": {
+      "name": "Percentages",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "ratios_rates": {
+      "name": "Ratios, rates and proportions",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "center_spread": {
+      "name": "Mean, median and spread",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "probability": {
+      "name": "Probability",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "two_variable_data": {
+      "name": "Two-variable data: models and scatterplots",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "inference_margin_of_error": {
+      "name": "Inference from sample statistics and margin of error",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "statistical_claims": {
+      "name": "Evaluating statistical claims: observational studies and experiments",
+      "content_area": "Problem-Solving and Data Analysis"
+    },
+    "right_triangles": {
+      "name": "Right triangles and the Pythagorean theorem",
+      "content_area": "Geometry and Trigonometry"
+    },
+    "trigonometry": {
+      "name": "Right-triangle trigonometry",
+      "content_area": "Geometry and Trigonometry"
+    },
+    "circles": {
+      "name": "Circles",
+      "content_area": "Geometry and Trigonometry"
+    },
+    "lines_angles": {
+      "name": "Lines, angles and triangles",
+      "content_area": "Geometry and Trigonometry"
+    },
+    "area_volume": {
+      "name": "Area and volume",
+      "content_area": "Geometry and Trigonometry"
+    }
+  }
+}

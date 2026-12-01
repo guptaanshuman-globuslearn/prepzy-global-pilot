@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "constant in the inequality", "x": "variable in the inequality"}, "equations": ["(5*a + 14)/7 = 4"], "target": "a"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1281, "output_tokens": 177, "usd": "0.011715", "at": "2026-11-19T08:24:53+00:00"}}

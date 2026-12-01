@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-f9acd04f",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sin A = opp/hyp = 4/5"
+ },
+ {
+  "id": "Q-7317ca63",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent 456/1.2"
+ },
+ {
+  "id": "Q-56be0a0c",
+  "my_answer": "18",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-951fbc37",
+  "my_answer": "-8",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "polynomial subtraction"
+ },
+ {
+  "id": "Q-0705a74c",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "legs 9 and 40 from area and hypotenuse"
+ },
+ {
+  "id": "Q-55417182",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability 4/7"
+ },
+ {
+  "id": "Q-3fa78f4c",
+  "my_answer": "68",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "rate ratio with unit conversion"
+ },
+ {
+  "id": "Q-5787d22e",
+  "my_answer": "18",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "square 18 by 18"
+ },
+ {
+  "id": "Q-64602bab",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step 50% reverse"
+ },
+ {
+  "id": "Q-253d7b28",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "inequality with ounce/pound conversion"
+ },
+ {
+  "id": "Q-3710f9c8",
+  "my_answer": "7",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "radical equation"
+ },
+ {
+  "id": "Q-3f4added",
+  "my_answer": "24",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "equal cost linear models"
+ },
+ {
+  "id": "Q-00bef6d9",
+  "my_answer": "25",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "missing value from mean"
+ },
+ {
+  "id": "Q-25a98a00",
+  "my_answer": "27",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponential growth 12*1.5^2"
+ },
+ {
+  "id": "Q-4c28cdc3",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "chord 2 sin(pi/3)"
+ },
+ {
+  "id": "Q-d168fe34",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "easy linear equation"
+ },
+ {
+  "id": "Q-625711bc",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sector area r^2 theta/2"
+ },
+ {
+  "id": "Q-97540044",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "co-interior angle 119; wording convoluted"
+ },
+ {
+  "id": "Q-46435809",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "two-way weighted probability 44/160"
+ },
+ {
+  "id": "Q-a37ad7cf",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "difference of squares"
+ },
+ {
+  "id": "Q-6aff100d",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "composition g(-1)=9"
+ },
+ {
+  "id": "Q-96660632",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent 350/1.25"
+ },
+ {
+  "id": "Q-5a46999d",
+  "my_answer": "6",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "vertex of quadratic"
+ },
+ {
+  "id": "Q-cd17ae8a",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "integer solution of inequality"
+ },
+ {
+  "id": "Q-95e3e90b",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "expand: 64 + 7x^2+40x-12"
+ }
+]

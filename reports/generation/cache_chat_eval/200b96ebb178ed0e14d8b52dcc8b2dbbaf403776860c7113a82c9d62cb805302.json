@@ -1,0 +1,1 @@
+{"payload": {"reply": "Hint: Take the original total as 100. The other categories start at 20 and retain 40% of that, so training must rise from 80 to 92. That\u2019s a **15% increase**."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 619, "output_tokens": 235, "usd": "0.0001794", "at": "2026-11-17T12:58:12+00:00"}}

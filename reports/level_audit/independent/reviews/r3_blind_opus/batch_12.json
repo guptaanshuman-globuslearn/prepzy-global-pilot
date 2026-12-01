@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-c759a669",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-69043d8c",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent"
+ },
+ {
+  "id": "Q-ef74195e",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "simple remainder of linear expression"
+ },
+ {
+  "id": "Q-9ad48a8f",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "distance-rate-time"
+ },
+ {
+  "id": "Q-308e2633",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step proportion"
+ },
+ {
+  "id": "Q-41d6faee",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "round trip time"
+ },
+ {
+  "id": "Q-53045882",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step doubling"
+ },
+ {
+  "id": "Q-903361f0",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-f8ae25c9",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear cartons equation"
+ },
+ {
+  "id": "Q-6d062e84",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "work in stages"
+ },
+ {
+  "id": "Q-364dd880",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "net flow with time offset"
+ },
+ {
+  "id": "Q-89893950",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-a0b571ad",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step rate with minutes"
+ },
+ {
+  "id": "Q-50ebad0d",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "remainder in range; '1 are left over'"
+ },
+ {
+  "id": "Q-c9f62b37",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-415776fa",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-e85c0eda",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-96b45db6",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step rate"
+ },
+ {
+  "id": "Q-0d841e71",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "successive percents backward"
+ },
+ {
+  "id": "Q-085863b1",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-1bdea8fa",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ticket system"
+ },
+ {
+  "id": "Q-5920e79b",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "compound growth"
+ },
+ {
+  "id": "Q-919d0cbd",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "CRT remainder mod 77"
+ },
+ {
+  "id": "Q-a957b442",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-a4b31ea3",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "averages with extremes removed"
+ }
+]

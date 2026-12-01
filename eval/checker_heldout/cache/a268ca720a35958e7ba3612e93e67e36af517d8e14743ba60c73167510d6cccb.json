@@ -1,0 +1,1 @@
+{"payload": {"variables": {"tours": "number of guided tours reserved"}, "equations": ["35 + 12*tours = 131"], "target": "tours"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1289, "output_tokens": 38, "usd": "0.00113775", "at": "2026-11-19T08:23:13+00:00"}}

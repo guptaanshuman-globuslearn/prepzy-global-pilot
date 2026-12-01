@@ -1,0 +1,330 @@
+[
+ {
+  "id": "Q-8c616d96",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The height, in feet, of a small model rocket t seconds after launch is modeled by H(t) = -5t^2 + 60t + 46. The rocket reaches its greatest height of 226 feet. At what time t, in seconds, does it reach that height?"
+ },
+ {
+  "id": "Q-a83bded4",
+  "exam": "GRE Quant",
+  "answer_format": "Select one or more answers (no partial credit). Reply with all correct letters, e.g. A, C.",
+  "stem": "At which branches were more than 145 hundred books borrowed in both 2023 and 2024? Indicate all such branches. (Fictional library network: books borrowed (hundreds), set 1)",
+  "choices": {
+   "A": "Delph",
+   "B": "Brook",
+   "C": "Easton",
+   "D": "Glenn",
+   "E": "Calder"
+  },
+  "data": {
+   "table": {
+    "caption": "Fictional library network: books borrowed (hundreds)",
+    "headers": [
+     "Branch",
+     "2023",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Delph",
+      "145",
+      "165"
+     ],
+     [
+      "Brook",
+      "235",
+      "180"
+     ],
+     [
+      "Easton",
+      "200",
+      "260"
+     ],
+     [
+      "Glenn",
+      "130",
+      "210"
+     ],
+     [
+      "Calder",
+      "130",
+      "145"
+     ]
+    ]
+   },
+   "alt": "Bar chart: Fictional library network: books borrowed (hundreds). Categories Delph, Brook, Easton, Glenn, Calder; series 2023, 2024. The data table below lists every value."
+  }
+ },
+ {
+  "id": "Q-c46bbcce",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A right triangle has legs of length 48 and 55. What is the length of the hypotenuse?"
+ },
+ {
+  "id": "Q-f888c771",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: x² = 36. Quantity A: x. Quantity B: 0.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-7ed5fd82",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "My company's funding allows for 5 employees. The proposed offer is $315,000 to distribute evenly to the workers, but they employees are demanding $65,000 each. How much more money does the company need to offer to pay all the workers this amount?",
+  "choices": {
+   "A": "$10,000",
+   "B": "$15,000",
+   "C": "$20,000",
+   "D": "$25,000",
+   "E": "$30,000"
+  }
+ },
+ {
+  "id": "Q-17ed21ec",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A certain state imposes a 4% tax on the nightly rates of hotel room. A certain hotel in this state also charges a $2.00 nightly fee per room, which is not subject to tax. If the total charge for a room for one night was $72.72 , what was the nightly rate of the room?",
+  "choices": {
+   "A": "$68.00",
+   "B": "$69.00",
+   "C": "$70.00",
+   "D": "$71.00",
+   "E": "$72.00"
+  }
+ },
+ {
+  "id": "Q-a270f7ae",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 4 numbers is 8. 3 of the numbers are 2, 2 and 4. What is the remaining number?"
+ },
+ {
+  "id": "Q-da39821f",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "One of two positive integer file codes leaves a remainder of 6 when divided by 11. The other leaves a remainder of 6 when divided by 11. What is the remainder when the product of the two integers plus 7 is divided by 11?"
+ },
+ {
+  "id": "Q-519b9760",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A solid is made by attaching one hemisphere to each circular end of a right circular cylinder. The cylinder and the hemispheres all have radius 9. If the total volume of the solid is 1458 pi cubic units, what is the height of the cylindrical part?",
+  "choices": {
+   "A": "54",
+   "B": "12",
+   "C": "63",
+   "D": "18",
+   "E": "6"
+  }
+ },
+ {
+  "id": "Q-fb18303b",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 7, the remainder is 3. What is the remainder when n + 8 is divided by 7?",
+  "choices": {
+   "A": "1",
+   "B": "11",
+   "C": "4",
+   "D": "5",
+   "E": "3"
+  }
+ },
+ {
+  "id": "Q-cf1655cc",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A cylinder has a base diameter of 6 and a height of 6. What is its volume?",
+  "choices": {
+   "A": "36π",
+   "B": "9π",
+   "C": "54π",
+   "D": "216π",
+   "E": "18π"
+  }
+ },
+ {
+  "id": "Q-b47d6fb1",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A inventory number is defined to be 34^2 - 4^2. What is the greatest prime factor of this integer?",
+  "choices": {
+   "A": "570",
+   "B": "38",
+   "C": "19",
+   "D": "5",
+   "E": "15"
+  }
+ },
+ {
+  "id": "Q-6a27449d",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "x > 0. Quantity A: x^2. Quantity B: x.",
+  "choices": {
+   "A": "Quantity A is greater",
+   "B": "Quantity B is greater",
+   "C": "The two quantities are equal",
+   "D": "The relationship cannot be determined from the information given"
+  }
+ },
+ {
+  "id": "Q-a7537410",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 5 numbers is 13. 4 of the numbers are 14, 13, 9 and 10. What is the remaining number?"
+ },
+ {
+  "id": "Q-f8ce24b0",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A right triangle has legs of length 96 and 40. What is the length of the hypotenuse?"
+ },
+ {
+  "id": "Q-1dc7a80d",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A cyclist travels at 12 miles per hour. How many minutes will it take to travel 48 miles?",
+  "choices": {
+   "A": "1",
+   "B": "240",
+   "C": "30",
+   "D": "60",
+   "E": "120"
+  }
+ },
+ {
+  "id": "Q-62ee6ed1",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A right circular storage tank has a base circumference of 6π inches and a height of 9 inches. If the volume of the storage tank is kπ cubic inches, what is k?",
+  "choices": {
+   "A": "72",
+   "B": "81",
+   "C": "9",
+   "D": "27",
+   "E": "324"
+  }
+ },
+ {
+  "id": "Q-78e8843f",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 3. What is the remainder when n + 16 is divided by 10?",
+  "choices": {
+   "A": "3",
+   "B": "0",
+   "C": "6",
+   "D": "9",
+   "E": "19"
+  }
+ },
+ {
+  "id": "Q-ca70d566",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A right triangle has legs of length 76 and 57. What is the length of the hypotenuse?"
+ },
+ {
+  "id": "Q-1cb79dd6",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Of the 43 respondents in a recreation survey, 23 said they use the pool, 24 said they use the indoor track, and 7 said they use both the pool and the indoor track. How many respondents use exactly one of these two facilities?",
+  "choices": {
+   "A": "40",
+   "B": "33",
+   "C": "47",
+   "D": "7",
+   "E": "3"
+  }
+ },
+ {
+  "id": "Q-3d783f71",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A community workshop charges a setup fee of $12 plus $4 per hour to use a kiln. A discount credit of $4 is subtracted from the charge. If the amount paid is $60, for how many hours was the kiln used?"
+ },
+ {
+  "id": "Q-091fa46a",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "By how much did the five-category total for 2024 differ from the total for 2023? Give the absolute difference in the units shown on the vertical axis. (Fictional print shop: orders (hundreds) by branch, set 5)",
+  "data": {
+   "table": {
+    "caption": "Fictional print shop: orders (hundreds) by branch",
+    "headers": [
+     "Branch",
+     "2023",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Calder",
+      "40",
+      "55"
+     ],
+     [
+      "Delph",
+      "130",
+      "100"
+     ],
+     [
+      "Brook",
+      "185",
+      "200"
+     ],
+     [
+      "Fairley",
+      "55",
+      "105"
+     ],
+     [
+      "Hayle",
+      "120",
+      "90"
+     ]
+    ]
+   },
+   "alt": "Bar chart: Fictional print shop: orders (hundreds) by branch. Categories Calder, Delph, Brook, Fairley, Hayle; series 2023, 2024. The data table below lists every value."
+  }
+ },
+ {
+  "id": "Q-cf06e9b4",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Calculate the percentage gain of a merchant who purchased 90 kg of oranges for Rs. 450 and sold the whole lot at the rate of Rs. 7.50 per kg.",
+  "choices": {
+   "A": "50 %",
+   "B": "60 %",
+   "C": "55 %",
+   "D": "70 %",
+   "E": "58%"
+  }
+ },
+ {
+  "id": "Q-5bebb1d3",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A box initially contains red and white tiles in the ratio 3:5. After 36 white tiles are added to the box, the ratio of red tiles to white tiles is 3:7. How many red tiles were in the box initially?"
+ },
+ {
+  "id": "Q-f4adbace",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: x² = 9. Quantity A: x. Quantity B: 0.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ }
+]

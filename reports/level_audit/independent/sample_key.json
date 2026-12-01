@@ -1,0 +1,8723 @@
+{
+ "WARNING": "Reviewers must not read this file: it holds the keys, solutions, skills, difficulty and origin.",
+ "version": "level-sample-2026-11-17.1",
+ "seed": 20261117,
+ "per_bank": 100,
+ "meta": {
+  "sat_math": {
+   "qc_drawn": 0,
+   "origin_swaps": 6,
+   "served": 2296,
+   "drawn": 100,
+   "skills_served": 16,
+   "skills_drawn": 16
+  },
+  "gre_quant": {
+   "qc_drawn": 15,
+   "origin_swaps": 0,
+   "served": 1712,
+   "drawn": 100,
+   "skills_served": 18,
+   "skills_drawn": 18
+  },
+  "gmat_quant": {
+   "qc_drawn": 0,
+   "origin_swaps": 0,
+   "served": 913,
+   "drawn": 100,
+   "skills_served": 7,
+   "skills_drawn": 7
+  }
+ },
+ "composition": {
+  "sat_math": {
+   "items": 100,
+   "qc": 0,
+   "by_skill": {
+    "center_spread": 9,
+    "circles": 5,
+    "equivalent_expressions": 7,
+    "exponential_equations": 4,
+    "linear_equations_one_variable": 3,
+    "linear_functions": 3,
+    "linear_inequalities": 9,
+    "linear_systems": 3,
+    "lines_angles": 2,
+    "nonlinear_functions": 11,
+    "percentages": 16,
+    "probability": 10,
+    "quadratics": 5,
+    "ratios_rates": 5,
+    "right_triangles": 5,
+    "trigonometry": 3
+   },
+   "by_difficulty": {
+    "easy": 46,
+    "hard": 15,
+    "medium": 39
+   },
+   "by_origin": {
+    "hand": 5,
+    "imported": 5,
+    "spec_family": 38,
+    "template": 52
+   },
+   "by_format": {
+    "multiple_choice": 61,
+    "student_produced_response": 39
+   },
+   "skill_difficulty": {
+    "center_spread": {
+     "easy": 7,
+     "hard": 1,
+     "medium": 1
+    },
+    "circles": {
+     "easy": 2,
+     "hard": 1,
+     "medium": 2
+    },
+    "equivalent_expressions": {
+     "easy": 3,
+     "hard": 1,
+     "medium": 3
+    },
+    "exponential_equations": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 2
+    },
+    "linear_equations_one_variable": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "linear_functions": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "linear_inequalities": {
+     "hard": 1,
+     "medium": 8
+    },
+    "linear_systems": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "lines_angles": {
+     "easy": 1,
+     "medium": 1
+    },
+    "nonlinear_functions": {
+     "easy": 6,
+     "hard": 2,
+     "medium": 3
+    },
+    "percentages": {
+     "easy": 4,
+     "hard": 1,
+     "medium": 11
+    },
+    "probability": {
+     "easy": 8,
+     "hard": 1,
+     "medium": 1
+    },
+    "quadratics": {
+     "easy": 4,
+     "medium": 1
+    },
+    "ratios_rates": {
+     "easy": 3,
+     "hard": 1,
+     "medium": 1
+    },
+    "right_triangles": {
+     "easy": 3,
+     "hard": 1,
+     "medium": 1
+    },
+    "trigonometry": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    }
+   }
+  },
+  "gre_quant": {
+   "items": 100,
+   "qc": 15,
+   "by_skill": {
+    "algebraic_comparison": 15,
+    "averages": 11,
+    "circles": 3,
+    "data_interpretation": 5,
+    "fractions_percents": 5,
+    "integers_divisibility": 11,
+    "linear_equations": 4,
+    "median_mode_range": 3,
+    "percent_change": 3,
+    "primes_factors": 3,
+    "probability": 4,
+    "quadratic_equations": 7,
+    "quadrilaterals": 4,
+    "ratios_algebra": 4,
+    "solids": 4,
+    "statistics_sets": 3,
+    "triangles": 6,
+    "word_problems_arithmetic": 5
+   },
+   "by_difficulty": {
+    "easy": 52,
+    "hard": 17,
+    "medium": 31
+   },
+   "by_origin": {
+    "hand": 1,
+    "imported": 9,
+    "spec_family": 43,
+    "template": 47
+   },
+   "by_format": {
+    "multiple_choice_multi": 2,
+    "multiple_choice_one": 40,
+    "numeric_entry": 43,
+    "quantitative_comparison": 15
+   },
+   "skill_difficulty": {
+    "algebraic_comparison": {
+     "easy": 12,
+     "hard": 1,
+     "medium": 2
+    },
+    "averages": {
+     "easy": 9,
+     "hard": 1,
+     "medium": 1
+    },
+    "circles": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "data_interpretation": {
+     "easy": 1,
+     "hard": 2,
+     "medium": 2
+    },
+    "fractions_percents": {
+     "easy": 3,
+     "hard": 1,
+     "medium": 1
+    },
+    "integers_divisibility": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 9
+    },
+    "linear_equations": {
+     "easy": 2,
+     "hard": 1,
+     "medium": 1
+    },
+    "median_mode_range": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "percent_change": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "primes_factors": {
+     "easy": 1,
+     "hard": 1,
+     "medium": 1
+    },
+    "probability": {
+     "easy": 2,
+     "medium": 2
+    },
+    "quadratic_equations": {
+     "easy": 5,
+     "hard": 1,
+     "medium": 1
+    },
+    "quadrilaterals": {
+     "easy": 2,
+     "hard": 1,
+     "medium": 1
+    },
+    "ratios_algebra": {
+     "easy": 2,
+     "hard": 1,
+     "medium": 1
+    },
+    "solids": {
+     "easy": 2,
+     "hard": 1,
+     "medium": 1
+    },
+    "statistics_sets": {
+     "easy": 1,
+     "medium": 2
+    },
+    "triangles": {
+     "easy": 4,
+     "hard": 1,
+     "medium": 1
+    },
+    "word_problems_arithmetic": {
+     "easy": 2,
+     "hard": 1,
+     "medium": 2
+    }
+   }
+  },
+  "gmat_quant": {
+   "items": 100,
+   "qc": 0,
+   "by_skill": {
+    "equations_inequalities": 10,
+    "exponents_roots": 17,
+    "number_properties": 25,
+    "percents": 12,
+    "ratios_rates": 10,
+    "statistics": 14,
+    "word_problems": 12
+   },
+   "by_difficulty": {
+    "easy": 45,
+    "hard": 14,
+    "medium": 41
+   },
+   "by_origin": {
+    "imported": 14,
+    "spec_family": 52,
+    "template": 34
+   },
+   "by_format": {
+    "multiple_choice_one": 100
+   },
+   "skill_difficulty": {
+    "equations_inequalities": {
+     "easy": 4,
+     "hard": 3,
+     "medium": 3
+    },
+    "exponents_roots": {
+     "easy": 11,
+     "hard": 3,
+     "medium": 3
+    },
+    "number_properties": {
+     "easy": 4,
+     "hard": 1,
+     "medium": 20
+    },
+    "percents": {
+     "easy": 6,
+     "hard": 2,
+     "medium": 4
+    },
+    "ratios_rates": {
+     "easy": 6,
+     "hard": 1,
+     "medium": 3
+    },
+    "statistics": {
+     "easy": 7,
+     "hard": 3,
+     "medium": 4
+    },
+    "word_problems": {
+     "easy": 7,
+     "hard": 1,
+     "medium": 4
+    }
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sat-math-gen-trig-7-0003",
+   "blind_id": "Q-f9acd04f",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "trigonometry",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "trig",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 30.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (4/5)"
+   },
+   "solution": [
+    "Opposite A is BC = 4; hypotenuse AB = 5",
+    "sin A = 4/5",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-markup-7-0055",
+   "blind_id": "Q-7317ca63",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "markup",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($380)"
+   },
+   "solution": [
+    "New price = 1.2 × original",
+    "1.2P = 456",
+    "P = 380",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-mean-7-0101",
+   "blind_id": "Q-56be0a0c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "value",
+    "value": "18",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "18"
+   },
+   "solution": [
+    "Total = 6 × 17 = 102",
+    "Sum of the 5 = 84",
+    "x = 102 - 84 = 18",
+    "Answer: 18"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-combine-7-0016",
+   "blind_id": "Q-951fbc37",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "combine",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "value",
+    "value": "-8",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "-8"
+   },
+   "solution": [
+    "a = 5 − 3 = 2",
+    "b = 7 − (5) = 2",
+    "c = -6 − (6) = -12",
+    "a + b + c = -8",
+    "Answer: -8"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_149e83_b3-2026-0008",
+   "blind_id": "Q-0705a74c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "trigonometry",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_149e83_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (9/41)"
+   },
+   "solution": [
+    "Let the leg lengths be a and b, with a <= b.",
+    "ab = 2(180) = 360.",
+    "a^2 + b^2 = 41^2, so (a + b)^2 = 41^2 + 2(360) = 49^2.",
+    "a + b = 49.",
+    "(b - a)^2 = 41^2 - 2(360) = 31^2, so b - a = 31.",
+    "a = (49 - 31)/2 = 9.",
+    "x = sin θ = 9/41.",
+    "Answer: D"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-prob-7-0095",
+   "blind_id": "Q-55417182",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "prob",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (4/7)"
+   },
+   "solution": [
+    "Not red: 2 + 2 = 4 of 7",
+    "P = 4/7",
+    "Answer: D"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_04fa72_b3-2026-0003",
+   "blind_id": "Q-3fa78f4c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "ratios_rates",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_04fa72_b3",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "value",
+    "value": "68",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "68"
+   },
+   "solution": [
+    "Let r be nozzle B's pumping rate, in gallons per hour, so nozzle A's rate is (3/2)r.",
+    "(3/2)r(42/60) + r(57/60) = 136",
+    "r((3*42)/(60*2) + 57/60) = 136",
+    "r((3*42 + 2*57)/(60*2)) = 136",
+    "r = 136(60*2)/(3*42 + 2*57)",
+    "r = 68",
+    "Answer: 68"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_5ea65a_b1-2026-0010",
+   "blind_id": "Q-5787d22e",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "quadratics",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_5ea65a_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "18",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "18"
+   },
+   "solution": [
+    "The length is 72/2 - w = 36 - w.",
+    "w(36 - w) = 324",
+    "36w - w^2 = 324",
+    "w^2 - 36w + 324 = 0",
+    "(w - 18)^2 = 0",
+    "w = 18",
+    "Answer: 18"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0094",
+   "blind_id": "Q-64602bab",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($20)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 50% off, the price is 0.5P.",
+    "0.5P = 10",
+    "P = 10/0.5 = 20",
+    "Answer: A"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_6497fa_b3-2026-0007",
+   "blind_id": "Q-253d7b28",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_6497fa_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (49)"
+   },
+   "solution": [
+    "Convert pounds to ounces: the empty carton weighs 16(4) = 64 ounces, and the limit is 16(28) = 448 ounces.",
+    "After r packets are removed, 80 - r packets remain.",
+    "The accepted weight condition is 64 + 12(80 - r) < 448.",
+    "12(80 - r) < 448 - 64 = 12(32).",
+    "80 - r < 32, so -r < 32 - 80.",
+    "Dividing by -1 reverses the inequality: r > 80 - 32 = 48.",
+    "Since r is an integer, the least possible value is r = 49.",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-radeq-7-0009",
+   "blind_id": "Q-3710f9c8",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "radeq",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "value",
+    "value": "7",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "7"
+   },
+   "solution": [
+    "Square both sides: 6x − 26 = 16",
+    "6x = 42",
+    "x = 7",
+    "Answer: 7"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_909b84_b2-2026-0002",
+   "blind_id": "Q-3f4added",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_equations_one_variable",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_909b84_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "24",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "24"
+   },
+   "solution": [
+    "147 + 5h = 51 + 9h",
+    "147 - 51 = 9h - 5h",
+    "147 - 51 = (9 - 5)h",
+    "147 - 51 = 4h",
+    "h = (147 - 51)/4 = 24",
+    "Answer: 24"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-mean-7-0074",
+   "blind_id": "Q-00bef6d9",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "value",
+    "value": "25",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "25"
+   },
+   "solution": [
+    "Total = 6 × 15 = 90",
+    "Sum of the 5 = 65",
+    "x = 90 - 65 = 25",
+    "Answer: 25"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-growth-7-0037",
+   "blind_id": "Q-25a98a00",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "growth",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "value",
+    "value": "27",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "27"
+   },
+   "solution": [
+    "Each step multiplies by 1.5",
+    "12 × 1.5^2 = 27",
+    "Answer: 27"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-crmq-0289",
+   "blind_id": "Q-4c28cdc3",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "circles",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "crmq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 18.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C ($\\sqrt{3}$)"
+   },
+   "solution": [
+    "x = 2*1*sin((2*pi/3)/2)",
+    "x = 1.73205",
+    "Answer: C"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-alg-001",
+   "blind_id": "Q-d168fe34",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_equations_one_variable",
+   "difficulty": "easy",
+   "origin": "hand",
+   "family": "original_author",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 32.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (5)"
+   },
+   "solution": [
+    "3x + 5 = 20",
+    "3x = 15 (subtract 5 from both sides)",
+    "x = 5",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-crmq-0295",
+   "blind_id": "Q-625711bc",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "circles",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "crmq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 18.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($1$)"
+   },
+   "solution": [
+    "18 = (1/2)*6**2*x",
+    "x = 1",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_5bf2e0_b2-2026-0010",
+   "blind_id": "Q-97540044",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "lines_angles",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_5bf2e0_b2",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (17)"
+   },
+   "solution": [
+    "61 + 119 = 180",
+    "119 = 180 - 61",
+    "x + 44 + 119 = 180",
+    "x = 180 - 44 - 119",
+    "x = 17",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_692553_b1-2026-0004",
+   "blind_id": "Q-46435809",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_692553_b1",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (0.275)"
+   },
+   "solution": [
+    "40% of 60 is (40/100)(60) = 24",
+    "20% of 100 is (20/100)(100) = 20",
+    "Yoga sign-ups: 24 + 20 = 44",
+    "All sign-ups: 60 + 100 = 160",
+    "p = 44/160",
+    "p = 0.275",
+    "Answer: D"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-adv-004",
+   "blind_id": "Q-a37ad7cf",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "easy",
+   "origin": "hand",
+   "family": "original_author",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ((x + 3)(x - 3))"
+   },
+   "solution": [
+    "x^2 - 9 = x^2 - 3^2",
+    "= (x + 3)(x - 3) (difference of squares)",
+    "Answer: B"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-fog-7-0050",
+   "blind_id": "Q-6aff100d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "fog",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (19)"
+   },
+   "solution": [
+    "g(−1) = (−1)² + 8 = 9",
+    "f(9) = 3(9) − 8 = 19",
+    "Answer: D"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-markup-7-0007",
+   "blind_id": "Q-96660632",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "markup",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ($280)"
+   },
+   "solution": [
+    "New price = 1.25 × original",
+    "1.25P = 350",
+    "P = 280",
+    "Answer: D"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_129ba8_b1-2026-0006",
+   "blind_id": "Q-5a46999d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_129ba8_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "value",
+    "value": "6",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "6"
+   },
+   "solution": [
+    "-8(x - 6)^2 + 82 = 82",
+    "-8(x - 6)^2 = 0",
+    "(x - 6)^2 = 0",
+    "x - 6 = 0",
+    "x = 6",
+    "Answer: 6"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0115",
+   "blind_id": "Q-cd17ae8a",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (7)"
+   },
+   "solution": [
+    "4x > 24",
+    "x > 6",
+    "smallest integer: 7",
+    "Answer: A"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_fca2e0_b3-2026-0009",
+   "blind_id": "Q-95e3e90b",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_fca2e0_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (99)"
+   },
+   "solution": [
+    "(2x + 8)^2 - (2x - 8)^2 = 64x",
+    "((2x + 8)^2 - (2x - 8)^2)/x = 64",
+    "(7x - 2)(x + 6) = 7x^2 + (7*6 - 2)x - 2*6",
+    "The expression equals 7x^2 + (7*6 - 2)x + (64 - 2*6).",
+    "w = 7 + (7*6 - 2) + (64 - 2*6)",
+    "w = 99",
+    "Answer: C"
+   ],
+   "batch": "batch_01"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_8f5b04_b3-2026-0003",
+   "blind_id": "Q-11f77919",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_8f5b04_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (7/23)"
+   },
+   "solution": [
+    "100 - 17 = 83, so 83% of the documents contain at least one of the two features.",
+    "51 + 69 - 83 = 37, so 37% contain both a table and a graph.",
+    "51 - 37 = 14, so 14% contain a table but not a graph.",
+    "69 - 37 = 32, so 32% contain a graph but not a table.",
+    "p = 14/(14 + 32) = 14/46",
+    "Answer: A"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0146",
+   "blind_id": "Q-8da9f00d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($320)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 20% off, the price is 0.8P.",
+    "0.8P = 256",
+    "P = 256/0.8 = 320",
+    "Answer: B"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-mean-7-0044",
+   "blind_id": "Q-1249742c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "value",
+    "value": "26",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "26"
+   },
+   "solution": [
+    "Total = 6 × 13 = 78",
+    "Sum of the 5 = 52",
+    "x = 78 - 52 = 26",
+    "Answer: 26"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-mean-7-0040",
+   "blind_id": "Q-cc549fa5",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "value",
+    "value": "12",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "12"
+   },
+   "solution": [
+    "Total = 4 × 10 = 40",
+    "Sum of the 3 = 28",
+    "x = 40 - 28 = 12",
+    "Answer: 12"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_39b08c_b3-2026-0001",
+   "blind_id": "Q-5632db72",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_39b08c_b3",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "82",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "82"
+   },
+   "solution": [
+    "The total of all 13 numbers is 13(52) = 676.",
+    "The sum of the 6 numbers less than the median is 6(41) = 246.",
+    "The median contributes 53.",
+    "The sum of the 5 known numbers greater than the median is 5(59) = 295.",
+    "x = 676 - 246 - 53 - 295",
+    "x = 82",
+    "Answer: 82"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0038",
+   "blind_id": "Q-66ba1c99",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ($280)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 50% off, the price is 0.5P.",
+    "0.5P = 140",
+    "P = 140/0.5 = 280",
+    "Answer: D"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_feea0d_b1-2026-0008",
+   "blind_id": "Q-4a599b1e",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "lines_angles",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_feea0d_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 11.0,
+   "key": {
+    "kind": "value",
+    "value": "30",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "30"
+   },
+   "solution": [
+    "180 - 83 = 97",
+    "x + (x + 23) + 97 = 180",
+    "2x + 23 + 97 = 180",
+    "2x = 60",
+    "x = 30",
+    "Answer: 30"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_c5ce1e_b2-2026-0002",
+   "blind_id": "Q-676db3b6",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "quadratics",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_c5ce1e_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "4",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "4"
+   },
+   "solution": [
+    "At the greatest height, -4t^2 + 32t + 22 = 86.",
+    "-4t^2 + 32t - 64 = 0",
+    "t^2 - 8t + 16 = 0",
+    "(t - 4)^2 = 0",
+    "t = 4",
+    "Answer: 4"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-markup-7-0100",
+   "blind_id": "Q-b2544f5d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "markup",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ($220)"
+   },
+   "solution": [
+    "New price = 1.6 × original",
+    "1.6P = 352",
+    "P = 220",
+    "Answer: D"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-fog-7-0030",
+   "blind_id": "Q-3cbe5c6d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "fog",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (88)"
+   },
+   "solution": [
+    "g(3) = (3)² + 9 = 18",
+    "f(18) = 5(18) − 2 = 88",
+    "Answer: B"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-prob-7-0082",
+   "blind_id": "Q-e265e08b",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "prob",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (5/6)"
+   },
+   "solution": [
+    "Not red: 9 + 6 = 15 of 18",
+    "P = 5/6",
+    "Answer: B"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-radeq-7-0023",
+   "blind_id": "Q-4792cb94",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "hard",
+   "origin": "template",
+   "family": "radeq",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "value",
+    "value": "1",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "1"
+   },
+   "solution": [
+    "Square both sides: 4x + 21 = 25",
+    "4x = 4",
+    "x = 1",
+    "Answer: 1"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_faf371_b2-2026-0001",
+   "blind_id": "Q-1a368992",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_faf371_b2",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ($960)"
+   },
+   "solution": [
+    "(25/100)t + 336 = (60/100)t",
+    "336 = ((60 - 25)/100)t",
+    "336 = (35/100)t",
+    "t = 100(336)/35",
+    "t = 960",
+    "Answer: D"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-prob-7-0068",
+   "blind_id": "Q-9d858ab3",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "prob",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (9/17)"
+   },
+   "solution": [
+    "Not red: 2 + 7 = 9 of 17",
+    "P = 9/17",
+    "Answer: D"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-fog-7-0033",
+   "blind_id": "Q-eb5be7b7",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "fog",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (79)"
+   },
+   "solution": [
+    "g(−2) = (−2)² + 9 = 13",
+    "f(13) = 6(13) + 1 = 79",
+    "Answer: B"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_9257c8_b2-2026-0004",
+   "blind_id": "Q-6d517f9c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "ratios_rates",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_9257c8_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "value",
+    "value": "2400",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "2400"
+   },
+   "solution": [
+    "4 hours = 60(4) minutes",
+    "4 hours = 240 minutes",
+    "n/240 = 150/15",
+    "15n = 150(240)",
+    "n = (150*240)/15",
+    "n = 2400",
+    "Answer: 2400"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-markup-7-0002",
+   "blind_id": "Q-e4ce0d7f",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "markup",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ($200)"
+   },
+   "solution": [
+    "New price = 1.4 × original",
+    "1.4P = 280",
+    "P = 200",
+    "Answer: D"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-psd-003",
+   "blind_id": "Q-6c74f759",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "hand",
+   "family": "original_author",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (13)"
+   },
+   "solution": [
+    "The five numbers add up to 5 × 12 = 60.",
+    "10 + 14 + 8 + 15 = 47",
+    "60 - 47 = 13",
+    "Answer: C"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_44e232_b3-2026-0006",
+   "blind_id": "Q-c9683cd7",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_functions",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_44e232_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (24)"
+   },
+   "solution": [
+    "m = (75 - 59)/(10 - 6) = 4",
+    "G(t) = 59 + 4(t - 6) + 20",
+    "59 + 4(t - 6) + 20 = 151",
+    "4(t - 6) = 151 - 59 - 20",
+    "t - 6 = 24 - 6",
+    "t = 24",
+    "Answer: A"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_eeb9e1_b1-2026-0007",
+   "blind_id": "Q-5f43d94a",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_eeb9e1_b1",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (18)"
+   },
+   "solution": [
+    "The constant rate is 30/6 envelopes per minute.",
+    "(30/6)m = 90",
+    "30m = 6*90",
+    "m = (6*90)/30",
+    "m = 18",
+    "Answer: B"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-prob-7-0136",
+   "blind_id": "Q-870b4643",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "prob",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (16/21)"
+   },
+   "solution": [
+    "Not red: 9 + 7 = 16 of 21",
+    "P = 16/21",
+    "Answer: B"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-crmq-0199",
+   "blind_id": "Q-3b74ac00",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "crmq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C ($0.18$ liters)"
+   },
+   "solution": [
+    "x = 15*12/1000",
+    "x = 0.18",
+    "Answer: C"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_544cb8_b1-2026-0009",
+   "blind_id": "Q-a98e86b2",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_544cb8_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.75,
+   "key": {
+    "kind": "value",
+    "value": "310",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "310"
+   },
+   "solution": [
+    "Tuesday = (150/100)m",
+    "Wednesday = (150/100)m - 8",
+    "m + (150/100)m + ((150/100)m - 8) = 1232",
+    "(400/100)m - 8 = 1232",
+    "(400/100)m = 1232 + 8",
+    "m = 310",
+    "Answer: 310"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-crmq-0290",
+   "blind_id": "Q-1f44450c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "circles",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "crmq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 25.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($135 degrees$)"
+   },
+   "solution": [
+    "x = (3*pi/4)*180/pi",
+    "x = 135",
+    "Answer: A"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_0af210_b2-2026-0001",
+   "blind_id": "Q-5fcfd0d6",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "exponential_equations",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_0af210_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 30.0,
+   "key": {
+    "kind": "value",
+    "value": "14",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "14"
+   },
+   "solution": [
+    "3*3^((h - 2)/3) = 243",
+    "3^((h - 2)/3) = 243/3 = 3^4",
+    "(h - 2)/3 = 4",
+    "h - 2 = 3(4)",
+    "h = 14",
+    "Answer: 14"
+   ],
+   "batch": "batch_02"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0064",
+   "blind_id": "Q-73857e63",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($60)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 40% off, the price is 0.6P.",
+    "0.6P = 36",
+    "P = 36/0.6 = 60",
+    "Answer: A"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-circle-7-0027",
+   "blind_id": "Q-79187855",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "circles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "circle",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 25.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (169π)"
+   },
+   "solution": [
+    "r = 26/2 = 13",
+    "A = π × 13² = 169π",
+    "Answer: A"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-combine-7-0038",
+   "blind_id": "Q-c7ab9bcb",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "combine",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "value",
+    "value": "24",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "24"
+   },
+   "solution": [
+    "a = 5 − 1 = 4",
+    "b = 1 − (-7) = 8",
+    "c = 8 − (-4) = 12",
+    "a + b + c = 24",
+    "Answer: 24"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0133",
+   "blind_id": "Q-79820781",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($80)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 40% off, the price is 0.6P.",
+    "0.6P = 48",
+    "P = 48/0.6 = 80",
+    "Answer: A"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0003",
+   "blind_id": "Q-babe0004",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (5)"
+   },
+   "solution": [
+    "6x > 24",
+    "x > 4",
+    "smallest integer: 5",
+    "Answer: B"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-pyth-7-0011",
+   "blind_id": "Q-bb8869ef",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "right_triangles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "pyth",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (65)"
+   },
+   "solution": [
+    "d² = 25² + 60² = 4225",
+    "d = 65",
+    "Answer: B"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-prob-7-0056",
+   "blind_id": "Q-00e36220",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "prob",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (13/22)"
+   },
+   "solution": [
+    "Not red: 8 + 5 = 13 of 22",
+    "P = 13/22",
+    "Answer: C"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-growth-7-0049",
+   "blind_id": "Q-d7a78177",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "growth",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "value",
+    "value": "242",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "242"
+   },
+   "solution": [
+    "Each step multiplies by 1.1",
+    "200 × 1.1^2 = 242",
+    "Answer: 242"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_ea6b91_b1-2026-0009",
+   "blind_id": "Q-44890b3c",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_ea6b91_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "value",
+    "value": "1800",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "1800"
+   },
+   "solution": [
+    "60*5 = 300",
+    "60/10 = 6",
+    "n = 6*300",
+    "n = 1800",
+    "Answer: 1800"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-expand-7-0045",
+   "blind_id": "Q-d25595c2",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "expand",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (4x² − x − 14)"
+   },
+   "solution": [
+    "First: 4x · x = 4x²",
+    "Outer + inner: -8x + 7x = -1x",
+    "Last: (7)(-2) = -14",
+    "Answer: D"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-absval-7-0013",
+   "blind_id": "Q-fbf20e21",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "absval",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (20)"
+   },
+   "solution": [
+    "x − 10 = 8 or x − 10 = -8",
+    "x = 18 or x = 2",
+    "18 + (2) = 20",
+    "Answer: D"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0080",
+   "blind_id": "Q-4d7b0968",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (3)"
+   },
+   "solution": [
+    "4x > 8",
+    "x > 2",
+    "smallest integer: 3",
+    "Answer: B"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0092",
+   "blind_id": "Q-8e40bfb9",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (3)"
+   },
+   "solution": [
+    "2x > 4",
+    "x > 2",
+    "smallest integer: 3",
+    "Answer: B"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-prob-7-0113",
+   "blind_id": "Q-48797f14",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "prob",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (5/7)"
+   },
+   "solution": [
+    "Not red: 3 + 2 = 5 of 7",
+    "P = 5/7",
+    "Answer: D"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_ff1690_b1-2026-0008",
+   "blind_id": "Q-2ecaaec0",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_functions",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_ff1690_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 33.0,
+   "key": {
+    "kind": "value",
+    "value": "85",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "85"
+   },
+   "solution": [
+    "The change in height over 8 days is 93 - 61 = 32.",
+    "The constant growth rate is 32/8 = 4 centimeters per day.",
+    "After 6 days, the added height is 4(6) = 24 centimeters.",
+    "h = 61 + 24 = 85.",
+    "The vine was 85 centimeters tall.",
+    "Answer: 85"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0147",
+   "blind_id": "Q-68f8b5fa",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($80)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 10% off, the price is 0.9P.",
+    "0.9P = 72",
+    "P = 72/0.9 = 80",
+    "Answer: A"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_4bf177_b3-2026-0003",
+   "blind_id": "Q-96626fb5",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "exponential_equations",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_4bf177_b3",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "70",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "70"
+   },
+   "solution": [
+    "R(x) = 4*R(62)",
+    "2*2^((x - 12)/4) = 4*2*2^((62 - 12)/4)",
+    "4 = 2^(2)",
+    "2^((x - 12)/4) = 2^(2)*2^((62 - 12)/4)",
+    "(x - 12)/4 = 2 + (62 - 12)/4",
+    "x - 12 = 4*2 + 62 - 12",
+    "x = 70",
+    "Answer: 70"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-absval-7-0035",
+   "blind_id": "Q-be0ce136",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "absval",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (-18)"
+   },
+   "solution": [
+    "x + 9 = 5 or x + 9 = -5",
+    "x = -4 or x = -14",
+    "-4 + (-14) = -18",
+    "Answer: D"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-quad-7-0072",
+   "blind_id": "Q-4a2624a2",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "quadratics",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "quad",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "5",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "5"
+   },
+   "solution": [
+    "x^2 + 4x - 45 = 0",
+    "(x - 5)(x + 9) = 0",
+    "x = 5 or x = -9",
+    "Answer: 5"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_ae3e60_b3-2026-0001",
+   "blind_id": "Q-8d6f4233",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "right_triangles",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_ae3e60_b3",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "840",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "840"
+   },
+   "solution": [
+    "r^2 + 15^2 = 17^2",
+    "r^2 = 17^2 - 15^2 = 64",
+    "r = 8",
+    "longer base = 48 + 2(8) = 64",
+    "a = 15(48 + 64)/2",
+    "a = 840",
+    "Answer: 840"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0139",
+   "blind_id": "Q-c4ed9e7e",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (4)"
+   },
+   "solution": [
+    "7x > 21",
+    "x > 3",
+    "smallest integer: 4",
+    "Answer: B"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_82bcd5_b2-2026-0009",
+   "blind_id": "Q-34a108fb",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_82bcd5_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "40/81",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "40/81"
+   },
+   "solution": [
+    "25% of 160 adults is 40, so 40 adults chose the morning session.",
+    "50% of 82 teens is 41, so 41 teens chose the morning session.",
+    "The total number of morning-session participants is 40+41=81.",
+    "p*81=40",
+    "p=40/81",
+    "Answer: 40/81"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-markup-7-0079",
+   "blind_id": "Q-cde721d5",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "markup",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C ($210)"
+   },
+   "solution": [
+    "New price = 1.5 × original",
+    "1.5P = 315",
+    "P = 210",
+    "Answer: C"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0119",
+   "blind_id": "Q-47f2dd01",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($300)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 40% off, the price is 0.6P.",
+    "0.6P = 180",
+    "P = 180/0.6 = 300",
+    "Answer: B"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-combine-7-0001",
+   "blind_id": "Q-4546145d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "combine",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "value",
+    "value": "0",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "0"
+   },
+   "solution": [
+    "a = 7 − 1 = 6",
+    "b = -9 − (-1) = -8",
+    "c = -5 − (-7) = 2",
+    "a + b + c = 0",
+    "Answer: 0"
+   ],
+   "batch": "batch_03"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_ad2ac6_b1-2026-0001",
+   "blind_id": "Q-254c4e9e",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "equivalent_expressions",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_ad2ac6_b1",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (9)"
+   },
+   "solution": [
+    "4(mx - n)(mx + n) = 4(m^2x^2 - n^2)",
+    "So the expression is 4m^2x^2 - 4n^2.",
+    "Match coefficients with 144x^2 - 36: 4m^2 = 144 and 4n^2 = 36.",
+    "m^2 = 36 and n^2 = 9.",
+    "Since m and n are positive, m = 6 and n = 3.",
+    "z = m + n = 6 + 3 = 9",
+    "Answer: C"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-pyth-7-0033",
+   "blind_id": "Q-a4006203",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "right_triangles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "pyth",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (60)"
+   },
+   "solution": [
+    "d² = 48² + 36² = 3600",
+    "d = 60",
+    "Answer: B"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_60c36d_b2-2026-0004",
+   "blind_id": "Q-308d94b5",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_60c36d_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "value",
+    "value": "4",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "4"
+   },
+   "solution": [
+    "24 + 6p < 54",
+    "6p < 54 - 24",
+    "6p < 30",
+    "p < 5",
+    "Since p must be an integer, the greatest possible value is p = 4.",
+    "Answer: 4"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_6b1814_b1-2026-0002",
+   "blind_id": "Q-8c940610",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "right_triangles",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_6b1814_b1",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (45)"
+   },
+   "solution": [
+    "The vertical rise and horizontal distance are perpendicular, so they are the legs of a right triangle.",
+    "r^2 = 27^2 + 36^2",
+    "r^2 = 729 + 1296",
+    "r^2 = 2025",
+    "r = sqrt(2025) = 45",
+    "Answer: A"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-mean-7-0092",
+   "blind_id": "Q-41fe7008",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "value",
+    "value": "17",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "17"
+   },
+   "solution": [
+    "Total = 4 × 10 = 40",
+    "Sum of the 3 = 23",
+    "x = 40 - 23 = 17",
+    "Answer: 17"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_2e56a7_b2-2026-0004",
+   "blind_id": "Q-cb6a4e64",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_2e56a7_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "25",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "25"
+   },
+   "solution": [
+    "median = (18 + w)/2",
+    "mean = (7+13+18+w+44+52)/6 = (134+w)/6",
+    "(134+w)/6 = (18+w)/2 + 5",
+    "134+w = 3(18+w) + 30",
+    "134 - 3*18 - 30 = 2w",
+    "w = 25",
+    "Answer: 25"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_be28d4_b2-2026-0001",
+   "blind_id": "Q-3275e177",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_functions",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_be28d4_b2",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "value",
+    "value": "131",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "131"
+   },
+   "solution": [
+    "(111 - 96)/(6 - 3) = (5*3)/3",
+    "(111 - 96)/(6 - 3) = 5",
+    "h - 96 = 5(10 - 3)",
+    "h = 96 + 5(3 + 4)",
+    "h = 131",
+    "Answer: 131"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-pct-7-0049",
+   "blind_id": "Q-8de20261",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "pct",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($200)"
+   },
+   "solution": [
+    "Let P be the original price.",
+    "After 20% off, the price is 0.8P.",
+    "0.8P = 160",
+    "P = 160/0.8 = 200",
+    "Answer: A"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_e3df96_b3-2026-0003",
+   "blind_id": "Q-8a2e34b7",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_equations_one_variable",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_e3df96_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (39)"
+   },
+   "solution": [
+    "8(n + 6) - 60 = 5(n - 2) + 115",
+    "8n + 48 - 60 = 5n - 10 + 115",
+    "8n - 5n = 115 + 60 - 10 - 48",
+    "3n = 117",
+    "n = 117/3",
+    "n = 39",
+    "Answer: D"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-quad-7-0012",
+   "blind_id": "Q-3a05bd79",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "quadratics",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "quad",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "12",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "12"
+   },
+   "solution": [
+    "x^2 - 6x - 72 = 0",
+    "(x - 12)(x + 6) = 0",
+    "x = 12 or x = -6",
+    "Answer: 12"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_bcba7e_b3-2026-0010",
+   "blind_id": "Q-85284cc2",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "percentages",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_bcba7e_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($5040)"
+   },
+   "solution": [
+    "last-month total = 100r/45",
+    "last-month weekend revenue = 100r/45 - r = 55r/45",
+    "120r/100 + (70/100)(55r/45) = 10360",
+    "((120*45 + 70*55)/(100*45))r = 10360",
+    "9250r/(100*45) = 10360",
+    "r = 10360*100*45/9250 = 5040",
+    "Answer: B"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_c2019e_b3-2026-0006",
+   "blind_id": "Q-7f42f488",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_systems",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_c2019e_b3",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "60",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "60"
+   },
+   "solution": [
+    "Let m be the requested difference in liters.",
+    "h + l = 140 and h - l = m",
+    "h = (140+m)/2 and l = (140-m)/2",
+    "41h + 6l = 31(140)",
+    "41(140+m)/2 + 6(140-m)/2 = 31(140)",
+    "35m = 15(140)",
+    "m = 60",
+    "Answer: 60"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-crmq-0114",
+   "blind_id": "Q-73ed34a5",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "exponential_equations",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "crmq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (300)"
+   },
+   "solution": [
+    "e*(1.5)**2 - 100 = 575",
+    "e = 300",
+    "Answer: C"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0097",
+   "blind_id": "Q-0d57aa3d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (2)"
+   },
+   "solution": [
+    "6x > 6",
+    "x > 1",
+    "smallest integer: 2",
+    "Answer: B"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-adv-002",
+   "blind_id": "Q-2e05b81d",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "exponential_equations",
+   "difficulty": "medium",
+   "origin": "hand",
+   "family": "original_author",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 30.0,
+   "key": {
+    "kind": "value",
+    "value": "4",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "4"
+   },
+   "solution": [
+    "32 = 2^5",
+    "x + 1 = 5",
+    "x = 4"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-mean-7-0094",
+   "blind_id": "Q-ab8610ae",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "center_spread",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 24.5714,
+   "key": {
+    "kind": "value",
+    "value": "26",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "26"
+   },
+   "solution": [
+    "Total = 6 × 10 = 60",
+    "Sum of the 5 = 34",
+    "x = 60 - 34 = 26",
+    "Answer: 26"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_6c06f8_b2-2026-0004",
+   "blind_id": "Q-13b0e622",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "trigonometry",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_6c06f8_b2",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (12/37)"
+   },
+   "solution": [
+    "The vertical leg is 72, and the horizontal leg is 210.",
+    "L^2 = 72^2 + 210^2",
+    "L = sqrt(72^2 + 210^2) = 222",
+    "s = opposite/hypotenuse = 72/222",
+    "s = 12/37",
+    "Answer: C"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_ec4ee0_b3-2026-0005",
+   "blind_id": "Q-ad419232",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "circles",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xsat_ec4ee0_b3",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (3364)"
+   },
+   "solution": [
+    "Δx = 87 - (7) = 80 and Δy = 91 - (7) = 84",
+    "d^2 = (Δx)^2 + (Δy)^2 = 80^2 + 84^2 = 13456",
+    "The diameter is d, so r = d/2",
+    "r^2 = d^2/4 = 13456/4 = 3364",
+    "Area = πr^2 = 3364π",
+    "k = 3364",
+    "Answer: D"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_4bf70a_b1-2026-0005",
+   "blind_id": "Q-0bf3725b",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_systems",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_4bf70a_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "12",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "12"
+   },
+   "solution": [
+    "Let s be the student ticket price. Then the adult ticket price is s + 8.",
+    "4(s + 8) + 4s = 128",
+    "(4 + 4)s + 32 = 128",
+    "8s = 128 - 32 = 96",
+    "s = 12",
+    "Answer: 12"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-psd-004",
+   "blind_id": "Q-cd2eb388",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "hand",
+   "family": "original_author",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "5/12",
+    "accept": [
+     "0.4166",
+     "0.4167",
+     ".4166",
+     ".4167"
+    ],
+    "tolerance": 0.0,
+    "display": "5/12"
+   },
+   "solution": [
+    "Total marbles: 4 + 5 + 3 = 12",
+    "P(blue) = 5/12"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_79241c_b2-2026-0006",
+   "blind_id": "Q-833022db",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "right_triangles",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_79241c_b2",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (36)"
+   },
+   "solution": [
+    "The mast height is 6 + 9 = 15.",
+    "x^2 + 15^2 = 39^2",
+    "x^2 = 39^2 - 15^2",
+    "x^2 = 36^2",
+    "x = 36",
+    "Answer: B"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_5ea65a_b1-2026-0003",
+   "blind_id": "Q-0b3144a8",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "quadratics",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xsat_5ea65a_b1",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "7",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "7"
+   },
+   "solution": [
+    "The length is 28/2 - w = 14 - w.",
+    "w(14 - w) = 49",
+    "14w - w^2 = 49",
+    "w^2 - 14w + 49 = 0",
+    "(w - 7)^2 = 0",
+    "w = 7",
+    "Answer: 7"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-radeq-7-0007",
+   "blind_id": "Q-490d01b9",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "nonlinear_functions",
+   "difficulty": "hard",
+   "origin": "template",
+   "family": "radeq",
+   "answer_format": "student_produced_response",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "value",
+    "value": "4",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "4"
+   },
+   "solution": [
+    "Square both sides: 2x + 28 = 36",
+    "2x = 8",
+    "x = 4",
+    "Answer: 4"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-g_xsat_b6e488_b2-2026-0010",
+   "blind_id": "Q-d39e1734",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_systems",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xsat_b6e488_b2",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 27.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (14)"
+   },
+   "solution": [
+    "15*x + 5*(30 - x) = 290",
+    "15*x + 150 - 5*x = 290",
+    "10*x + 150 = 290",
+    "10*x = 290 - 150 = 10*14",
+    "x = 14",
+    "Answer: A"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "sat-math-gen-ineq-7-0107",
+   "blind_id": "Q-bc8d4304",
+   "bank": "sat_math",
+   "exam": "SAT Math",
+   "skill": "linear_inequalities",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "ineq",
+   "answer_format": "multiple_choice",
+   "qc": false,
+   "weight": 21.375,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (2)"
+   },
+   "solution": [
+    "3x > 3",
+    "x > 1",
+    "smallest integer: 2",
+    "Answer: D"
+   ],
+   "batch": "batch_04"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_864764_b1-2026-0004",
+   "blind_id": "Q-8c616d96",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_864764_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "6",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "6"
+   },
+   "solution": [
+    "-5t^2 + 60t + 46 = 226",
+    "5t^2 - 60t + 180 = 0",
+    "t^2 - 12t + 36 = 0",
+    "(t - 6)^2 = 0",
+    "t = 6",
+    "Answer: 6"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-di-15-013-3",
+   "blind_id": "Q-a83bded4",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "data_interpretation",
+   "difficulty": "hard",
+   "origin": "template",
+   "family": "original_template",
+   "answer_format": "multiple_choice_multi",
+   "qc": false,
+   "weight": 18.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B",
+     "C"
+    ],
+    "display": "B, C"
+   },
+   "solution": [
+    "Above 145 in both years: Brook, Easton.",
+    "Delph: 145 and 165.",
+    "Brook: 235 and 180.",
+    "Easton: 200 and 260.",
+    "Glenn: 130 and 210.",
+    "Calder: 130 and 145."
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-tri-7-0050",
+   "blind_id": "Q-c46bbcce",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "triangles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "tri",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "value",
+    "value": "73",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "73"
+   },
+   "solution": [
+    "d² = 48² + 55² = 5329",
+    "d = 73",
+    "Answer: 73"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0017",
+   "blind_id": "Q-f888c771",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (The relationship cannot be determined from the information given.)"
+   },
+   "solution": [
+    "x could be 6 or −6: A can be greater or smaller.",
+    "Answer: D"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-aqua-00224",
+   "blind_id": "Q-7ed5fd82",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "word_problems_arithmetic",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($10,000)"
+   },
+   "solution": [
+    "x + 315000 = 5*65000",
+    "x = 10000",
+    "Answer: A"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-aqua-00015",
+   "blind_id": "Q-17ed21ec",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "word_problems_arithmetic",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 15.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($68.00)"
+   },
+   "solution": [
+    "1.04*x + 2 = 72.72",
+    "x = 68",
+    "Answer: A"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0096",
+   "blind_id": "Q-a270f7ae",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "24",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "24"
+   },
+   "solution": [
+    "Total = 4 × 8 = 32",
+    "Sum of the 3 = 8",
+    "x = 32 - 8 = 24",
+    "Answer: 24"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_fcbc7f_b2-2026-0003",
+   "blind_id": "Q-da39821f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_fcbc7f_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "value",
+    "value": "10",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "10"
+   },
+   "solution": [
+    "r = (6*6 + 7) mod 11",
+    "6*6 + 7 = 43",
+    "43 = 11*3 + 10",
+    "0 <= 10 < 11",
+    "r = 10",
+    "Answer: 10"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_91c362_b3-2026-0003",
+   "blind_id": "Q-519b9760",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "solids",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_91c362_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (6)"
+   },
+   "solution": [
+    "The two hemispheres together have the volume of one sphere.",
+    "V_hemispheres = (4/3)*pi*9^3 = 972pi",
+    "V_cylinder = pi*9^2*x = 81pi*x",
+    "81pi*x + 972pi = 1458pi",
+    "81x = 1458 - 972 = 486",
+    "x = 486/81 = 6",
+    "Answer: E"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0058",
+   "blind_id": "Q-fb18303b",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (4)"
+   },
+   "solution": [
+    "n = 7q + 3",
+    "n + 8 = 7q + 11",
+    "11 = 7 + 4",
+    "remainder 4",
+    "Answer: C"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-cylvol-2026-0002",
+   "blind_id": "Q-cf1655cc",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "solids",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "cylvol",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 19.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (54π)"
+   },
+   "solution": [
+    "r = 6/2 = 3",
+    "V = π × 3² × 6 = 54π",
+    "Answer: C"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_d1f41d_b2-2026-0003",
+   "blind_id": "Q-b47d6fb1",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "primes_factors",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_d1f41d_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (19)"
+   },
+   "solution": [
+    "34^2 - 4^2 = (34 - 4)(34 + 4)",
+    "(34 - 4)(34 + 4) = 30*38",
+    "30*38 = 4*19*5*3",
+    "The prime factors are 2, 19, 5, and 3, with repeats possible.",
+    "Since 19 > 5 and 19 > 3, p = 19.",
+    "Answer: C"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-alg-001",
+   "blind_id": "Q-6a27449d",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "hard",
+   "origin": "hand",
+   "family": "original_author",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 1.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (The relationship cannot be determined from the information given)"
+   },
+   "solution": [
+    "Try x = 2: x^2 = 4 > 2, so A is greater.",
+    "Try x = 1/2: x^2 = 1/4 < 1/2, so B is greater.",
+    "Different values give different answers. Answer: D"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0041",
+   "blind_id": "Q-a7537410",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "19",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "19"
+   },
+   "solution": [
+    "Total = 5 × 13 = 65",
+    "Sum of the 4 = 46",
+    "x = 65 - 46 = 19",
+    "Answer: 19"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-tri-7-0003",
+   "blind_id": "Q-f8ce24b0",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "triangles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "tri",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "value",
+    "value": "104",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "104"
+   },
+   "solution": [
+    "d² = 96² + 40² = 10816",
+    "d = 104",
+    "Answer: 104"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-aqua-00375",
+   "blind_id": "Q-1dc7a80d",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "word_problems_arithmetic",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (240)"
+   },
+   "solution": [
+    "48 = 12*x/60",
+    "x = 240",
+    "Answer: B"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_21dd1b_b2-2026-0006",
+   "blind_id": "Q-62ee6ed1",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "solids",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_21dd1b_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (81)"
+   },
+   "solution": [
+    "2πr = 6π",
+    "2r = 6",
+    "r = 3",
+    "kπ = πr^2h = π(3)^2(9)",
+    "k = 81",
+    "Answer: B"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0088",
+   "blind_id": "Q-78e8843f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (9)"
+   },
+   "solution": [
+    "n = 10q + 3",
+    "n + 16 = 10q + 19",
+    "19 = 10 + 9",
+    "remainder 9",
+    "Answer: D"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-tri-7-0043",
+   "blind_id": "Q-ca70d566",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "triangles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "tri",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "value",
+    "value": "95",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "95"
+   },
+   "solution": [
+    "d² = 76² + 57² = 9025",
+    "d = 95",
+    "Answer: 95"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_40fa22_b1-2026-0004",
+   "blind_id": "Q-1cb79dd6",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "statistics_sets",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_40fa22_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (33)"
+   },
+   "solution": [
+    "23 + 24 = 47",
+    "2*7 = 14",
+    "x = 23 + 24 - 2*7",
+    "x = 47 - 14",
+    "x = 33",
+    "Answer: B"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_7acb61_b2-2026-0007",
+   "blind_id": "Q-3d783f71",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "linear_equations",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_7acb61_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 25.0,
+   "key": {
+    "kind": "value",
+    "value": "13",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "13"
+   },
+   "solution": [
+    "12 + 4h - 4 = 60",
+    "4h - 4 = 60 - 12",
+    "4h = 60 - 12 + 4",
+    "4h = 4*13",
+    "h = 13",
+    "Answer: 13"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-di-16-010-1",
+   "blind_id": "Q-091fa46a",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "data_interpretation",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "original_template",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 12.0,
+   "key": {
+    "kind": "value",
+    "value": "20",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "20"
+   },
+   "solution": [
+    "2023 total = 530; 2024 total = 550.",
+    "Difference = 20."
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-aqua-00402",
+   "blind_id": "Q-cf06e9b4",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "percent_change",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (50 %)"
+   },
+   "solution": [
+    "p = (90*7.50 - 450)/450*100",
+    "p = 50",
+    "Answer: A"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_ee49b5_b1-2026-0001",
+   "blind_id": "Q-5bebb1d3",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "ratios_algebra",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_ee49b5_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "value",
+    "value": "54",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "54"
+   },
+   "solution": [
+    "initial white tiles = (5/3)x",
+    "x/((5/3)x + 36) = 3/7",
+    "7x = 3((5/3)x + 36)",
+    "7x = 5x + 3*36",
+    "2x = 3*36",
+    "x = (3*36)/2 = 54",
+    "Answer: 54"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0023",
+   "blind_id": "Q-f4adbace",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (The relationship cannot be determined from the information given.)"
+   },
+   "solution": [
+    "x could be 3 or −3: A can be greater or smaller.",
+    "Answer: D"
+   ],
+   "batch": "batch_05"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_b4f6c0_b2-2026-0004",
+   "blind_id": "Q-9ce43978",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "word_problems_arithmetic",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_b4f6c0_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 15.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (39)"
+   },
+   "solution": [
+    "Total sample packets packed: 27*2 + 45*4 = 234.",
+    "Total time: 2 + 4 = 6 hours.",
+    "At a constant rate of x, the total would be x*6.",
+    "x*6 = 234.",
+    "x = 234/6.",
+    "x = 39.",
+    "Answer: B"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_86e6ff_b1-2026-0008",
+   "blind_id": "Q-423be8ce",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "fractions_percents",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_86e6ff_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 16.3333,
+   "key": {
+    "kind": "value",
+    "value": "1890",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "1890"
+   },
+   "solution": [
+    "100 - 10 = 90",
+    "3500*90/100 = 3150",
+    "1 - 2/5 = 3/5",
+    "3150*3/5 = 1890",
+    "n = 1890",
+    "Answer: 1890"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_9fa23f_b3-2026-0004",
+   "blind_id": "Q-87d6d39f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "median_mode_range",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_9fa23f_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "25",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "25"
+   },
+   "solution": [
+    "The seven displayed numerical values in increasing order are 31, 35, 40, 44, 50, 53, 55.",
+    "Their range is 55 - 31 = 24, which is less than 30, so x must lie outside the displayed interval.",
+    "If x were greater than 55, the median would be (44 + 50)/2 = 47, not 42.",
+    "Thus x is less than 31, and the middle two ordered values are 40 and 44, giving (40 + 44)/2 = 42.",
+    "The range equation is 55 - x = 30.",
+    "x = 55 - 30 = 25.",
+    "Answer: 25"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_c18c1e_b3-2026-0008",
+   "blind_id": "Q-2b30d325",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_c18c1e_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "value",
+    "value": "14",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "14"
+   },
+   "solution": [
+    "Let r be the solution common to both equations, and let t be the other solution of x^2 - kx + 48 = 0.",
+    "The roots of x^2 - 20x + 84 = 0 have product 84.",
+    "Thus the product of the three distinct solutions is 84t = 672, so t = 672/84 = 8.",
+    "For x^2 - kx + 48 = 0, the product of the roots is 48, so r(8) = 48 and r = 48/8 = 6.",
+    "For x^2 - kx + 48 = 0, the sum of the roots is k.",
+    "k = 6 + 8 = 14",
+    "Answer: 14"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_c68004_b2-2026-0008",
+   "blind_id": "Q-8415fbbe",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "statistics_sets",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_c68004_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 15.5,
+   "key": {
+    "kind": "value",
+    "value": "27",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "27"
+   },
+   "solution": [
+    "62 - 15 = 47 visitors visited at least one of the two halls.",
+    "47 - 32 = 15 visitors visited both halls.",
+    "35 - 15 = 20 visitors visited only the sculpture hall.",
+    "32 - 20 = 12 visitors visited only the photography hall.",
+    "12 + 15 = 27, so x = 27.",
+    "Answer: 27"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_2e43a3_b2-2026-0010",
+   "blind_id": "Q-747fb770",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "circles",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_2e43a3_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "25",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "25"
+   },
+   "solution": [
+    "2πr = 24π, so r = 24/2 = 12",
+    "Outer radius = 12 + 1 = 13",
+    "xπ = π(13^2 - 12^2)",
+    "x = 169 - 144",
+    "x = 25",
+    "Answer: 25"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-probint-2026-0003",
+   "blind_id": "Q-90b24b82",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "probability",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "probint",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (3/5)"
+   },
+   "solution": [
+    "given Spanish: 10 students",
+    "of them, 6 take French",
+    "P = 6/10",
+    "Answer: C"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0038",
+   "blind_id": "Q-e257d90f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0060",
+   "blind_id": "Q-97933bf3",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "22",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "22"
+   },
+   "solution": [
+    "Total = 6 × 13 = 78",
+    "Sum of the 5 = 56",
+    "x = 78 - 56 = 22",
+    "Answer: 22"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_d7fb5f_b1-2026-0003",
+   "blind_id": "Q-d384324b",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_d7fb5f_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "4",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "4"
+   },
+   "solution": [
+    "4*11 + 5 = 49",
+    "49 - 2*11 = 27",
+    "27 + 10 = 37",
+    "37 = 11*3 + 4",
+    "r = 4",
+    "Answer: 4"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_e51cfb_b3-2026-0007",
+   "blind_id": "Q-b6889c13",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "ratios_algebra",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_e51cfb_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "612",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "612"
+   },
+   "solution": [
+    "Let x be the initial total number of sample envelopes.",
+    "initial plain = 2x/(2+7) and initial insulated = 7x/(2+7)",
+    "4(2x/(2+7) + 344) = 5(7x/(2+7) - 92)",
+    "4*2x + 4*344(2+7) = 5*7x - 5*92(2+7)",
+    "(5*7 - 4*2)x = (2+7)(4*344 + 5*92)",
+    "x = (2+7)(4*344 + 5*92)/(5*7 - 4*2)",
+    "x = 612",
+    "Answer: 612"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_4b4d4f_b1-2026-0004",
+   "blind_id": "Q-8e2711a8",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "solids",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_4b4d4f_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.0,
+   "key": {
+    "kind": "value",
+    "value": "14",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "14"
+   },
+   "solution": [
+    "17*4*h = 952",
+    "68h = 952",
+    "h = 952/68",
+    "h = 14",
+    "Answer: 14"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_25bb87_b3-2026-0009",
+   "blind_id": "Q-bd0de0d1",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "word_problems_arithmetic",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_25bb87_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (240)"
+   },
+   "solution": [
+    "18*13 + 1 = 235",
+    "7*16 = 112",
+    "(2/3)n + 112 - 37 = 235",
+    "(2/3)n = 235 - 112 + 37 = 160",
+    "n = (3/2)*160 = 240",
+    "Answer: A"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0035",
+   "blind_id": "Q-38250935",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (The two quantities are equal.)"
+   },
+   "solution": [
+    "x > 0 so x = 7: equal.",
+    "Answer: C"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-rate-2026-0002",
+   "blind_id": "Q-9e944b4a",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "ratios_algebra",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "rate",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (36)"
+   },
+   "solution": [
+    "18/6 = 3 per hour",
+    "3 × 12 = 36",
+    "Answer: C"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-aqua-00505",
+   "blind_id": "Q-3c697b7f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 23.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (30)"
+   },
+   "solution": [
+    "20*9/60 = 6*x/60",
+    "x = 30",
+    "Answer: A"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_3e2821_b1-2026-0008",
+   "blind_id": "Q-c9c822ec",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "linear_equations",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_3e2821_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 14.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (15)"
+   },
+   "solution": [
+    "10n + 15 = 5n + 90",
+    "10n - 5n = 90 - 15",
+    "5n = 75",
+    "n = 75/5",
+    "n = 15",
+    "Answer: C"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0116",
+   "blind_id": "Q-01df0635",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (5)"
+   },
+   "solution": [
+    "n = 12q + 2",
+    "n + 15 = 12q + 17",
+    "17 = 12 + 5",
+    "remainder 5",
+    "Answer: A"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-rootsum-7-0114",
+   "blind_id": "Q-ce2074b2",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "rootsum",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "7",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "7"
+   },
+   "solution": [
+    "(x − 2)(x − 5) = 0",
+    "sum = 7",
+    "Answer: 7"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-di-15-024-3",
+   "blind_id": "Q-e02e77be",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "data_interpretation",
+   "difficulty": "hard",
+   "origin": "template",
+   "family": "original_template",
+   "answer_format": "multiple_choice_multi",
+   "qc": false,
+   "weight": 18.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A",
+     "C",
+     "E"
+    ],
+    "display": "A, C, E"
+   },
+   "solution": [
+    "Above 100 in both years: Delph, Glenn, Brook.",
+    "Delph: 150 and 165.",
+    "Fairley: 140 and 100.",
+    "Glenn: 215 and 225.",
+    "Hayle: 70 and 30.",
+    "Brook: 300 and 330."
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_0edb13_b3-2026-0004",
+   "blind_id": "Q-0a27489f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "primes_factors",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_0edb13_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "9",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "9"
+   },
+   "solution": [
+    "A positive factor of N is 2^i*3^j*13^k, where 0 <= i <= 4, 0 <= j <= 5, and 0 <= k <= 2.",
+    "Divisible by 12 = 2^2*3 means i >= 2 and j >= 1.",
+    "Divisible by 18 = 2*3^2; since i >= 2 already, not being divisible by 18 requires j < 2.",
+    "Therefore j = 1, while i has 4 - 1 choices and k has 2 + 1 choices.",
+    "d = (4 - 1)(2 + 1) = 9",
+    "Answer: 9"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0031",
+   "blind_id": "Q-fcd42464",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (Quantity B is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: B"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_06052d_b3-2026-0003",
+   "blind_id": "Q-db0f6edf",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "fractions_percents",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_06052d_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (24000)"
+   },
+   "solution": [
+    "After the first removal, (1 - 1/8)n = ((8-1)/8)n remained.",
+    "After the second removal, (1 - 25/100)((8-1)/8)n = (75/100)((8-1)/8)n remained.",
+    "So ((8-1)/8)(75/100)n + 3150 = 18900.",
+    "((8-1)75/(100*8))n = 18900 - 3150 = 15750.",
+    "n = 15750*(100*8)/((8-1)*75).",
+    "n = 24000.",
+    "Answer: E"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_30db6b_b3-2026-0005",
+   "blind_id": "Q-3c485bae",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_30db6b_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (1084)"
+   },
+   "solution": [
+    "x - 4 is a common multiple of 10, 18, and 20.",
+    "lcm(10, 18, 20) = 180",
+    "So x = 180n + 4 for some integer n.",
+    "904 = 180(6 - 1) + 4 < 966",
+    "1084 = 180(6) + 4 > 966",
+    "x = 1084",
+    "Answer: B"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0016",
+   "blind_id": "Q-2f275cfc",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_06"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_0f1f61_b2-2026-0007",
+   "blind_id": "Q-ccf4fff9",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadrilaterals",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_0f1f61_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "value",
+    "value": "385",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "385"
+   },
+   "solution": [
+    "Rectangle area = 33*14 = 462",
+    "Trapezoid area = ((14+8)*7)/2",
+    "Trapezoid area = 77",
+    "x = 462 - 77",
+    "x = 385",
+    "Answer: 385"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_9641f6_b3-2026-0002",
+   "blind_id": "Q-109c6561",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "circles",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_9641f6_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "value",
+    "value": "10",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "10"
+   },
+   "solution": [
+    "outer radius = r, so inner radius = r - 5",
+    "arc difference = theta*r - theta*(r - 5) = theta*5 = 22",
+    "area = (1/2)*theta*(r^2 - (r - 5)^2)",
+    "area = (1/2)*(theta*5)*(2r - 5) = 22*(2r - 5)/2",
+    "22*(2r - 5)/2 = 165",
+    "2r - 5 = 2*165/22 = 15",
+    "r = (15 + 5)/2 = 10",
+    "Answer: 10"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0052",
+   "blind_id": "Q-26dc6ac3",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (7)"
+   },
+   "solution": [
+    "n = 10q + 9",
+    "n + 8 = 10q + 17",
+    "17 = 10 + 7",
+    "remainder 7",
+    "Answer: C"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-probint-2026-0015",
+   "blind_id": "Q-24e1aefd",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "probability",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "probint",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (3/13)"
+   },
+   "solution": [
+    "given Spanish: 13 students",
+    "of them, 3 take French",
+    "P = 3/13",
+    "Answer: A"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0102",
+   "blind_id": "Q-86a3c253",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "19",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "19"
+   },
+   "solution": [
+    "Total = 4 × 13 = 52",
+    "Sum of the 3 = 33",
+    "x = 52 - 33 = 19",
+    "Answer: 19"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_514fb1_b1-2026-0004",
+   "blind_id": "Q-1adb2f56",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadrilaterals",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_514fb1_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.5,
+   "key": {
+    "kind": "value",
+    "value": "2",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "2"
+   },
+   "solution": [
+    "18*5 = 90",
+    "118 - 90 = 28",
+    "((18+10)*x)/2 = 28",
+    "(28*x)/2 = 28",
+    "28*x = 2*28",
+    "x = 2",
+    "Answer: 2"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_cae0d6_b3-2026-0001",
+   "blind_id": "Q-27f3942d",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "triangles",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_cae0d6_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "52",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "52"
+   },
+   "solution": [
+    "x + x + (180 - 2*x) = 180",
+    "(180 - 2*x)/(3 + 1) + x + 109 = 180",
+    "180 - 2*x + (3 + 1)*x + (3 + 1)*109 = 180*(3 + 1)",
+    "(3 - 1)*x + (3 + 1)*109 = 180*3",
+    "(3 - 1)*x = 180*3 - (3 + 1)*109",
+    "x = 52",
+    "Answer: 52"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_f95b97_b2-2026-0003",
+   "blind_id": "Q-73f5b16b",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "median_mode_range",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_f95b97_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (126)"
+   },
+   "solution": [
+    "In increasing order, the values are 10, 17, 24, 32, 42, 48, 48, 51.",
+    "With 8 values, the median is (32 + 42)/2 = 37.",
+    "The only repeated value is 48, so the mode is 48.",
+    "The range is 51 - 10 = 41.",
+    "s = 37 + 48 + 41.",
+    "s = 126",
+    "Answer: C"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0007",
+   "blind_id": "Q-4cbc7fb2",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (Quantity B is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: B"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0004",
+   "blind_id": "Q-47c65449",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (3)"
+   },
+   "solution": [
+    "n = 5q + 4",
+    "n + 4 = 5q + 8",
+    "8 = 5 + 3",
+    "remainder 3",
+    "Answer: B"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_53d1fa_b2-2026-0002",
+   "blind_id": "Q-de3f3451",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "triangles",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_53d1fa_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (36)"
+   },
+   "solution": [
+    "By the exterior angle theorem, (x + 24) + (2x - 18) = 114.",
+    "3x + 24 - 18 = 114",
+    "3x = 114 - 24 + 18",
+    "3x = 3*36",
+    "x = 36",
+    "Answer: C"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-aqua-00128",
+   "blind_id": "Q-0f8a2306",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "percent_change",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 26.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (25300)"
+   },
+   "solution": [
+    "x/1.15 = 18700/0.85",
+    "x = 25300",
+    "Answer: B"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0022",
+   "blind_id": "Q-f2591318",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0025",
+   "blind_id": "Q-d5efa3ad",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_f53d6b_b1-2026-0006",
+   "blind_id": "Q-ad80ab08",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "circles",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_f53d6b_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "121",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "121"
+   },
+   "solution": [
+    "The diameter of the fountain is 24 - 2(1) = 22.",
+    "The radius is 22/2 = 11.",
+    "xπ = π(11)^2",
+    "x = 11^2",
+    "x = 121",
+    "Answer: 121"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-rootsum-7-0040",
+   "blind_id": "Q-23c4b3f2",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "rootsum",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "13",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "13"
+   },
+   "solution": [
+    "(x − 8)(x − 5) = 0",
+    "sum = 13",
+    "Answer: 13"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_ab7474_b1-2026-0005",
+   "blind_id": "Q-047edc1d",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "primes_factors",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_ab7474_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "19",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "19"
+   },
+   "solution": [
+    "9x = 30^2 - 27^2",
+    "30^2 - 27^2 = (30 - 27)(30 + 27)",
+    "(30 - 27)(30 + 27) = 3 * 57 = 171",
+    "9x = 171",
+    "x = 171/9 = 19",
+    "Answer: 19"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0019",
+   "blind_id": "Q-61526170",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_6c5c2e_b1-2026-0008",
+   "blind_id": "Q-01cd568e",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "median_mode_range",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_6c5c2e_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "13",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "13"
+   },
+   "solution": [
+    "Ordered values: 13, 17, 17, 21, 21, 24, 26",
+    "least = 13",
+    "greatest = 26",
+    "r = greatest - least = 26 - 13",
+    "r = 13",
+    "Answer: 13"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_8eefca_b1-2026-0009",
+   "blind_id": "Q-38902dd9",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_8eefca_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (16/33)"
+   },
+   "solution": [
+    "Total folders = 4 + 8 = 12.",
+    "P(yellow then green) = (8/12)(4/(12-1)) = 8*4/(12*(12-1)).",
+    "P(green then yellow) = (4/12)(8/(12-1)) = 4*8/(12*(12-1)).",
+    "p = 8*4/(12*(12-1)) + 4*8/(12*(12-1)) = 64/132.",
+    "p = 16/33.",
+    "Answer: E"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0140",
+   "blind_id": "Q-dfa7fd10",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (4)"
+   },
+   "solution": [
+    "n = 6q + 4",
+    "n + 6 = 6q + 10",
+    "10 = 6 + 4",
+    "remainder 4",
+    "Answer: C"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0030",
+   "blind_id": "Q-adb40a87",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "26",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "26"
+   },
+   "solution": [
+    "Total = 5 × 10 = 50",
+    "Sum of the 4 = 24",
+    "x = 50 - 24 = 26",
+    "Answer: 26"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_2cf8fc_b2-2026-0010",
+   "blind_id": "Q-408f77d5",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "fractions_percents",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_2cf8fc_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "value",
+    "value": "286",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "286"
+   },
+   "solution": [
+    "(1 - 1/6)x = (5/6)x",
+    "(1 - 40/100)*(5/6)x = (60/100)*(5/6)x",
+    "143 = (300/600)x",
+    "x = 143*600/300",
+    "x = 286",
+    "Answer: 286"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-succ-7-0014",
+   "blind_id": "Q-cadedd23",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "fractions_percents",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "succ",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 16.3333,
+   "key": {
+    "kind": "value",
+    "value": "-1",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "-1"
+   },
+   "solution": [
+    "1.1 × 0.9 = 0.99",
+    "change = -1%",
+    "Answer: -1"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0052",
+   "blind_id": "Q-cadb9a9f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "24",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "24"
+   },
+   "solution": [
+    "Total = 4 × 19 = 76",
+    "Sum of the 3 = 52",
+    "x = 76 - 52 = 24",
+    "Answer: 24"
+   ],
+   "batch": "batch_07"
+  },
+  {
+   "id": "gre-quant-gen-tri-7-0034",
+   "blind_id": "Q-ed44dfd6",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "triangles",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "tri",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "value",
+    "value": "5",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "5"
+   },
+   "solution": [
+    "d² = 4² + 3² = 25",
+    "d = 5",
+    "Answer: 5"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-rootsum-7-0094",
+   "blind_id": "Q-3f6bf363",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "rootsum",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "1",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "1"
+   },
+   "solution": [
+    "(x − 0)(x − 1) = 0",
+    "sum = 1",
+    "Answer: 1"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_ebd2da_b1-2026-0010",
+   "blind_id": "Q-5cc6b743",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadrilaterals",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_ebd2da_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 19.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (30)"
+   },
+   "solution": [
+    "Let x be the length of the longer parallel side, so the shorter parallel side is x - 8.",
+    "(4/2)(x + x - 8) = 104",
+    "4(2x - 8)/2 = 104",
+    "2x - 8 = 52",
+    "2x = 52 + 8 = 2*30",
+    "x = 30",
+    "Answer: B"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-di-15-022-1",
+   "blind_id": "Q-e1dde505",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "data_interpretation",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "original_template",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (80%)"
+   },
+   "solution": [
+    "Glenn: 75 in 2023 and 135 in 2024 (hundreds).",
+    "Percent change = (135 - 75) / 75 × 100 = 80%."
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-di-16-006-3",
+   "blind_id": "Q-261652e7",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "data_interpretation",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "original_template",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 24.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (8%)"
+   },
+   "solution": [
+    "2024 total = 550; Delph = 45.",
+    "45 / 550 x 100 = 8.2%, which is 8% to the nearest percent."
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_8dac58_b1-2026-0009",
+   "blind_id": "Q-613b122f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "probability",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_8dac58_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 17.5,
+   "key": {
+    "kind": "value",
+    "value": "9/26",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "9/26"
+   },
+   "solution": [
+    "Total postcards = 16 + 10 = 26.",
+    "Gloss postcards = 11 + 6 = 17.",
+    "Postcards without a gloss finish = 26 - 17 = 9.",
+    "p = 9/26.",
+    "Answer: 9/26"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_5b3425_b2-2026-0010",
+   "blind_id": "Q-a895ec58",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_5b3425_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (12)"
+   },
+   "solution": [
+    "3q^2 - 72q + 432 = 0",
+    "q^2 - 24q + 144 = 0",
+    "q^2 - 2*12*q + 12^2 = 0",
+    "(q - 12)^2 = 0",
+    "q = 12",
+    "Answer: A"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-succ-7-0006",
+   "blind_id": "Q-495479f6",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "fractions_percents",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "succ",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 16.3333,
+   "key": {
+    "kind": "value",
+    "value": "-12",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "-12"
+   },
+   "solution": [
+    "1.1 × 0.8 = 0.88",
+    "change = -12%",
+    "Answer: -12"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_d1bf14_b3-2026-0008",
+   "blind_id": "Q-0dd054f5",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadrilaterals",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_d1bf14_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "66",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "66"
+   },
+   "solution": [
+    "Let x be the length of the shorter base.",
+    "Each horizontal overhang is sqrt(30^2 - 18^2) = 24.",
+    "The longer base is x + 2*24.",
+    "(18/2)*(x + x + 2*24) = 1620.",
+    "x + 24 = 1620/18.",
+    "x = 1620/18 - 24 = 66.",
+    "Answer: 66"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0039",
+   "blind_id": "Q-0c2fc811",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (3)"
+   },
+   "solution": [
+    "n = 10q + 7",
+    "n + 6 = 10q + 13",
+    "13 = 10 + 3",
+    "remainder 3",
+    "Answer: A"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0001",
+   "blind_id": "Q-b9253c05",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (The two quantities are equal.)"
+   },
+   "solution": [
+    "x > 0 so x = 5: equal.",
+    "Answer: C"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_003ce7_b3-2026-0009",
+   "blind_id": "Q-6f53bc06",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_003ce7_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (98)"
+   },
+   "solution": [
+    "Total of all 10 measurements = 10*69 = 690",
+    "Total of the remaining 8 measurements = (10 - 2)*72 = 576",
+    "Sum of the smallest and largest measurements = 690 - 576 = 114",
+    "Let x be the largest measurement, so the smallest measurement is x - 82.",
+    "x + (x - 82) = 114",
+    "2x = 114 + 82 = 196",
+    "x = 98",
+    "Answer: D"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-aqua-00272",
+   "blind_id": "Q-2f725450",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ((zy – 2x)/(z -2))"
+   },
+   "solution": [
+    "Equivalent to: (y*z-2*x)/(z-2)",
+    "Answer: D"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0004",
+   "blind_id": "Q-9e12b0a6",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_864764_b1-2026-0005",
+   "blind_id": "Q-a91564a4",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "quadratic_equations",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgre_864764_b1",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 21.0,
+   "key": {
+    "kind": "value",
+    "value": "5",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "5"
+   },
+   "solution": [
+    "-2t^2 + 20t + 40 = 90",
+    "2t^2 - 20t + 50 = 0",
+    "t^2 - 10t + 25 = 0",
+    "(t - 5)^2 = 0",
+    "t = 5",
+    "Answer: 5"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_26d0fd_b3-2026-0005",
+   "blind_id": "Q-9f7f7b39",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "percent_change",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_26d0fd_b3",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 20.0,
+   "key": {
+    "kind": "value",
+    "value": "4.65",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "4.65"
+   },
+   "solution": [
+    "Product A July revenue factor = (100 + 15)(100 - 5)/10000 = 10925/10000.",
+    "Product B July revenue factor = (100 - 10)(100 + 15)/10000 = 10350/10000.",
+    "Using 100 as the combined June revenue, July revenue = 20(10925/10000) + (100 - 20)(10350/10000).",
+    "July revenue = 1046500/10000.",
+    "100(1 + p/100) = 1046500/10000.",
+    "p = 4.65",
+    "Answer: 4.65"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0030",
+   "blind_id": "Q-9ea80ddd",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (Quantity A is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: A"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-avg-7-0083",
+   "blind_id": "Q-86385988",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avg",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "value",
+    "value": "14",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "14"
+   },
+   "solution": [
+    "Total = 4 × 11 = 44",
+    "Sum of the 3 = 30",
+    "x = 44 - 30 = 14",
+    "Answer: 14"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_36e270_b2-2026-0008",
+   "blind_id": "Q-ed8abf11",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "ratios_algebra",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_36e270_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 27.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (150)"
+   },
+   "solution": [
+    "Let g be the original number of green binders.",
+    "Original yellow binders = (3/15)g, so original total = ((15 + 3)/15)g.",
+    "After 75 yellow binders are added, total = ((15 + 3)/15)g + 75.",
+    "17g = 10(((15 + 3)/15)g + 75)",
+    "(17 - 10(15 + 3)/15)g = 10*75",
+    "g = 15*10",
+    "Answer: B"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_c68004_b2-2026-0004",
+   "blind_id": "Q-abc16679",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "statistics_sets",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgre_c68004_b2",
+   "answer_format": "numeric_entry",
+   "qc": false,
+   "weight": 15.5,
+   "key": {
+    "kind": "value",
+    "value": "21",
+    "accept": [],
+    "tolerance": 0.0,
+    "display": "21"
+   },
+   "solution": [
+    "51 - 8 = 43 visitors visited at least one of the two halls.",
+    "43 - 37 = 6 visitors visited both halls.",
+    "28 - 6 = 22 visitors visited only the sculpture hall.",
+    "37 - 22 = 15 visitors visited only the photography hall.",
+    "15 + 6 = 21, so x = 21.",
+    "Answer: 21"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-g_xgre_722808_b3-2026-0006",
+   "blind_id": "Q-6ebcb52b",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "linear_equations",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgre_722808_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 22.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (15000)"
+   },
+   "solution": [
+    "3925 - 175 = 3750",
+    "(25x)/100 + 3750 = (50x)/100",
+    "3750 = ((50 - 25)x)/100",
+    "3750 = (25x)/100",
+    "x = 100(3750)/25",
+    "x = 15000",
+    "Answer: A"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-rem-7-0041",
+   "blind_id": "Q-ce184d1f",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "integers_divisibility",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 18.8889,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (4)"
+   },
+   "solution": [
+    "n = 9q + 2",
+    "n + 11 = 9q + 13",
+    "13 = 9 + 4",
+    "remainder 4",
+    "Answer: E"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-gen-qc-7-0032",
+   "blind_id": "Q-7b593ba5",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "algebraic_comparison",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "qc",
+   "answer_format": "quantitative_comparison",
+   "qc": true,
+   "weight": 2.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (Quantity B is greater.)"
+   },
+   "solution": [
+    "Solve for x, then compare.",
+    "Answer: B"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-aqua-00202",
+   "blind_id": "Q-a70b205a",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "averages",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 19.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (46.)"
+   },
+   "solution": [
+    "(g + t)/2 = t + 23",
+    "d = g - t",
+    "d = 46",
+    "Answer: A"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gre-quant-aqua-00282",
+   "blind_id": "Q-bc212ec4",
+   "bank": "gre_quant",
+   "exam": "GRE Quant",
+   "skill": "linear_equations",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 14.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (144km)"
+   },
+   "solution": [
+    "d/4 = d/6 + 12",
+    "d = 144",
+    "Answer: B"
+   ],
+   "batch": "batch_08"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_787357_b1-2026-0001",
+   "blind_id": "Q-8f398515",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_787357_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (15)"
+   },
+   "solution": [
+    "4p + 8 - 4 = 64",
+    "4p + 8 = 64 + 4",
+    "4p = 64 + 4 - 8 = 4*15",
+    "p = 15",
+    "Answer: C"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_014908_b2-2026-0005",
+   "blind_id": "Q-f966306d",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_014908_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (8)"
+   },
+   "solution": [
+    "sqrt((2**12)*(2**8))/(2**2) = 2**x",
+    "sqrt(2**(12+8))/(2**2) = 2**x",
+    "2**((12+8)/2)/(2**2) = 2**x",
+    "2**(10-2) = 2**x",
+    "x = 8",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0089",
+   "blind_id": "Q-9e364f67",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (10)"
+   },
+   "solution": [
+    "(a^2)^4 = a^8",
+    "a^8 × a^2 = a^10",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0010",
+   "blind_id": "Q-3afc7e7a",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_44dbb8_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (1800)"
+   },
+   "solution": [
+    "5 minutes = 60*5 = 300 seconds",
+    "n/300 = 60/10",
+    "n = 300*60/10",
+    "n = 1800",
+    "Answer: C"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_5112d6_b1-2026-0005",
+   "blind_id": "Q-6602891c",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_5112d6_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (37)"
+   },
+   "solution": [
+    "5m = 5(33) - 18 + 38",
+    "5m = 5(33) + (38 - 18)",
+    "38 - 18 = 20",
+    "5m = 5(33) + 20",
+    "m = 33 + 20/5 = 37",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_e6ce34_b2-2026-0003",
+   "blind_id": "Q-9cc51318",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_e6ce34_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A ($35)"
+   },
+   "solution": [
+    "2x + 8(x + 30) + 20 - 40 = 570",
+    "2x + 8x + 240 + 20 - 40 = 570",
+    "10x + 240 + 20 - 40 = 570",
+    "10x = 570 - 240 - 20 + 40 = 350",
+    "x = 35",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_efe784_b2-2026-0002",
+   "blind_id": "Q-10e7a8fe",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_efe784_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (1)"
+   },
+   "solution": [
+    "gcd(9,24) = 3",
+    "lcm(9,24) = (9*24)/3 = 72",
+    "72 + 6 = 78",
+    "78 = 7*11 + 1",
+    "r = 1",
+    "Answer: E"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-work-7-0009",
+   "blind_id": "Q-09ca84f5",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "work",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (4)"
+   },
+   "solution": [
+    "Rates: 1/5 + 1/20 = 0.25 tank per hour",
+    "t = 4",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-aqua-00099",
+   "blind_id": "Q-9c3026b7",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (1260)"
+   },
+   "solution": [
+    "x = binomial(10, 5)*5",
+    "x = 1260",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_6b6019_b1-2026-0003",
+   "blind_id": "Q-e6944cd3",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_6b6019_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (4)"
+   },
+   "solution": [
+    "4(n + 8) + 16 = 64",
+    "4(n + 8) = 64 - 16",
+    "n + 8 = (64 - 16)/4",
+    "n + 8 = 12",
+    "n = 12 - 8",
+    "n = 4",
+    "Answer: C"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_ed3c44_b3-2026-0007",
+   "blind_id": "Q-17ff0c38",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_ed3c44_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (45)"
+   },
+   "solution": [
+    "Pre-surcharge bill = 5*480/6 = 400",
+    "Total page charges = 400 - 25 = 400 - 25",
+    "Page charges per copy = (400 - 25)/5 = 75",
+    "Cost of the first 15 pages = 15*3 = 45",
+    "w - 15 = (75 - 45)/1 = 30",
+    "w = 15 + 30 = 45",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_7b1b28_b1-2026-0006",
+   "blind_id": "Q-e69858c8",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_7b1b28_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (12)"
+   },
+   "solution": [
+    "5(p + 6) + 10p = 210",
+    "5p + 30 + 10p = 210",
+    "15p + 30 = 210",
+    "15p = 210 - 30 = 180",
+    "p = 12",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-aqua-00402",
+   "blind_id": "Q-dda2e5d1",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (50 %)"
+   },
+   "solution": [
+    "p = (90*7.50 - 450)/450*100",
+    "p = 50",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-aqua-00429",
+   "blind_id": "Q-cb04b031",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($618)"
+   },
+   "solution": [
+    "x = 5000*((1 + 0.12/2)**2 - 1)",
+    "x = 618",
+    "Answer: B"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-aqua-00079",
+   "blind_id": "Q-9d54cffc",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (2000)"
+   },
+   "solution": [
+    "a/b = 9/4",
+    "1.15*a = 5175",
+    "b = 2000",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_cf8d55_b3-2026-0001",
+   "blind_id": "Q-41e9fa0f",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_cf8d55_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B ($120)"
+   },
+   "solution": [
+    "Regular sign-up fee: 4m + 120",
+    "Discounted pre-charge total = (100 - 50)/100(4m + 120) + 10(100 - 40)/100 m",
+    "Discounted pre-charge total = (800m + 6000)/100",
+    "1275 = (100 + 25)/100 * (800m + 6000)/100",
+    "800m + 6000 = 102000",
+    "800m = 102000 - 6000",
+    "m = 120",
+    "Answer: B"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_546ccf_b3-2026-0001",
+   "blind_id": "Q-55065887",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_546ccf_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (4725)"
+   },
+   "solution": [
+    "Let n be the number of flagged parts before the change.",
+    "After the change, flagged parts = ((100 - 20)/100)n and accepted parts = ((100 + 60)/100)(37800 - n).",
+    "((100 - 20)/100)n + ((100 + 60)/100)(37800 - n) = ((100 + 50)/100)37800",
+    "(100 - 20)n + (100 + 60)(37800 - n) = (100 + 50)37800",
+    "-(20 + 60)n + (100 + 60)37800 = (100 + 50)37800",
+    "(20 + 60)n = (60 - 50)37800",
+    "n = ((60 - 50)37800)/(20 + 60) = 4725",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_31bb32_b2-2026-0007",
+   "blind_id": "Q-cdce8816",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_31bb32_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (8)"
+   },
+   "solution": [
+    "sqrt(2^(2x + 8))/2^2 = 2^10",
+    "2^((2x + 8)/2 - 2) = 2^10",
+    "(2x + 8)/2 - 2 = 10",
+    "2x + 8 = 2(10 + 2) = 24",
+    "2x = 24 - 8 = 16",
+    "x = 8",
+    "Answer: B"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_6853d0_b1-2026-0006",
+   "blind_id": "Q-78f08f00",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_6853d0_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (20)"
+   },
+   "solution": [
+    "(2*15 + 3r)/5 = 18",
+    "2*15 + 3r = 5*18",
+    "30 + 3r = 90",
+    "3r = 90 - 30 = 60",
+    "r = 20",
+    "Answer: C"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0014",
+   "blind_id": "Q-5d3e508a",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (7)"
+   },
+   "solution": [
+    "n = 9q + 8",
+    "n + 8 = 9q + 16",
+    "16 = 9 + 7",
+    "remainder 7",
+    "Answer: A"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_4c0d35_b1-2026-0001",
+   "blind_id": "Q-0128a8ce",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_4c0d35_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.25,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (0)"
+   },
+   "solution": [
+    "7*13 = 91",
+    "91 + 4 = 95",
+    "95 = 5*19 + 0",
+    "r = 0",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-aqua-00410",
+   "blind_id": "Q-d134d47b",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (25)"
+   },
+   "solution": [
+    "2*x = 10*5",
+    "x = 25",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0121",
+   "blind_id": "Q-8544134b",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (3)"
+   },
+   "solution": [
+    "n = 10q + 8",
+    "n + 5 = 10q + 13",
+    "13 = 10 + 3",
+    "remainder 3",
+    "Answer: B"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0127",
+   "blind_id": "Q-e054e5f6",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (8)"
+   },
+   "solution": [
+    "n = 11q + 9",
+    "n + 10 = 11q + 19",
+    "19 = 11 + 8",
+    "remainder 8",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_ed3c44_b3-2026-0006",
+   "blind_id": "Q-8f6d4f6e",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_ed3c44_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (50)"
+   },
+   "solution": [
+    "Pre-surcharge bill = 5*342/6 = 285",
+    "Total page charges = 285 - 15 = 285 - 15",
+    "Page charges per copy = (285 - 15)/3 = 90",
+    "Cost of the first 20 pages = 20*3 = 60",
+    "w - 20 = (90 - 60)/1 = 30",
+    "w = 20 + 30 = 50",
+    "Answer: D"
+   ],
+   "batch": "batch_09"
+  },
+  {
+   "id": "gmat-quant-gen-work-7-0002",
+   "blind_id": "Q-6161271d",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "work",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (4)"
+   },
+   "solution": [
+    "Rates: 1/6 + 1/12 = 0.25 tank per hour",
+    "t = 4",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-aqua-00147",
+   "blind_id": "Q-6796f27a",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (0.4)"
+   },
+   "solution": [
+    "t + c = 2",
+    "t + c/4 = 0.8",
+    "t = 0.4",
+    "Answer: C"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_9780dc_b3-2026-0006",
+   "blind_id": "Q-65ec9e79",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_9780dc_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (15)"
+   },
+   "solution": [
+    "sqrt((4^(x + 2) * 8^4)/2^6) = 2^20",
+    "sqrt((2^(2x + 2*2) * 2^(3*4))/2^6) = 2^20",
+    "sqrt(2^(2x + 2*2 + 3*4 - 6)) = 2^20",
+    "2^((2x + 2*2 + 3*4 - 6)/2) = 2^20",
+    "(2x + 2*2 + 3*4 - 6)/2 = 20",
+    "2x = 2*20 - 2*2 - 3*4 + 6",
+    "x = 15",
+    "Answer: E"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_6b6019_b1-2026-0008",
+   "blind_id": "Q-f11531eb",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_6b6019_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (7)"
+   },
+   "solution": [
+    "4(n + 8) + 16 = 76",
+    "4(n + 8) = 76 - 16",
+    "n + 8 = (76 - 16)/4",
+    "n + 8 = 15",
+    "n = 15 - 8",
+    "n = 7",
+    "Answer: B"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0107",
+   "blind_id": "Q-e06ea127",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (9)"
+   },
+   "solution": [
+    "(x^2)^4 = x^8",
+    "x^8 × x^1 = x^9",
+    "Answer: A"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-work-7-0016",
+   "blind_id": "Q-be5b01ad",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "work",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (5)"
+   },
+   "solution": [
+    "Rates: 1/6 + 1/30 = 0.2 tank per hour",
+    "t = 5",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_4c0d35_b1-2026-0004",
+   "blind_id": "Q-78ebce21",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_4c0d35_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.25,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (0)"
+   },
+   "solution": [
+    "7*11 = 77",
+    "77 + 3 = 80",
+    "80 = 5*16 + 0",
+    "r = 0",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0147",
+   "blind_id": "Q-a263e7b0",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (12)"
+   },
+   "solution": [
+    "(a^5)^2 = a^10",
+    "a^10 × a^2 = a^12",
+    "Answer: E"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-aqua-00455",
+   "blind_id": "Q-e6966d05",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (75)"
+   },
+   "solution": [
+    "x + 2.5*b + b = 250",
+    "x + b = 0.5*250",
+    "x = 75",
+    "Answer: C"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0139",
+   "blind_id": "Q-ed0887fb",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (3)"
+   },
+   "solution": [
+    "n = 7q + 5",
+    "n + 5 = 7q + 10",
+    "10 = 7 + 3",
+    "remainder 3",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_4814c8_b1-2026-0003",
+   "blind_id": "Q-f288f778",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_4814c8_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.8333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (224)"
+   },
+   "solution": [
+    "m - (25/100)*m = 168",
+    "(1 - 25/100)*m = 168",
+    "(75/100)*m = 168",
+    "m = 168*100/75",
+    "m = 224",
+    "Answer: A"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_014908_b2-2026-0008",
+   "blind_id": "Q-4b63009c",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_014908_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (4)"
+   },
+   "solution": [
+    "sqrt((2**8)*(2**4))/(2**2) = 2**x",
+    "sqrt(2**(8+4))/(2**2) = 2**x",
+    "2**((8+4)/2)/(2**2) = 2**x",
+    "2**(6-2) = 2**x",
+    "x = 4",
+    "Answer: C"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_246c0b_b2-2026-0005",
+   "blind_id": "Q-9ab738cf",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_246c0b_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (120)"
+   },
+   "solution": [
+    "15*20 = 300",
+    "2+3 = 5",
+    "q/300 = 2/5",
+    "q = 300*2/5",
+    "q = 120",
+    "Answer: B"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-mean-2026-0003",
+   "blind_id": "Q-64121e54",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "mean",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (27)"
+   },
+   "solution": [
+    "Total = 6 × 19 = 114",
+    "Sum of the 5 = 87",
+    "x = 114 - 87 = 27",
+    "Answer: C"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-avgnew-2026-0001",
+   "blind_id": "Q-545c8790",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "avgnew",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (9)"
+   },
+   "solution": [
+    "Old total = 5 × 21 = 105",
+    "New total = 6 × 19 = 114",
+    "Added number = 114 − 105 = 9",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0054",
+   "blind_id": "Q-11faa3db",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (17)"
+   },
+   "solution": [
+    "(a^5)^3 = a^15",
+    "a^15 × a^2 = a^17",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_f61924_b2-2026-0001",
+   "blind_id": "Q-f03b1fe1",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_f61924_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (30)"
+   },
+   "solution": [
+    "18*44 = 792",
+    "18*52 = 936",
+    "936 - 792 = 144",
+    "6x - (18 - 6)*3 = 144",
+    "6x = 144 + (18 - 6)*3",
+    "x = 30",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0056",
+   "blind_id": "Q-640e43e6",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (2)"
+   },
+   "solution": [
+    "n = 7q + 4",
+    "n + 5 = 7q + 9",
+    "9 = 7 + 2",
+    "remainder 2",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0091",
+   "blind_id": "Q-a5b85a77",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (5)"
+   },
+   "solution": [
+    "n = 6q + 2",
+    "n + 9 = 6q + 11",
+    "11 = 6 + 5",
+    "remainder 5",
+    "Answer: A"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_4a8b20_b2-2026-0003",
+   "blind_id": "Q-48107d2f",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_4a8b20_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (16)"
+   },
+   "solution": [
+    "24/44 + 24/88 + h/88 = 1",
+    "h/88 = 1 - 24/44 - 24/88",
+    "h/88 = 1 - (12*2)/(4*11) - (12*2)/(8*11)",
+    "h/88 = 1 - (3*2)/11 - (3*2)/(2*11)",
+    "h/88 = 1 - (9*2)/(2*11)",
+    "h = 88(1 - (9*2)/(2*11)) = 8*11 - 36*2",
+    "h = 16",
+    "Answer: E"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_922323_b2-2026-0001",
+   "blind_id": "Q-aa4aa641",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_922323_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (60)"
+   },
+   "solution": [
+    "After the delivery, the stock was 188*125/100 = 235.",
+    "The decrease from that level was 235 - 94 = 141.",
+    "p/100 = 141/235.",
+    "p = 60.",
+    "Answer: E"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_a7a5ce_b3-2026-0003",
+   "blind_id": "Q-0beb7d76",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_a7a5ce_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 11.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (7)"
+   },
+   "solution": [
+    "During the first 11 - h hours, the net rate was 1/12 - 1/16.",
+    "1/3 + (11 - h)(1/12 - 1/16) + h/12 = 1",
+    "1/3 + 11/12 - (11 - h)/16 = 1",
+    "(11 - h)/16 = 1/3 + 11/12 - 1",
+    "11 - h = 16(1/3 + 11/12 - 1) = 4",
+    "h = 11 - 4 = 7",
+    "Answer: A"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0141",
+   "blind_id": "Q-ba52c9a9",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (11)"
+   },
+   "solution": [
+    "n = 12q + 2",
+    "n + 21 = 12q + 23",
+    "23 = 12 + 11",
+    "remainder 11",
+    "Answer: C"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_7a7ead_b1-2026-0004",
+   "blind_id": "Q-0d23be5b",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_7a7ead_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (64)"
+   },
+   "solution": [
+    "The rate is 16/6 boxes per minute.",
+    "p = (16/6)*24",
+    "p = (16/6)*(6*4)",
+    "p = 16*4",
+    "p = 64",
+    "Answer: D"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0146",
+   "blind_id": "Q-c72c81f6",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (11)"
+   },
+   "solution": [
+    "(a^2)^4 = a^8",
+    "a^8 × a^3 = a^11",
+    "Answer: C"
+   ],
+   "batch": "batch_10"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_c1c147_b3-2026-0010",
+   "blind_id": "Q-23326670",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_c1c147_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (16)"
+   },
+   "solution": [
+    "Let the original total allocation be 100.",
+    "Initial security = 75, and initial other categories = 100 - 75 = 25.",
+    "The cut from the other categories is (48/100)*25 = 12.",
+    "Since the total stays 100, security must increase by 12.",
+    "(p/100)*75 = 12",
+    "p = 100*12/75 = 16, so p = 16.",
+    "Answer: E"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0035",
+   "blind_id": "Q-57cba352",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (7)"
+   },
+   "solution": [
+    "(y^2)^2 = y^4",
+    "y^4 × y^3 = y^7",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_6b6019_b1-2026-0010",
+   "blind_id": "Q-d4f7caae",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_6b6019_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (12)"
+   },
+   "solution": [
+    "3(n + 6) + 15 = 69",
+    "3(n + 6) = 69 - 15",
+    "n + 6 = (69 - 15)/3",
+    "n + 6 = 18",
+    "n = 18 - 6",
+    "n = 12",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_6853d0_b1-2026-0009",
+   "blind_id": "Q-c9b97268",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_6853d0_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (35)"
+   },
+   "solution": [
+    "(2*30 + 3r)/5 = 33",
+    "2*30 + 3r = 5*33",
+    "60 + 3r = 165",
+    "3r = 165 - 60 = 105",
+    "r = 35",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0055",
+   "blind_id": "Q-bea1a69d",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (15)"
+   },
+   "solution": [
+    "(x^5)^2 = x^10",
+    "x^10 × x^5 = x^15",
+    "Answer: E"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0120",
+   "blind_id": "Q-517efdc9",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (8)"
+   },
+   "solution": [
+    "n = 9q + 5",
+    "n + 12 = 9q + 17",
+    "17 = 9 + 8",
+    "remainder 8",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_4c0d35_b1-2026-0009",
+   "blind_id": "Q-e3e82e7d",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_4c0d35_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.25,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (2)"
+   },
+   "solution": [
+    "9*7 = 63",
+    "63 + 4 = 67",
+    "67 = 5*13 + 2",
+    "r = 2",
+    "Answer: D"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-aqua-00027",
+   "blind_id": "Q-44c17136",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (144)"
+   },
+   "solution": [
+    "6*4*120 = 4*5*x",
+    "x = 144",
+    "Answer: D"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0093",
+   "blind_id": "Q-b5537a20",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (10)"
+   },
+   "solution": [
+    "n = 11q + 10",
+    "n + 11 = 11q + 21",
+    "21 = 11 + 10",
+    "remainder 10",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_246c0b_b2-2026-0008",
+   "blind_id": "Q-a684ebd9",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_246c0b_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.6667,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (108)"
+   },
+   "solution": [
+    "18*18 = 324",
+    "3+6 = 9",
+    "q/324 = 3/9",
+    "q = 324*3/9",
+    "q = 108",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_96d37f_b3-2026-0005",
+   "blind_id": "Q-67ec1783",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_96d37f_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (51)"
+   },
+   "solution": [
+    "4^(x + 9) = 2^(2x + 18), 8^(x - 11) = 2^(3x - 33), and 16^5 = 2^20.",
+    "sqrt((2^40 * 2^(2x + 18))/2^(3x - 33)) = 2^20",
+    "sqrt(2^(40 + 2x + 18 - 3x + 33)) = 2^20",
+    "sqrt(2^(91 - x)) = 2^20",
+    "2^((91 - x)/2) = 2^20",
+    "(91 - x)/2 = 20",
+    "91 - x = 40",
+    "x = 51",
+    "Answer: A"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0059",
+   "blind_id": "Q-6242dbf9",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (11)"
+   },
+   "solution": [
+    "(y^3)^2 = y^6",
+    "y^6 × y^5 = y^11",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_6853d0_b1-2026-0004",
+   "blind_id": "Q-d4fb2cbc",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_6853d0_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.1429,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (50)"
+   },
+   "solution": [
+    "(2*15 + 3r)/5 = 36",
+    "2*15 + 3r = 5*36",
+    "30 + 3r = 180",
+    "3r = 180 - 30 = 150",
+    "r = 50",
+    "Answer: A"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_9780dc_b3-2026-0010",
+   "blind_id": "Q-a2f445a7",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_9780dc_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (6)"
+   },
+   "solution": [
+    "sqrt((4^(x + 2) * 8^2)/2^6) = 2^8",
+    "sqrt((2^(2x + 2*2) * 2^(3*2))/2^6) = 2^8",
+    "sqrt(2^(2x + 2*2 + 3*2 - 6)) = 2^8",
+    "2^((2x + 2*2 + 3*2 - 6)/2) = 2^8",
+    "(2x + 2*2 + 3*2 - 6)/2 = 8",
+    "2x = 2*8 - 2*2 - 3*2 + 6",
+    "x = 6",
+    "Answer: A"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0002",
+   "blind_id": "Q-7d450fcf",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (1)"
+   },
+   "solution": [
+    "n = 10q + 7",
+    "n + 4 = 10q + 11",
+    "11 = 10 + 1",
+    "remainder 1",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0080",
+   "blind_id": "Q-5c225d9c",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (6)"
+   },
+   "solution": [
+    "(y^2)^2 = y^4",
+    "y^4 × y^2 = y^6",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_30c9a0_b3-2026-0010",
+   "blind_id": "Q-586bb6ef",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_30c9a0_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (41)"
+   },
+   "solution": [
+    "Total of all 8 numbers = 8(42) = 336",
+    "Sum after removing the greatest number = (8 - 1)(37) = 7(37)",
+    "Greatest number = 336 - 7(37) = 77",
+    "Least number = 77 - 64 = 13",
+    "Sum after removing both = 336 - 77 - 13 = 246",
+    "m = 246/(8 - 2) = 41",
+    "Answer: D"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_7f6011_b2-2026-0003",
+   "blind_id": "Q-62378a4a",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_7f6011_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (41)"
+   },
+   "solution": [
+    "First period total: 4*20 = 80.",
+    "Second period total: 4*26 = 104.",
+    "Total before the final day: 80 + 104 = 184.",
+    "All 9 days together: 25*9 = 225.",
+    "x = 225 - 184 = 41.",
+    "Answer: D"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_30c9a0_b3-2026-0009",
+   "blind_id": "Q-f34baccd",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_30c9a0_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (39)"
+   },
+   "solution": [
+    "Total of all 7 numbers = 7(45) = 315",
+    "Sum after removing the greatest number = (7 - 1)(37) = 6(37)",
+    "Greatest number = 315 - 6(37) = 93",
+    "Least number = 93 - 66 = 27",
+    "Sum after removing both = 315 - 93 - 27 = 195",
+    "m = 195/(7 - 2) = 39",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_d69bbb_b1-2026-0003",
+   "blind_id": "Q-84ed8909",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_d69bbb_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.8333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (1000)"
+   },
+   "solution": [
+    "45% - 25% = 20%",
+    "20% = 20/100",
+    "(20/100)v = 200",
+    "v = 100*200/20",
+    "v = 1000",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-aqua-00383",
+   "blind_id": "Q-0a9d97d1",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.8333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (86%)"
+   },
+   "solution": [
+    "182 = (x/100)*211",
+    "x = 86.2559",
+    "Answer: D"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-aqua-00051",
+   "blind_id": "Q-a85fd3ba",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "hard",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 11.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (240)"
+   },
+   "solution": [
+    "6*p = 9*s",
+    "27*s = 30*g",
+    "50*g = 3*e",
+    "2*e = 4800",
+    "p = 240",
+    "Answer: B"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0087",
+   "blind_id": "Q-2a079401",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (4)"
+   },
+   "solution": [
+    "n = 11q + 7",
+    "n + 8 = 11q + 15",
+    "15 = 11 + 4",
+    "remainder 4",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_f43a71_b2-2026-0004",
+   "blind_id": "Q-d7077c2f",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_f43a71_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (31)"
+   },
+   "solution": [
+    "4*16 = 64",
+    "12*26 = 312",
+    "8*r = 312 - 64",
+    "8*r = 248",
+    "r = 31",
+    "Answer: C"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0053",
+   "blind_id": "Q-bf2efc53",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (4)"
+   },
+   "solution": [
+    "n = 6q + 4",
+    "n + 6 = 6q + 10",
+    "10 = 6 + 4",
+    "remainder 4",
+    "Answer: D"
+   ],
+   "batch": "batch_11"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0034",
+   "blind_id": "Q-c759a669",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (1)"
+   },
+   "solution": [
+    "n = 6q + 3",
+    "n + 4 = 6q + 7",
+    "7 = 6 + 1",
+    "remainder 1",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_f146c4_b1-2026-0004",
+   "blind_id": "Q-69043d8c",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_f146c4_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.8333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C ($400)"
+   },
+   "solution": [
+    "100 - 25 = 75",
+    "(75/100)r = 300",
+    "75r = 300*100",
+    "r = (300*100)/75",
+    "r = 400",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_7ec3e1_b1-2026-0007",
+   "blind_id": "Q-ef74195e",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_7ec3e1_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.25,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (1)"
+   },
+   "solution": [
+    "n = 7k + 2 for some integer k",
+    "2n + 4 = 2(7k + 2) + 4",
+    "2n + 4 = 7(2k) + 8",
+    "8 = 7*1 + 1",
+    "Therefore r = 1",
+    "Answer: B"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-aqua-00505",
+   "blind_id": "Q-9ad48a8f",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "medium",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.5,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (30)"
+   },
+   "solution": [
+    "20*9/60 = 6*x/60",
+    "x = 30",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_a5b531_b1-2026-0002",
+   "blind_id": "Q-308e2633",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_a5b531_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (54)"
+   },
+   "solution": [
+    "y/18 = 18/6",
+    "y/18 = 3",
+    "y = 3*18",
+    "y = 54",
+    "Answer: B"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_fba829_b1-2026-0005",
+   "blind_id": "Q-41d6faee",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_fba829_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "E"
+    ],
+    "display": "E (90)"
+   },
+   "solution": [
+    "d/24 + d/40 = 6",
+    "(40d + 24d)/960 = 6",
+    "64d/960 = 6",
+    "d = 6*960/64",
+    "d = 90",
+    "Answer: E"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-aqua-00250",
+   "blind_id": "Q-53045882",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.8333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D ($359.90)"
+   },
+   "solution": [
+    "0.5*x = 179.95",
+    "x = 359.9",
+    "Answer: D"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0128",
+   "blind_id": "Q-903361f0",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (2)"
+   },
+   "solution": [
+    "n = 11q + 3",
+    "n + 10 = 11q + 13",
+    "13 = 11 + 2",
+    "remainder 2",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_493047_b1-2026-0007",
+   "blind_id": "Q-f8ae25c9",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_493047_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.8571,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (36)"
+   },
+   "solution": [
+    "2s + 3(s + 15) = 225",
+    "2s + 3s + 3*15 = 225",
+    "5s + 45 = 225",
+    "5s = 225 - 45 = 180",
+    "s = 180/5 = 36",
+    "Answer: D"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_ec7870_b2-2026-0004",
+   "blind_id": "Q-6d062e84",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "word_problems",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_ec7870_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.75,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (270/29)"
+   },
+   "solution": [
+    "4/15 + (h - 4)*(1/15 + 1/14) = 1",
+    "(h - 4)*(1/15 + 1/14) = 1 - 4/15",
+    "1 - 4/15 = (15 - 4)/15",
+    "1/15 + 1/14 = (15 + 14)/(15*14)",
+    "h - 4 = ((15 - 4)/15)/((15 + 14)/(15*14)) = 14*(15 - 4)/(15 + 14)",
+    "h = 270/29",
+    "Answer: B"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_37a7b3_b2-2026-0006",
+   "blind_id": "Q-364dd880",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_37a7b3_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "D"
+    ],
+    "display": "D (26)"
+   },
+   "solution": [
+    "84 + 6t - 4(t + 5) = 116",
+    "84 + (6 - 4)t - 4*5 = 116",
+    "2t = 116 - 84 + 4*5",
+    "2t = 2*26",
+    "t = 26",
+    "Answer: D"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0060",
+   "blind_id": "Q-89893950",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (6)"
+   },
+   "solution": [
+    "n = 11q + 2",
+    "n + 15 = 11q + 17",
+    "17 = 11 + 6",
+    "remainder 6",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-aqua-00375",
+   "blind_id": "Q-a0b571ad",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (240)"
+   },
+   "solution": [
+    "48 = 12*x/60",
+    "x = 240",
+    "Answer: B"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_ea6875_b2-2026-0003",
+   "blind_id": "Q-50ebad0d",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_ea6875_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (49)"
+   },
+   "solution": [
+    "gcd(6,12) = 6",
+    "lcm(6,12) = 6*12/6 = 12",
+    "x = 12n + 1 for some integer n",
+    "37 < 12n + 1 < 61",
+    "3 < n < 5, so n = 4",
+    "x = 12*4 + 1 = 49",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0028",
+   "blind_id": "Q-c9f62b37",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (14)"
+   },
+   "solution": [
+    "(a^5)^2 = a^10",
+    "a^10 × a^4 = a^14",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0147",
+   "blind_id": "Q-415776fa",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (5)"
+   },
+   "solution": [
+    "n = 10q + 2",
+    "n + 13 = 10q + 15",
+    "15 = 10 + 5",
+    "remainder 5",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0145",
+   "blind_id": "Q-e85c0eda",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (9)"
+   },
+   "solution": [
+    "n = 12q + 10",
+    "n + 11 = 12q + 21",
+    "21 = 12 + 9",
+    "remainder 9",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0004",
+   "blind_id": "Q-96b45db6",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "ratios_rates",
+   "difficulty": "easy",
+   "origin": "spec_family",
+   "family": "g_xgma_44dbb8_b1",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (1800)"
+   },
+   "solution": [
+    "5 minutes = 60*5 = 300 seconds",
+    "n/300 = 120/20",
+    "n = 300*120/20",
+    "n = 1800",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_99d440_b2-2026-0008",
+   "blind_id": "Q-0d841e71",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_99d440_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C ($210)"
+   },
+   "solution": [
+    "After facility costs, the fraction left was 80/100.",
+    "After materials, the fraction left was (80/100)(50/100) = 4000/10000.",
+    "4000/10000*b - 40 = 44",
+    "4000/10000*b = 44 + 40",
+    "b = 10000(44 + 40)/4000",
+    "b = 210",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-exp-7-0139",
+   "blind_id": "Q-085863b1",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "exponents_roots",
+   "difficulty": "easy",
+   "origin": "template",
+   "family": "exp",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 8.9091,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (7)"
+   },
+   "solution": [
+    "(y^2)^3 = y^6",
+    "y^6 × y^1 = y^7",
+    "Answer: B"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_dbbc47_b2-2026-0003",
+   "blind_id": "Q-1bdea8fa",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "equations_inequalities",
+   "difficulty": "medium",
+   "origin": "spec_family",
+   "family": "g_xgma_dbbc47_b2",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "C"
+    ],
+    "display": "C (51)"
+   },
+   "solution": [
+    "10x + 7(78 - x) = 699",
+    "10x + 7*78 - 7x = 699",
+    "(10 - 7)x = 699 - 7*78",
+    "3x = 699 - 7*78 = 3*51",
+    "x = 51",
+    "Answer: C"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-aqua-00299",
+   "blind_id": "Q-5920e79b",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "percents",
+   "difficulty": "easy",
+   "origin": "imported",
+   "family": "aqua_rat",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.8333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "B"
+    ],
+    "display": "B (85995)"
+   },
+   "solution": [
+    "x = 78000*(1 + 0.05)**2",
+    "x = 85995",
+    "Answer: B"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_8338ce_b3-2026-0006",
+   "blind_id": "Q-919d0cbd",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_8338ce_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.0,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (41)"
+   },
+   "solution": [
+    "Let N = 7k + 3.",
+    "The second remainder gives 7k + 3 ≡ 5 (mod 11), so 7k ≡ 5 - 3 (mod 11).",
+    "The value k ≡ 5 (mod 11) works because 7(5) + 3 = 38, and 38 leaves remainder 5 when divided by 11.",
+    "Thus N ≡ 38 (mod 77).",
+    "3N + 4 ≡ 3(38) + 4 = 118 (mod 77).",
+    "118 = 77(1) + 41, so r = 41.",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-rem-7-0076",
+   "blind_id": "Q-a957b442",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "number_properties",
+   "difficulty": "medium",
+   "origin": "template",
+   "family": "rem",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 9.05,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (3)"
+   },
+   "solution": [
+    "n = 10q + 5",
+    "n + 8 = 10q + 13",
+    "13 = 10 + 3",
+    "remainder 3",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  },
+  {
+   "id": "gmat-quant-gen-g_xgma_f93a05_b3-2026-0005",
+   "blind_id": "Q-a4b31ea3",
+   "bank": "gmat_quant",
+   "exam": "GMAT Quant",
+   "skill": "statistics",
+   "difficulty": "hard",
+   "origin": "spec_family",
+   "family": "g_xgma_f93a05_b3",
+   "answer_format": "multiple_choice_one",
+   "qc": false,
+   "weight": 10.3333,
+   "key": {
+    "kind": "choice",
+    "letters": [
+     "A"
+    ],
+    "display": "A (98)"
+   },
+   "solution": [
+    "Total of all 6 readings = 6*74 = 444.",
+    "Total of the remaining 4 readings = 4*74 = 296.",
+    "Sum of the smallest and largest readings = 444 - 296 = 148.",
+    "If the largest reading is g, then the smallest reading is g - 48.",
+    "g + (g - 48) = 148.",
+    "2g = 148 + 48 = 196.",
+    "g = 98.",
+    "Answer: A"
+   ],
+   "batch": "batch_12"
+  }
+ ]
+}

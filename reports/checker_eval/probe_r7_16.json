@@ -1,0 +1,8935 @@
+{
+ "summary": {
+  "questions": 423,
+  "models": {
+   "gpt-5.4-2026-03-05": {
+    "right": 413,
+    "abstain": 9,
+    "WRONG": 1
+   },
+   "gpt-5.4-mini-2026-03-17": {
+    "right": 378,
+    "abstain": 38,
+    "WRONG": 7
+   },
+   "gpt-5.5-2026-04-23": {
+    "right": 421,
+    "WRONG": 1,
+    "abstain": 1
+   }
+  },
+  "pairs": {
+   "gpt-5.4-2026-03-05 + gpt-5.4-mini-2026-03-17": {
+    "agree_right": 373,
+    "a formaliser failed": 43,
+    "disagree": 7
+   },
+   "gpt-5.4-2026-03-05 + gpt-5.5-2026-04-23": {
+    "agree_right": 413,
+    "a formaliser failed": 9,
+    "disagree": 1
+   },
+   "gpt-5.4-mini-2026-03-17 + gpt-5.5-2026-04-23": {
+    "agree_right": 378,
+    "a formaliser failed": 39,
+    "disagree": 6
+   }
+  },
+  "snapshots": {
+   "gpt-5.4-2026-03-05": [
+    "gpt-5.4-2026-03-05"
+   ],
+   "gpt-5.4-mini-2026-03-17": [
+    "gpt-5.4-mini-2026-03-17"
+   ],
+   "gpt-5.5-2026-04-23": [
+    "gpt-5.5-2026-04-23"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "question": "What is the value of 2^5?",
+   "key": "32",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "32",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "32",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "32",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\sqrt{81}\\)?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of 3^4 / 3^2?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\((2^3)^2\\)?",
+   "key": "64",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "64",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "64",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "64",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(16^{3/4}\\)?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\frac{9^{3/2}}{3}\\)?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\sqrt{50} / \\sqrt{2}\\)?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(27^{2/3} - 3^2\\)?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the remainder when 47 is divided by 5?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common factor of 18 and 24?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many positive factors does 28 have?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the units digit of 3^4?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the least common multiple of 8 and 12?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the remainder when 2^10 is divided by 7?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If a positive integer has prime factorization 2^3 * 3^2, how many positive factors does it have?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What fraction of the integers from 1 through 30, inclusive, are divisible by 3 but not by 5?",
+   "key": "4/15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4/15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4/15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4/15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common factor of 84 and 126?",
+   "key": "42",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "42",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "42",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "42",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the remainder when 5^8 is divided by 13?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is 15% of 240?",
+   "key": "36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A price of $80 is discounted by 10%. What is the sale price?",
+   "key": "72",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "72",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "72",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "72",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank is 40% full. If its capacity is 150 gallons, how many gallons are in the tank?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 6, 8, and 13 is what number?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A set of 5 numbers has an average of 12. What is the sum of the 5 numbers?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 9 numbers is 16. If one number equal to 25 is replaced by 7, what is the new average?",
+   "key": "14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A set of 5 integers has a mean of 14 and a median of 13. If the greatest integer is 20 and the least integer is 8, what is the sum of the two remaining integers other than the median?",
+   "key": "29",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "29",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:unknown names ['e']",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "29",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 4 numbers is 17. If one of the numbers is increased by 8, the new average becomes what number?",
+   "key": "19",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "19",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "19",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "19",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Seven numbers have an average of 20. If each of the seven numbers is increased by 3, what is the average of the new numbers?",
+   "key": "23",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "23",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "23",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank was filled with water at a constant rate. After 7 minutes, it contained 38 liters. After 3 minutes, it contained 18 liters. At what rate, in liters per minute, was the tank being filled?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:a relation needs one '='",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A person walks at a constant speed and travels 30 miles in 6 hours. What is the speed, in miles per hour?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A class has 4 more students than twice the number of tables. If there are 10 tables and one student per seat with 2 seats at each table, how many students are in the class?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:0 values for the target",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(3^{-2}\\)?",
+   "key": "1/9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\sqrt{49}+2^3\\)?",
+   "key": "15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\frac{2^6}{2^2}\\)?",
+   "key": "16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\((\\sqrt[3]{8})(\\sqrt{16})\\)?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\frac{4^{3}}{2^{4}}\\)?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\left(\\frac{1}{8}\\right)^{-2/3}\\)?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of \\(\\frac{16^{3/4}}{2}\\)?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If a positive integer is divisible by 6 and by 15, what is the least possible value of the integer?",
+   "key": "30",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "30",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "30",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "30",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many positive factors does 36 have?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the units digit of 7^4?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When positive integer n is divided by 7, the remainder is 3. What is the remainder when 5n is divided by 7?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the sum of the prime factors of 66?",
+   "key": "16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If n is a positive integer such that n/12 is an integer and n/18 is an integer, what is the least possible value of n?",
+   "key": "36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common factor of 2^5 * 3^3 and 2^3 * 3^5?",
+   "key": "216",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "216",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "216",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "216",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If n is the least positive multiple of 14 that is greater than 100, what is n?",
+   "key": "112",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "112",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "112",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "112",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the remainder when 3^10 is divided by 8?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank is 30% full. If it holds 150 gallons when full, how many gallons are in the tank?",
+   "key": "45",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "45",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "45",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "45",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A number is 60% of another number. If the larger number is 50, what is the smaller number?",
+   "key": "30",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "30",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "30",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "30",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A value is decreased by 20% and then increased by 25%. By what percent is the final value greater than or less than the original value? Enter the percent as a number, using a negative number for a decrease.",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A recipe uses flour and sugar in the ratio 3:2. If 18 cups of flour are used, how many cups of sugar are needed?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A car travels 150 miles in 3 hours at a constant rate. What is its speed in miles per hour?",
+   "key": "50",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "50",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "50",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "50",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank is filled by a pipe at a constant rate of 8 gallons per minute. How many gallons does it fill in 15 minutes?",
+   "key": "120",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "120",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "120",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "120",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A printer produces 240 pages in 6 minutes at a constant rate. How many pages does it produce in 1 minute?",
+   "key": "40",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "40",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "40",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "40",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A map scale shows 1 inch represents 12 miles. If two towns are 7.5 inches apart on the map, how many miles apart are they in reality?",
+   "key": "90",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "90",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "90",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "90",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A runner covers 9 miles in 1.5 hours at a constant rate. At that rate, how many miles does the runner cover in 4 hours?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A cyclist rides from Town A to Town B at 18 miles per hour and returns along the same route at 12 miles per hour. If the one-way distance is 36 miles, what is the total travel time in hours?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 6, 8, 10, and 12 is what number?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A set contains 5 numbers with a mean of 14. What is the sum of the 5 numbers?",
+   "key": "70",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "70",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "70",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "70",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The median of the numbers 3, 5, 9, 11, and 15 is what number?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The mean of 8 numbers is 11. If each number is increased by 3, what is the mean of the new set?",
+   "key": "14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "14",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 10 numbers is 30. If 2 numbers with values 18 and 42 are removed, what is the average of the remaining 8 numbers?",
+   "key": "30",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "30",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "30",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of sqrt(144)?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of 16^(3/4)?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of (2^5 + 2^5) / 2^4 ?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of sqrt(45) / sqrt(5)?",
+   "key": "3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of (25^(1/2) - 16^(1/2)) / (2^3)?",
+   "key": "1/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the remainder when 47 is divided by 6?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common factor of 18 and 30?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the units digit of 3^7?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When a positive integer n is divided by 9, the remainder is 4. What is the remainder when 5n is divided by 9?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A price of $80 is increased by 25%. What is the new price?",
+   "key": "100",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "100",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "100",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "100",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A number is 60% of 45. What is the number?",
+   "key": "27",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "27",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "27",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "27",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jacket is marked down 20% from its original price of $75. What is the sale price?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A salary is reduced by 20% and then increased by 25%. By what percent does the final salary differ from the original salary?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A trader sells an asset at a 20% loss. To return from the sale price to the original price, by what percent must the sale price be increased?",
+   "key": "25",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "25",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "25",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "25",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A recipe uses flour and sugar in the ratio 5:2. If 30 cups of flour are used, how many cups of sugar are needed?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A car travels 180 miles in 3 hours at a constant rate. What is its speed in miles per hour?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "At a factory, 4 machines produce 220 parts in the same amount of time. At the same rate, how many parts would 6 machines produce in that time?",
+   "key": "330",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "330",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "330",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "330",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A map uses a scale of 1 inch to 8 miles. If two towns are 28 miles apart, how many inches apart are they on the map?",
+   "key": "7/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A train travels the first 120 miles of a trip at 40 miles per hour and the next 180 miles at 60 miles per hour. What is the average speed for the entire 300-mile trip?",
+   "key": "50",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "50",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "50",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "50",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 5 printers working at equal constant rates can print 900 pages in 6 minutes, how many pages can 8 such printers print in 9 minutes?",
+   "key": "2160",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2160",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2160",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2160",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The median of the ordered list 3, 5, 7, 9, 11 is what number?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The range of the numbers 4, 9, 13, and 21 is what number?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 4 numbers is 18. After one of the numbers is replaced by 30, the average becomes 21. By how much did the replaced number increase?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A set of 7 numbers has median 18 and range 20. If the least number is 9 and the median is one of the numbers in the set, what is the greatest number?",
+   "key": "29",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "29",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:equations that use none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "29",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A printer produces 24 pages in 3 minutes at a constant rate. At this rate, how many pages does it produce in 8 minutes?",
+   "key": "64",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "64",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "64",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "64",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank contains 15 gallons of water and is being filled at a constant rate of 4 gallons per minute. How many gallons of water will the tank contain after 7 minutes?",
+   "key": "43",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "43",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "43",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "43",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rope is 36 feet long and is cut into pieces of equal length, each 4 feet long. How many pieces are made?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of the cube root of 216?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Evaluate (3^4)/(3^2).",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Simplify (2^3)(2^5).",
+   "key": "256",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "256",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "256",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "256",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of (27^(2/3))?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of (9^3)^(1/2)?",
+   "key": "27",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "27",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "27",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "27",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of (16^(3/4))?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Evaluate (81^(3/4))/(3^2).",
+   "key": "3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common divisor of 18 and 30?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many positive divisors does 36 have?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When the positive integer 2^5 * 3^2 is written in prime factorization form, what is the sum of its exponents?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The integer n leaves a remainder of 4 when divided by 7. What remainder does 3n + 5 leave when divided by 7?",
+   "key": "3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer has prime factorization 2^3 * 3^1 * 5^2. How many positive divisors does it have?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the least positive integer n such that n/18 is an integer and n/24 is also an integer?",
+   "key": "72",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "72",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "72",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "72",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 84/k is an integer and 126/k is also an integer, what is the greatest possible value of the positive integer k?",
+   "key": "42",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "42",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "42",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "42",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the least positive multiple of 14 that is also divisible by 9?",
+   "key": "126",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "126",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "126",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "126",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jacket originally priced at $80 is discounted by 25%. What is the sale price?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A town's population of 500 increases by 12%. What is the new population?",
+   "key": "560",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "560",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "560",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "560",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "An item is marked up 30% and then discounted 10%. If the original price was $50, what is the final price?",
+   "key": "117/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "117/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "117/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "117/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A salary is decreased by 15% and then increased by 20%. If the original salary was $200, what is the final salary?",
+   "key": "204",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "204",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "204",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "204",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A price is increased by 25% and then decreased by 20%. What is the net percent change from the original price?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Water evaporates from a solution so that its volume decreases by 20%, but the amount of dissolved substance stays the same. If the concentration was originally 15%, what is the new concentration percent?",
+   "key": "75/4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "75/4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "75/4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A recipe uses flour and sugar in the ratio 5:2. If 3 cups of sugar are used, how many cups of flour are needed?",
+   "key": "15/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A car travels 180 miles in 3 hours at a constant speed. What is its speed in miles per hour?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A typist can type 45 pages in 3 hours at a constant rate. At this rate, how many pages can the typist type in 5 hours?",
+   "key": "75",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "75",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "45",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "75",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A runner completes a 12-mile run at a constant speed of 8 miles per hour. How many minutes does the run take?",
+   "key": "90",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "90",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "90",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "90",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A train travels at a constant speed. In 2.5 hours it goes 150 miles. How many miles will it go in 4 hours at the same speed?",
+   "key": "240",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "240",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "240",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "240",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Machine A produces 120 parts in 8 hours, and Machine B produces 90 parts in 6 hours. If both machines run together at their constant rates, how many parts do they produce in 5 hours?",
+   "key": "150",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "150",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "150",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "150",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 3a = 18, what is the value of a + 4?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A number y is 5 greater than 2. What is the value of 3y - 4?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If k = 7, what is the value of 2k - 9?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 6, 10, and 14 is what number?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 7 numbers is 16. If one number equal to 28 is replaced by 14, what is the new average?",
+   "key": "14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "14",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has radius 6. What is its area divided by \\(\\pi\\)?",
+   "key": "36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two radii of a circle form a central angle of 120 degrees. If the radius is 9, what is the length of the minor arc? Express your answer divided by \\(\\pi\\).",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two concentric circles have radii 5 and 13. What is the area of the region between them divided by \\(\\pi\\)?",
+   "key": "144",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "144",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "144",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "144",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table shows the number of books sold by a store in three months: January 120, February 150, and March 180. What is the average number of books sold per month over these three months?",
+   "key": "150",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "150",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "150",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "150",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table lists the number of miles driven by a delivery van on four days: Monday 40, Tuesday 55, Wednesday 50, and Thursday 35. How many more miles were driven on Tuesday than on Thursday?",
+   "key": "20",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "20",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "20",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "20",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A company's quarterly revenues, in thousands of dollars, were 24, 30, 36, and 42. By what fraction did revenue increase from the first quarter to the fourth quarter, relative to the first quarter?",
+   "key": "3/4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A survey result is summarized in a table: 45 people chose option A, 30 chose option B, and 25 chose option C. If 20% of those who chose option A later switched to option B, how many people would then have chosen option B?",
+   "key": "39",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "39",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "39",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "39",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is 25% of 64?",
+   "key": "16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What fraction of 48 is 18?",
+   "key": "3/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A price is first reduced by 20% and then increased by 25%. By what percent is the final price different from the original price?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A class has 40 students. If 35% of the students are absent, what fraction of the present students is the number of absent students?",
+   "key": "7/13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7/13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7/13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7/13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common divisor of 84 and 126?",
+   "key": "42",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "42",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "42",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "42",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When 2^10 is divided by 7, what is the remainder?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The product of three consecutive integers is divisible by which least positive integer greater than 1?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:a calculation that uses none of the question's numbers",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:equations that use none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "WRONG",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The numbers 4, 7, 7, 9, and 12 are listed. What is the median?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The numbers 3, 5, 5, 6, 9, 11, and 14 are listed. What is the range?",
+   "key": "11",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "11",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "11",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "11",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the smallest prime factor of 91?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer has prime factorization 2^3 * 3^2 * 5. How many positive factors does the integer have?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many positive integers less than 30 are relatively prime to 30?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:expression has characters that are not allowed",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "-11",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "abstain:expression has characters that are not allowed",
+     null,
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the sum of the prime factors of 84, counting each distinct prime factor only once?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If p and q are distinct prime numbers such that p + q = 30 and pq is as large as possible, what is the value of pq?",
+   "key": "221",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "221",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "221",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair six-sided die is rolled once. What is the probability that the result is greater than 4?",
+   "key": "1/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bag contains 3 red marbles and 5 blue marbles. One marble is chosen at random. What is the probability that it is red?",
+   "key": "3/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A coin is flipped twice. What is the probability of getting exactly one head?",
+   "key": "1/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 black pens, 3 green pens, and 5 orange pens. If one pen is selected at random, what is the probability that it is either black or green?",
+   "key": "7/12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7/12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7/12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7/12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair six-sided die is rolled twice. What is the probability that the sum of the two results is 8?",
+   "key": "5/36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jar contains 6 white beads and 4 black beads. Two beads are drawn at random without replacement. What is the probability that both beads are white?",
+   "key": "1/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A drawer contains 7 identical socks: 4 gray and 3 black. Two socks are selected at random without replacement. What is the probability that the two socks are different colors?",
+   "key": "4/7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4/7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "8/7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4/7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rectangle has length 9 and width 4. What is its area?",
+   "key": "36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A square has side length 7. What is its area?",
+   "key": "49",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "49",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "49",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "49",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parallelogram has base 12 and height 5. What is its area?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A trapezoid has bases of lengths 8 and 14 and a height of 6. What is its area?",
+   "key": "66",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "66",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "66",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "66",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rhombus has diagonals of lengths 10 and 16. What is its area?",
+   "key": "80",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "80",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "80",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "80",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A cube has edge length 4. What is its volume?",
+   "key": "64",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "64",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "64",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "64",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rectangular prism has length 6, width 3, and height 5. What is its volume?",
+   "key": "90",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "90",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "90",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "90",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A cylinder has radius 3 and height 4. Using \\(\\pi = 3\\), what is the volume of the cylinder?",
+   "key": "108",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:target is not a rational number",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "108",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "108",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right circular cone has radius 6 and height 4. Using \\(\\pi = 3\\), what is its volume?",
+   "key": "144",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "144",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "144",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "144",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A solid cube is painted on all outer faces and then cut into 27 smaller congruent cubes. How many of the smaller cubes have exactly 2 painted faces?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:equations that use none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A data set contains the numbers 4, 7, 9, and 10. What is the mean of the data set?",
+   "key": "15/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a triangle, two angles measure 45\u00b0 and 65\u00b0. What is the measure, in degrees, of the third angle?",
+   "key": "70",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "70",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "70",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "70",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A triangle has side lengths 6, 8, and 10. What is the area of the triangle?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The base of a triangle is 12 and its height is 9. What is the area of the triangle?",
+   "key": "54",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "54",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "54",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "54",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The side lengths of a triangle are 13, 14, and 15. What is the area of the triangle?",
+   "key": "84",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "84",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "84",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "84",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bookstore sold 18 notebooks on Monday and 27 notebooks on Tuesday. If each notebook cost $4, what was the total revenue from notebook sales on those two days?",
+   "key": "180",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "180",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "180",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "180",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank contains 72 gallons of water. After 1/3 of the water is drained, how many gallons remain in the tank?",
+   "key": "48",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "48",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "48",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "48",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A recipe uses 5 cups of flour to make 2 batches of bread. At the same rate, how many cups of flour are needed to make 7 batches?",
+   "key": "35/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "35/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "35/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "35/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 3x + 5 = 20, what is the value of 2x - 1?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If x = 4, what is the value of x^2 - 3x + 2?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 8, 10, and 15 is what number?",
+   "key": "11",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "11",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "11",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "11",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 7 numbers is 18. If one of the numbers, 24, is removed, the average of the remaining 6 numbers is what?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 5 numbers is 16. If one number is increased by 10, the new average becomes what?",
+   "key": "18",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "18",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "18",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "18",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has radius 4. What is the area of the circle divided by pi?",
+   "key": "16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two concentric circles have radii 5 and 13. What is the area of the annulus between them divided by pi?",
+   "key": "144",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "144",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "144",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "144",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table shows the number of books sold by a store in four weeks: Week 1: 120, Week 2: 150, Week 3: 130, Week 4: 160. What is the average number of books sold per week?",
+   "key": "140",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "140",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "140",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "140",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is 35% of 80?",
+   "key": "28",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "28",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "28",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "28",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A container is 3/5 full. If its total capacity is 50 liters, how many liters are in the container?",
+   "key": "30",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "30",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "30",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "30",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer n leaves a remainder of 3 when divided by 8. What is the remainder when n+14 is divided by 8?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The integer n is divisible by 4 and by 6. What is the least positive value of n that is greater than 20?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many integers from 1 through 100, inclusive, are divisible by 4 but not divisible by 6?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list of numbers is 3, 5, 5, 8, 10, and 10. What is the range of the list?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The values in a data set are 6, 2, 6, 9, 4, 6, and 1. What is the mode of the data set?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A sorted list has 7 numbers. The median is 14, the least number is 5, and the greatest number is 23. What is the range of the list?",
+   "key": "18",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "18",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "18",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "18",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A data set has 7 numbers. Its mode is 5, its median is 8, and its range is 12. If the least number is 3 and all numbers are integers, what is the greatest possible value of the largest number?",
+   "key": "15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:unknown names ['e']",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer is divisible by 2, 3, and 5. What is the least possible value of the integer?",
+   "key": "30",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "30",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "30",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "30",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When 210 is written as a product of prime factors, how many distinct prime factors does it have?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest common factor of 72 and 120?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair six-sided die is rolled once. What is the probability of rolling a number greater than 4?",
+   "key": "1/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bag contains 3 red marbles and 5 blue marbles. One marble is selected at random. What is the probability that it is red?",
+   "key": "3/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 green tiles, 3 yellow tiles, and 3 black tiles. If one tile is chosen at random, what is the probability that it is neither yellow nor black?",
+   "key": "2/5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2/5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2/5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2/5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair six-sided die is rolled twice. What is the probability that the sum of the two rolls is 9?",
+   "key": "1/9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair coin is flipped 4 times. What is the probability of getting at least 3 heads?",
+   "key": "5/16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A quadrilateral is divided by a diagonal into two triangles with areas 18 and 27. If the diagonal has length 9, and the perpendicular distances from the other two vertices to the diagonal are h1 and h2, what is the value of h1 + h2?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right circular cone has radius 5 and height 9. Using \\(\\pi=3\\), what is its volume?",
+   "key": "225",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "225",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "225",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "225",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right circular cylinder and a right circular cone have the same radius and the same height. If the cylinder's volume is 96, what is the cone's volume?",
+   "key": "32",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "32",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "32",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "32",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rectangular prism has dimensions 4, 5, and 9. A new prism is formed by doubling each dimension of the original prism. By what factor does the volume increase?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A solid is formed by stacking two right circular cylinders with the same radius. One cylinder has radius 2 and height 7, and the other has radius 2 and height 5. Using \\(\\pi=3\\), what is the total volume of the solid?",
+   "key": "144",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "144",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "144",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The mean of 5 numbers is 12. What is the sum of the 5 numbers?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list of 9 numbers has median 20. If the 4 numbers less than the median have sum 58 and the 4 numbers greater than the median have sum 102, what is the mean of the 9 numbers?",
+   "key": "20",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "20",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "20",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "20",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a triangle, two angles measure 35\u00b0 and 65\u00b0. What is the measure, in degrees, of the third angle?",
+   "key": "80",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "80",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "80",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "80",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A triangle has side lengths 6, 8, and 10. What is its area?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle is 28\u00b0. What is the measure, in degrees, of the other acute angle?",
+   "key": "62",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "62",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "62",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "62",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A triangle has side lengths 13, 14, and 15. What is its area?",
+   "key": "84",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "84",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "84",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "84",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bookstore sold 18 notebooks on Monday and 27 notebooks on Tuesday. If each notebook cost $4, what was the total amount of money from notebook sales on those two days?",
+   "key": "180",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "180",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "180",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "180",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank contains 120 gallons of water. After 35 gallons are drained and then 18 gallons are added, how many gallons of water are in the tank?",
+   "key": "103",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "103",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "103",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "103",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bus travels 150 miles in 3 hours at a constant speed. At that same speed, how many miles will it travel in 5 hours?",
+   "key": "250",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "250",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "250",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "250",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A vendor bought 40 identical items for a total of $260. The vendor then sold all 40 items for a total of $340. What was the profit per item, in dollars?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 3a = 15 and 2b = 8, what is the value of a - b?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 5 numbers is 22. If one number is increased by 8 and another is decreased by 3, what is the new average of the 5 numbers?",
+   "key": "23",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "23",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "23",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two circles are externally tangent. Their radii are 4 and 9. What is the distance between their centers?",
+   "key": "13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table shows the number of units sold by a store in four months: January 120, February 150, March 90, and April 140. What is the average number of units sold per month over these four months?",
+   "key": "125",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "125",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "125",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "125",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A chart shows the lengths of five rods in inches: 8, 11, 9, 14, and 13. What is the median rod length?",
+   "key": "11",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "11",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "11",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "11",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A survey table shows the numbers of people choosing three options: Option A 24, Option B 36, and Option C 20. What fraction of the total chose Option B?",
+   "key": "9/20",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9/20",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9/20",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9/20",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table lists the numbers of pages read by four students in one week: 35, 42, 28, and 55. If the student who read 55 pages is removed, what is the average number of pages read by the remaining students?",
+   "key": "35",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "35",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "35",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "35",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A graph shows that a quantity had values 18, 24, 30, and 48 at four consecutive times. What is the ratio of the largest value to the smallest value, expressed as a fraction in simplest form?",
+   "key": "8/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A number is 25% of 68. What is the number?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What fraction of 84 is 21?",
+   "key": "1/4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A price of 50 dollars is increased by 10% and then decreased by 10%. What is the final price?",
+   "key": "99/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "99/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "99/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "99/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When the integer 86 is divided by 9, what is the remainder?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest integer that divides both 48 and 72?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer n leaves a remainder of 4 when divided by 7. What remainder does n+10 leave when divided by 7?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer n is divided by 12 and leaves remainder 5. If 2n is divided by 12, what remainder does 2n leave?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The numbers 4, 7, 7, 9, and 12 are in a list. What is the median of the list?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list contains the numbers 3, 5, 5, 8, 10, and 10. What is the range of the list?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The numbers in a list are 2, 4, 4, 6, 9, 9, and 9. What is the mode of the list?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list of 7 numbers has median 11. If the three numbers less than the median are 4, 8, and 10, and the three numbers greater than the median are 13, 15, and 20, what is the range of the list?",
+   "key": "16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list of 6 numbers in increasing order is 2, 5, 8, 8, 11, 14. What is the median of the list?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list has five numbers. Its median is 12, its mode is 9, and its range is 8. If the least number in the list is 7, what is the greatest number in the list?",
+   "key": "15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:unknown names ['e']",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A list of 9 integers has median 14 and range 20. If the least integer in the list is 3, what is the greatest integer in the list?",
+   "key": "23",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "23",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "23",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "23",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A number changes from 200 to 170. What is the percent change? Enter a negative value for a decrease.",
+   "key": "-15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest prime factor of 84?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:a calculation that uses none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If a positive integer has prime factorization 2^3 * 3^2 * 5, how many positive factors does it have?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the least common multiple of 12 and 18?",
+   "key": "36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many positive integers less than 30 are prime?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The product of two distinct prime numbers is 77. What is their sum?",
+   "key": "18",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:expression has characters that are not allowed",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "18",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the smallest positive integer that has exactly 12 positive factors?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:a calculation that uses none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bag contains 3 red marbles and 5 blue marbles. One marble is selected at random. What is the probability that the marble is red?",
+   "key": "3/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two fair coins are flipped. What is the probability of getting exactly one head?",
+   "key": "1/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair six-sided die is rolled twice. What is the probability that the sum of the two rolls is 8?",
+   "key": "5/36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 green tokens, 3 yellow tokens, and 2 black tokens. Two tokens are chosen at random without replacement. What is the probability that both tokens are yellow?",
+   "key": "1/12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A fair coin is flipped 5 times. What is the probability of getting exactly 3 heads?",
+   "key": "5/16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/16",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/16",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A drawer contains 6 identical-looking batteries, of which 2 are defective. If 3 batteries are selected at random without replacement, what is the probability that exactly 1 of the 3 selected batteries is defective?",
+   "key": "3/5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A quadratic equation has solutions 3 and -4. What is the value of the constant term in the monic quadratic equation with those solutions?",
+   "key": "-12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:0 values for the target",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For the equation 4x^2 - 12x + k = 0, the equation has exactly one real solution. What is the value of k?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If x^2 - 6x + m = 0 has roots that differ by 2, what is the value of m?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A trapezoid has bases of length 8 and 14 and a height of 5. What is its area?",
+   "key": "55",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "55",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "55",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "55",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rhombus has diagonals of lengths 10 and 24. What is its area?",
+   "key": "120",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "120",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "120",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "120",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right rectangular prism has length 6, width 3, and height 5. What is its total surface area?",
+   "key": "126",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "126",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "126",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "126",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A cylinder has radius 3 and height 8. Using \\(\\pi = 3\\), what is the volume of the cylinder?",
+   "key": "216",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "216",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "216",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "216",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The range of a data set is 18. If the least value is 4, what is the greatest value?",
+   "key": "22",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "22",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "22",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "22",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The mean of 6 numbers is 18, and the mean of 4 of those numbers is 21. What is the mean of the remaining 2 numbers?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:('invalid decimal literal', (1, 7))",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The base of a triangle is 12 and its height to that base is 9. What is the area of the triangle?",
+   "key": "54",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "54",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "54",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "54",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has one acute angle measuring 35\u00b0. What is the measure, in degrees, of the other acute angle?",
+   "key": "55",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "55",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "55",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "55",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The sides of a triangle are 13, 14, and 15. What is the area of the triangle?",
+   "key": "84",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "84",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "84",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "84",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bookstore sold 18 notebooks on Monday and 27 notebooks on Tuesday. If each notebook cost $4, what was the total amount collected from notebook sales on those two days?",
+   "key": "180",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "180",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "180",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "180",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A baker used 3/4 of a bag of flour in the morning and 5/8 of a bag in the afternoon. How much flour, in bags, was used in total?",
+   "key": "11/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "11/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "11/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "11/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A printer used 7/12 of a ream of paper on one project and 5/18 of a ream on another. How much paper, in reams, did the printer use altogether?",
+   "key": "31/36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "31/36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "31/36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "31/36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 4x - 7 = 9, by how much is 3x greater than x?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The average of 5 numbers is 18. When one number, 42, is removed, the average of the remaining 4 numbers is what?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has radius 6. What is the area of the circle divided by \\(\\pi\\)?",
+   "key": "36",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "36",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "36",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "36",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The diameter of a circle is 14. What is the circumference of the circle divided by \\(\\pi\\)?",
+   "key": "14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:target is not a rational number",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle is inscribed in a square with side length 10. A smaller square is inscribed in the circle so that all four vertices of the smaller square lie on the circle. What is the area of the smaller square?",
+   "key": "50",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "50",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "50",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "50",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table shows the number of books sold by a store in four weeks: Week 1 = 120, Week 2 = 150, Week 3 = 130, Week 4 = 160. What is the average number of books sold per week over the four weeks?",
+   "key": "140",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "140",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "140",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "140",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A chart shows the numbers 45, 60, 75, and 90 for four categories. What fraction of the total is represented by the category with value 60?",
+   "key": "2/9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2/9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2/9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2/9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A survey of 200 people found that 84 preferred option A, 56 preferred option B, and the rest preferred option C. How many people preferred option C?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A table lists the numbers of items produced by three machines: Machine A = 250, Machine B = 340, Machine C = 410. If the total production is increased by 20% while the production shares stay in the same ratio, how many items would Machine B produce after the increase?",
+   "key": "408",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "408",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "408",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "408",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What fraction of 60 is 15?",
+   "key": "1/4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If an integer n leaves a remainder of 4 when divided by 7, what remainder does n+10 leave when divided by 7?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When a positive integer k is divided by 12, the remainder is 7. What is the remainder when 3k is divided by 12?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A set of numbers has 3, 5, 5, 8, and 11. What is the mode of the set?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the range of the numbers 14, 19, 22, 22, and 31?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A quantity changes from 24 to 30. By what percent did it change?",
+   "key": "25",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "25",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "25",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "25",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "How many positive factors does 18 have?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If p and q are prime numbers and p+q=12, what is the greatest possible value of pq?",
+   "key": "35",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "35",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "35",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A positive integer has prime factorization 2^3 * 3^2. How many positive factors does the integer have?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two fair coins are tossed. What is the probability of getting exactly one head?",
+   "key": "1/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A card is chosen at random from a standard 52-card deck. What is the probability that the card is a king or a queen?",
+   "key": "2/13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2/13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2/13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2/13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 green tokens, 3 yellow tokens, and 3 black tokens. Two tokens are drawn at random without replacement. What is the probability that both tokens are green?",
+   "key": "2/15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2/15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2/15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2/15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "An integer from 1 through 20, inclusive, is chosen at random. What is the probability that it is divisible by 3 or by 5?",
+   "key": "9/20",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9/20",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9/20",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9/20",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parallelogram has base 12 and height 7. What is its area?",
+   "key": "84",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "84",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "84",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "84",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The diagonals of a rhombus are 10 and 24. What is its area?",
+   "key": "120",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "120",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "120",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "120",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A trapezoid has bases 8 and 14 and height 5. What is its area?",
+   "key": "55",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "55",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "55",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "55",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parallelogram and a rectangle have the same base and the same height. If the rectangle's area is 63, what is the area of the parallelogram?",
+   "key": "63",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "63",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "63",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "63",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A rectangular solid has length 5, width 3, and height 2. What is its total surface area?",
+   "key": "62",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "62",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "62",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "62",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A square pyramid has base edge length 10 and height 9. What is its volume?",
+   "key": "300",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "300",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "300",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "300",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A data set has 8 numbers. Their mean is 15. What is the sum of the numbers in the data set?",
+   "key": "120",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "120",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "120",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The range of a data set is 14. If the least value is 6, what is the greatest value?",
+   "key": "20",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "20",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "20",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "20",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A triangle has side lengths 15, 20, and 25. What is the area of the triangle?",
+   "key": "150",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "150",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "150",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "150",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A notebook costs $3. If 7 notebooks are purchased, what is the total cost in dollars?",
+   "key": "21",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "21",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "21",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "21",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A tank contains 48 gallons of water. If 15 gallons are drained and then 9 gallons are added, how many gallons of water are in the tank now?",
+   "key": "42",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "42",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "42",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "42",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A runner jogs 5 miles each day for 6 days. How many total miles does the runner jog?",
+   "key": "30",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "30",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "30",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "30",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A store offers a discount of $8 on an item originally priced at $35. After the discount, a 5-dollar shipping fee is added. What is the final cost in dollars?",
+   "key": "32",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "32",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "32",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "32",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A worker earns $18 per hour for 7 hours and then spends $23 on supplies. How many dollars remain from the earnings after buying the supplies?",
+   "key": "103",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "103",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "103",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "103",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bill of $84 is split equally among 6 people. One person then pays an extra $5 toward the bill. How many dollars does that person pay in total?",
+   "key": "19",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "19",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "19",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "19",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The numbers 4, 7, 9, and 10 are in a data set. What is the mean of the data set?",
+   "key": "15/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A data set consists of 3, 5, 8, 8, and 12. What is the median of the data set?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the range of the data set 6, 11, 14, 14, 19?",
+   "key": "13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A data set has a minimum value of 8 and a maximum value of 23. What is the range of the data set?",
+   "key": "15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has a radius of 6. What is the length of its diameter?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The diameter of a circle is 14. What is the radius of the circle?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the value of 3(2+5)-4?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The expression 8x-3(x-4) is equivalent to bx+12, where b is a constant. What is the value of b?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A student claims that 3(2x+5)-4(x-1) is equivalent to mx+19. What is the value of m?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The expression 2(3x-7)+5(x+1) is equivalent to px-9 for all x. What is the value of p?",
+   "key": "11",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "11",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "11",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "11",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A linear function f is defined by f(x) = 3x + 5. What is the value of f(4)?",
+   "key": "17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A linear function q satisfies q(1) = 4 and q(7) = -8. What is the value of q(10)?",
+   "key": "-14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Solve for x: 3x + 5 < 20. What is the greatest integer value of x that satisfies the inequality?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The inequality 7x - 9 \\le 19 is true for many values of x. What is the greatest integer solution?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If 4 - \\frac{x}{3} < -2, what is the smallest integer that satisfies the inequality?",
+   "key": "19",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "19",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "19",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "19",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two angles form a linear pair. One angle measures 68 degrees. What is the measure, in degrees, of the other angle?",
+   "key": "112",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "112",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "112",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "112",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "An isosceles triangle has a vertex angle of 44 degrees. What is the measure, in degrees, of each base angle?",
+   "key": "68",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "68",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "68",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "68",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle measures 37 degrees. What is the measure, in degrees, of the other acute angle?",
+   "key": "53",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "53",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "53",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "53",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In triangle ABC, angles A and B measure 48 degrees and 57 degrees, respectively. What is the measure, in degrees, of angle C?",
+   "key": "75",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "75",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "75",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "75",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If f(x) = x^2 + 3, what is f(4)?",
+   "key": "19",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "19",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "19",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "19",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A function is defined by g(x) = (x - 2)^2. What is g(7)?",
+   "key": "25",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "25",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "25",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "25",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For h(x) = x^2 - 5x + 6, what is h(3)?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The graph of y = (x - 4)^2 has its vertex at (4, 0). What is the value of y when x = 1?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jacket originally costs $80. It is discounted by 25%. What is the sale price of the jacket, in dollars?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is 35% of 240?",
+   "key": "84",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "84",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "84",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "84",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bag contains 3 red marbles and 5 blue marbles. One marble is chosen at random. What is the probability that the marble is red?",
+   "key": "3/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 green tiles, 3 yellow tiles, and 5 black tiles. One tile is selected at random. What is the probability that the tile is yellow or black?",
+   "key": "2/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A spinner is divided into 10 equal sections numbered 1 through 10. If the spinner is spun once, what is the probability of landing on a prime number?",
+   "key": "2/5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2/5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "2/5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2/5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two cards are drawn at random without replacement from a standard 52-card deck. What is the probability that both cards are aces?",
+   "key": "1/221",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/221",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/221",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/221",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bag contains 6 white beads and 4 black beads. Two beads are drawn at random without replacement. What is the probability that both beads are white?",
+   "key": "1/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A car travels 150 miles in 3 hours at a constant speed. What is its speed in miles per hour?",
+   "key": "50",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "50",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "50",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "50",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle measures 30\u00b0. If the hypotenuse is 14, what is the length of the side opposite the 30\u00b0 angle?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has an acute angle of 45\u00b0 and a leg adjacent to that angle of length 9. What is the length of the leg opposite that angle?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, an acute angle measures 60\u00b0. If the side opposite that angle is 6*sqrt(3), what is the hypotenuse?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle is \u03b8, and sin(\u03b8) = 5/13. What is tan(\u03b8)?",
+   "key": "5/12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A set of 6 numbers has a mean of 14. Five of the numbers are 10, 12, 14, 16, and 18. What is the median of the 6 numbers?",
+   "key": "14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has radius 6. What is the length of its diameter?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For the linear function f(x)=3x+4, what is the value of f(5)?",
+   "key": "19",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "19",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "19",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "19",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A line has slope 2 and passes through the point (1, 7). What is the y-value when x=4?",
+   "key": "13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The graph of a linear function passes through (0, -3) and (2, 5). What is the value of the function when x=1?",
+   "key": "1",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A linear function has y-intercept 6 and passes through the point (3, 0). What is its slope?",
+   "key": "-2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The graph of a linear function crosses the y-axis at 4 and the x-axis at 6. What is the value of the function when x=9?",
+   "key": "-2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two angles form a linear pair. One angle measures 58 degrees. What is the measure, in degrees, of the other angle?",
+   "key": "122",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "122",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "122",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "122",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a triangle, two angles measure 43 degrees and 71 degrees. What is the measure, in degrees, of the third angle?",
+   "key": "66",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "66",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "66",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "66",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two parallel lines are cut by a transversal. One acute angle formed is 37 degrees. What is the measure, in degrees, of the obtuse angles formed?",
+   "key": "143",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "143",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "143",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "143",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "An exterior angle of a triangle measures 124 degrees. One remote interior angle measures 39 degrees. What is the measure, in degrees, of the other remote interior angle?",
+   "key": "85",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "85",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "85",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "85",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If \\(f(x)=x^2-6x+5\\), what is the value of \\(f(4)\\)?",
+   "key": "-3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The function \\(g(x)=3x^2+2\\) is graphed. What is the value of \\(g(-2)\\)?",
+   "key": "14",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "14",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "14",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "14",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parabola is defined by \\(h(x)=(x-3)^2-4\\). What is the minimum value of \\(h(x)\\)?",
+   "key": "-4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jacket originally costs $80. During a sale, the price is reduced by 25%. What is the sale price of the jacket, in dollars?",
+   "key": "60",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "60",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "60",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "60",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A town's population is 48,000. If 12.5% of the population moved away, how many people remain?",
+   "key": "42000",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "42000",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "42000",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "42000",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A store marks up an item by 30% and then discounts the marked price by 10%. If the original price was $50, what is the final price, in dollars?",
+   "key": "117/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "117/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "117/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "117/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A student answered 84% of 250 questions correctly. How many questions did the student answer correctly?",
+   "key": "210",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "210",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "210",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "210",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A spinner has 10 equal sections numbered 1 through 10. If the spinner is spun once, what is the probability of landing on an even number?",
+   "key": "1/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jar contains 4 green beads, 3 yellow beads, and 5 black beads. One bead is selected at random. What is the probability that the bead is either green or yellow?",
+   "key": "7/12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7/12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7/12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7/12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 6 white cards and 4 gray cards. Two cards are chosen at random without replacement. What is the probability that both cards are white?",
+   "key": "1/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parabola is defined by y = x^2 - 10x + 21. What is the x-coordinate of the vertex?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has legs of lengths 6 and 8. What is the length of the hypotenuse?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The legs of a right triangle are equal, and each leg has length 7. What is the square of the hypotenuse?",
+   "key": "98",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "98",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "98",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "98",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle measures 30\u00b0. The hypotenuse is 12. What is the length of the side opposite the 30\u00b0 angle?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has an acute angle of 45\u00b0 and one leg of length 8 adjacent to that angle. What is the length of the other leg?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:helper arguments must be plain rational numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, an acute angle measures 37\u00b0. The side opposite that angle is 12. What is the length of the side adjacent to the angle, to the nearest integer?",
+   "key": "16",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:target is not a rational number",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:target is not a rational number",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "16",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has legs of lengths 9 and 12. Let \u03b8 be the acute angle opposite the side of length 9. What is the value of tan(\u03b8)?",
+   "key": "3/4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:0 values for the target",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has a hypotenuse of 34 and one leg of length 16. What is the value of the sine of the acute angle opposite the leg of length 16?",
+   "key": "8/17",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8/17",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8/17",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8/17",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The diameter of a circle is 14. What is the radius?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has center \\((0,0)\\) and passes through the point \\((8,6)\\). What is its circumference divided by \\(\\pi\\)?",
+   "key": "20",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "20",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "20",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "20",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle is inscribed in a square with side length 18. What is the area of the circle divided by \\(\\pi\\)?",
+   "key": "81",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "81",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "81",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "81",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A linear function f satisfies f(0)=4 and f(1)=9. What is f(3)?",
+   "key": "19",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "19",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:a calculation that uses none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "19",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The graph of a linear function passes through the points (2, 5) and (6, 13). What is the value of the function when x=10?",
+   "key": "21",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "21",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "21",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For the linear function g(x)=7-3x, what is the value of g(-2)?",
+   "key": "13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest integer value of x that satisfies 4x + 7 < 31?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the least integer value of x that satisfies 5x - 4 > 11?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the greatest integer value of x that satisfies 7 - 3x > -11?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the least integer value of x that satisfies both 2x - 7 < 9 and 5x + 1 \\ge 16?",
+   "key": "3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:a calculation that uses none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two angles form a linear pair. One angle measures 47 degrees. What is the measure, in degrees, of the other angle?",
+   "key": "133",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "133",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "133",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "133",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A triangle has angles measuring 38 degrees and 65 degrees. What is the measure, in degrees, of the third angle?",
+   "key": "77",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "77",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "77",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "77",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two parallel lines are cut by a transversal. One acute angle formed is 29 degrees. What is the measure, in degrees, of the adjacent obtuse angle?",
+   "key": "151",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "151",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "151",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "151",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For the function f(x) = x^2 - 6x + 5, what is the value of f(4)?",
+   "key": "-3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If p(x) = 2x^2 - 3x + 1, what is the value of p(1/2)?",
+   "key": "0",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "0",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "0",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "0",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parabola is defined by y = x^2 - 8x + 12. What is the x-coordinate of its vertex?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jacket that originally cost $80 is on sale for 15% off. What is the sale price in dollars?",
+   "key": "68",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "68",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "68",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "68",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A town's population of 500 decreases by 12%. What is the new population?",
+   "key": "440",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "440",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "440",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "440",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A student answered 84% of 50 questions correctly. How many questions did the student answer correctly?",
+   "key": "42",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "42",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "42",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "42",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "After a 20% increase, a value is 96. After that, it decreases by 25%. What is the final value?",
+   "key": "72",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "72",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "72",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "72",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A solution is 35% salt by mass. If the total mass is 240 grams, how many grams of salt are in the solution?",
+   "key": "84",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "84",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "84",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "84",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 pens, 2 pencils, and 6 markers. One item is selected at random. What is the probability that the item is a pencil?",
+   "key": "1/6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A coin is flipped 3 times. What is the probability of getting exactly 2 heads?",
+   "key": "3/8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "3/8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "3/8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "3/8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A jar contains 5 green beads and 7 yellow beads. Two beads are selected at random without replacement. What is the probability that both beads are green?",
+   "key": "5/33",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/33",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/33",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/33",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A spinner has 8 equal sections numbered 1 through 8. It is spun once. What is the probability of landing on a prime number?",
+   "key": "1/2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/2",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A standard deck of 52 cards is shuffled, and one card is drawn at random. What is the probability that the card is a heart or a king?",
+   "key": "4/13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4/13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "4/13",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4/13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The legs of a right triangle are 9 and 12. What is the area of the triangle?",
+   "key": "54",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "54",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "54",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "54",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A square with side length 10 is cut along a diagonal, forming two congruent right triangles. What is the area of one of the triangles?",
+   "key": "50",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "50",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "50",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "50",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle measures 30\u00b0. The side opposite this angle is 6. What is the length of the hypotenuse?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The numbers 4, 6, 8, and 10 are in a data set. What is the mean of the data set?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A data set contains the values 3, 5, 5, 9, and 12. What is the median of the data set?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "What is the range of the data set 14, 18, 21, 21, 25?",
+   "key": "11",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "11",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "11",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "11",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has a radius of 6. What is its diameter?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The diameter of a circle is 18. What is the radius?",
+   "key": "9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A circle has center at the origin. The point (8,6) lies on the circle. What is the radius?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two circles are concentric. The larger circle has radius 13 and the smaller circle has radius 5. What is the area of the annulus between them, divided by \\pi?",
+   "key": "144",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "144",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "144",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "144",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Simplify the expression 6(2x + 5) - 3(4x - 1). What is the constant term in the simplified expression?",
+   "key": "33",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:unknown names ['x']",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:equations that use none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "33",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The expression 4(3x - 2) + 7 is equivalent to ax - 1. What is the value of a?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "When simplified, the expression 5(x + 4) - 2(x - 3) is equivalent to bx + c. What is the value of c?",
+   "key": "26",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "26",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "26",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "26",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For all values of x, the expressions 3(x + 2) + 4x - 5 and kx + 1 are equivalent. What is the value of k?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The expression 2(3x - 4) - (x + 5) is equivalent to mx + n. What is the value of n?",
+   "key": "-13",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-13",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "-7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-13",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The expression A(x) = 3(2x - 5) + 4(x + 1) and the expression B(x) = rx - 11 are equivalent for all x. What is the value of r?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:the target depends on something the question leaves free",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A line has slope 4 and passes through the point (2, 11). What is the y-value when x = 5?",
+   "key": "23",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "abstain:0 values for the target",
+     null,
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "23",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "23",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The function f is linear with f(0) = -3 and f(6) = 9. What is the value of f(4)?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For the linear function y = -2x + 7, what is the value of y when x = -4?",
+   "key": "15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A linear function passes through the points (1, 4) and (5, 16). What is its y-value when x = 3?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:0 values for the target",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The graph of a linear function crosses the y-axis at 8 and the x-axis at 2. What is the value of the function when x = 1?",
+   "key": "4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "WRONG",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two angles are supplementary. One angle measures 68 degrees. What is the measure, in degrees, of the other angle?",
+   "key": "112",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "112",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "112",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "112",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two angles are complementary. One angle measures 27 degrees. What is the measure, in degrees, of the other angle?",
+   "key": "63",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "63",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "63",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "63",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A quadratic function is defined by f(x)=x^2-6x+5. What is the minimum value of f(x)?",
+   "key": "-4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "-4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "-4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "-4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "The graph of y=(x-4)^2+7 has a vertex. What is the y-coordinate of the vertex?",
+   "key": "7",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "7",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "7",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "For the function f(x)=x^2, the input x is doubled from 3 to 6. By how much does the output increase?",
+   "key": "27",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "27",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "27",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "27",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "If f(x)=3x^2-12x+1, what is the x-coordinate of the vertex of the graph of y=f(x)?",
+   "key": "2",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "2",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "abstain:a calculation that uses none of the question's numbers",
+     null,
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "2",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A town's population is 12,000. If the population increases by 15%, what is the new population?",
+   "key": "13800",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "13800",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "13800",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "13800",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A bag contains 5 red marbles and 7 blue marbles. One marble is chosen at random. What is the probability that the marble is red?",
+   "key": "5/12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "5/12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5/12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5/12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A spinner has 8 equal sections numbered 1 through 8. If the spinner is spun once, what is the probability of landing on a multiple of 3?",
+   "key": "1/4",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/4",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/4",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/4",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A box contains 4 green cards, 3 yellow cards, and 5 black cards. One card is selected at random. What is the probability that the card is neither yellow nor black?",
+   "key": "1/3",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/3",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/3",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/3",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "Two fair six-sided dice are rolled. What is the probability that the sum is 9?",
+   "key": "1/9",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/9",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/9",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/9",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A drawer contains 3 pairs of matching socks, for a total of 6 socks. Two socks are chosen at random without replacement. What is the probability that the two socks form a matching pair?",
+   "key": "1/5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "1/5",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "1/5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "1/5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A parabola has x-intercepts at 2 and 7. What is the positive difference between the coordinates of the intercepts?",
+   "key": "5",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "WRONG",
+     "7",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "5",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "5",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has legs of lengths 9 and 12. What is the length of the hypotenuse?",
+   "key": "15",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "15",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "15",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "15",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, an acute angle measures 45\u00b0. If one leg adjacent to this angle has length 8, what is the length of the opposite leg?",
+   "key": "8",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "8",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "8",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "8",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, an acute angle measures 60\u00b0. If the side adjacent to this angle is 5, what is the length of the hypotenuse?",
+   "key": "10",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "10",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "10",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "10",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "A right triangle has a hypotenuse of 26 and one leg of length 10. What is the measure of the other leg?",
+   "key": "24",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "24",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "24",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "24",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle measures 30\u00b0. If the side adjacent to this angle is 6*sqrt(3), what is the length of the side opposite this angle?",
+   "key": "6",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "6",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "6",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "6",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  },
+  {
+   "question": "In a right triangle, one acute angle measures 45\u00b0. The hypotenuse is 12*sqrt(2). What is the length of each leg?",
+   "key": "12",
+   "results": {
+    "gpt-5.4-2026-03-05": [
+     "right",
+     "12",
+     "gpt-5.4-2026-03-05"
+    ],
+    "gpt-5.4-mini-2026-03-17": [
+     "right",
+     "12",
+     "gpt-5.4-mini-2026-03-17"
+    ],
+    "gpt-5.5-2026-04-23": [
+     "right",
+     "12",
+     "gpt-5.5-2026-04-23"
+    ]
+   }
+  }
+ ]
+}

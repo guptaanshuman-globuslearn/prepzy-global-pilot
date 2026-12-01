@@ -1,0 +1,284 @@
+[
+ {
+  "id": "Q-9ce43978",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A camp storage room packed sample packets at a rate of 27 per hour for 2 hours and then at a rate of 45 per hour for 4 hours. If the same total number of sample packets had been packed at a constant rate for the entire 6 hours, what would that constant rate have been, in sample packets per hour?",
+  "choices": {
+   "A": "33",
+   "B": "39",
+   "C": "117",
+   "D": "36",
+   "E": "72"
+  }
+ },
+ {
+  "id": "Q-423be8ce",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A campus office prepared 3500 brochures. On Monday, 10% of the brochures were delivered. On Tuesday, 2/5 of the brochures that were still at the campus office were delivered. How many brochures were still at the campus office after Tuesday?"
+ },
+ {
+  "id": "Q-87d6d39f",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The 8 values in a data set are 53, 35, 40, x, 44, 31, 55, and 50. The range of the data set is 30, and its median is 42. What is the value of x?"
+ },
+ {
+  "id": "Q-2b30d325",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The equations x^2 - 20x + 84 = 0 and x^2 - kx + 48 = 0 have exactly one solution in common. The product of the three distinct real numbers that solve at least one of the two equations is 672. What is k?"
+ },
+ {
+  "id": "Q-8415fbbe",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "In a survey of 62 visitors to an art gallery, 15 visitors visited neither the sculpture hall nor the photography hall. Of the visitors surveyed, 35 visited the sculpture hall and 32 visited exactly one of the two halls. How many visitors visited the photography hall?"
+ },
+ {
+  "id": "Q-747fb770",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The circumference of a circular pool is 24π feet. A walkway of uniform width 1 feet surrounds the pool. The area of just the walkway is xπ square feet. What is x?"
+ },
+ {
+  "id": "Q-90b24b82",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Of 47 students, 13 take French, 10 take Spanish and 6 take both. A student who takes Spanish is chosen at random. What is the probability that the student also takes French?",
+  "choices": {
+   "A": "13/47",
+   "B": "6/47",
+   "C": "3/5",
+   "D": "10/47",
+   "E": "6/13"
+  }
+ },
+ {
+  "id": "Q-e257d90f",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 3x + 8 = 14. Quantity A: x. Quantity B: 1.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-97933bf3",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 6 numbers is 13. 5 of the numbers are 9, 14, 16, 10 and 7. What is the remaining number?"
+ },
+ {
+  "id": "Q-d384324b",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A supply shelf has 4 full trays of counters, with 11 counters on each tray, and 5 loose counters. Then 2 full trays are used for a project, and 10 loose counters are added to the shelf. If the remaining counters are arranged into trays of 11, how many counters will be left over?"
+ },
+ {
+  "id": "Q-b6889c13",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "At the start of a day, the numbers of plain sample envelopes and insulated sample envelopes in a supply cabinet were in the ratio 2 to 7. During the day, 344 plain sample envelopes were added to the cabinet and 92 insulated sample envelopes were removed from it. At the end of the day, the ratio of plain sample envelopes to insulated sample envelopes was 5 to 4. How many sample envelopes were in the cabinet at the start of the day?"
+ },
+ {
+  "id": "Q-8e2711a8",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A rectangular aquarium has an inside length of 17 inches and an inside width of 4 inches. When partially filled, it contains 952 cubic inches of water, with a flat water surface. What is the depth, in inches, of the water?"
+ },
+ {
+  "id": "Q-bd0de0d1",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A lab supply cabinet had an unknown number of identical sample tubes at the start of the day. During the morning, technicians used 1/3 of the tubes. In the afternoon, 7 sealed boxes, each containing 16 tubes, were added to the cabinet, and then 37 damaged tubes were removed. At closing, the tubes in the cabinet could fill 18 trays with 13 tubes per tray, with 1 tubes left over. How many tubes were in the cabinet at the start of the day?",
+  "choices": {
+   "A": "240",
+   "B": "258",
+   "C": "480",
+   "D": "408",
+   "E": "465"
+  }
+ },
+ {
+  "id": "Q-38250935",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: x > 0 and x² = 49. Quantity A: x. Quantity B: 7.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-9e944b4a",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A machine makes 18 parts in 6 hours. At this rate, how many parts does it make in 12 hours?",
+  "choices": {
+   "A": "24",
+   "B": "39",
+   "C": "36",
+   "D": "216",
+   "E": "9"
+  }
+ },
+ {
+  "id": "Q-3c697b7f",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "It takes a worker 9 minutes to drive from home to work at an average rate of 20 kilometers per hour. How many minutes will it take the worker to cycle from home to work along the same route at an average rate of 6 kilometers per hour?",
+  "choices": {
+   "A": "30",
+   "B": "32",
+   "C": "35",
+   "D": "36",
+   "E": "40"
+  }
+ },
+ {
+  "id": "Q-c9c822ec",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A maintenance service offers two monthly plans for a small equipment room. Plan A has a $15 enrollment fee and costs $10 per month. Plan B has a $90 enrollment fee and costs $5 per month. If the total costs of the two plans are the same for n months, what is n?",
+  "choices": {
+   "A": "5",
+   "B": "75",
+   "C": "15",
+   "D": "21",
+   "E": "-15"
+  }
+ },
+ {
+  "id": "Q-01df0635",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 12, the remainder is 2. What is the remainder when n + 15 is divided by 12?",
+  "choices": {
+   "A": "5",
+   "B": "2",
+   "C": "6",
+   "D": "17",
+   "E": "3"
+  }
+ },
+ {
+  "id": "Q-ce2074b2",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "What is the sum of the solutions of x² − 7x + 10 = 0?"
+ },
+ {
+  "id": "Q-e02e77be",
+  "exam": "GRE Quant",
+  "answer_format": "Select one or more answers (no partial credit). Reply with all correct letters, e.g. A, C.",
+  "stem": "At which branches were more than 100 hundred books borrowed in both 2023 and 2024? Indicate all such branches. (Fictional library network: books borrowed (hundreds), set 1)",
+  "choices": {
+   "A": "Delph",
+   "B": "Fairley",
+   "C": "Glenn",
+   "D": "Hayle",
+   "E": "Brook"
+  },
+  "data": {
+   "table": {
+    "caption": "Fictional library network: books borrowed (hundreds)",
+    "headers": [
+     "Branch",
+     "2023",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Delph",
+      "150",
+      "165"
+     ],
+     [
+      "Fairley",
+      "140",
+      "100"
+     ],
+     [
+      "Glenn",
+      "215",
+      "225"
+     ],
+     [
+      "Hayle",
+      "70",
+      "30"
+     ],
+     [
+      "Brook",
+      "300",
+      "330"
+     ]
+    ]
+   },
+   "alt": "Bar chart: Fictional library network: books borrowed (hundreds). Categories Delph, Fairley, Glenn, Hayle, Brook; series 2023, 2024. The data table below lists every value."
+  }
+ },
+ {
+  "id": "Q-0a27489f",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "Let N = 2^4*3^5*13^2. How many positive factors of N are divisible by 12 but not divisible by 18?"
+ },
+ {
+  "id": "Q-fcd42464",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 3x + 9 = 24. Quantity A: x. Quantity B: 6.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-db0f6edf",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A warehouse bin initially held n blank labels. First, 1/8 of the blank labels were taken out of inventory. Later that day, 25% of the remaining blank labels were taken out of inventory. Afterward, 3150 new blank labels were put into the warehouse bin, and it then held 18900 blank labels. How many blank labels were in the warehouse bin initially?",
+  "choices": {
+   "A": "168000",
+   "B": "72000",
+   "C": "33600",
+   "D": "25200",
+   "E": "24000"
+  }
+ },
+ {
+  "id": "Q-3c485bae",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An integer x is greater than 966. When x is divided by each of 10, 18, and 20, the remainder is 4. What is the least possible value of x?",
+  "choices": {
+   "A": "3604",
+   "B": "1084",
+   "C": "1012",
+   "D": "984",
+   "E": "968"
+  }
+ },
+ {
+  "id": "Q-2f275cfc",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 3x + 11 = 38. Quantity A: x. Quantity B: 8.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ }
+]

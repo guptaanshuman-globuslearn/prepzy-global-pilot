@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let x be the miles flown due north.", "28^2 + x^2 = 53^2", "x^2 = 53^2 - 28^2 = 2025", "x = 45", "Answer: 45 miles"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 136, "output_tokens": 116, "usd": "0.000624", "at": "2026-11-19T08:08:17+00:00"}}

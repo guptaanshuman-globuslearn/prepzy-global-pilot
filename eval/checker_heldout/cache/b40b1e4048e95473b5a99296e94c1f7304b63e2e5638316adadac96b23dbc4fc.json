@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["48/160 \u00d7 100 = 35%"], "answer": null}, {"relations": [], "answer": "35%"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 380, "output_tokens": 37, "usd": "0.0004515", "at": "2026-11-19T08:27:33+00:00"}}

@@ -1,0 +1,464 @@
+{
+  "generated_by": "tests/test_v23_exam_bank.py (Round 4 brief 2.1.4)",
+  "seeds": 8,
+  "rule": "family_spec.verify(..., bank={'band': declared}) with the family's own provenance.band: the median measured band (level_audit) must reach the declared band, plus every other bank gate",
+  "families_checked": 233,
+  "mismatches": [
+    {
+      "name": "g_xgma_036275_b3",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgma_4c0d35_b1",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 1,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (4 steps, concepts []) (x8)"
+      ]
+    },
+    {
+      "name": "g_xgma_8338ce_b3",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgma_c1c147_b3",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "1": 6,
+        "2": 2
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgma_546ccf_b3",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgma_730e0e_b3",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgma_f93a05_b3",
+      "bank_file": "src/prepzy_check/families/bank/gmat_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_acea88_b2",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 2,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (6 steps, concepts ['statistics']) (x8)"
+      ]
+    },
+    {
+      "name": "g_xgre_003ce7_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_9ea90a_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_2dfcfb_b1",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 1,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (4 steps, concepts ['geometry']) (x8)"
+      ]
+    },
+    {
+      "name": "g_xgre_2cf8fc_b2",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_2ee6bd_b2",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_6c5c2e_b1",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 1,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (5 steps, concepts ['statistics']) (x8)"
+      ]
+    },
+    {
+      "name": "g_xgre_d39c93_b2",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_f138d8_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_ee733d_b1",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 1,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (5 steps, concepts ['geometry']) (x8)"
+      ]
+    },
+    {
+      "name": "g_xgre_4b4d4f_b1",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 1,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (4 steps, concepts []) (x8)"
+      ]
+    },
+    {
+      "name": "g_xgre_330b93_b2",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_0b3694_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_cae0d6_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_722808_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_372df3_b1",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 1,
+      "measured_band_histogram": {
+        "1": 6
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "2 of 8 seeds failed: SpecError: below exam level (6 steps, concepts ['ratio_rate']) (x2)"
+      ]
+    },
+    {
+      "name": "g_xgre_dfe8cb_b2",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_1d2940_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_25bb87_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xgre_c4b26a_b3",
+      "bank_file": "src/prepzy_check/families/bank/gre_quant.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_ec4ee0_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_e3df96_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_13e993_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_9257c8_b2",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_04fa72_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_79241c_b2",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_32218e_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_c2019e_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "2": 8
+      },
+      "measured_median_band": 2,
+      "errors": [
+        "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_5bf2e0_b2",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 2,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 2: add reasoning steps or combine concepts"
+      ]
+    },
+    {
+      "name": "g_xsat_2afa26_b2",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 2,
+      "measured_band_histogram": {},
+      "measured_median_band": null,
+      "errors": [
+        "8 of 8 seeds failed: SpecError: below exam level (5 steps, concepts ['geometry']) (x8)"
+      ]
+    },
+    {
+      "name": "g_xsat_263350_b3",
+      "bank_file": "src/prepzy_check/families/bank/sat_math.json",
+      "declared_band": 3,
+      "measured_band_histogram": {
+        "1": 8
+      },
+      "measured_median_band": 1,
+      "errors": [
+        "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+      ]
+    }
+  ],
+  "note": "Families listed here fail at their declared band under the distinct-operations measure (level-2026-11-17.1; the 233 families were verified under the line-count measure, 1 failing then). Relabel (lower provenance.band) or regenerate them; do not lower the gate. Their served items that are below level are covered by the same list. The test test_bank_families_listed_in_band_mismatch_pass_at_their_declared_band is xfail(strict=True) until this list is empty.",
+  "measured_above_declared": {
+    "count": 79,
+    "by_pair": {
+      "declared 1 measured 2": 42,
+      "declared 1 measured 3": 14,
+      "declared 2 measured 3": 23
+    },
+    "note": "Not a failure: the declared band is a floor. The level proxy is a heuristic (brief s1 caveats), so these are label/proxy disagreements to review in the independent level audit, not proof the label is wrong.",
+    "previous_count_under_line_count_measure": 152
+  },
+  "rules_version": "level-2026-11-17.1",
+  "served_items_below_level_in_listed_families": 75
+}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(7^4 \u00d7 49^2) / (343 \u00d7 7^3) = (7^4 \u00d7 7^4) / (7^3 \u00d7 7^3)", "= 7^8 / 7^6", "= 7^2", "Answer: 49"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 118, "output_tokens": 141, "usd": "0.000723", "at": "2026-11-19T08:15:18+00:00"}}

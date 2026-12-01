@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepzy accuracy: published error rates and their limits</title>
+<meta name="description" content="Prepzy&#x27;s synthetic benchmark: 11 of 20 in-scope slices pass; 9 fail on abstention; 0 wrong verdicts and 0 false alarms. Sample sizes, 95% bounds, limits.">
+<link rel="canonical" href="{{BASE_URL}}/trust">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prepzy Global">
+<meta property="og:title" content="Prepzy accuracy: published error rates and their limits">
+<meta property="og:description" content="Prepzy&#x27;s synthetic benchmark: 11 of 20 in-scope slices pass; 9 fail on abstention; 0 wrong verdicts and 0 false alarms. Sample sizes, 95% bounds, limits.">
+<meta property="og:url" content="{{BASE_URL}}/trust">
+<meta property="og:image" content="{{BASE_URL}}/assets/og/trust.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prepzy: published error rates from the release benchmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prepzy accuracy: published error rates and their limits">
+<meta name="twitter:description" content="Prepzy&#x27;s synthetic benchmark: 11 of 20 in-scope slices pass; 9 fail on abstention; 0 wrong verdicts and 0 false alarms. Sample sizes, 95% bounds, limits.">
+<meta name="twitter:image" content="{{BASE_URL}}/assets/og/trust.png">
+<meta name="twitter:image:alt" content="Prepzy: published error rates from the release benchmark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=561b4674b5">
+<script src="/assets/site.js?v=09e1ce8524"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{BASE_URL}}/#org",
+  "name": "GlobusLearn Services India Private Limited",
+  "legalName": "GlobusLearn Services India Private Limited",
+  "alternateName": "Prepzy Global",
+  "brand": {
+    "@type": "Brand",
+    "name": "Prepzy Global"
+  },
+  "url": "{{BASE_URL}}/home",
+  "logo": "{{BASE_URL}}/icons/icon-512.png",
+  "email": "contact@prepzy.ai",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "First Floor, SCF 27, Phase IX, Sector 63",
+    "addressLocality": "Mohali",
+    "addressRegion": "Punjab",
+    "postalCode": "160062",
+    "addressCountry": "IN"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CIN (India)",
+    "value": "U85500PB2024PTC060905"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@prepzy.ai",
+    "availableLanguage": [
+      "en"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{BASE_URL}}/home"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Why trust us",
+      "item": "{{BASE_URL}}/trust"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Prepzy ever mark a correct step wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In its synthetic benchmark it did not: 0 false alarms in every one of 20 in-scope slices, with a 95% upper bound under 1% in each. That benchmark uses template-generated questions and typed working, so it is not a measurement of real photographed handwriting or real exam wording. Real-world error rates are not yet measured."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Prepzy do when it is not sure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It says \"take another look\" and does not guess. Prepzy is built to fail closed: if it cannot prove a step is right or wrong, it asks the student to re-check instead of giving a verdict. The cost is that it will decline to judge some real-world working. And when the final answer is wrong but no line can be proved false, it says \"I can't pin down the line\" instead of guessing, then offers the worked steps, a similar question or Ask Prepzy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Prepzy decide which line is wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Code decides, not an AI model. Prepzy re-derives each line of the student's working with symbolic maths and a stored answer key, and marks a step wrong only when it can prove the step is wrong. It cannot always: when the final answer is wrong but no single line can be proved false, it says \"I can't pin down the line\" and suggests next steps. An AI model may help explain a mistake in words, but it never decides a verdict or an answer key."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{BASE_URL}}/trust#page",
+  "name": "Prepzy accuracy: published error rates and their limits",
+  "url": "{{BASE_URL}}/trust",
+  "description": "Prepzy's synthetic benchmark: 11 of 20 in-scope slices pass; 9 fail on abstention; 0 wrong verdicts and 0 false alarms. Sample sizes, 95% bounds, limits.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "{{BASE_URL}}/#site"
+  },
+  "publisher": {
+    "@id": "{{BASE_URL}}/#org"
+  },
+  "dateModified": "2026-11-20"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="/home" aria-label="Prepzy Global home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<nav class="nav" aria-label="Main">
+<span class="nav-links"><a class="l" href="/home#how">How it works</a><a class="l" href="/exams">Exams</a><a class="l" href="/how-we-verify">How we verify</a><a class="l" href="/home#pricing">Pricing</a><a class="l" href="/guides">Guides</a><a class="l" href="/home#faq">FAQ</a></span>
+<a class="btn sm" href="{{APP_URL}}/">Open the app</a>
+<button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div><a href="/home#how">How it works</a><a href="/exams">Exams</a><a href="/how-we-verify">How we verify</a><a href="/home#pricing">Pricing</a><a href="/guides">Guides</a><a href="/home#faq">FAQ</a></div></details>
+</nav>
+</div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/home">Home</a></li><li aria-current="page">Why trust us</li></ol></div></nav><main id="main">
+<section class="page-hero"><div class="wrap">
+<p class="eyebrow">Why trust us</p>
+<h1>Published error rates, and what they do not cover</h1>
+<p class="lede">Prepzy marks a step wrong only when code can prove it wrong. Here is how that held up on a large synthetic test, with every row and its limits.</p>
+<p class="entity"><strong>In one sentence:</strong> in Prepzy's v0.22.1-dev release benchmark (2026-11-17), 11 of 20 in-scope slices pass; 9 fail on abstention for the exams open today (SAT Math, GRE Quant, GMAT Quant), with 0 wrong verdicts and 0 correct steps marked wrong observed in every slice; the 95% upper bound on either error was at most 0.41% in each slice.</p>
+<p class="notice"><strong>Synthetic benchmark.</strong> Synthetic benchmark, v0.22.1-dev (17 Nov 2026): template-generated questions with typed working and seeded errors. It does not measure real student photos, handwriting or real exam wording.</p>
+<p class="updated small muted">Last updated <time datetime="2026-11-20">20 November 2026</time> &middot; Published by GlobusLearn Services India Private Limited</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Three rules the product follows</h2>
+<div class="trust-grid">
+<div class="card"><h3>Code decides verdicts</h3><p>Each line of working is re-derived with symbolic maths against a stored answer key or truth table. An AI model may explain, but never decides a verdict or key.</p></div>
+<div class="card"><h3>We test hard against calling a correct step wrong</h3><p>The release gate requires the 95% upper bound on both wrong verdicts and false alarms to stay under 1% in every slice, and every slice must pass on its own.</p></div>
+<div class="card"><h3>Fail closed</h3><p>When a step cannot be proved right or wrong the app says &ldquo;take another look&rdquo; and gives no verdict. The gate also caps how often that may happen (15%).</p></div>
+</div>
+<div class="stats">
+<div class="stat"><b>11 of 20</b><span>in-scope slices pass the release gate; 9 fail on abstention: Prepzy declined to judge too often rather than guess</span></div>
+<div class="stat"><b>0</b><span>wrong verdicts in 20 in-scope slices (723 to 11,387 cases each; 95% upper bound at most 0.41%)</span></div>
+<div class="stat"><b>0</b><span>correct steps marked wrong (95% upper bound at most 0.41% in every in-scope slice)</span></div>
+<div class="stat"><b>&ge; 99.2%</b><span>lower bound on finding the seeded first wrong step in template-generated working in every in-scope slice. Real, model-written working is far lower: see <a href="/how-we-verify">how we verify</a></span></div>
+</div>
+<p class="small muted">Source: Prepzy release benchmark v0.22.1-dev, run 2026-11-17, 150 cases per template, one-sided exact (Clopper-Pearson) 95% confidence bounds. <a href="/evidence/benchmark-v0.22.1-dev.md">Raw report</a> &middot; <a href="/trust">every slice</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Every in-scope slice</h2>
+<p class="muted">&ldquo;Our bank&rdquo; means the question is in Prepzy's bank with a stored key. &ldquo;Question text not in our bank&rdquo; means the question arrives as plain text and its key is re-derived by code.</p>
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Benchmark results for the open exams, scrolls sideways on small screens"><table><caption>In scope: the exams open today. Release benchmark v0.22.1-dev, run 2026-11-17 (150 cases per template). 95% bounds are one-sided exact (Clopper-Pearson) 95% confidence bounds.</caption><thead><tr><th>Exam and area</th><th>Question from</th><th class="num">Cases</th><th class="num">Wrong verdicts</th><th class="num">Correct steps marked wrong</th><th class="num">Seeded first wrong step found</th><th class="num">Declined to judge</th><th>Gate</th></tr></thead><tbody><tr class=""><td>GMAT Quant: Algebra</td><td>our bank</td><td class="num">5,622</td><td class="num">0 (up to 0.05%)</td><td class="num">0 of 1,619 (up to 0.18%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>GMAT Quant: Algebra</td><td>question text not in our bank</td><td class="num">1,793</td><td class="num">0 (up to 0.17%)</td><td class="num">0 of 944 (up to 0.32%)</td><td class="num">at least 99.7%</td><td class="num">28.9%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>GMAT Quant: Arithmetic</td><td>our bank</td><td class="num">9,105</td><td class="num">0 (up to 0.03%)</td><td class="num">0 of 3,015 (up to 0.10%)</td><td class="num">at least 100.0%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>GMAT Quant: Arithmetic</td><td>question text not in our bank</td><td class="num">1,797</td><td class="num">0 (up to 0.17%)</td><td class="num">0 of 2,265 (up to 0.13%)</td><td class="num">at least 99.7%</td><td class="num">66.9%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>GRE Quant: Algebra</td><td>our bank</td><td class="num">5,995</td><td class="num">0 (up to 0.05%)</td><td class="num">0 of 2,204 (up to 0.14%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>GRE Quant: Algebra</td><td>question text not in our bank</td><td class="num">1,659</td><td class="num">0 (up to 0.18%)</td><td class="num">0 of 1,659 (up to 0.18%)</td><td class="num">at least 99.6%</td><td class="num">57.4%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>GRE Quant: Arithmetic</td><td>our bank</td><td class="num">6,838</td><td class="num">0 (up to 0.04%)</td><td class="num">0 of 2,362 (up to 0.13%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>GRE Quant: Arithmetic</td><td>question text not in our bank</td><td class="num">1,238</td><td class="num">0 (up to 0.24%)</td><td class="num">0 of 1,488 (up to 0.20%)</td><td class="num">at least 99.5%</td><td class="num">61.2%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>GRE Quant: Data Analysis</td><td>our bank</td><td class="num">8,081</td><td class="num">0 (up to 0.04%)</td><td class="num">0 of 2,625 (up to 0.11%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>GRE Quant: Data Analysis</td><td>question text not in our bank</td><td class="num">1,393</td><td class="num">0 (up to 0.21%)</td><td class="num">0 of 1,950 (up to 0.15%)</td><td class="num">at least 99.5%</td><td class="num">74.0%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>GRE Quant: Geometry</td><td>our bank</td><td class="num">6,117</td><td class="num">0 (up to 0.05%)</td><td class="num">0 of 1,912 (up to 0.16%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>GRE Quant: Geometry</td><td>question text not in our bank</td><td class="num">723</td><td class="num">0 (up to 0.41%)</td><td class="num">0 of 1,139 (up to 0.26%)</td><td class="num">at least 99.2%</td><td class="num">75.5%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>SAT Math: Advanced Math</td><td>our bank</td><td class="num">11,387</td><td class="num">0 (up to 0.03%)</td><td class="num">0 of 4,536 (up to 0.07%)</td><td class="num">at least 100.0%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>SAT Math: Advanced Math</td><td>question text not in our bank</td><td class="num">7,821</td><td class="num">0 (up to 0.04%)</td><td class="num">0 of 3,714 (up to 0.08%)</td><td class="num">at least 99.9%</td><td class="num">5.4%</td><td>Pass</td></tr><tr class=""><td>SAT Math: Algebra</td><td>our bank</td><td class="num">6,380</td><td class="num">0 (up to 0.05%)</td><td class="num">0 of 2,300 (up to 0.13%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>SAT Math: Algebra</td><td>question text not in our bank</td><td class="num">2,883</td><td class="num">0 (up to 0.10%)</td><td class="num">0 of 1,650 (up to 0.18%)</td><td class="num">at least 99.8%</td><td class="num">26.6%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>SAT Math: Geometry and Trigonometry</td><td>our bank</td><td class="num">4,637</td><td class="num">0 (up to 0.06%)</td><td class="num">0 of 1,486 (up to 0.20%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>SAT Math: Geometry and Trigonometry</td><td>question text not in our bank</td><td class="num">753</td><td class="num">0 (up to 0.40%)</td><td class="num">0 of 736 (up to 0.41%)</td><td class="num">at least 99.3%</td><td class="num">60.1%</td><td>Fail: abstention above 15%</td></tr><tr class=""><td>SAT Math: Problem-Solving and Data Analysis</td><td>our bank</td><td class="num">7,288</td><td class="num">0 (up to 0.04%)</td><td class="num">0 of 2,586 (up to 0.12%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class="fail"><td>SAT Math: Problem-Solving and Data Analysis</td><td>question text not in our bank</td><td class="num">2,733</td><td class="num">0 (up to 0.11%)</td><td class="num">0 of 1,911 (up to 0.16%)</td><td class="num">at least 99.7%</td><td class="num">41.7%</td><td>Fail: abstention above 15%</td></tr></tbody></table></div>
+<p class="small muted">9 in-scope slices fail the release gate, all on question text not in our bank, because Prepzy declined to judge more often than the 15% the gate allows. Declining is the safe outcome: it counts against coverage, not accuracy. This blocks a release until it is fixed.</p>
+<h2>Appendix: exams that are coming soon</h2>
+<p class="muted">The same run also covered ACT Math and GMAT Data Sufficiency and LSAT Logic. These exams are not open yet, so they are not part of the headline; across the whole table, 27 of 36 slices pass.</p>
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Benchmark results for coming-soon exams, scrolls sideways on small screens"><table><caption>Appendix: ACT Math and GMAT Data Sufficiency and LSAT Logic, which are coming soon. Release benchmark v0.22.1-dev, run 2026-11-17 (150 cases per template). 95% bounds are one-sided exact (Clopper-Pearson) 95% confidence bounds.</caption><thead><tr><th>Exam and area</th><th>Question from</th><th class="num">Cases</th><th class="num">Wrong verdicts</th><th class="num">Correct steps marked wrong</th><th class="num">Seeded first wrong step found</th><th class="num">Declined to judge</th><th>Gate</th></tr></thead><tbody><tr class=""><td>ACT Math: Algebra</td><td>our bank</td><td class="num">750</td><td class="num">0 (up to 0.40%)</td><td class="num">0 of 300 (up to 0.99%)</td><td class="num">at least 99.3%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Algebra</td><td>question text not in our bank</td><td class="num">750</td><td class="num">0 (up to 0.40%)</td><td class="num">0 of 300 (up to 0.99%)</td><td class="num">at least 99.3%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Functions</td><td>our bank</td><td class="num">684</td><td class="num">0 (up to 0.44%)</td><td class="num">0 of 450 (up to 0.66%)</td><td class="num">at least 98.7%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Functions</td><td>question text not in our bank</td><td class="num">684</td><td class="num">0 (up to 0.44%)</td><td class="num">0 of 450 (up to 0.66%)</td><td class="num">at least 98.7%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Geometry</td><td>our bank</td><td class="num">1,650</td><td class="num">0 (up to 0.18%)</td><td class="num">0 of 750 (up to 0.40%)</td><td class="num">at least 99.7%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Geometry</td><td>question text not in our bank</td><td class="num">1,650</td><td class="num">0 (up to 0.18%)</td><td class="num">0 of 750 (up to 0.40%)</td><td class="num">at least 99.7%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Integrating Essential Skills</td><td>our bank</td><td class="num">750</td><td class="num">0 (up to 0.40%)</td><td class="num">0 of 300 (up to 0.99%)</td><td class="num">at least 99.3%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Integrating Essential Skills</td><td>question text not in our bank</td><td class="num">750</td><td class="num">0 (up to 0.40%)</td><td class="num">0 of 300 (up to 0.99%)</td><td class="num">at least 98.0%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Number and Quantity</td><td>our bank</td><td class="num">2,100</td><td class="num">0 (up to 0.14%)</td><td class="num">0 of 900 (up to 0.33%)</td><td class="num">at least 99.8%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Number and Quantity</td><td>question text not in our bank</td><td class="num">2,100</td><td class="num">0 (up to 0.14%)</td><td class="num">0 of 900 (up to 0.33%)</td><td class="num">at least 99.8%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Statistics and Probability</td><td>our bank</td><td class="num">2,100</td><td class="num">0 (up to 0.14%)</td><td class="num">0 of 900 (up to 0.33%)</td><td class="num">at least 99.8%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>ACT Math: Statistics and Probability</td><td>question text not in our bank</td><td class="num">2,100</td><td class="num">0 (up to 0.14%)</td><td class="num">0 of 900 (up to 0.33%)</td><td class="num">at least 99.8%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>GMAT Data Sufficiency: Data Sufficiency</td><td>our bank</td><td class="num">1,031</td><td class="num">0 (up to 0.29%)</td><td class="num">0 of 300 (up to 0.99%)</td><td class="num">at least 99.6%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>GMAT Data Sufficiency: Data Sufficiency</td><td>question text not in our bank</td><td class="num">1,031</td><td class="num">0 (up to 0.29%)</td><td class="num">0 of 300 (up to 0.99%)</td><td class="num">at least 99.6%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>LSAT Logic: Logical Reasoning</td><td>our bank</td><td class="num">5,330</td><td class="num">0 (up to 0.06%)</td><td class="num">0 of 1,200 (up to 0.25%)</td><td class="num">at least 99.9%</td><td class="num">0.0%</td><td>Pass</td></tr><tr class=""><td>LSAT Logic: Logical Reasoning</td><td>question text not in our bank</td><td class="num">5,037</td><td class="num">0 (up to 0.06%)</td><td class="num">0 of 1,200 (up to 0.25%)</td><td class="num">at least 99.9%</td><td class="num">5.5%</td><td>Pass</td></tr></tbody></table></div>
+</div></section>
+
+<section><div class="wrap doc">
+<h2>What this does not prove</h2>
+<ul>
+<li>It uses template-generated questions, typed working and seeded errors. It does not measure real student handwriting, photos, OCR or real exam wording.</li>
+<li>Real exam wording varies far more than our templates. The readers are deliberately narrow and will say &ldquo;take another look&rdquo; on many real phrasings. That is safe, but real-world coverage will be lower than the table shows.</li>
+<li>Several slices pass the false-alarm bound with almost no margin (300 clean cases with zero alarms gives 0.99%). One false alarm in them would fail the gate.</li>
+<li>The production target (60,000 zero-error cases per slice) has not been reached.</li>
+<li>The bounds are one-sided exact (Clopper-Pearson) 95% limits computed from each slice's own cases; they describe these templates, not every question a student may bring.</li>
+<li>Verbal sections, IELTS and TOEFL have verified answer keys but no step-check benchmark, because there is no step to check.</li>
+<li>Photo and handwriting input is limited and not open to every account. Its accuracy on real handwriting has not been measured.</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq"><details><summary>Does Prepzy ever mark a correct step wrong?</summary><div class="ans"><p>In its synthetic benchmark it did not: 0 false alarms in every one of 20 in-scope slices, with a 95% upper bound under 1% in each. That benchmark uses template-generated questions and typed working, so it is not a measurement of real photographed handwriting or real exam wording. Real-world error rates are not yet measured.</p></div></details><details><summary>What does Prepzy do when it is not sure?</summary><div class="ans"><p>It says &quot;take another look&quot; and does not guess. Prepzy is built to fail closed: if it cannot prove a step is right or wrong, it asks the student to re-check instead of giving a verdict. The cost is that it will decline to judge some real-world working. And when the final answer is wrong but no line can be proved false, it says &quot;I can&#x27;t pin down the line&quot; instead of guessing, then offers the worked steps, a similar question or Ask Prepzy.</p></div></details><details><summary>How does Prepzy decide which line is wrong?</summary><div class="ans"><p>Code decides, not an AI model. Prepzy re-derives each line of the student&#x27;s working with symbolic maths and a stored answer key, and marks a step wrong only when it can prove the step is wrong. It cannot always: when the final answer is wrong but no single line can be proved false, it says &quot;I can&#x27;t pin down the line&quot; and suggests next steps. An AI model may help explain a mistake in words, but it never decides a verdict or an answer key.</p></div></details></div>
+<p>Related: <a href="/guides/how-step-checking-works">how the step check works</a> &middot; <a href="/facts">fact sheet</a></p>
+<p><a class="btn" href="{{APP_URL}}/">Open the app</a></p>
+</div></section>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="/home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<p class="muted">{{COPY:footer_tagline}}</p>
+<address>GlobusLearn Services India Private Limited<br>First Floor, SCF 27, Phase IX, Sector 63, Mohali, Punjab 160062, India<br>CIN U85500PB2024PTC060905<br>GSTIN 03AALCG0755A1Z5<br>
+<a href="mailto:contact@prepzy.ai">contact@prepzy.ai</a></address>
+</div>
+<div><h2>Exams</h2><ul><li><a href="/exams">All exams</a></li><li><a href="/exams/sat">SAT</a></li><li><a href="/exams/act">ACT</a></li><li><a href="/exams/gre">GRE</a></li><li><a href="/exams/gmat">GMAT</a></li><li><a href="/exams/lsat">LSAT</a></li><li><a href="/exams/ielts">IELTS</a></li><li><a href="/exams/toefl">TOEFL</a></li></ul></div>
+<div><h2>Product</h2><ul>
+<li><a href="/home#how">How it works</a></li><li><a href="/how-we-verify">How we verify</a></li><li><a href="/trust">Why trust us</a></li>
+<li><a href="/facts">Fact sheet</a></li><li><a href="/guides/how-step-checking-works">How Prepzy checks your working</a></li><li><a href="/guides/fix-repeated-math-mistakes">How to fix repeated maths mistakes on the SAT</a></li>
+<li><a href="/home#pricing">Pricing</a></li><li><a href="/home#institutes">For institutes</a></li>
+<li><a href="/home#faq">FAQ</a></li><li><a href="{{APP_URL}}/">Open the app</a></li></ul></div>
+<div><h2>Legal</h2><ul>
+<li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/terms">Terms of use</a></li>
+<li><a href="/legal/refund">Refund policy</a></li><li><a href="/legal/guardian-consent">Guardian consent</a></li>
+<li><a href="mailto:contact@prepzy.ai">Grievances: contact@prepzy.ai</a></li></ul></div>
+</div>
+<p class="fine">Prepzy is independent and is not affiliated with, sponsored by or endorsed by the College Board, ACT, ETS, GMAC, LSAC or the IELTS partners (British Council, IDP IELTS and Cambridge University Press &amp; Assessment). SAT, ACT, GRE, GMAT, LSAT, IELTS, TOEFL and other exam names are trademarks of their respective owners and are used only to say which exams Prepzy helps you practise for. Practice scores are estimates, never official scores. Accuracy figures are from a synthetic benchmark on typed working. &copy; GlobusLearn Services India Private Limited.</p>
+</div>
+</footer>
+</body>
+</html>

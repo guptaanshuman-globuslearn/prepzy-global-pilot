@@ -1,0 +1,1 @@
+{"payload": {"lines": ["4(1.2r)+3(0.9p)=4r+3p", "0.8r=0.3p", "p/r=8/3", "(8/3-1)\u00d7100%=500/3%", "Answer: 166\u2154%"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 156, "output_tokens": 181, "usd": "0.0009315", "at": "2026-11-19T08:17:44+00:00"}}

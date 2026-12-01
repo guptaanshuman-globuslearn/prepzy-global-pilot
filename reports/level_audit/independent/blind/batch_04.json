@@ -1,0 +1,230 @@
+[
+ {
+  "id": "Q-254c4e9e",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "The expression 144x^2 - 36 is equivalent to 4(mx - n)(mx + n), where m and n are positive constants. If z = m + n, what is z?",
+  "choices": {
+   "A": "18",
+   "B": "15",
+   "C": "9",
+   "D": "39"
+  }
+ },
+ {
+  "id": "Q-a4006203",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A rectangle has length 48 and width 36. What is the length of its diagonal?",
+  "choices": {
+   "A": "62",
+   "B": "60",
+   "C": "84",
+   "D": "3600"
+  }
+ },
+ {
+  "id": "Q-308d94b5",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "An empty storage bin weighs 24 pounds. Each identical packet weighs 6 pounds. For a shelf, the total weight of the bin and packets must be less than 54 pounds. What is the greatest number of packets that can be placed in the bin?"
+ },
+ {
+  "id": "Q-8c940610",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A access ramp rises 36 feet vertically while extending 27 feet horizontally. What is the length, in feet, of the slanted part of the ramp?",
+  "choices": {
+   "A": "45",
+   "B": "2025",
+   "C": "63",
+   "D": "36"
+  }
+ },
+ {
+  "id": "Q-41fe7008",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 4 numbers is 10. 3 of the numbers are 13, 4 and 6. What is the remaining number?"
+ },
+ {
+  "id": "Q-cb6a4e64",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The weights, in ounces, of six packages on a shelf are listed in increasing order as 7, 13, 18, w, 44, and 52. The mean of the six weights is 5 ounces greater than the median. What is w?"
+ },
+ {
+  "id": "Q-3275e177",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A plant's height, in centimeters, is modeled by a linear function of the number of days after planting. On day 3, the height was 96 centimeters. On day 6, the height was 111 centimeters. According to the model, what is the predicted height, in centimeters, on day 10?"
+ },
+ {
+  "id": "Q-8de20261",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bicycle costs $160 after a 20% discount. What was its original price?",
+  "choices": {
+   "A": "$200",
+   "B": "$128",
+   "C": "$192",
+   "D": "$210"
+  }
+ },
+ {
+  "id": "Q-8a2e34b7",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A print shop comparison uses two cost formulas for an order of n customer-requested posters. Shop A charges $8 for each of n + 6 posters, then applies a $60 discount. Shop B charges $5 for each of n - 2 posters and adds a $115 setup fee. If the two total charges are equal, what is the value of n?",
+  "choices": {
+   "A": "117",
+   "B": "9",
+   "C": "31",
+   "D": "39"
+  }
+ },
+ {
+  "id": "Q-3a05bd79",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "What is the positive solution to x^2 - 6x - 72 = 0?"
+ },
+ {
+  "id": "Q-85284cc2",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "At a small venue, last month weekday ticket revenue was 45% of the total ticket revenue, and weekend ticket revenue made up the rest. This month, weekday ticket revenue increased by 20%, weekend ticket revenue decreased by 30%, and the total ticket revenue this month was $10360. How many dollars was last month's weekday ticket revenue?",
+  "choices": {
+   "A": "$11200",
+   "B": "$5040",
+   "C": "$6160",
+   "D": "$4662"
+  }
+ },
+ {
+  "id": "Q-7f42f488",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A tank is filled with a mixture made only from a 41% saline solution and a 6% saline solution. The final mixture is 140 liters of a 31% saline solution. How many more liters of the 41% solution than the 6% solution were used?"
+ },
+ {
+  "id": "Q-73ed34a5",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A chemical reaction's energy output, in joules, over time $t$ minutes is modeled by $E(t) = E_0(1.5)^t - 100$, where $E0$ is the initial energy output. If the energy output is $575$ joules after $2$ minutes, what was the value of $E_0$?",
+  "choices": {
+   "A": "211",
+   "B": "256",
+   "C": "300",
+   "D": "450"
+  }
+ },
+ {
+  "id": "Q-0d57aa3d",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 6x − 11 > -5?",
+  "choices": {
+   "A": "1",
+   "B": "2",
+   "C": "0",
+   "D": "3"
+  }
+ },
+ {
+  "id": "Q-2e05b81d",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "If 2^(x + 1) = 32, what is the value of x?"
+ },
+ {
+  "id": "Q-ab8610ae",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 6 numbers is 10. 5 of the numbers are 12, 7, 4, 4 and 7. What is the remaining number?"
+ },
+ {
+  "id": "Q-13b0e622",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a construction plan, a straight brace connects a lower point to an upper point that is 72 feet higher and 210 feet horizontally from the lower point. If s is the sine of the angle the straight brace makes with the horizontal, what is s?",
+  "choices": {
+   "A": "35/37",
+   "B": "12/35",
+   "C": "12/37",
+   "D": "37/12"
+  }
+ },
+ {
+  "id": "Q-ad419232",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In the xy-plane, the endpoints of a diameter of circle H are (7, 7) and (87, 91). The area of circle H is kπ square units. What is the value of k?",
+  "choices": {
+   "A": "6728",
+   "B": "116",
+   "C": "13456",
+   "D": "3364"
+  }
+ },
+ {
+  "id": "Q-0bf3725b",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "During a group visit to a museum, a group bought 4 adult tickets and 4 student tickets. Each adult ticket cost $8 more than each student ticket. The group paid $128 altogether. What was the cost, in dollars, of each student ticket?"
+ },
+ {
+  "id": "Q-cd2eb388",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A bag has 4 red, 5 blue and 3 green marbles. One marble is picked at random. What is the probability that it is blue?"
+ },
+ {
+  "id": "Q-833022db",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A straight cable runs from a ground anchor to the top of a vertical mast. The mast is made of a 6-foot lower section and a 9-foot upper section. The cable is 39 feet long. How many feet from the base of the mast is the ground anchor?",
+  "choices": {
+   "A": "24",
+   "B": "36",
+   "C": "15",
+   "D": "1296"
+  }
+ },
+ {
+  "id": "Q-0b3144a8",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A rectangular display panel has a perimeter of 28 inches and an area of 49 square inches. If the width of the panel is w inches, what is the value of w?"
+ },
+ {
+  "id": "Q-490d01b9",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "What is the solution to √(2x + 28) = 6?"
+ },
+ {
+  "id": "Q-d39e1734",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Adult tickets to a theater performance cost $15 each, and student tickets cost $5 each. A total of 30 tickets were sold for $290. How many adult tickets were sold?",
+  "choices": {
+   "A": "14",
+   "B": "16",
+   "C": "29",
+   "D": "7"
+  }
+ },
+ {
+  "id": "Q-bc8d4304",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 3x − 15 > -12?",
+  "choices": {
+   "A": "1",
+   "B": "0",
+   "C": "3",
+   "D": "2"
+  }
+ }
+]

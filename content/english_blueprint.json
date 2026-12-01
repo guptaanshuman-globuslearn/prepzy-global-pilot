@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-09",
+  "policy": "Banked counts are measured from the cartridge files at build time; required_task_types list exam-level coverage and known_gaps are explicit not-implemented areas. This file is a coverage ledger, not a claim of full exam coverage.",
+  "exams": [
+    {
+      "exam": "SAT",
+      "cartridge_id": "sat_rw",
+      "format_version": "Digital SAT 2026",
+      "sections": [
+        "Reading and Writing"
+      ],
+      "item_count": 204,
+      "banked_task_type_counts": {
+        "central_ideas": 16,
+        "command_of_evidence_text": 15,
+        "command_of_quantitative_evidence": 14,
+        "cross_text_connection": 13,
+        "inference": 16,
+        "modifier_placement": 9,
+        "pronoun_agreement": 12,
+        "punctuation": 10,
+        "rhetorical_synthesis": 15,
+        "sentence_boundaries": 12,
+        "subject_verb_agreement": 12,
+        "text_structure_purpose": 15,
+        "transitions": 16,
+        "verb_tense": 11,
+        "words_in_context": 18
+      },
+      "required_task_types": [
+        "Information and Ideas: central ideas/details/inference/evidence/quantitative evidence",
+        "Craft and Structure: words in context, text structure and purpose, cross-text connections",
+        "Expression of Ideas: rhetorical synthesis, transitions",
+        "Standard English Conventions: boundaries, form/structure/sense, usage/punctuation"
+      ],
+      "known_gaps": [
+        "The bank holds three non-repeating 54-item mocks (162 items), but difficulty is author-assigned and not calibrated on real student data.",
+        "Quantitative-evidence items use eight authored tables; graphics (charts, graphs) are not rendered, only tables.",
+        "Reading passages are short (about 40 words); the longer paired and literary passages on some official forms are not represented.",
+        "Several skill families (punctuation, parallelism, rhetorical synthesis) are still thin relative to the conventions load of the official test.",
+        "No essay or listening/speaking sections are part of the SAT Reading and Writing test."
+      ]
+    },
+    {
+      "exam": "ACT",
+      "cartridge_id": "act_english",
+      "format_version": "Enhanced ACT 2025+ current published structure",
+      "sections": [
+        "English",
+        "Reading",
+        "Optional Writing"
+      ],
+      "item_count": 150,
+      "banked_task_type_counts": {
+        "act_reading": 54,
+        "craft_structure": 4,
+        "integration_of_knowledge": 3,
+        "key_ideas_details": 4,
+        "organization": 4,
+        "organization_cohesion": 7,
+        "precision_concision": 12,
+        "punctuation": 13,
+        "sentence_formation": 13,
+        "style_tone": 11,
+        "topic_development": 12,
+        "usage": 13
+      },
+      "required_task_types": [
+        "English: topic development",
+        "English: organization, unity and cohesion",
+        "English: precision and concision",
+        "English: style and tone",
+        "English: sentence structure and formation",
+        "English: punctuation",
+        "English: usage",
+        "Reading: Key Ideas and Details",
+        "Reading: Craft and Structure",
+        "Reading: Integration of Knowledge and Ideas",
+        "Reading: paired passages",
+        "Optional Writing: issue prompt with three perspectives"
+      ],
+      "known_gaps": [
+        "60 items are not enough for a 50-question English section plus a 36-question Reading section; there is no timed ACT mock.",
+        "ACT Reading has 11 items on 5 short passages, with no paired-passage coverage and no long literary-narrative passages.",
+        "No optional ACT Writing task or rubric prompt bank.",
+        "No representative item mix by reporting category weight (to be verified against the current ACT blueprint)."
+      ]
+    },
+    {
+      "exam": "GRE",
+      "cartridge_id": "gre_verbal",
+      "format_version": "Shorter GRE format effective 2023-09-22",
+      "sections": [
+        "Analytical Writing: Analyze an Issue",
+        "Verbal Reasoning Section 1",
+        "Verbal Reasoning Section 2"
+      ],
+      "item_count": 171,
+      "banked_task_type_counts": {
+        "gre_rc_application": 4,
+        "gre_rc_inference": 18,
+        "gre_rc_main_idea": 15,
+        "gre_rc_purpose": 15,
+        "gre_select_in_passage": 9,
+        "gre_text_completion_multi_blank": 24,
+        "reading_comprehension.multiple_select": 9,
+        "sentence_equivalence": 42,
+        "text_completion": 24,
+        "text_completion.three_blanks": 11
+      },
+      "required_task_types": [
+        "Reading Comprehension: select one answer",
+        "Reading Comprehension: select one or more answers",
+        "Reading Comprehension: select in passage",
+        "Text Completion: one blank",
+        "Text Completion: two blanks",
+        "Text Completion: three blanks",
+        "Sentence Equivalence: select two of six",
+        "Analytical Writing: Analyze an Issue"
+      ],
+      "known_gaps": [
+        "No Analytical Writing Issue prompt bank or essay workspace.",
+        "81 items cover three non-repeating mocks, but passages are 85 to 130 words; official GRE passages run longer and some are multi-paragraph (to be verified).",
+        "Multi-blank Text Completion has five items; the one-blank bank is 24 items and its difficulty is author-assigned.",
+        "Synonym-pair validation is curated, not backed by a broad lexical database."
+      ]
+    },
+    {
+      "exam": "GMAT",
+      "cartridge_id": "gmat_verbal",
+      "format_version": "Current GMAT format",
+      "sections": [
+        "Verbal Reasoning"
+      ],
+      "item_count": 125,
+      "banked_task_type_counts": {
+        "cr_assumption": 9,
+        "cr_evaluate": 12,
+        "cr_flaw": 8,
+        "cr_method": 12,
+        "cr_paradox": 9,
+        "cr_strengthen": 9,
+        "cr_weaken": 9,
+        "rc_application": 7,
+        "rc_detail": 9,
+        "rc_inference": 14,
+        "rc_logical_structure": 11,
+        "rc_main_idea": 16
+      },
+      "required_task_types": [
+        "Reading Comprehension: main idea, supporting detail, inference, application, logical structure, style",
+        "Critical Reasoning: strengthen, weaken, assumption, flaw, evaluate, inference, plan of action / argument analysis"
+      ],
+      "known_gaps": [
+        "60 items exceed one 23-question section but there is no GMAT mock format, so no timed section or adaptive routing exists.",
+        "RC passages are about 90 to 130 words and carry up to three questions each; the longer passages of the real exam are not represented.",
+        "Critical Reasoning is still authored as a question stem with the argument inside it, not as a separate stimulus, and has no entailment check; its keys rest on the authoring rule that wrong options are irrelevant, reversed, out of scope or overstated.",
+        "Do not add legacy Sentence Correction: it is not part of the current GMAT Verbal section."
+      ]
+    },
+    {
+      "exam": "IELTS",
+      "cartridge_id": "ielts_english",
+      "format_version": "Academic and General Training",
+      "sections": [
+        "Listening",
+        "Reading Academic",
+        "Reading General Training",
+        "Writing Academic",
+        "Writing General Training",
+        "Speaking"
+      ],
+      "item_count": 212,
+      "banked_task_type_counts": {
+        "ielts_diagram_label_completion": 6,
+        "ielts_listening_flowchart_completion": 5,
+        "ielts_listening_form_completion": 10,
+        "ielts_listening_map_labelling": 10,
+        "ielts_listening_matching": 5,
+        "ielts_listening_multiple_choice": 15,
+        "ielts_listening_note_completion": 10,
+        "ielts_listening_sentence_completion": 10,
+        "ielts_listening_short_answer": 5,
+        "ielts_listening_table_completion": 10,
+        "ielts_matching_features": 5,
+        "ielts_matching_headings": 17,
+        "ielts_matching_information": 15,
+        "ielts_matching_sentence_endings": 1,
+        "ielts_multiple_choice": 16,
+        "ielts_multiple_choice_multiple_answer": 1,
+        "ielts_reading_multiple_choice": 1,
+        "ielts_sentence_completion": 9,
+        "ielts_short_answer": 10,
+        "ielts_summary_completion": 19,
+        "ielts_true_false_not_given": 17,
+        "ielts_yes_no_not_given": 15
+      },
+      "required_task_types": [
+        "Reading: multiple choice single/multiple, True/False/Not Given, Yes/No/Not Given, matching information, matching headings, matching features, matching sentence endings, sentence completion, summary/note/table/flow-chart completion, diagram labels, short answer",
+        "Listening: multiple choice, matching, plan/map/diagram labelling, form/note/table/flow-chart completion, sentence completion, short answer",
+        "Academic Writing Task 1: graph/chart/table/diagram/process/map description",
+        "General Training Writing Task 1: letter (formal/semi-formal/informal purpose)",
+        "Writing Task 2: essay/discussion/argument/problem-solution",
+        "Speaking Part 1: introduction/interview",
+        "Speaking Part 2: individual long turn/cue card",
+        "Speaking Part 3: abstract discussion"
+      ],
+      "known_gaps": [
+        "12 objective items cover Reading only; no Listening audio bank, Writing prompts or Speaking prompts.",
+        "Academic and General Training Reading/Writing are not separately packaged.",
+        "Current Reading seed coverage has one item per named family; completion variants are not separately banked.",
+        "No 3-part IELTS speaking flow, recording, ASR, pronunciation or turn-taking UX.",
+        "No calibrated writing/speaking scoring or evidence-linked rubric feedback."
+      ]
+    },
+    {
+      "exam": "TOEFL iBT",
+      "cartridge_id": "toefl_english",
+      "format_version": "Post-2026-01-21 format",
+      "sections": [
+        "Reading",
+        "Listening",
+        "Writing",
+        "Speaking"
+      ],
+      "item_count": 180,
+      "banked_task_type_counts": {
+        "build_sentence": 42,
+        "complete_the_words": 21,
+        "listen_and_choose_a_response": 27,
+        "listen_to_a_conversation": 18,
+        "listen_to_an_academic_talk": 20,
+        "listen_to_an_announcement": 14,
+        "read_an_academic_passage": 15,
+        "read_in_daily_life": 17,
+        "toefl_read_academic_passage": 3,
+        "toefl_read_in_daily_life": 3
+      },
+      "required_task_types": [
+        "Reading: Complete the Words",
+        "Reading: Read in Daily Life",
+        "Reading: Read an Academic Passage",
+        "Listening: Listen and Choose a Response",
+        "Listening: Conversation",
+        "Listening: Announcement",
+        "Listening: Academic Talk",
+        "Writing: Build a Sentence",
+        "Writing: Write an Email",
+        "Writing: Academic Discussion",
+        "Speaking: Listen and Repeat",
+        "Speaking: Take an Interview"
+      ],
+      "known_gaps": [
+        "54 items cover only Reading and Build a Sentence; no listening media, email writing, academic discussion or speaking prompt bank.",
+        "No adaptive TOEFL mock across all four sections.",
+        "Audio asset pipeline, playback controls, transcript/timecode storage and speech capture are missing.",
+        "No calibrated rubric scoring for open-response writing/speaking."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepzy Global: find the first wrong step in your working</title>
+<meta name="description" content="Prepzy checks your SAT, GRE and GMAT maths working with code, marks the first wrong step, then drills that mistake on fresh verified questions.">
+<link rel="canonical" href="./home">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prepzy Global">
+<meta property="og:title" content="Prepzy Global: find the first wrong step in your working">
+<meta property="og:description" content="Prepzy checks your SAT, GRE and GMAT maths working with code, marks the first wrong step, then drills that mistake on fresh verified questions.">
+<meta property="og:url" content="./home">
+<meta property="og:image" content="./assets/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prepzy: a line of maths working with the first wrong step circled in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prepzy Global: find the first wrong step in your working">
+<meta name="twitter:description" content="Prepzy checks your SAT, GRE and GMAT maths working with code, marks the first wrong step, then drills that mistake on fresh verified questions.">
+<meta name="twitter:image" content="./assets/og/home.png">
+<meta name="twitter:image:alt" content="Prepzy: a line of maths working with the first wrong step circled in red">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=59a43667ec">
+<script src="assets/site.js?v=09e1ce8524"></script>
+<link rel="stylesheet" href="assets/home.css?v=43e6e1314f">
+<script>(function(){var P={"schema":"demo-pack-1","built_at":"2026-11-18T00:46:20+00:00","engine":"1.0.32-satgre-ref","samples":[{"sample_id":"sat-001","exam":"sat_math","skill":"Linear equations in one variable","question":{"stem":"If 3x + 5 = 20, what is the value of x?","choices":{"A":"3","B":"5","C":"25/3","D":"15"},"answer_format":"multiple_choice"},"working":[{"n":1,"text":"3x + 5 = 20","verdict":"valid"},{"n":2,"text":"3x = 20 + 5 = 25","verdict":"first_wrong"},{"n":3,"text":"x = 25/3","verdict":"unchecked"}],"first_wrong":{"line":2,"reason":"5 was added to 20 instead of subtracted when it moved across the = sign.","misconception_id":"lin.move_term_keeps_sign","misconception_name":"Moved a term across = without changing its sign","correction":"3x = 20 - 5 = 15"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 2).","twin":{"stem":"What value of x satisfies 8x + 12 = 92?","choices":{"A":"10","B":"13","C":"11","D":"80"},"answer_format":"multiple_choice","key_hash":"2fd7a061ea452a1a9333d76fd9d805827c593d7faeb98d090949a6f83a1628f1"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","misconception.lin.move_term_keeps_sign"],"bank_item_id":"sat-alg-001"}},{"sample_id":"sat-002","exam":"sat_math","skill":"Quadratic equations","question":{"stem":"What is the positive solution to x^2 - 6x - 55 = 0?","choices":null,"answer_format":"student_produced_response"},"working":[{"n":1,"text":"x^2 - 6x - 55 = 0","verdict":"valid"},{"n":2,"text":"(x + 11)(x - 5) = 0","verdict":"first_wrong"},{"n":3,"text":"x = -11 or x = 5","verdict":"unchecked"},{"n":4,"text":"x = 5","verdict":"unchecked"}],"first_wrong":{"line":2,"reason":"The factors have the wrong signs, so the roots come out as -11 and 5 instead of 11 and -5.","misconception_id":"quad.factor_sign_flip","misconception_name":"Factor signs flipped, so the roots came out with the wrong signs","correction":"(x - 11)(x + 5) = 0, so x = 11 or x = -5"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 2).","twin":{"stem":"What is the positive solution to x^2 - 3x - 88 = 0?","choices":null,"answer_format":"student_produced_response","key_hash":"8d72f33d5e557d71ddfb64e64b791589060da427562541888c8a0df4c0dea9b0"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","engine.sign","misconception.quad.factor_sign_flip"],"bank_item_id":"sat-math-gen-quad-7-0003"}},{"sample_id":"sat-003","exam":"sat_math","skill":"Percentages","question":{"stem":"A jacket costs $40 after a 20% discount. What was its original price?","choices":{"A":"$32","B":"$48","C":"$50","D":"$60"},"answer_format":"multiple_choice"},"working":[{"n":1,"text":"Let P be the original price.","verdict":"unchecked"},{"n":2,"text":"0.8P = 40","verdict":"valid"},{"n":3,"text":"P = 40 * 0.8 = 32","verdict":"first_wrong"}],"first_wrong":{"line":3,"reason":"The discount was taken off the sale price again; the sale price is already after the discount.","misconception_id":"pct.subtracted_again","misconception_name":"Applied the discount to the sale price a second time","correction":"P = 40 / 0.8 = 50"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 3).","twin":{"stem":"After a 20% discount, a backpack sells for $144. What was the price before the discount?","choices":{"A":"$180","B":"$172.8","C":"$190","D":"$115.2"},"answer_format":"multiple_choice","key_hash":"659d7953f4510ef4a7f3402be019f95953844246f7895a106e74a2b785318bf1"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","misconception.pct.subtracted_again"],"bank_item_id":"sat-psd-001"}},{"sample_id":"sat-004","exam":"sat_math","skill":"Exponents and exponential equations","question":{"stem":"If 5^(x + 2) = 3125, what is the value of x?","choices":null,"answer_format":"student_produced_response"},"working":[{"n":1,"text":"3125 = 5^5","verdict":"valid"},{"n":2,"text":"x + 2 = 5","verdict":"valid"},{"n":3,"text":"x = 3","verdict":"valid"}],"first_wrong":null,"outcome":"all_correct","headline":"Correct. Your working and your answer check out.","twin":{"stem":"If 2^(x + 3) = 32, what is the value of x?","choices":null,"answer_format":"student_produced_response","key_hash":"27e02e1f683186ab755649b1d4d63462d66ff7ba09c2ccd3e84a8329163a98d3"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.correct"],"bank_item_id":"sat-math-gen-exp-7-0001"}},{"sample_id":"sat-005","exam":"sat_math","skill":"Right triangles and the Pythagorean theorem","question":{"stem":"A rectangle has length 60 and width 45. What is the length of its diagonal?","choices":{"A":"75","B":"77","C":"5625","D":"105"},"answer_format":"multiple_choice"},"working":[{"n":1,"text":"Draw the diagonal to make a right triangle","verdict":"cannot_prove"},{"n":2,"text":"The diagonal is longer than either side","verdict":"cannot_prove"},{"n":3,"text":"Answer: D","verdict":"cannot_prove"}],"first_wrong":null,"outcome":"cannot_prove","headline":"Your answer is incorrect.","twin":{"stem":"A rectangle has length 144 and width 42. What is the length of its diagonal?","choices":{"A":"152","B":"150","C":"22500","D":"186"},"answer_format":"multiple_choice","key_hash":"7396f3acf4cae0930ae476292b994486bdd7bf6f399608e4ddebeb4e0ed27bd2"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect"],"bank_item_id":"sat-math-gen-pyth-7-0001"}},{"sample_id":"gre-001","exam":"gre_quant","skill":"Describing data sets","question":{"stem":"Of the 46 students in a year group, 21 study French, 13 study Spanish, and 5 study both. How many study neither language?","choices":null,"answer_format":"numeric_entry"},"working":[{"n":1,"text":"a = 21 + 13 = 34","verdict":"unchecked"},{"n":2,"text":"n = 46 - 34 = 12","verdict":"first_wrong"},{"n":3,"text":"Answer: 12","verdict":"unchecked"}],"first_wrong":{"line":2,"reason":"The 5 students who study both were counted twice, so 21 + 13 = 34 is too many.","misconception_id":"sets.neither_double_count","misconception_name":"Ignored the overlap when finding 'neither'","correction":"n = 46 - (21 + 13 - 5) = 17"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 2).","twin":{"stem":"Of the 51 students in a year group, 23 study French, 22 study Spanish, and 10 study both. How many study neither language?","choices":null,"answer_format":"numeric_entry","key_hash":"b76b6c07ae0aa3b55c846948e3edb1a88b7df5c2ab8a21e2b1814eea8405e769"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","misconception.sets.neither_double_count"],"bank_item_id":"gre-quant-gen-neither-2026-0002"}},{"sample_id":"gre-002","exam":"gre_quant","skill":"Ratios in algebra","question":{"stem":"A baker makes 6 loaves in 2 hours. At this rate, how many loaves does it make in 6 hours?","choices":{"A":"36","B":"18","C":"10","D":"21","E":"2"},"answer_format":"multiple_choice_one"},"working":[{"n":1,"text":"r = 6/2 = 3","verdict":"unchecked"},{"n":2,"text":"n = 6 + 3 = 9","verdict":"first_wrong"},{"n":3,"text":"Answer: C","verdict":"unchecked"}],"first_wrong":{"line":2,"reason":"A constant rate scales by multiplying (3 per hour for 6 hours), it does not add.","misconception_id":"rate.additive","misconception_name":"Added instead of scaling a constant rate","correction":"3 \u00d7 6 = 18"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 2).","twin":{"stem":"On a map, 6 centimetres represent 144 kilometres. How many kilometres do 3 centimetres represent?","choices":{"A":"72","B":"288","C":"141","D":"432","E":"96"},"answer_format":"multiple_choice_one","key_hash":"41098d34c1117bfbc500fe7f88f6d12ca726ac314b167ca9dc6d4fdd30cc02de"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","misconception.rate.additive"],"bank_item_id":"gre-quant-gen-rate-2026-0001"}},{"sample_id":"gre-003","exam":"gre_quant","skill":"Triangles and angles","question":{"stem":"A right triangle has legs of length 84 and 63. What is the length of the hypotenuse?","choices":null,"answer_format":"numeric_entry"},"working":[{"n":1,"text":"d\u00b2 = 84\u00b2 + 63\u00b2 = 11025","verdict":"valid"},{"n":2,"text":"d = 105","verdict":"valid"},{"n":3,"text":"Answer: 105","verdict":"valid"}],"first_wrong":null,"outcome":"all_correct","headline":"Correct. Your working and your answer check out.","twin":{"stem":"Two angles of a triangle measure 37\u00b0 and 57\u00b0. What is the measure, in degrees, of the third angle?","choices":null,"answer_format":"numeric_entry","key_hash":"fc86fc84815c219236463fd3899d6058ce1aafbef478004399df0fcdd0f0ad0c"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.correct"],"bank_item_id":"gre-quant-gen-tri-7-0001"}},{"sample_id":"gre-004","exam":"gre_quant","skill":"Quadrilaterals and area","question":{"stem":"A rectangle has an area of 90 square metres and a length of 10 metres. What is its perimeter, in metres?","choices":null,"answer_format":"numeric_entry"},"working":[{"n":1,"text":"width = 90/10 = 9","verdict":"cannot_prove"},{"n":2,"text":"10 + 9 = 19","verdict":"valid"},{"n":3,"text":"Answer: 19","verdict":"cannot_prove"}],"first_wrong":null,"outcome":"cannot_prove","headline":"Your answer is incorrect.","twin":{"stem":"A rectangle has an area of 90 square metres and a length of 18 metres. What is its perimeter, in metres?","choices":null,"answer_format":"numeric_entry","key_hash":"7fc62193b8fd821f030a10fdbc12606b55f4efb4112e91d287deb47557ae0b80"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect"],"bank_item_id":"gre-quant-gen-rect-2026-0001"}},{"sample_id":"gmat-001","exam":"gmat_quant","skill":"Averages and statistics","question":{"stem":"The average of 5 numbers is 18. If the number 30 is removed, what is the average of the remaining 4 numbers?","choices":{"A":"12","B":"15","C":"16","D":"17","E":"18"},"answer_format":"multiple_choice_one"},"working":[{"n":1,"text":"Total = 5 \u00d7 18 = 90","verdict":"unchecked"},{"n":2,"text":"Remaining total = 90 - 30 = 60","verdict":"unchecked"},{"n":3,"text":"a = 60/5 = 12","verdict":"first_wrong"},{"n":4,"text":"Answer: A","verdict":"unchecked"}],"first_wrong":{"line":3,"reason":"After removing one number there are 4 numbers left, so divide by 4, not 5.","misconception_id":"mean.total_from_wrong_count","misconception_name":"Used the wrong count to rebuild the total from the mean","correction":"60/4 = 15"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 3).","twin":{"stem":"The mean of 5 numbers is 15. 4 of the numbers are 14, 13, 10 and 14. What is the remaining number?","choices":{"A":"24","B":"48","C":"25","D":"26","E":"9"},"answer_format":"multiple_choice_one","key_hash":"3a083dfc974fa5b55a8360298de86ba17331d9a1a8b3d0b89062afa638add128"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","misconception.mean.total_from_wrong_count"],"bank_item_id":"gmat-ari-002"}},{"sample_id":"gmat-002","exam":"gmat_quant","skill":"Equations and inequalities","question":{"stem":"If 4x - 7 = 2x + 9, what is the value of x?","choices":{"A":"1","B":"2","C":"8","D":"9","E":"16"},"answer_format":"multiple_choice_one"},"working":[{"n":1,"text":"4x - 7 = 2x + 9","verdict":"valid"},{"n":2,"text":"4x - 2x = 9 - 7","verdict":"first_wrong"},{"n":3,"text":"2x = 2","verdict":"unchecked"},{"n":4,"text":"x = 1","verdict":"unchecked"},{"n":5,"text":"Answer: A","verdict":"unchecked"}],"first_wrong":{"line":2,"reason":"-7 moved across the = sign without changing its sign: it becomes +7.","misconception_id":"lin.move_term_keeps_sign","misconception_name":"Moved a term across = without changing its sign","correction":"2x = 9 + 7 = 16"},"outcome":"found_error","headline":"Your answer is incorrect. We verified one mistake in your working (line 2).","twin":{"stem":"A electrician charges a fixed fee of $44 plus $4 for each hour worked. A customer's bill was $60. For how many hours was the customer charged?","choices":{"A":"26","B":"4","C":"6","D":"5","E":"16"},"answer_format":"multiple_choice_one","key_hash":"a56dbe203a09d6d34dff9bdf758b4f9e341421af57e872b1fc15286e69c93b62"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect","basis.proof","engine.sign","misconception.lin.move_term_keeps_sign"],"bank_item_id":"gmat-alg-001"}},{"sample_id":"gmat-003","exam":"gmat_quant","skill":"Exponents and roots","question":{"stem":"If 3^(2x) = 81, what is the value of x?","choices":{"A":"1","B":"2","C":"3","D":"4","E":"9"},"answer_format":"multiple_choice_one"},"working":[{"n":1,"text":"81 = 3^4","verdict":"valid"},{"n":2,"text":"2x = 4","verdict":"valid"},{"n":3,"text":"x = 2","verdict":"valid"},{"n":4,"text":"Answer: B","verdict":"valid"}],"first_wrong":null,"outcome":"all_correct","headline":"Correct. Your working and your answer check out.","twin":{"stem":"If 3^(x + 2) = 81, what is the value of x?","choices":{"A":"3","B":"2","C":"6","D":"27","E":"4"},"answer_format":"multiple_choice_one","key_hash":"36c391a44ce8228cf6ee337781f81c782540ae460dcd34f1a1c12639baadea2e"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.correct"],"bank_item_id":"gmat-alg-002"}},{"sample_id":"gmat-004","exam":"gmat_quant","skill":"Exponents and roots","question":{"stem":"If 3^(2x) = 81, what is the value of x?","choices":{"A":"1","B":"2","C":"3","D":"4","E":"9"},"answer_format":"multiple_choice_one"},"working":[{"n":1,"text":"I think x is about 2 because 3 squared is 9 and that seems small","verdict":"cannot_prove"},{"n":2,"text":"Answer: C","verdict":"cannot_prove"}],"first_wrong":null,"outcome":"cannot_prove","headline":"Your answer is incorrect.","twin":{"stem":"If 3^(x + 2) = 81, what is the value of x?","choices":{"A":"3","B":"2","C":"6","D":"27","E":"4"},"answer_format":"multiple_choice_one","key_hash":"94ee438bec7752cbf335d5b9d3d4f33a6c040c6270142b2455255f7cc959f6da"},"proof":{"checker_version":"1.0.32-satgre-ref","rule_ids":["answer_key.incorrect"],"bank_item_id":"gmat-alg-002"}}]};var f=window.fetch;window.fetch=function(u,o){return String(u).indexOf('demo_pack.json')>-1?Promise.resolve(new Response(JSON.stringify(P))):f.apply(this,arguments)}})();</script><script src="assets/home.js?v=f958b13150" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "./#org",
+  "name": "GlobusLearn Services India Private Limited",
+  "legalName": "GlobusLearn Services India Private Limited",
+  "alternateName": "Prepzy Global",
+  "brand": {
+    "@type": "Brand",
+    "name": "Prepzy Global"
+  },
+  "url": "./home",
+  "logo": "./icons/icon-512.png",
+  "email": "contact@prepzy.ai",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "First Floor, SCF 27, Phase IX, Sector 63",
+    "addressLocality": "Mohali",
+    "addressRegion": "Punjab",
+    "postalCode": "160062",
+    "addressCountry": "IN"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CIN (India)",
+    "value": "U85500PB2024PTC060905"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@prepzy.ai",
+    "availableLanguage": [
+      "en"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "./#site",
+  "name": "Prepzy Global",
+  "url": "./home",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "./#org"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "./#app",
+  "name": "Prepzy Global",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser",
+  "inLanguage": "en",
+  "description": "Prepzy Global is a web app and white-label API for exam preparation, open today for SAT, GRE and GMAT maths (ACT, LSAT, IELTS, TOEFL and the English sections are coming soon). Its core feature checks a student's written working on quantitative questions, finds the first wrong step, and then serves a fresh verified question that targets that mistake until it is mastered. Verdicts and answer keys are decided by code, never by an AI model, and the system declines to judge (\"take another look\") when it cannot prove a step wrong.",
+  "url": "./home",
+  "publisher": {
+    "@id": "./#org"
+  },
+  "featureList": [
+    "Finds the first wrong step in a student's working",
+    "Answer keys and verdicts decided by code, not an AI model",
+    "Declines to judge (\"take another look\") when unsure",
+    "Fresh verified question that targets the same mistake",
+    "Mistakes memory and weekly report of what you no longer get wrong",
+    "Timed section tests for SAT Math, GRE Quant and GMAT Quant",
+    "Ask Prepzy study chat with voice",
+    "Study plan and progress view",
+    "Report a problem on any answered question",
+    "Data export and account erasure"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "url": "./home#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "./home#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "1-month prep pass",
+      "price": "699.00",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "url": "./home#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "1-month prep pass",
+      "price": "14.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "./home#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "3-month prep pass",
+      "price": "1799.00",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "url": "./home#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "3-month prep pass",
+      "price": "35.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "./home#pricing"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Prepzy Global?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prepzy Global is a web app that checks a student's written working on SAT, GRE and GMAT maths questions, finds the first wrong step, and then gives a fresh verified question that targets that exact mistake until it is mastered. It also offers timed maths section tests, an Ask Prepzy chat with voice, a study plan and a progress view. ACT, LSAT, IELTS, TOEFL, GMAT Data Insights and the English sections of the SAT, GRE and GMAT are coming soon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Prepzy find the first wrong step?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Code decides, not an AI model. Prepzy re-derives each line of the student's working with symbolic maths and a stored answer key, and marks a step wrong only when it can prove the step is wrong. An AI model may help explain a mistake in words, but it never decides a verdict or an answer key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Prepzy ever mark a correct step wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In its synthetic benchmark it did not: 0 false alarms in every one of 20 in-scope slices, with a 95% upper bound under 1% in each. That benchmark uses template-generated questions and typed working, so it is not a measurement of real photographed handwriting or real exam wording. Real-world error rates are not yet measured."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Prepzy do when it is not sure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It says \"take another look\" and does not guess. Prepzy is built to fail closed: if it cannot prove a step is right or wrong, it asks the student to re-check instead of giving a verdict. The cost is that it will decline to judge some real-world working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which exams does Prepzy support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Today: SAT Math, GRE Quant and GMAT Quant, with working checked step by step. Coming soon: GMAT Data Insights, ACT, LSAT, IELTS and TOEFL, and the English sections of the SAT, GRE and GMAT, with full-length tests. Each opens when its checking meets the same standard as the maths. Each exam page lists what is available and what is not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I photograph or handwrite my working?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for everyone yet. Typed working, one step per line, is how the working check is supported today. Photo and handwriting input is limited to some accounts and is still being tested: handwriting accuracy has not been measured. Where it is switched on for you, you correct the text it read before anything is checked, and Prepzy does not keep the photo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can students under 18 use Prepzy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Practice and mocks work without approval. Features that send a student's work to an AI service (photo check, typed AI check, the tutor and essay scoring) need a parent or guardian's approval for anyone under 18, and are unavailable under 13 even with approval. The student asks, the guardian gets a single-use email link valid for 7 days and confirms on a page that shows exactly what is agreed, and can withdraw at any time. This is email-link consent: it shows control of a mailbox, not proof of identity, and it is under legal review."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Prepzy cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prepzy is free with daily limits (15 practice questions, 3 working checks and 1 timed section a day). Paid passes are single payments with no automatic renewal: the 1-month prep pass is ₹699 in India or $14 elsewhere for 30 days, and the 3-month prep pass is ₹1,799 or $35 for 90 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the questions copied from official exams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Practice questions are written or generated by Prepzy, and maths answer keys are checked by code. Prepzy does not copy or paraphrase official exam questions, and it is not affiliated with the College Board, ACT, ETS, GMAC, LSAC or IELTS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Prepzy have full-length practice tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Today there are timed section tests for SAT Math, GRE Quant and GMAT Quant, with the real timing and a pause between sections held by the server. Full-length SAT, GRE and GMAT tests open with their English sections, which are coming soon. They are practice simulations, not official replicas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Ask Prepzy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A study chat you can type or speak to, with a daily allowance. It can explain a concept or a mistake and help plan your study. It never decides an answer key or a working-check verdict, it is switched off during timed exams, and under-18 students need guardian approval first. Replies are kept for 30 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Prepzy predict my exam score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Full-length tests give a practice estimate (for example 400 to 1600 for the SAT), never an official score; it has not been calibrated against official score reports. IELTS tests show a raw score out of 40 and no band, and writing and speaking tasks are not scored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download or delete my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A signed-in student can download all their data and permanently erase their account from Settings. Erasure deletes learning data, and keeps only paid payment records in pseudonymised form because tax law requires them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can coaching institutes use Prepzy's engine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The checking engine is available as a white-label API with no Prepzy branding, one API key per institute, per-exam access, rate limits and optional private question banks. Institutes keep their own student records. Contact contact@prepzy.ai."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "./home#page",
+  "name": "Prepzy Global: find the first wrong step in your working",
+  "url": "./home",
+  "description": "Prepzy checks your SAT, GRE and GMAT maths working with code, marks the first wrong step, then drills that mistake on fresh verified questions.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "./#site"
+  },
+  "publisher": {
+    "@id": "./#org"
+  },
+  "dateModified": "2026-11-18",
+  "about": {
+    "@id": "./#app"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html" aria-label="Prepzy Global home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<nav class="nav" aria-label="Main">
+<span class="nav-links"><a class="l" href="index.html#how">How it works</a><a class="l" href="/exams">Exams</a><a class="l" href="how-we-verify.html">How we verify</a><a class="l" href="index.html#pricing">Pricing</a><a class="l" href="/guides">Guides</a><a class="l" href="index.html#faq">FAQ</a></span>
+<a class="btn sm" href="#app">Open the app</a>
+<button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div><a href="index.html#how">How it works</a><a href="/exams">Exams</a><a href="how-we-verify.html">How we verify</a><a href="index.html#pricing">Pricing</a><a href="/guides">Guides</a><a href="index.html#faq">FAQ</a></div></details>
+</nav>
+</div>
+</header>
+<main id="main" class="hp">
+<section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">SAT Math · GRE Quant · GMAT Quant</p>
+<h1 id="h1">Don't just see the wrong answer. See the <span class="penline">wrong line</span>.</h1>
+<p class="lede">Prepzy finds the first wrong step in your working, names the mistake, then gives you a fresh question until you beat it.</p>
+<div class="cta-row"><a class="btn" href="#app" id="hero-cta">Check my own working</a><a class="btn ghost" href="#try">Try the example</a></div>
+<ul class="bullets"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Code decides what is wrong, not a model.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>If it can't prove it, it says so.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free to start. No card.</span></li></ul>
+<div class="today" aria-label="What works today"><p class="today-h">What works today</p>
+<ul><li><span>Typed working, one step per line</span><span class="pill live">Live</span></li><li><span>Photo and handwriting input</span><span class="pill limited">Limited</span></li><li><span>Full-length practice tests</span><span class="pill coming">Coming</span></li></ul></div>
+</div>
+<div class="demo" id="try" role="region" aria-labelledby="demo-h" data-app="#app" data-pack="site/demo_pack.json">
+<div class="demo-top"><div class="ttl"><h2 id="demo-h">Try a check</h2><span class="pill">Recorded example</span></div>
+<div class="seg" role="group" aria-label="Choose an exam" id="exam-seg"><button type="button" data-exam="sat_math" aria-pressed="true">SAT</button><button type="button" data-exam="gre_quant" aria-pressed="false">GRE</button><button type="button" data-exam="gmat_quant" aria-pressed="false">GMAT</button></div></div>
+<div class="demo-body">
+<div class="qpick"><label for="sample-sel">Question</label><select id="sample-sel"><option value="sat-001" selected>1. Linear equations in one variable</option><option value="sat-002">2. Quadratic equations</option><option value="sat-003">3. Percentages</option><option value="sat-004">4. Exponents and exponential equations</option><option value="sat-005">5. Right triangles and the Pythagorean theorem</option></select></div>
+<div><p class="q-stem" id="q-stem">If 3x + 5 = 20, what is the value of x?</p><ul class="q-choices" id="q-choices"><li><b>A</b>3</li><li><b>B</b>5</li><li><b>C</b>25/3</li><li><b>D</b>15</li></ul></div>
+<div><p class="q-label" id="w-label">Your working</p>
+<div class="paper" id="paper" aria-labelledby="w-label"><ol class="lines" id="lines"><li class="ln" data-n="1"><span class="n" aria-hidden="true">1</span><span class="tx"><span class="sr">Line 1: </span>3x + 5 = 20</span><span class="st" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></li><li class="ln" data-n="2"><span class="n" aria-hidden="true">2</span><span class="tx"><span class="sr">Line 2: </span>3x = 20 + 5 = 25</span><span class="st" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></li><li class="ln" data-n="3"><span class="n" aria-hidden="true">3</span><span class="tx"><span class="sr">Line 3: </span>x = 25/3</span><span class="st" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></li></ol><p class="note" id="note" hidden></p></div></div>
+<div class="run-row"><button class="btn" id="check" type="button">Check my working</button>
+<button class="btn ghost" id="guess" type="button" aria-pressed="false">Guess the wrong line first</button>
+<button class="btn ghost" id="replay" type="button" hidden>Replay</button></div>
+<p class="fine" id="guess-hint" hidden>Tap the line you think is wrong, then check.</p>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+<div class="verdict" id="verdict" hidden tabindex="-1"></div>
+<div class="twin" id="twin" hidden></div>
+<div class="handoff" id="handoff" hidden></div>
+</div>
+<div class="demo-foot"><p class="fine" id="proof-note">A recorded example. The checker ran on these exact lines when this page was built; nothing is checked live and no AI model wrote the verdict. Your own working is checked after you sign up.</p></div>
+</div>
+</div></section>
+<div class="divider" aria-hidden="true"></div>
+<section class="story" id="how" aria-labelledby="story-h"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">How it works</p><h2 id="story-h">From a wrong line to a mastered skill</h2></div>
+<div class="story-grid">
+<div class="story-card" id="story-card" data-stage="2" aria-label="One worked example, shown at each stage">
+<ol class="progress" aria-hidden="true"><li data-d="1"></li><li data-d="2"></li><li data-d="3"></li><li data-d="4"></li><li data-d="5"></li></ol>
+<p class="q-stem small">If 3x + 5 = 20, what is the value of x?</p>
+<div class="paper mini"><ol class="lines" id="s-lines"><li class="ln" data-n="1"><span class="n" aria-hidden="true">1</span><span class="tx"><span class="sr">Line 1: </span>3x + 5 = 20</span><span class="st" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></li><li class="ln" data-n="2"><span class="n" aria-hidden="true">2</span><span class="tx"><span class="sr">Line 2: </span>3x = 20 + 5 = 25</span><span class="st" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></li><li class="ln" data-n="3"><span class="n" aria-hidden="true">3</span><span class="tx"><span class="sr">Line 3: </span>x = 25/3</span><span class="st" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></li></ol>
+<p class="note show" id="s-note">Here it goes wrong.</p></div>
+<div class="c-panels">
+<p class="c-name"><b>Named mistake</b> Moved a term across = without changing its sign</p>
+<div class="c-twin"><b>Fresh twin</b><span>What value of x satisfies 8x + 12 = 92?</span></div>
+<ol class="c-loop"><li data-s="1"><b>Practising</b><span>two fresh twins in a row</span></li><li data-s="2"><b>Review</b><span>about 3 days later</span></li><li data-s="3"><b>Transfer</b><span>same skill, new shape</span></li><li data-s="4"><b>Mastered</b><span>proven after a delay</span></li></ol></div>
+</div>
+<ol class="story-steps"><li class="st-step" data-stage="1"><span class="num">Stage 1 of 5 · Attempt</span><h3>You write your working</h3><p>One step per line, the way you would on paper.</p></li><li class="st-step" data-stage="2"><span class="num">Stage 2 of 5 · First wrong step</span><h3>It finds the first line that breaks</h3><p>Each line is re-derived by code. The first line it can prove wrong is circled, with one sentence on why. 5 was added to 20 instead of subtracted when it moved across the = sign.</p></li><li class="st-step" data-stage="3"><span class="num">Stage 3 of 5 · Named mistake</span><h3>It names the mistake</h3><p>Moved a term across = without changing its sign. A named pattern is easier to beat than a bad day, and your mistakes list remembers it.</p></li><li class="st-step" data-stage="4"><span class="num">Stage 4 of 5 · Fresh twin</span><h3>You get a twin question</h3><p>Same trap, new numbers. The twin and its answer key are computed from a template, not written by a model.</p></li><li class="st-step" data-stage="5"><span class="num">Stage 5 of 5 · Delayed review and transfer</span><h3>It is not fixed until it holds</h3><p>A few days later you get a review question, then the same skill in a different shape. Only then does it count as mastered, and a wrong answer reopens it.</p></li></ol></div></div></section>
+<div class="divider" aria-hidden="true"></div>
+<section id="differences" aria-labelledby="vs-h"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Prepzy vs a chat window</p><h2 id="vs-h">What a chat window isn't built to do</h2></div>
+<ul class="mc-grid"><li class="mc"><div class="mc-head"><h3>It is never confidently wrong</h3><span class="pill live">Live</span></div><p>Code, not a model, decides what is wrong. When it can&#x27;t prove a line wrong, it says so.</p><button class="btn ghost sm" type="button" data-sample-kind="cannot_prove">See the "can't prove" example</button></li><li class="mc"><div class="mc-head"><h3>It checks your own working</h3><span class="pill limited">Limited</span></div><p>Type your steps and it checks them line by line. Photo and handwriting input is limited and not open to everyone yet.</p></li><li class="mc"><div class="mc-head"><h3>It closes the loop</h3><span class="pill live">Live</span></div><p>A fresh question on the same trap, a delay, then a different kind of question. Mastered means proven, not understood.</p></li><li class="mc"><div class="mc-head"><h3>It remembers</h3><span class="pill live">Live</span></div><p>A named list of the mistakes in your checked work: when each started, when it came back, and when you beat it.</p></li></ul><ul class="more"><li><span><b>Built for the exam</b> Questions in the answer formats of the real SAT, GRE and GMAT maths sections.</span><span class="pill live">Live</span></li><li><span><b>Tells you what to do next</b> A daily plan from your test date and your due reviews. The new Today screen is not open yet.</span><span class="pill coming">Coming</span></li><li><span><b>Hints before answers</b> The step-by-step helper gives a nudge first and the full solution last.</span><span class="pill live">Live</span></li></ul></div></section>
+<div class="divider" aria-hidden="true"></div>
+<section id="honest" aria-labelledby="honest-h"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Honest proof</p><h2 id="honest-h">What Prepzy can't do yet</h2></div>
+<ul class="cant"><li><b>Typed working is what we have tested.</b> We have not measured photos or handwriting yet, so we don&#x27;t promise them.</li><li><b>Sometimes it says &quot;I can&#x27;t prove this one&quot;.</b> On unfamiliar questions that happens a lot: 11 of 20 in-scope benchmark slices meet our own limit on how often it declines, and the rest decline too often. We would rather tell you than guess.</li><li><b>No student results or reviews yet.</b> We publish none until real students in our beta give them.</li></ul><p class="fine">Our own release benchmark, run 2026-11-17. Method, counts and limits: <a href="how-we-verify.html">how we verify</a> &middot; <a href="/evidence/benchmark-v0.22.1-dev.md">raw report</a> &middot; <a href="trust.html">every slice</a>.</p><p><a href="how-we-verify.html">How we verify, and the details &rarr;</a></p></div></section>
+<div class="divider" aria-hidden="true"></div>
+<section id="pricing" aria-labelledby="pr-h"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Pricing</p><h2 id="pr-h">Pay once. No auto-renewal.</h2></div>
+<p class="lede">One payment, no auto-renewal. Start free and upgrade only if you want more.</p>
+<div class="free-card"><div><h3>Free, every day</h3><p class="fine">No card needed.</p></div>
+<ul class="free-list"><li><b>15</b> practice questions</li><li><b>3</b> working checks</li><li><b>1</b> timed section</li></ul>
+<a class="btn" href="#app">Check my own working</a></div>
+<div class="plans">
+<div class="plan"><h3>1-month prep pass</h3><p><span class="price"><span class="cur-usd">$14</span><span class="cur-inr">₹699</span><small> for 30 days</small></span></p><p class="fine"><span class="alt cur-usd">₹699 in India</span><span class="alt cur-inr">$14 outside India</span> One payment, no auto-renewal.</p>
+<ul><li>Unlimited adaptive practice</li><li>More timed sections each day</li><li>Twin questions for every mistake</li><li>30 working checks a day</li></ul><a class="btn ghost" href="#app/#plans">Choose in the app</a></div>
+<div class="plan best"><h3>3-month prep pass</h3><p><span class="price"><span class="cur-usd">$35</span><span class="cur-inr">₹1,799</span><small> for 90 days</small></span></p><p class="fine"><span class="alt cur-usd">₹1,799 in India</span><span class="alt cur-inr">$35 outside India</span> One payment, no auto-renewal. Saves ₹298 / $7 against three 1-month passes.</p>
+<ul><li>Everything in the 1-month pass</li><li>Best for a full prep cycle</li></ul><a class="btn ghost" href="#app/#plans">Choose in the app</a></div></div>
+<div class="cov"><div><h3>Open today</h3><ul class="chips open"><li>SAT Math</li><li>GRE Quant</li><li>GMAT Quant</li></ul></div>
+<div><h3>Coming soon</h3><ul class="chips"><li>SAT Reading and Writing</li><li>ACT Math</li><li>ACT English</li><li>ACT Science</li><li>GRE Verbal</li><li>GMAT Verbal</li><li>GMAT Data Insights</li><li>LSAT</li><li>IELTS</li><li>TOEFL</li></ul></div>
+<div><h3>Limited or coming</h3><ul class="chips"><li>Photo and handwriting input</li><li>Checks for questions outside our question bank</li><li>Pen-and-paper repair</li><li>Full-length practice tests</li><li>The step-by-step tutor</li></ul></div></div>
+<p class="fine">Students under 18 need a guardian's approval for AI-assisted features such as the tutor; see <a href="/legal/guardian-consent">guardian consent</a>. Refunds: <a href="/legal/refund">refund policy</a>.</p></div></section>
+
+<section id="pick" aria-labelledby="pick-h">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow">Your exam</p><h2 id="pick-h">Pick your exam. See what you get.</h2>
+<p class="lede">The app puts the tools for your exam first and orders them by your target and test date.</p></div>
+<div class="pick" role="group" aria-labelledby="pick-h"><input class="pick-radio" type="radio" name="pick" id="pick-sat" checked><input class="pick-radio" type="radio" name="pick" id="pick-gre"><input class="pick-radio" type="radio" name="pick" id="pick-gmat"><div class="pick-tabs"><label class="pick-tab" for="pick-sat">SAT</label><label class="pick-tab" for="pick-gre">GRE</label><label class="pick-tab" for="pick-gmat">GMAT</label></div><div class="pick-panel" data-exam="sat"><ul class="pick-list"><li>Check my Math working: the first wrong line, found by code</li><li>Fix my mistakes: fresh questions on the exact error, then a delayed review and a transfer check</li><li>Timed SAT Math sections. Reading and Writing, and the full test, are coming soon</li></ul><p class="pick-go"><a class="btn sm" href="#app">Start SAT prep free</a><a href="/exams/sat">What is and is not covered &rarr;</a></p></div><div class="pick-panel" data-exam="gre"><ul class="pick-list"><li>Check my Quant working: the first wrong line, found by code</li><li>Fix my mistakes: fresh questions on the exact error, then a delayed review and a transfer check</li><li>Timed Quant sections. Verbal, the Issue task and the full test are coming soon</li></ul><p class="pick-go"><a class="btn sm" href="#app">Start GRE prep free</a><a href="/exams/gre">What is and is not covered &rarr;</a></p></div><div class="pick-panel" data-exam="gmat"><ul class="pick-list"><li>Check my Quant working: the first wrong line, found by code</li><li>Fix my mistakes: fresh questions on the exact error, then a delayed review and a transfer check</li><li>Timed Quant sections. Data Insights, Verbal and the full test are coming soon</li></ul><p class="pick-go"><a class="btn sm" href="#app">Start GMAT prep free</a><a href="/exams/gmat">What is and is not covered &rarr;</a></p></div></div>
+</div>
+</section>
+
+<section id="exams" class="band" aria-labelledby="ex-h">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow">Exams</p><h2 id="ex-h">Three exams open, four coming soon</h2>
+<p class="lede">Working checks are live for SAT Math, GRE Quant and GMAT Quant. Other exams and sections open when their checking meets the same standard; each page lists what is here and what is not.</p></div>
+<div class="grid-exams"><a class="exam-card" href="/exams/sat"><h3>SAT<span class="chip live">Maths step check</span></h3><p>Math working checked step by step, and the mistake loop on every Math skill. Reading and Writing is coming soon.</p><span class="go">What is covered &rarr;</span></a><a class="exam-card" href="/exams/act"><h3>ACT<span class="chip part">Coming soon</span></h3><p>Not open yet. It opens when its checking meets the same standard as SAT, GRE and GMAT maths.</p><span class="go">What is covered &rarr;</span></a><a class="exam-card" href="/exams/gre"><h3>GRE<span class="chip live">Maths step check</span></h3><p>Quant working checked step by step, and the mistake loop on every Quant skill. Verbal is coming soon.</p><span class="go">What is covered &rarr;</span></a><a class="exam-card" href="/exams/gmat"><h3>GMAT<span class="chip live">Maths step check</span></h3><p>Quant working checked step by step. Data Insights and Verbal are coming soon.</p><span class="go">What is covered &rarr;</span></a><a class="exam-card" href="/exams/lsat"><h3>LSAT<span class="chip part">Coming soon</span></h3><p>Not open yet. It opens when its checking meets the same standard as SAT, GRE and GMAT maths.</p><span class="go">What is covered &rarr;</span></a><a class="exam-card" href="/exams/ielts"><h3>IELTS<span class="chip part">Coming soon</span></h3><p>Not open yet. It opens when its checking meets the same standard as SAT, GRE and GMAT maths.</p><span class="go">What is covered &rarr;</span></a><a class="exam-card" href="/exams/toefl"><h3>TOEFL<span class="chip part">Coming soon</span></h3><p>Not open yet. It opens when its checking meets the same standard as SAT, GRE and GMAT maths.</p><span class="go">What is covered &rarr;</span></a></div>
+<p class="mt-sm"><a href="/exams">Compare the exams &rarr;</a></p>
+</div>
+</section>
+
+<section id="institutes" class="band" aria-labelledby="in-h">
+<div class="wrap split">
+<div>
+<p class="eyebrow">For institutes</p><h2 id="in-h">The step-check engine, under your brand</h2>
+<p class="lede">Coaching chains, tutoring companies and school platforms can run the same verified step-check behind their own app.</p>
+<ul class="ticks"><li>White-label API with no Prepzy branding in responses</li><li>One API key per institute, with per-exam access and rate limits</li><li>Bring your own question bank, kept private to you</li><li>You keep your own student records; the API accepts no student data</li><li>Same fail-closed rule: a verdict only when it is proven</li></ul>
+<a class="btn" href="mailto:contact@prepzy.ai?subject=Prepzy%20for%20institutes">Talk to us</a>
+<p class="small muted mt-sm">Institute terms and pricing are agreed individually. Contact contact@prepzy.ai.</p>
+</div>
+<pre class="code" tabindex="0" aria-label="Example API request">POST /v1/check
+X-API-Key: &lt;your key&gt;
+
+{"cartridge": "sat_math",
+ "question_id": "sat-alg-001",
+ "working": "3x + 5 = 20\n3x = 25"}
+
+&rarr; verdict, first wrong step, evidence</pre>
+</div>
+</section>
+
+<section id="guides" aria-labelledby="gd-h">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow">Guides</p><h2 id="gd-h">How it works, in detail</h2></div>
+<div class="grid-exams"><a class="exam-card" href="/guides/how-step-checking-works"><h3>How Prepzy checks your working, step by step</h3><p>How Prepzy re-derives each line of your working with code, marks the first step it can prove wrong, and says &quot;take another look&quot; when it cannot prove it.</p><span class="go">Read the guide &rarr;</span></a><a class="exam-card" href="/guides/fix-repeated-math-mistakes"><h3>How to fix repeated maths mistakes on the SAT, GRE and GMAT</h3><p>A method for SAT, GRE and GMAT maths: find the first wrong line, name the misconception, practise twin questions, then check it stays fixed.</p><span class="go">Read the guide &rarr;</span></a></div>
+<p class="mt-sm"><a href="/facts">Prepzy fact sheet: what it is, what it covers and what it does not claim &rarr;</a></p>
+</div>
+</section>
+
+<section id="faq" class="band" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow">FAQ</p><h2 id="fq-h">Straight answers</h2></div>
+<div class="faq"><details><summary>What is Prepzy Global?</summary><div class="ans"><p>Prepzy Global is a web app that checks a student&#x27;s written working on SAT, GRE and GMAT maths questions, finds the first wrong step, and then gives a fresh verified question that targets that exact mistake until it is mastered. It also offers timed maths section tests, an Ask Prepzy chat with voice, a study plan and a progress view. ACT, LSAT, IELTS, TOEFL, GMAT Data Insights and the English sections of the SAT, GRE and GMAT are coming soon.</p></div></details><details><summary>How does Prepzy find the first wrong step?</summary><div class="ans"><p>Code decides, not an AI model. Prepzy re-derives each line of the student&#x27;s working with symbolic maths and a stored answer key, and marks a step wrong only when it can prove the step is wrong. An AI model may help explain a mistake in words, but it never decides a verdict or an answer key.</p></div></details><details><summary>Does Prepzy ever mark a correct step wrong?</summary><div class="ans"><p>In its synthetic benchmark it did not: 0 false alarms in every one of 20 in-scope slices, with a 95% upper bound under 1% in each. That benchmark uses template-generated questions and typed working, so it is not a measurement of real photographed handwriting or real exam wording. Real-world error rates are not yet measured.</p></div></details><details><summary>What does Prepzy do when it is not sure?</summary><div class="ans"><p>It says &quot;take another look&quot; and does not guess. Prepzy is built to fail closed: if it cannot prove a step is right or wrong, it asks the student to re-check instead of giving a verdict. The cost is that it will decline to judge some real-world working.</p></div></details><details><summary>Which exams does Prepzy support?</summary><div class="ans"><p>Today: SAT Math, GRE Quant and GMAT Quant, with working checked step by step. Coming soon: GMAT Data Insights, ACT, LSAT, IELTS and TOEFL, and the English sections of the SAT, GRE and GMAT, with full-length tests. Each opens when its checking meets the same standard as the maths. Each exam page lists what is available and what is not.</p></div></details><details><summary>Can I photograph or handwrite my working?</summary><div class="ans"><p>Not for everyone yet. Typed working, one step per line, is how the working check is supported today. Photo and handwriting input is limited to some accounts and is still being tested: handwriting accuracy has not been measured. Where it is switched on for you, you correct the text it read before anything is checked, and Prepzy does not keep the photo.</p></div></details><details><summary>Can students under 18 use Prepzy?</summary><div class="ans"><p>Yes. Practice and mocks work without approval. Features that send a student&#x27;s work to an AI service (photo check, typed AI check, the tutor and essay scoring) need a parent or guardian&#x27;s approval for anyone under 18, and are unavailable under 13 even with approval. The student asks, the guardian gets a single-use email link valid for 7 days and confirms on a page that shows exactly what is agreed, and can withdraw at any time. This is email-link consent: it shows control of a mailbox, not proof of identity, and it is under legal review.</p></div></details><details><summary>How much does Prepzy cost?</summary><div class="ans"><p>Prepzy is free with daily limits (15 practice questions, 3 working checks and 1 timed section a day). Paid passes are single payments with no automatic renewal: the 1-month prep pass is ₹699 in India or $14 elsewhere for 30 days, and the 3-month prep pass is ₹1,799 or $35 for 90 days.</p></div></details><details><summary>Are the questions copied from official exams?</summary><div class="ans"><p>No. Practice questions are written or generated by Prepzy, and maths answer keys are checked by code. Prepzy does not copy or paraphrase official exam questions, and it is not affiliated with the College Board, ACT, ETS, GMAC, LSAC or IELTS.</p></div></details><details><summary>Does Prepzy have full-length practice tests?</summary><div class="ans"><p>Not yet. Today there are timed section tests for SAT Math, GRE Quant and GMAT Quant, with the real timing and a pause between sections held by the server. Full-length SAT, GRE and GMAT tests open with their English sections, which are coming soon. They are practice simulations, not official replicas.</p></div></details><details><summary>What is Ask Prepzy?</summary><div class="ans"><p>A study chat you can type or speak to, with a daily allowance. It can explain a concept or a mistake and help plan your study. It never decides an answer key or a working-check verdict, it is switched off during timed exams, and under-18 students need guardian approval first. Replies are kept for 30 days.</p></div></details><details><summary>Does Prepzy predict my exam score?</summary><div class="ans"><p>No. Full-length tests give a practice estimate (for example 400 to 1600 for the SAT), never an official score; it has not been calibrated against official score reports. IELTS tests show a raw score out of 40 and no band, and writing and speaking tasks are not scored.</p></div></details><details><summary>Can I download or delete my data?</summary><div class="ans"><p>Yes. A signed-in student can download all their data and permanently erase their account from Settings. Erasure deletes learning data, and keeps only paid payment records in pseudonymised form because tax law requires them.</p></div></details><details><summary>Can coaching institutes use Prepzy&#x27;s engine?</summary><div class="ans"><p>Yes. The checking engine is available as a white-label API with no Prepzy branding, one API key per institute, per-exam access, rate limits and optional private question banks. Institutes keep their own student records. Contact contact@prepzy.ai.</p></div></details></div>
+</div>
+</section>
+
+<section class="final-cta" aria-labelledby="cta-h">
+<div class="wrap">
+<h2 id="cta-h">Find your first wrong step today</h2>
+<p class="lede">Free daily practice and working checks, no card needed. Upgrade only if you want more.</p>
+<div class="cta-row"><a class="btn" href="#app">Check my own working</a><a class="btn ghost" href="index.html#pricing">See pricing</a></div>
+<p class="small muted">Independent of the College Board, ACT, ETS, GMAC, LSAC and the IELTS partners. Practice estimates are not official scores.</p>
+<p class="updated small muted">Last updated <time datetime="2026-11-18">18 November 2026</time> &middot; Published by GlobusLearn Services India Private Limited</p>
+</div>
+</section>
+
+</main>
+<div class="sticky-cta" id="sticky-cta" hidden><a class="btn" href="#app">Check my own working</a></div>
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<p class="muted">Type your working. We find the first wrong step.</p>
+<address>GlobusLearn Services India Private Limited<br>First Floor, SCF 27, Phase IX, Sector 63, Mohali, Punjab 160062, India<br>CIN U85500PB2024PTC060905<br>
+<a href="mailto:contact@prepzy.ai">contact@prepzy.ai</a></address>
+</div>
+<div><h2>Exams</h2><ul><li><a href="/exams">All exams</a></li><li><a href="/exams/sat">SAT</a></li><li><a href="/exams/act">ACT</a></li><li><a href="/exams/gre">GRE</a></li><li><a href="/exams/gmat">GMAT</a></li><li><a href="/exams/lsat">LSAT</a></li><li><a href="/exams/ielts">IELTS</a></li><li><a href="/exams/toefl">TOEFL</a></li></ul></div>
+<div><h2>Product</h2><ul>
+<li><a href="index.html#how">How it works</a></li><li><a href="how-we-verify.html">How we verify</a></li><li><a href="trust.html">Why trust us</a></li>
+<li><a href="/facts">Fact sheet</a></li><li><a href="/guides/how-step-checking-works">How Prepzy checks your working</a></li><li><a href="/guides/fix-repeated-math-mistakes">How to fix repeated maths mistakes on the SAT</a></li>
+<li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#institutes">For institutes</a></li>
+<li><a href="index.html#faq">FAQ</a></li><li><a href="#app">Open the app</a></li></ul></div>
+<div><h2>Legal</h2><ul>
+<li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/terms">Terms of use</a></li>
+<li><a href="/legal/refund">Refund policy</a></li><li><a href="/legal/guardian-consent">Guardian consent</a></li>
+<li><a href="mailto:contact@prepzy.ai">Grievances: contact@prepzy.ai</a></li></ul></div>
+</div>
+<p class="fine">Prepzy is independent and is not affiliated with, sponsored by or endorsed by the College Board, ACT, ETS, GMAC, LSAC or the IELTS partners (British Council, IDP IELTS and Cambridge University Press &amp; Assessment). SAT, ACT, GRE, GMAT, LSAT, IELTS, TOEFL and other exam names are trademarks of their respective owners and are used only to say which exams Prepzy helps you practise for. Practice scores are estimates, never official scores. Accuracy figures are from a synthetic benchmark on typed working. &copy; GlobusLearn Services India Private Limited.</p>
+</div>
+</footer>
+</body>
+</html>

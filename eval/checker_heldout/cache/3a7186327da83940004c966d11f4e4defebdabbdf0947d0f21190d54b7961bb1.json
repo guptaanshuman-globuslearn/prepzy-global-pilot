@@ -1,0 +1,1 @@
+{"payload": {"variables": {"miles": "number of miles traveled"}, "equations": ["4 + 3*miles = 28"], "target": "miles"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1284, "output_tokens": 37, "usd": "0.003765", "at": "2026-11-19T08:21:18+00:00"}}

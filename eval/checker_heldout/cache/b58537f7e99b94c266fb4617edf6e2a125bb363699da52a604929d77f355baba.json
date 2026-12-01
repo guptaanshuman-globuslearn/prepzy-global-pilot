@@ -1,0 +1,1 @@
+{"payload": {"search": {"variable": "n", "goal": "least", "conditions": ["Mod(n, 4) = 1", "Mod(n, 5) = 2", "Mod(n, 7) = 3", "Mod(n, 9) = 0"]}}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1293, "output_tokens": 60, "usd": "0.00123975", "at": "2026-11-19T08:22:30+00:00"}}

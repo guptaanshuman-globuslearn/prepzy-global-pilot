@@ -1,0 +1,64 @@
+{
+ "seeds": 10,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "9",
+ "accepted": 3,
+ "rejected": 7,
+ "near_copy_rejections": 0,
+ "spend_usd": "3.0474",
+ "drafter_snapshot": "gpt-5.5-2026-04-23",
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed": "sat-seed-080",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "seed": "sat-seed-042",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 8 different questions in 200 seeds: widen the parameters or words"
+   ]
+  },
+  {
+   "seed": "sat-seed-053",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "seed": "sat-seed-050",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-084",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed": "sat-seed-082",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "seed": "sat-seed-086",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  }
+ ]
+}

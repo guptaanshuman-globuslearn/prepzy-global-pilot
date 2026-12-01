@@ -1,0 +1,248 @@
+[
+ {
+  "id": "Q-73857e63",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 40% discount, a lamp sells for $36. What was the price before the discount?",
+  "choices": {
+   "A": "$60",
+   "B": "$50.4",
+   "C": "$21.6",
+   "D": "$70"
+  }
+ },
+ {
+  "id": "Q-79187855",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A circular garden is 26 metres across. What is its area, in square metres?",
+  "choices": {
+   "A": "169π",
+   "B": "26π",
+   "C": "676π",
+   "D": "338π"
+  }
+ },
+ {
+  "id": "Q-c7ab9bcb",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "If (5x² + x + 8) − (x² − 7x − 4) is written as ax² + bx + c, where a, b and c are constants, what is the value of a + b + c?"
+ },
+ {
+  "id": "Q-79820781",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 40% discount, a jacket sells for $48. What was the price before the discount?",
+  "choices": {
+   "A": "$80",
+   "B": "$28.8",
+   "C": "$90",
+   "D": "$67.2"
+  }
+ },
+ {
+  "id": "Q-babe0004",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 6x − 9 > 15?",
+  "choices": {
+   "A": "4",
+   "B": "5",
+   "C": "3",
+   "D": "6"
+  }
+ },
+ {
+  "id": "Q-bb8869ef",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A rectangle has length 25 and width 60. What is the length of its diagonal?",
+  "choices": {
+   "A": "67",
+   "B": "65",
+   "C": "4225",
+   "D": "85"
+  }
+ },
+ {
+  "id": "Q-00e36220",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bag holds 9 red, 8 blue and 5 green marbles. One marble is drawn at random. What is the probability that it is not red?",
+  "choices": {
+   "A": "4/11",
+   "B": "9/22",
+   "C": "13/22",
+   "D": "13/9"
+  }
+ },
+ {
+  "id": "Q-d7a78177",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The population of a town is 200. Its population increases by 10% each year. What is the population after 2 years?"
+ },
+ {
+  "id": "Q-44890b3c",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A label maker prints 60 labels every 10 minutes at a constant rate. If it runs at this rate for 5 hours, how many labels does it print?"
+ },
+ {
+  "id": "Q-d25595c2",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Which of the following is equivalent to (4x + 7)(x − 2)?",
+  "choices": {
+   "A": "4x² + 5x − 14",
+   "B": "4x² − 14",
+   "C": "4x² − x + 5",
+   "D": "4x² − x − 14"
+  }
+ },
+ {
+  "id": "Q-fbf20e21",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If |x − 10| = 8, what is the sum of all possible values of x?",
+  "choices": {
+   "A": "18",
+   "B": "0",
+   "C": "-20",
+   "D": "20"
+  }
+ },
+ {
+  "id": "Q-4d7b0968",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 4x − 2 > 6?",
+  "choices": {
+   "A": "1",
+   "B": "3",
+   "C": "2",
+   "D": "4"
+  }
+ },
+ {
+  "id": "Q-8e40bfb9",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 2x − 3 > 1?",
+  "choices": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "1"
+  }
+ },
+ {
+  "id": "Q-48797f14",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bag holds 2 red, 3 blue and 2 green marbles. One marble is drawn at random. What is the probability that it is not red?",
+  "choices": {
+   "A": "2/7",
+   "B": "3/7",
+   "C": "5/2",
+   "D": "5/7"
+  }
+ },
+ {
+  "id": "Q-2ecaaec0",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A vine was 61 centimeters tall when observations began. It grew at a constant rate. After 8 days, the vine was 93 centimeters tall. How many centimeters tall was the vine 6 days after observations began?"
+ },
+ {
+  "id": "Q-68f8b5fa",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 10% discount, a lamp sells for $72. What was the price before the discount?",
+  "choices": {
+   "A": "$80",
+   "B": "$64.8",
+   "C": "$79.2",
+   "D": "$90"
+  }
+ },
+ {
+  "id": "Q-96626fb5",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "For t minutes after a device is turned on, a sensor reading is modeled by R(t) = 2*2^((t - 12)/4). At t = 62, the reading is recorded. At a later time x, the reading is 4 times the reading at t = 62. What is the value of x?"
+ },
+ {
+  "id": "Q-be0ce136",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the sum of the solutions to |x + 9| = 5?",
+  "choices": {
+   "A": "18",
+   "B": "-4",
+   "C": "0",
+   "D": "-18"
+  }
+ },
+ {
+  "id": "Q-4a2624a2",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "What is the positive solution to x^2 + 4x - 45 = 0?"
+ },
+ {
+  "id": "Q-8d6f4233",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "An isosceles trapezoid-shaped tile has height 15 centimeters, a shorter base of length 48 centimeters, and two congruent nonparallel sides each 17 centimeters long. What is its area, in square centimeters?"
+ },
+ {
+  "id": "Q-c4ed9e7e",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "What is the smallest integer x that satisfies 7x − 9 > 12?",
+  "choices": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "2"
+  }
+ },
+ {
+  "id": "Q-34a108fb",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "At a recreation center, 160 adults and 82 teens registered for a class. Of the adults, 25% chose the morning session, and of the teens, 50% chose the morning session. If one registered person who chose the morning session is selected at random, what is the probability that the person is an adult?"
+ },
+ {
+  "id": "Q-cde721d5",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 50% price increase, a bicycle costs $315. What was the price before the increase?",
+  "choices": {
+   "A": "$220",
+   "B": "$265",
+   "C": "$210",
+   "D": "$157.5"
+  }
+ },
+ {
+  "id": "Q-47f2dd01",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 40% discount, a backpack sells for $180. What was the price before the discount?",
+  "choices": {
+   "A": "$108",
+   "B": "$300",
+   "C": "$252",
+   "D": "$310"
+  }
+ },
+ {
+  "id": "Q-4546145d",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "If (7x² − 9x − 5) − (x² − x − 7) is written as ax² + bx + c, where a, b and c are constants, what is the value of a + b + c?"
+ }
+]

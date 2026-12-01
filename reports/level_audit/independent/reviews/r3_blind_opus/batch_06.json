@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-9ce43978",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted average rate"
+ },
+ {
+  "id": "Q-423be8ce",
+  "my_answer": "1890",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "successive fractions"
+ },
+ {
+  "id": "Q-87d6d39f",
+  "my_answer": "25",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "range and median cases"
+ },
+ {
+  "id": "Q-2b30d325",
+  "my_answer": "14",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "common root reasoning"
+ },
+ {
+  "id": "Q-8415fbbe",
+  "my_answer": "27",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "overlapping sets"
+ },
+ {
+  "id": "Q-747fb770",
+  "my_answer": "25",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "annulus area; '1 feet'"
+ },
+ {
+  "id": "Q-90b24b82",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "conditional probability"
+ },
+ {
+  "id": "Q-e257d90f",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-97933bf3",
+  "my_answer": "22",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-d384324b",
+  "my_answer": "4",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder after regrouping"
+ },
+ {
+  "id": "Q-b6889c13",
+  "my_answer": "612",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio change system"
+ },
+ {
+  "id": "Q-8e2711a8",
+  "my_answer": "14",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step volume division"
+ },
+ {
+  "id": "Q-bd0de0d1",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "working backwards; '1 tubes'"
+ },
+ {
+  "id": "Q-38250935",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "trivial QC x=7"
+ },
+ {
+  "id": "Q-9e944b4a",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step proportion"
+ },
+ {
+  "id": "Q-3c697b7f",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "distance-rate-time"
+ },
+ {
+  "id": "Q-c9c822ec",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "equal cost linear equation"
+ },
+ {
+  "id": "Q-01df0635",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-ce2074b2",
+  "my_answer": "7",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sum of roots drill"
+ },
+ {
+  "id": "Q-e02e77be",
+  "my_answer": "A, C, E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "table read; Fairley equals 100 trap"
+ },
+ {
+  "id": "Q-0a27489f",
+  "my_answer": "9",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "divisor counting with conditions"
+ },
+ {
+  "id": "Q-fcd42464",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-db0f6edf",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "successive fractions backward"
+ },
+ {
+  "id": "Q-3c485bae",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "lcm plus remainder"
+ },
+ {
+  "id": "Q-2f275cfc",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ }
+]

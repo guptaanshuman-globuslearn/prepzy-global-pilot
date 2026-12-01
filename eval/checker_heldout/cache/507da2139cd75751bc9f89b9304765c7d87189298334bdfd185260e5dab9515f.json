@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let the original area be LW.", "The new area is LW(1 + p/100)(1 - p/100) = 0.91LW.", "1 - p\u00b2/10000 = 0.91", "p\u00b2 = 900", "Answer: 30%"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 123, "output_tokens": 144, "usd": "0.00074025", "at": "2026-11-19T08:11:27+00:00"}}

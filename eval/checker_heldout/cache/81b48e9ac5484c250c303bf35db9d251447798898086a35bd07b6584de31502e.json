@@ -1,0 +1,1 @@
+{"payload": {"lines": ["a+b+8+12+15+21=6(16)", "a+b=40", "b-a=26", "a=7,\\ b=33", "\\text{Median}=\\frac{12+15}{2}=13.5", "Answer: 13.5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 132, "output_tokens": 163, "usd": "0.0008325", "at": "2026-11-19T08:09:21+00:00"}}

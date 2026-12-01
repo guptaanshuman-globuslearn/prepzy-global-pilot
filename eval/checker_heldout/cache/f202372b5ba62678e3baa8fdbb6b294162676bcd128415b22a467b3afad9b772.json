@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Substitute x=y+2 into 3x+2y=16:", "3(y+2)+2y=16", "5y+6=16, so y=2", "x=2+2=4", "Answer: 4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 115, "output_tokens": 131, "usd": "0.00067575", "at": "2026-11-19T08:08:50+00:00"}}

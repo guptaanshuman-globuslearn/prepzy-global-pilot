@@ -1,0 +1,46 @@
+{
+ "targets": 19,
+ "already_saved": 77,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "10",
+ "accepted": 14,
+ "rejected": 5,
+ "spend_usd": "6.2040",
+ "rejections": [
+  {
+   "slug": "g_xsat_b3bed7_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: UnsafeExpressionError: unsupported mathematical token (x200)"
+   ]
+  },
+  {
+   "slug": "g_xsat_f2c4bd_b1",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_053f50_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "132 of 200 seeds failed: SpecError: wording: '1x' (write 't' not '1t', drop '+ 0t', avoid '- -6') (x132)"
+   ]
+  },
+  {
+   "slug": "g_xsat_d35f45_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "slug": "g_xsat_63befb_b3",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  }
+ ]
+}

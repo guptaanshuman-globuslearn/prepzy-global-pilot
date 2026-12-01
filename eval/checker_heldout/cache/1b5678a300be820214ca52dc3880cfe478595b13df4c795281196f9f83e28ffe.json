@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "pounds of tea costing 8 dollars per pound"}, "equations": ["x + (30 - x) = 30", "8*x + 14*(30 - x) = 30*10.40"], "target": "x"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1299, "output_tokens": 60, "usd": "0.00124425", "at": "2026-11-19T08:25:59+00:00"}}

@@ -1,0 +1,655 @@
+{
+ "families": [
+  {
+   "name": "g_speed_gmat_4f8f",
+   "cartridge": "gmat_quant",
+   "skill": "word_problems",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "a": {
+     "choice": [
+      30,
+      36,
+      40,
+      45,
+      48,
+      54,
+      60,
+      72
+     ]
+    },
+    "x": {
+     "choice": [
+      60,
+      72,
+      80,
+      90,
+      96,
+      108,
+      120,
+      144
+     ]
+    },
+    "m": {
+     "choice": [
+      6,
+      8,
+      9,
+      10,
+      12,
+      15
+     ]
+    }
+   },
+   "derived": {
+    "avg": "2*a*x//(a+x)",
+    "route": "2*m"
+   },
+   "constraints": [
+    "a < x",
+    "(2*a*x) % (a+x) == 0",
+    "avg > a",
+    "avg < x",
+    "2*avg - a > 0",
+    "2*avg - a != x"
+   ],
+   "words": {
+    "vehicle": [
+     "a survey vehicle",
+     "an inspection drone",
+     "a prototype cart"
+    ]
+   },
+   "unknown": "s",
+   "givens": [
+    "{route}/{avg} = {m}/{a} + {m}/s"
+   ],
+   "key": "x",
+   "question": "On a test course, {vehicle} travels two equal-length legs of {m} miles each. Its speed on the first leg is {a} miles per hour. Its average speed for the entire {route}-mile course is {avg} miles per hour. What is its speed, in miles per hour, on the second leg?",
+   "solution": [
+    "{route}/{avg} = {m}/{a} + {m}/s",
+    "{m}/s = {route}/{avg} - {m}/{a}",
+    "1/s = 2/{avg} - 1/{a}",
+    "s = 1/(2/{avg} - 1/{a})",
+    "s = {key}"
+   ],
+   "faster": "For two equal distances, use total distance divided by total time, equivalently {avg} = 2*{a}*s/({a}+s), and solve for s.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "speed.averaged_speeds",
+     "wrong_givens": [
+      "({a} + s)/2 = {avg}"
+     ],
+     "why": "This averages the two speeds arithmetically. Equal distances do not mean equal times; the slower leg takes more time per mile.",
+     "corrected": "Set total time equal to the sum of the leg times: {route}/{avg} = {m}/{a} + {m}/s."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "speed.averaged_speeds"
+    ],
+    "differs_from": "speed",
+    "spec_sha256": "37dded3161de1036772c9c91cf57a81ede6fec9a15332ef660416b7108935a04"
+   }
+  },
+  {
+   "name": "g_ineq2_gmat_762e",
+   "cartridge": "gmat_quant",
+   "skill": "equations_inequalities",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "a": {
+     "int": [
+      2,
+      12
+     ]
+    },
+    "k": {
+     "int": [
+      3,
+      10
+     ]
+    },
+    "u": {
+     "int": [
+      12,
+      25
+     ]
+    },
+    "c": {
+     "int": [
+      10,
+      50
+     ]
+    }
+   },
+   "derived": {
+    "p": "a*k",
+    "s": "a*k + c"
+   },
+   "constraints": [
+    "u > k",
+    "u - k != k",
+    "u - k != k + 1"
+   ],
+   "words": {
+    "device": [
+     "sensor",
+     "scanner",
+     "filter",
+     "meter"
+    ],
+    "rating": [
+     "quality index",
+     "stability score",
+     "performance score"
+    ]
+   },
+   "unknown": "n",
+   "givens": [
+    "n = {k} - 0"
+   ],
+   "key": "k",
+   "question": "For a {device}, the {rating} at integer setting r is {s} - {a}r. The allowable settings are all integers from 0 through {u}, inclusive. A setting is approved only if the {rating} is greater than {c}. How many allowable settings are approved?",
+   "solution": [
+    "{s} - {a}r > {c}",
+    "-{a}r > {c} - {s}",
+    "-{a}r > -{p}",
+    "r < {k}",
+    "n = {k} - 0",
+    "n = {k}"
+   ],
+   "faster": "Find the cutoff: the {rating} equals {c} at r = {k}; because the {rating} decreases as r increases and approval is strict, count the integer settings below the cutoff.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "ineq.flip_forgotten",
+     "wrong_givens": [
+      "n = {u} - {k}"
+     ],
+     "why": "Dividing by a negative reverses the inequality; keeping the same direction counts settings on the wrong side of the cutoff.",
+     "corrected": "Because the divisor is -{a}, {s} - {a}r > {c} gives r < {k}, not r > {k}."
+    },
+    {
+     "misconception": "ineq.strict_boundary_kept",
+     "wrong_givens": [
+      "n = {k} + 1"
+     ],
+     "why": "The cutoff setting was counted, but at that setting the {rating} equals the threshold and the approval rule is strict.",
+     "corrected": "At r = {k}, the {rating} equals {c}; strict approval requires r < {k}."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "ineq.flip_forgotten",
+     "ineq.strict_boundary_kept"
+    ],
+    "differs_from": "ineq2",
+    "spec_sha256": "8c3d709164abc306fb333f9454dfa49509f9d33a274bfbe6efdccc01ba409cff"
+   }
+  },
+  {
+   "name": "g_expeq_gmat_8b3e",
+   "cartridge": "gmat_quant",
+   "skill": "exponents_roots",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "g": {
+     "choice": [
+      2,
+      3,
+      4
+     ]
+    },
+    "n": {
+     "int": [
+      4,
+      7
+     ]
+    },
+    "k": {
+     "int": [
+      1,
+      3
+     ]
+    },
+    "c": {
+     "int": [
+      2,
+      12
+     ]
+    }
+   },
+   "derived": {
+    "rhs": "c * g ** n"
+   },
+   "constraints": [
+    "n > k",
+    "c * g ** n <= 50000",
+    "n - k > 0",
+    "n + k != n",
+    "n + k != n - k",
+    "n != n - k"
+   ],
+   "words": {
+    "unit": [
+     "data packets",
+     "test samples",
+     "encoded tiles",
+     "virtual tokens"
+    ],
+    "process": [
+     "calibration run",
+     "batch process",
+     "archive test",
+     "simulation"
+    ]
+   },
+   "unknown": "r",
+   "givens": [
+    "{c}*{g}**(r + {k}) = {rhs}"
+   ],
+   "key": "n - k",
+   "question": "In a {process}, the number of {unit} produced at stage r is given by the rule below.\n\nnumber of {unit} = {c} × {g}^(r + {k})\n\nAt which stage r are {rhs} {unit} produced?",
+   "solution": [
+    "{c}*{g}**(r + {k}) = {rhs}",
+    "{g}**(r + {k}) = {rhs}/{c} = {g}**{n}",
+    "r + {k} = {n}",
+    "r = {key}"
+   ],
+   "faster": "Divide by {c}; the remaining power is {g}^{n}, so match the exponent r + {k} to {n}.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "exp.added_offset",
+     "wrong_givens": [
+      "r = {n} + {k}"
+     ],
+     "why": "After matching the exponents, the offset {k} was added to {n} instead of subtracted from it.",
+     "corrected": "The exponent equation is r + {k} = {n}, so the offset {k} must be subtracted."
+    },
+    {
+     "misconception": "expeq.shift_ignored",
+     "wrong_givens": [
+      "r = {n}"
+     ],
+     "why": "The value {n} is the entire exponent r + {k}, not the stage number r alone.",
+     "corrected": "First write r + {k} = {n}, then solve for r by accounting for the offset."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "exp.added_offset",
+     "expeq.shift_ignored"
+    ],
+    "differs_from": "expeq",
+    "spec_sha256": "c2018f750bc115c15c118907558bc0b167528a3a1ac21e3760a333cd4df6ae3b"
+   }
+  },
+  {
+   "name": "g_exp_gmat_1c4a",
+   "cartridge": "gmat_quant",
+   "skill": "exponents_roots",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "b": {
+     "choice": [
+      2,
+      3,
+      5
+     ]
+    },
+    "m": {
+     "int": [
+      2,
+      6
+     ]
+    },
+    "n": {
+     "int": [
+      2,
+      5
+     ]
+    },
+    "q": {
+     "int": [
+      2,
+      10
+     ]
+    }
+   },
+   "derived": {
+    "p": "m*n",
+    "s": "m*n + q",
+    "ans": "(m*n + q)//2",
+    "badadd": "(m + n + q)//2",
+    "badmul": "(m*n*q)//2"
+   },
+   "constraints": [
+    "(m*n + q) % 2 == 0",
+    "(m + n + q) % 2 == 0",
+    "(m*n*q) % 2 == 0",
+    "m*n != m + n",
+    "m*n + q != m*n*q",
+    "m + n + q != m*n*q"
+   ],
+   "words": {
+    "figure": [
+     "design",
+     "tile pattern",
+     "panel"
+    ]
+   },
+   "unknown": "x",
+   "givens": [
+    "2*x = {m}*{n} + {q}"
+   ],
+   "key": "ans",
+   "question": "A square {figure} has area (({b}^{m})^{n})({b}^{q}) square units. If its side length is {b}^x units, what is x?",
+   "solution": [
+    "({b}^{m})^{n} = {b}^{p}",
+    "{b}^{p}*{b}^{q} = {b}^{s}",
+    "({b}^x)^2 = {b}^{s}",
+    "2x = {s}",
+    "x = {ans}"
+   ],
+   "faster": "Since side length squared equals area, take half of the total area exponent after simplifying the product.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "exp.added_powers",
+     "wrong_givens": [
+      "2*x = {m} + {n} + {q}"
+     ],
+     "why": "The nested exponent in ({b}^{m})^{n} was treated as {m} + {n} rather than as a repeated power.",
+     "corrected": "Use ({b}^{m})^{n} = {b}^({m}*{n}); then the side-length exponent satisfies 2x = {m}*{n} + {q}."
+    },
+    {
+     "misconception": "exp.multiplied_all",
+     "wrong_givens": [
+      "2*x = {m}*{n}*{q}"
+     ],
+     "why": "The exponents from {b}^{p} and {b}^{q} were multiplied when the area factors were multiplied.",
+     "corrected": "For powers with base {b}, {b}^{p}*{b}^{q} = {b}^({p} + {q}), and the square's side exponent is half the area exponent."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "exp.added_powers",
+     "exp.multiplied_all"
+    ],
+    "differs_from": "exp",
+    "spec_sha256": "57a76fe64e61c0c0d79ef838bc3f60e11f67907638823b2ed49aec51bc7056ab"
+   }
+  },
+  {
+   "name": "g_rem_gmat_5c5d",
+   "cartridge": "gmat_quant",
+   "skill": "number_properties",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "d": {
+     "int": [
+      6,
+      13
+     ]
+    },
+    "s": {
+     "int": [
+      1,
+      12
+     ]
+    },
+    "a": {
+     "int": [
+      2,
+      4
+     ]
+    },
+    "b": {
+     "int": [
+      1,
+      9
+     ]
+    }
+   },
+   "derived": {
+    "prod": "a*s",
+    "raw": "prod + b",
+    "ans": "raw - d"
+   },
+   "constraints": [
+    "s < d",
+    "raw > d",
+    "raw < 2*d",
+    "ans > 0"
+   ],
+   "words": {
+    "items": [
+     "folders",
+     "sample packets",
+     "bolts",
+     "labels",
+     "washers"
+    ],
+    "containers": [
+     "cartons",
+     "bins",
+     "crates",
+     "trays",
+     "cases"
+    ]
+   },
+   "unknown": "m",
+   "givens": [
+    "m = {a}*{s} + {b} - {d}"
+   ],
+   "key": "ans",
+   "question": "A storage room has several full {containers} of {items}. When the {items} in one full container are set into rows of {d}, the last row has {s} {items}. For a packing check, workers use {a} full {containers} and {b} additional {items}. When all of those {items} are set into rows of {d}, how many {items} are in the last row?",
+   "solution": [
+    "The {a} full {containers} contribute a remainder of {a}*{s} = {prod}.",
+    "{prod} + {b} = {raw}",
+    "{raw} - {d} = {ans}",
+    "m = {ans}"
+   ],
+   "faster": "Work only with remainders: multiply {s} by {a}, add {b}, then reduce by subtracting {d} once.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "rem.not_reduced",
+     "wrong_givens": [
+      "m = {a}*{s} + {b}"
+     ],
+     "why": "{raw} is the unreduced total of the remainders. A remainder after division by {d} must be less than {d}.",
+     "corrected": "Reduce {raw} by {d}: {raw} = {d} + {ans}, so m = {ans}."
+    }
+   ],
+   "content_area": "Arithmetic",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "rem.not_reduced"
+    ],
+    "differs_from": "rem",
+    "spec_sha256": "74e4525dbc6b37b741456e595bac138249bfdc3cb1505736582a34b26ae6379f"
+   }
+  },
+  {
+   "name": "g_work_gmat_6e06",
+   "cartridge": "gmat_quant",
+   "skill": "word_problems",
+   "answer_format": "multiple_choice_one",
+   "params": {
+    "u": {
+     "choice": [
+      5,
+      10,
+      15,
+      20
+     ]
+    },
+    "v": {
+     "choice": [
+      15,
+      20,
+      30,
+      40
+     ]
+    },
+    "w": {
+     "choice": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9
+     ]
+    },
+    "s": {
+     "choice": [
+      1,
+      2
+     ]
+    }
+   },
+   "derived": {
+    "a": "u*s",
+    "b": "v*s",
+    "m": "w*s"
+   },
+   "constraints": [
+    "u < v",
+    "(100*m*(a+b)) % (a*b) == 0",
+    "(100*m) % (a+b) == 0",
+    "100*m*(a+b)/(a*b) < 100",
+    "100*m*(a+b)/(a*b) >= 25",
+    "m < a",
+    "m < b",
+    "100*m/(a+b) != 200*m/(a+b)",
+    "100*m/(a+b) != 100*m*(a+b)/(a*b)",
+    "200*m/(a+b) != 100*m*(a+b)/(a*b)"
+   ],
+   "words": {
+    "batch": [
+     "digital archive",
+     "batch of forms",
+     "set of inventory records",
+     "group of image files"
+    ],
+    "station": [
+     "processing station",
+     "scanning station",
+     "sorting machine",
+     "labeling machine"
+    ]
+   },
+   "unknown": "p",
+   "givens": [
+    "p/100 = {m}*(1/{a} + 1/{b})"
+   ],
+   "key": "100*m*(a+b)/(a*b)",
+   "question": "A status screen reports p, the percent of a {batch} completed. Working alone, one {station} would complete the {batch} in {a} hours, and a second {station} would complete the same {batch} in {b} hours. If both run at the same time for {m} hours and neither changes speed, what is p?",
+   "solution": [
+    "p/100 = {m}*(1/{a} + 1/{b})",
+    "p = 100*{m}*(1/{a} + 1/{b})",
+    "p = {key}"
+   ],
+   "faster": "Find the fraction completed in one hour by adding the two rates, then multiply by {m} hours and by 100.",
+   "prefix": "",
+   "traps": [
+    {
+     "misconception": "work.added_times",
+     "wrong_givens": [
+      "p/100 = {m}/({a}+{b})"
+     ],
+     "why": "This treats {a}+{b} hours as the joint completion time. The two individual times are not added when the stations work simultaneously.",
+     "corrected": "Use the sum of the hourly rates: p/100 = {m}*(1/{a} + 1/{b})."
+    },
+    {
+     "misconception": "work.averaged_times",
+     "wrong_givens": [
+      "p/100 = {m}/(({a}+{b})/2)"
+     ],
+     "why": "This uses the average of the two individual times as though it were the joint completion time. Simultaneous work is based on adding rates, not averaging times.",
+     "corrected": "The completed fraction after {m} hours is {m}/{a} + {m}/{b}, so p/100 = {m}*(1/{a} + 1/{b})."
+    }
+   ],
+   "content_area": "Algebra",
+   "provenance": {
+    "source": "model-generated, code-verified",
+    "drafter": "gpt-5.5-2026-04-23",
+    "drafter_snapshot": "gpt-5.5-2026-04-23",
+    "confirmer": "gpt-6-luna",
+    "confirmer_snapshot": "gpt-6-luna",
+    "confirmation_independent": true,
+    "prompt_version": "transfer-spec-2026-11-16.1",
+    "confirm_version": "transfer-confirm-2026-11-16.3",
+    "verified_seeds": 200,
+    "created": "2026-11-16",
+    "transfer_for": [
+     "work.added_times",
+     "work.averaged_times"
+    ],
+    "differs_from": "work",
+    "spec_sha256": "b804d6f1ecc9b472a894b50e50b37a2dbe15d7c15998adf3e2ecfcb2647dedce"
+   }
+  }
+ ],
+ "note": "Transfer families drafted by a model and verified by code (family_spec.verify) and confirmed by a different model. Data, never code. Edit only by re-running prepzy_check.family_gen."
+}

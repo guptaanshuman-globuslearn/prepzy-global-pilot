@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x-4)(x+n)+18 = x\u00b2+(n-4)x-4n+18", "n-4 = 3", "n = 7", "Answer: 7"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 121, "output_tokens": 125, "usd": "0.00065325", "at": "2026-11-19T08:08:26+00:00"}}

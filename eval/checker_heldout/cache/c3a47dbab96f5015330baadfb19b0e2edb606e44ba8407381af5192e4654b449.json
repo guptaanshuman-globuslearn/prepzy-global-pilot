@@ -1,0 +1,1 @@
+{"payload": {"variables": {"t": "tulips", "d": "daffodils"}, "equations": ["t / d = 3 / 8", "t = 24"], "target": "d"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1286, "output_tokens": 46, "usd": "0.0011715", "at": "2026-11-19T08:21:01+00:00"}}

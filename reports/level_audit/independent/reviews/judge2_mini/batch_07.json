@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-ccf4fff9",
+  "my_answer": "394",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single direct area-subtraction calculation; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-109c6561",
+  "my_answer": "11",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Let inner radius be r and outer be r+5; equal central angle gives arc difference (r+5-r)θ=5θ=22, so θ=22/5. Area difference of annular sector is 1/2·θ·((r+5)^2-r^2)=1/2·(22/5)·(10r+25)=165, giving r=6 and outer radius 11."
+ },
+ {
+  "id": "Q-26dc6ac3",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; easier than GRE Quant typical level."
+ },
+ {
+  "id": "Q-24e1aefd",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step conditional probability; straightforward drill below GRE Quant level."
+ },
+ {
+  "id": "Q-86a3c253",
+  "my_answer": "19",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step arithmetic mean problem; easier than GRE Quant level."
+ },
+ {
+  "id": "Q-1adb2f56",
+  "my_answer": "8",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Straightforward area equation; one-step solve, so below GRE Quant level."
+ },
+ {
+  "id": "Q-27f3942d",
+  "my_answer": "36",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Uses isosceles triangle angle relations and a linear angle split; standard GRE Quant geometry."
+ },
+ {
+  "id": "Q-73f5b16b",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept arithmetic/statistics item; straightforward sort-and-compute, easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-4cbc7fb2",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation solve-and-compare; far easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-47c65449",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; easier than real GRE Quant."
+ },
+ {
+  "id": "Q-de3f3451",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step exterior-angle equation; straightforward geometry drill, below GRE Quant level."
+ },
+ {
+  "id": "Q-0f8a2306",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept percent loss/gain item with one short calculation, easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-f2591318",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation gives x = 4, so Quantity A > Quantity B; item is below GRE level because it is a bare drill."
+ },
+ {
+  "id": "Q-d5efa3ad",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation solve gives x=3, so Quantity A > Quantity B; item is below GRE level."
+ },
+ {
+  "id": "Q-ad80ab08",
+  "my_answer": "121",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step geometry: fountain radius is 11, so x = 121; much easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-23c4b3f2",
+  "my_answer": "13",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step quadratic sum via Vieta; straightforward drill below GRE Quant level."
+ },
+ {
+  "id": "Q-047edc1d",
+  "my_answer": "11",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step difference of squares and division; trivial GRE Quant compared with exam level."
+ },
+ {
+  "id": "Q-61526170",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation; far easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-01cd568e",
+  "my_answer": "13",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step range calculation; straightforward drill well below GRE Quant level."
+ },
+ {
+  "id": "Q-38902dd9",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept probability with straightforward counting; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-dfa7fd10",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Trivial one-step modular arithmetic; below GRE level."
+ },
+ {
+  "id": "Q-adb40a87",
+  "my_answer": "26",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean calculation; below GRE Quant exam level."
+ },
+ {
+  "id": "Q-408f77d5",
+  "my_answer": "270",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable percentage setup; one-step equation after translating the wording."
+ },
+ {
+  "id": "Q-cadedd23",
+  "my_answer": "-1/100",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step percent change drill; answer is a 1% decrease."
+ },
+ {
+  "id": "Q-cadb9a9f",
+  "my_answer": "24",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean equation; easier than GRE Quant exam level."
+ }
+]

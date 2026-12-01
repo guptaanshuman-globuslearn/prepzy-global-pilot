@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["50(1.12)=56", "sale_price = 56"]}, {"relations": ["L=56", "list_price = 56"]}, {"relations": [], "answer": "56"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 419, "output_tokens": 48, "usd": "0.00053025", "at": "2026-11-19T08:23:56+00:00"}}

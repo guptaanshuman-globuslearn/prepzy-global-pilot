@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x+2)(x-5)=x^2-3x-10", "The coefficient of x^2 after multiplying by (rx+3) is 3-3r.", "3-3r=-13", "-3r=-16", "r=16/3", "Answer: 16/3"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 138, "output_tokens": 200, "usd": "0.0010035", "at": "2026-11-19T08:07:25+00:00"}}

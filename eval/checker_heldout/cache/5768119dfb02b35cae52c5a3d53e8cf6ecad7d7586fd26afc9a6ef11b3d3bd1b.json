@@ -1,0 +1,1 @@
+{"payload": {"lines": ["120 \u00d7 1.15 = 148", "Answer: $148"], "what_changed": "Changed the product to an incorrect value and carried it through to the answer."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 173, "output_tokens": 103, "usd": "0.00059325", "at": "2026-11-19T08:14:52+00:00"}}

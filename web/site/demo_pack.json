@@ -1,0 +1,750 @@
+{
+ "schema": "demo-pack-1",
+ "built_at": "2026-11-18T10:58:28+00:00",
+ "engine": "1.0.32-satgre-ref",
+ "samples": [
+  {
+   "sample_id": "sat-001",
+   "exam": "sat_math",
+   "skill": "Linear equations in one variable",
+   "question": {
+    "stem": "If 3x + 5 = 20, what is the value of x?",
+    "choices": {
+     "A": "3",
+     "B": "5",
+     "C": "25/3",
+     "D": "15"
+    },
+    "answer_format": "multiple_choice"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "3x + 5 = 20",
+     "verdict": "valid"
+    },
+    {
+     "n": 2,
+     "text": "3x = 20 + 5 = 25",
+     "verdict": "first_wrong"
+    },
+    {
+     "n": 3,
+     "text": "x = 25/3",
+     "verdict": "unchecked"
+    }
+   ],
+   "first_wrong": {
+    "line": 2,
+    "reason": "5 was added to 20 instead of subtracted when it moved across the = sign.",
+    "misconception_id": "lin.move_term_keeps_sign",
+    "misconception_name": "Moved a term across = without changing its sign",
+    "correction": "3x = 20 - 5 = 15"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 2).",
+   "twin": {
+    "stem": "What value of x satisfies 8x + 12 = 92?",
+    "choices": {
+     "A": "10",
+     "B": "13",
+     "C": "11",
+     "D": "80"
+    },
+    "answer_format": "multiple_choice",
+    "key_hash": "2fd7a061ea452a1a9333d76fd9d805827c593d7faeb98d090949a6f83a1628f1"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "misconception.lin.move_term_keeps_sign"
+    ],
+    "bank_item_id": "sat-alg-001"
+   }
+  },
+  {
+   "sample_id": "sat-002",
+   "exam": "sat_math",
+   "skill": "Quadratic equations",
+   "question": {
+    "stem": "What is the positive solution to x^2 - 6x - 55 = 0?",
+    "choices": null,
+    "answer_format": "student_produced_response"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "x^2 - 6x - 55 = 0",
+     "verdict": "valid"
+    },
+    {
+     "n": 2,
+     "text": "(x + 11)(x - 5) = 0",
+     "verdict": "first_wrong"
+    },
+    {
+     "n": 3,
+     "text": "x = -11 or x = 5",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 4,
+     "text": "x = 5",
+     "verdict": "unchecked"
+    }
+   ],
+   "first_wrong": {
+    "line": 2,
+    "reason": "The factors have the wrong signs, so the roots come out as -11 and 5 instead of 11 and -5.",
+    "misconception_id": "quad.factor_sign_flip",
+    "misconception_name": "Factor signs flipped, so the roots came out with the wrong signs",
+    "correction": "(x - 11)(x + 5) = 0, so x = 11 or x = -5"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 2).",
+   "twin": {
+    "stem": "What is the positive solution to x^2 - 3x - 88 = 0?",
+    "choices": null,
+    "answer_format": "student_produced_response",
+    "key_hash": "8d72f33d5e557d71ddfb64e64b791589060da427562541888c8a0df4c0dea9b0"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "engine.sign",
+     "misconception.quad.factor_sign_flip"
+    ],
+    "bank_item_id": "sat-math-gen-quad-7-0003"
+   }
+  },
+  {
+   "sample_id": "sat-003",
+   "exam": "sat_math",
+   "skill": "Percentages",
+   "question": {
+    "stem": "A jacket costs $40 after a 20% discount. What was its original price?",
+    "choices": {
+     "A": "$32",
+     "B": "$48",
+     "C": "$50",
+     "D": "$60"
+    },
+    "answer_format": "multiple_choice"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "Let P be the original price.",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 2,
+     "text": "0.8P = 40",
+     "verdict": "valid"
+    },
+    {
+     "n": 3,
+     "text": "P = 40 * 0.8 = 32",
+     "verdict": "first_wrong"
+    }
+   ],
+   "first_wrong": {
+    "line": 3,
+    "reason": "The discount was taken off the sale price again; the sale price is already after the discount.",
+    "misconception_id": "pct.subtracted_again",
+    "misconception_name": "Applied the discount to the sale price a second time",
+    "correction": "P = 40 / 0.8 = 50"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 3).",
+   "twin": {
+    "stem": "After a 20% discount, a backpack sells for $144. What was the price before the discount?",
+    "choices": {
+     "A": "$180",
+     "B": "$172.8",
+     "C": "$190",
+     "D": "$115.2"
+    },
+    "answer_format": "multiple_choice",
+    "key_hash": "659d7953f4510ef4a7f3402be019f95953844246f7895a106e74a2b785318bf1"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "misconception.pct.subtracted_again"
+    ],
+    "bank_item_id": "sat-psd-001"
+   }
+  },
+  {
+   "sample_id": "sat-004",
+   "exam": "sat_math",
+   "skill": "Exponents and exponential equations",
+   "question": {
+    "stem": "If 5^(x + 2) = 3125, what is the value of x?",
+    "choices": null,
+    "answer_format": "student_produced_response"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "3125 = 5^5",
+     "verdict": "valid"
+    },
+    {
+     "n": 2,
+     "text": "x + 2 = 5",
+     "verdict": "valid"
+    },
+    {
+     "n": 3,
+     "text": "x = 3",
+     "verdict": "valid"
+    }
+   ],
+   "first_wrong": null,
+   "outcome": "all_correct",
+   "headline": "Correct. Your working and your answer check out.",
+   "twin": {
+    "stem": "If 2^(x + 3) = 32, what is the value of x?",
+    "choices": null,
+    "answer_format": "student_produced_response",
+    "key_hash": "27e02e1f683186ab755649b1d4d63462d66ff7ba09c2ccd3e84a8329163a98d3"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.correct"
+    ],
+    "bank_item_id": "sat-math-gen-exp-7-0001"
+   }
+  },
+  {
+   "sample_id": "sat-005",
+   "exam": "sat_math",
+   "skill": "Right triangles and the Pythagorean theorem",
+   "question": {
+    "stem": "A rectangle has length 60 and width 45. What is the length of its diagonal?",
+    "choices": {
+     "A": "75",
+     "B": "77",
+     "C": "5625",
+     "D": "105"
+    },
+    "answer_format": "multiple_choice"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "Draw the diagonal to make a right triangle",
+     "verdict": "cannot_prove"
+    },
+    {
+     "n": 2,
+     "text": "The diagonal is longer than either side",
+     "verdict": "cannot_prove"
+    },
+    {
+     "n": 3,
+     "text": "Answer: D",
+     "verdict": "cannot_prove"
+    }
+   ],
+   "first_wrong": null,
+   "outcome": "cannot_prove",
+   "headline": "Your answer is incorrect.",
+   "worked": [
+    "d² = 60² + 45² = 5625",
+    "d = 75",
+    "Answer: A"
+   ],
+   "twin": {
+    "stem": "A rectangle has length 144 and width 42. What is the length of its diagonal?",
+    "choices": {
+     "A": "152",
+     "B": "150",
+     "C": "22500",
+     "D": "186"
+    },
+    "answer_format": "multiple_choice",
+    "key_hash": "7396f3acf4cae0930ae476292b994486bdd7bf6f399608e4ddebeb4e0ed27bd2"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect"
+    ],
+    "bank_item_id": "sat-math-gen-pyth-7-0001"
+   }
+  },
+  {
+   "sample_id": "gre-001",
+   "exam": "gre_quant",
+   "skill": "Describing data sets",
+   "question": {
+    "stem": "Of the 46 students in a year group, 21 study French, 13 study Spanish, and 5 study both. How many study neither language?",
+    "choices": null,
+    "answer_format": "numeric_entry"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "a = 21 + 13 = 34",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 2,
+     "text": "n = 46 - 34 = 12",
+     "verdict": "first_wrong"
+    },
+    {
+     "n": 3,
+     "text": "Answer: 12",
+     "verdict": "unchecked"
+    }
+   ],
+   "first_wrong": {
+    "line": 2,
+    "reason": "The 5 students who study both were counted twice, so 21 + 13 = 34 is too many.",
+    "misconception_id": "sets.neither_double_count",
+    "misconception_name": "Ignored the overlap when finding 'neither'",
+    "correction": "n = 46 - (21 + 13 - 5) = 17"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 2).",
+   "twin": {
+    "stem": "Of the 51 students in a year group, 23 study French, 22 study Spanish, and 10 study both. How many study neither language?",
+    "choices": null,
+    "answer_format": "numeric_entry",
+    "key_hash": "b76b6c07ae0aa3b55c846948e3edb1a88b7df5c2ab8a21e2b1814eea8405e769"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "misconception.sets.neither_double_count"
+    ],
+    "bank_item_id": "gre-quant-gen-neither-2026-0002"
+   }
+  },
+  {
+   "sample_id": "gre-002",
+   "exam": "gre_quant",
+   "skill": "Ratios in algebra",
+   "question": {
+    "stem": "A baker makes 6 loaves in 2 hours. At this rate, how many loaves does it make in 6 hours?",
+    "choices": {
+     "A": "36",
+     "B": "18",
+     "C": "10",
+     "D": "21",
+     "E": "2"
+    },
+    "answer_format": "multiple_choice_one"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "r = 6/2 = 3",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 2,
+     "text": "n = 6 + 3 = 9",
+     "verdict": "first_wrong"
+    },
+    {
+     "n": 3,
+     "text": "Answer: C",
+     "verdict": "unchecked"
+    }
+   ],
+   "first_wrong": {
+    "line": 2,
+    "reason": "A constant rate scales by multiplying (3 per hour for 6 hours), it does not add.",
+    "misconception_id": "rate.additive",
+    "misconception_name": "Added instead of scaling a constant rate",
+    "correction": "3 × 6 = 18"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 2).",
+   "twin": {
+    "stem": "On a map, 6 centimetres represent 144 kilometres. How many kilometres do 3 centimetres represent?",
+    "choices": {
+     "A": "72",
+     "B": "288",
+     "C": "141",
+     "D": "432",
+     "E": "96"
+    },
+    "answer_format": "multiple_choice_one",
+    "key_hash": "41098d34c1117bfbc500fe7f88f6d12ca726ac314b167ca9dc6d4fdd30cc02de"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "misconception.rate.additive"
+    ],
+    "bank_item_id": "gre-quant-gen-rate-2026-0001"
+   }
+  },
+  {
+   "sample_id": "gre-003",
+   "exam": "gre_quant",
+   "skill": "Triangles and angles",
+   "question": {
+    "stem": "A right triangle has legs of length 84 and 63. What is the length of the hypotenuse?",
+    "choices": null,
+    "answer_format": "numeric_entry"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "d² = 84² + 63² = 11025",
+     "verdict": "valid"
+    },
+    {
+     "n": 2,
+     "text": "d = 105",
+     "verdict": "valid"
+    },
+    {
+     "n": 3,
+     "text": "Answer: 105",
+     "verdict": "valid"
+    }
+   ],
+   "first_wrong": null,
+   "outcome": "all_correct",
+   "headline": "Correct. Your working and your answer check out.",
+   "twin": {
+    "stem": "Two angles of a triangle measure 37° and 57°. What is the measure, in degrees, of the third angle?",
+    "choices": null,
+    "answer_format": "numeric_entry",
+    "key_hash": "fc86fc84815c219236463fd3899d6058ce1aafbef478004399df0fcdd0f0ad0c"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.correct"
+    ],
+    "bank_item_id": "gre-quant-gen-tri-7-0001"
+   }
+  },
+  {
+   "sample_id": "gre-004",
+   "exam": "gre_quant",
+   "skill": "Quadrilaterals and area",
+   "question": {
+    "stem": "A rectangle has an area of 90 square metres and a length of 10 metres. What is its perimeter, in metres?",
+    "choices": null,
+    "answer_format": "numeric_entry"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "width = 90/10 = 9",
+     "verdict": "cannot_prove"
+    },
+    {
+     "n": 2,
+     "text": "10 + 9 = 19",
+     "verdict": "valid"
+    },
+    {
+     "n": 3,
+     "text": "Answer: 19",
+     "verdict": "cannot_prove"
+    }
+   ],
+   "first_wrong": null,
+   "outcome": "cannot_prove",
+   "headline": "Your answer is incorrect.",
+   "worked": [
+    "width = 90/10 = 9",
+    "2 × (10 + 9) = 38",
+    "Answer: 38"
+   ],
+   "twin": {
+    "stem": "A rectangle has an area of 90 square metres and a length of 18 metres. What is its perimeter, in metres?",
+    "choices": null,
+    "answer_format": "numeric_entry",
+    "key_hash": "7fc62193b8fd821f030a10fdbc12606b55f4efb4112e91d287deb47557ae0b80"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect"
+    ],
+    "bank_item_id": "gre-quant-gen-rect-2026-0001"
+   }
+  },
+  {
+   "sample_id": "gmat-001",
+   "exam": "gmat_quant",
+   "skill": "Averages and statistics",
+   "question": {
+    "stem": "The average of 5 numbers is 18. If the number 30 is removed, what is the average of the remaining 4 numbers?",
+    "choices": {
+     "A": "12",
+     "B": "15",
+     "C": "16",
+     "D": "17",
+     "E": "18"
+    },
+    "answer_format": "multiple_choice_one"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "Total = 5 × 18 = 90",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 2,
+     "text": "Remaining total = 90 - 30 = 60",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 3,
+     "text": "a = 60/5 = 12",
+     "verdict": "first_wrong"
+    },
+    {
+     "n": 4,
+     "text": "Answer: A",
+     "verdict": "unchecked"
+    }
+   ],
+   "first_wrong": {
+    "line": 3,
+    "reason": "After removing one number there are 4 numbers left, so divide by 4, not 5.",
+    "misconception_id": "mean.total_from_wrong_count",
+    "misconception_name": "Used the wrong count to rebuild the total from the mean",
+    "correction": "60/4 = 15"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 3).",
+   "twin": {
+    "stem": "The mean of 5 numbers is 15. 4 of the numbers are 14, 13, 10 and 14. What is the remaining number?",
+    "choices": {
+     "A": "24",
+     "B": "48",
+     "C": "25",
+     "D": "26",
+     "E": "9"
+    },
+    "answer_format": "multiple_choice_one",
+    "key_hash": "3a083dfc974fa5b55a8360298de86ba17331d9a1a8b3d0b89062afa638add128"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "misconception.mean.total_from_wrong_count"
+    ],
+    "bank_item_id": "gmat-ari-002"
+   }
+  },
+  {
+   "sample_id": "gmat-002",
+   "exam": "gmat_quant",
+   "skill": "Equations and inequalities",
+   "question": {
+    "stem": "If 4x - 7 = 2x + 9, what is the value of x?",
+    "choices": {
+     "A": "1",
+     "B": "2",
+     "C": "8",
+     "D": "9",
+     "E": "16"
+    },
+    "answer_format": "multiple_choice_one"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "4x - 7 = 2x + 9",
+     "verdict": "valid"
+    },
+    {
+     "n": 2,
+     "text": "4x - 2x = 9 - 7",
+     "verdict": "first_wrong"
+    },
+    {
+     "n": 3,
+     "text": "2x = 2",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 4,
+     "text": "x = 1",
+     "verdict": "unchecked"
+    },
+    {
+     "n": 5,
+     "text": "Answer: A",
+     "verdict": "unchecked"
+    }
+   ],
+   "first_wrong": {
+    "line": 2,
+    "reason": "-7 moved across the = sign without changing its sign: it becomes +7.",
+    "misconception_id": "lin.move_term_keeps_sign",
+    "misconception_name": "Moved a term across = without changing its sign",
+    "correction": "2x = 9 + 7 = 16"
+   },
+   "outcome": "found_error",
+   "headline": "Your answer is incorrect. We verified one mistake in your working (line 2).",
+   "twin": {
+    "stem": "A electrician charges a fixed fee of $44 plus $4 for each hour worked. A customer's bill was $60. For how many hours was the customer charged?",
+    "choices": {
+     "A": "26",
+     "B": "4",
+     "C": "6",
+     "D": "5",
+     "E": "16"
+    },
+    "answer_format": "multiple_choice_one",
+    "key_hash": "a56dbe203a09d6d34dff9bdf758b4f9e341421af57e872b1fc15286e69c93b62"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect",
+     "basis.proof",
+     "engine.sign",
+     "misconception.lin.move_term_keeps_sign"
+    ],
+    "bank_item_id": "gmat-alg-001"
+   }
+  },
+  {
+   "sample_id": "gmat-003",
+   "exam": "gmat_quant",
+   "skill": "Exponents and roots",
+   "question": {
+    "stem": "If 3^(2x) = 81, what is the value of x?",
+    "choices": {
+     "A": "1",
+     "B": "2",
+     "C": "3",
+     "D": "4",
+     "E": "9"
+    },
+    "answer_format": "multiple_choice_one"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "81 = 3^4",
+     "verdict": "valid"
+    },
+    {
+     "n": 2,
+     "text": "2x = 4",
+     "verdict": "valid"
+    },
+    {
+     "n": 3,
+     "text": "x = 2",
+     "verdict": "valid"
+    },
+    {
+     "n": 4,
+     "text": "Answer: B",
+     "verdict": "valid"
+    }
+   ],
+   "first_wrong": null,
+   "outcome": "all_correct",
+   "headline": "Correct. Your working and your answer check out.",
+   "twin": {
+    "stem": "If 3^(x + 2) = 81, what is the value of x?",
+    "choices": {
+     "A": "3",
+     "B": "2",
+     "C": "6",
+     "D": "27",
+     "E": "4"
+    },
+    "answer_format": "multiple_choice_one",
+    "key_hash": "36c391a44ce8228cf6ee337781f81c782540ae460dcd34f1a1c12639baadea2e"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.correct"
+    ],
+    "bank_item_id": "gmat-alg-002"
+   }
+  },
+  {
+   "sample_id": "gmat-004",
+   "exam": "gmat_quant",
+   "skill": "Exponents and roots",
+   "question": {
+    "stem": "If 3^(2x) = 81, what is the value of x?",
+    "choices": {
+     "A": "1",
+     "B": "2",
+     "C": "3",
+     "D": "4",
+     "E": "9"
+    },
+    "answer_format": "multiple_choice_one"
+   },
+   "working": [
+    {
+     "n": 1,
+     "text": "I think x is about 2 because 3 squared is 9 and that seems small",
+     "verdict": "cannot_prove"
+    },
+    {
+     "n": 2,
+     "text": "Answer: C",
+     "verdict": "cannot_prove"
+    }
+   ],
+   "first_wrong": null,
+   "outcome": "cannot_prove",
+   "headline": "Your answer is incorrect.",
+   "worked": [
+    "81 = 3^4",
+    "2x = 4",
+    "x = 2",
+    "Answer: B"
+   ],
+   "twin": {
+    "stem": "If 3^(x + 2) = 81, what is the value of x?",
+    "choices": {
+     "A": "3",
+     "B": "2",
+     "C": "6",
+     "D": "27",
+     "E": "4"
+    },
+    "answer_format": "multiple_choice_one",
+    "key_hash": "94ee438bec7752cbf335d5b9d3d4f33a6c040c6270142b2455255f7cc959f6da"
+   },
+   "proof": {
+    "checker_version": "1.0.32-satgre-ref",
+    "rule_ids": [
+     "answer_key.incorrect"
+    ],
+    "bank_item_id": "gmat-alg-002"
+   }
+  }
+ ]
+}

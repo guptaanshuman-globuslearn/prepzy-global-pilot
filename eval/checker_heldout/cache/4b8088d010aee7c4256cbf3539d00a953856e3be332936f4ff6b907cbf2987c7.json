@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let x be the amount invested at 8%.", "0.08x - 0.05(20000 - x) = 560", "0.13x = 1560", "x = 12000", "Answer: 12000"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 156, "output_tokens": 123, "usd": "0.0006705", "at": "2026-11-19T08:18:36+00:00"}}

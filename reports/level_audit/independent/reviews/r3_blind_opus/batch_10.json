@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-6161271d",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "basic combined work"
+ },
+ {
+  "id": "Q-6796f27a",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "tin and cookies system"
+ },
+ {
+  "id": "Q-65ec9e79",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponent base conversion"
+ },
+ {
+  "id": "Q-f11531eb",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step linear"
+ },
+ {
+  "id": "Q-e06ea127",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-be5b01ad",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "basic combined work"
+ },
+ {
+  "id": "Q-78ebce21",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare remainder arithmetic"
+ },
+ {
+  "id": "Q-a263e7b0",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-e6966d05",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "overlapping sets"
+ },
+ {
+  "id": "Q-ed0887fb",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-f288f778",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "reverse percent"
+ },
+ {
+  "id": "Q-4b63009c",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-9ab738cf",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio and rate"
+ },
+ {
+  "id": "Q-64121e54",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-545c8790",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "average with added number"
+ },
+ {
+  "id": "Q-11faa3db",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-f03b1fe1",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "corrected average"
+ },
+ {
+  "id": "Q-640e43e6",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-a5b85a77",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-48107d2f",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "work in stages"
+ },
+ {
+  "id": "Q-aa4aa641",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent change"
+ },
+ {
+  "id": "Q-0beb7d76",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "fill with leak"
+ },
+ {
+  "id": "Q-ba52c9a9",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-0d23be5b",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step proportion"
+ },
+ {
+  "id": "Q-c72c81f6",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ }
+]

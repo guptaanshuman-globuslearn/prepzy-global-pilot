@@ -1,0 +1,18 @@
+{
+  "id": "gmat_quant",
+  "name": "GMAT Quantitative Reasoning",
+  "exam": "GMAT",
+  "version": "2026.11-v2",
+  "source_note": "Original items written for Prepzy Check v2 in the style of the current GMAT (Quantitative Reasoning: problem solving only, arithmetic and algebra, no geometry). Not official GMAC items.",
+  "content_areas": ["Arithmetic", "Algebra"],
+  "answer_formats": ["multiple_choice_one"],
+  "skills": {
+    "percents": {"name": "Percents and percent change", "content_area": "Arithmetic"},
+    "ratios_rates": {"name": "Ratios, rates and work", "content_area": "Arithmetic"},
+    "statistics": {"name": "Averages and statistics", "content_area": "Arithmetic"},
+    "number_properties": {"name": "Number properties", "content_area": "Arithmetic"},
+    "equations_inequalities": {"name": "Equations and inequalities", "content_area": "Algebra"},
+    "exponents_roots": {"name": "Exponents and roots", "content_area": "Algebra"},
+    "word_problems": {"name": "Algebraic word problems", "content_area": "Algebra"}
+  }
+}

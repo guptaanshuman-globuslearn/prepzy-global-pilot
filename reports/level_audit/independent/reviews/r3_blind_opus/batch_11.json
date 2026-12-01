@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-23326670",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "redistribution percent"
+ },
+ {
+  "id": "Q-57cba352",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-d4f7caae",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step linear"
+ },
+ {
+  "id": "Q-c9b97268",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted average"
+ },
+ {
+  "id": "Q-bea1a69d",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-517efdc9",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-e3e82e7d",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare remainder arithmetic"
+ },
+ {
+  "id": "Q-44c17136",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "work total conservation"
+ },
+ {
+  "id": "Q-b5537a20",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-a684ebd9",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio and rate"
+ },
+ {
+  "id": "Q-67ec1783",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponent base conversion"
+ },
+ {
+  "id": "Q-6242dbf9",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-d4fb2cbc",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted average"
+ },
+ {
+  "id": "Q-a2f445a7",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "exponent base conversion"
+ },
+ {
+  "id": "Q-7d450fcf",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-5c225d9c",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare exponent drill"
+ },
+ {
+  "id": "Q-586bb6ef",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "averages with extremes removed"
+ },
+ {
+  "id": "Q-62378a4a",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "averages over periods"
+ },
+ {
+  "id": "Q-f34baccd",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "averages with extremes removed"
+ },
+ {
+  "id": "Q-84ed8909",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent full tank"
+ },
+ {
+  "id": "Q-0a9d97d1",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent estimation"
+ },
+ {
+  "id": "Q-a85fd3ba",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "chain of exchange ratios"
+ },
+ {
+  "id": "Q-2a079401",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ },
+ {
+  "id": "Q-d7077c2f",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted average"
+ },
+ {
+  "id": "Q-bf2efc53",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder drill"
+ }
+]

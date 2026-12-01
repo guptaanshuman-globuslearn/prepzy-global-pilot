@@ -1,0 +1,46 @@
+{
+ "seeds": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "3",
+ "ids": [
+  "gre-seed-005",
+  "gre-seed-040",
+  "gre-seed-097"
+ ],
+ "accepted": 0,
+ "rejected": 3,
+ "spend_usd": "0.0827",
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": null,
+ "rejections": [
+  {
+   "seed_id": "gre-seed-005",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: no value of the variables satisfies the givens (vacuous) (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-040",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 6 different questions in 200 seeds: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-097",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "misconception gen.integers_divisibility.negative_exponent_as_negative_number is not in the library",
+    "misconception gen.integers_divisibility.unscaled_exponent_base_conversion is not in the library"
+   ],
+   "skipped": null
+  }
+ ]
+}

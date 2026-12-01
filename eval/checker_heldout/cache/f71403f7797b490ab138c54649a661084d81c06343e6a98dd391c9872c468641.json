@@ -1,0 +1,1 @@
+{"payload": {"lines": ["45+50+38=133", "120+135+142=397", "397-133=264", "Answer: 264"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 144, "output_tokens": 83, "usd": "0.0004815", "at": "2026-11-19T08:11:55+00:00"}}

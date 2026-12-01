@@ -1,0 +1,1 @@
+{"payload": {"work": "Rewrite with base 3: 27=3^3 and 9=3^2. Then (3^3)^m / (3^2)^(m-2) = 3^(3m-(2m-4)) = 3^(m+4). Since this equals 3^10, set m+4=10, so m=6.", "answer": "6"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 61, "output_tokens": 91, "usd": "0.0015175", "at": "2026-11-19T08:05:46+00:00"}}

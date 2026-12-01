@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "integer satisfying the given inequality"}, "equations": [], "target": "floor((4*5 - 1)/2) - floor((-3*5 - 1)/2)"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1277, "output_tokens": 407, "usd": "0.018595", "at": "2026-11-19T08:22:02+00:00"}}

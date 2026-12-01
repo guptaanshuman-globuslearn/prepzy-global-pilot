@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-254c4e9e",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "m=6,n=3; factor GCF then match; two concepts"
+ },
+ {
+  "id": "Q-a4006203",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single Pythagorean step, 3-4-5 multiple"
+ },
+ {
+  "id": "Q-308d94b5",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step inequality, bare context"
+ },
+ {
+  "id": "Q-8c940610",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Single Pythagorean step; grammar 'A access ramp'"
+ },
+ {
+  "id": "Q-41fe7008",
+  "my_answer": "17",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step mean"
+ },
+ {
+  "id": "Q-cb6a4e64",
+  "my_answer": "25",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Mean/median with unknown; w=25 consistent with ordering"
+ },
+ {
+  "id": "Q-3275e177",
+  "my_answer": "131",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Slope then extrapolate; two simple steps"
+ },
+ {
+  "id": "Q-8de20261",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step reverse percent"
+ },
+ {
+  "id": "Q-8a2e34b7",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Set up and solve linear equation in context, several steps"
+ },
+ {
+  "id": "Q-3a05bd79",
+  "my_answer": "12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare factoring drill"
+ },
+ {
+  "id": "Q-85284cc2",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Multi-step percent change with total; T=11200, answer 5040"
+ },
+ {
+  "id": "Q-7f42f488",
+  "my_answer": "60",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Mixture system; 100 vs 40"
+ },
+ {
+  "id": "Q-73ed34a5",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Exponential substitution; stem has inconsistent notation $E0$ vs E_0 and stray $ formatting"
+ },
+ {
+  "id": "Q-0d57aa3d",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare one-step inequality"
+ },
+ {
+  "id": "Q-2e05b81d",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step exponent equation"
+ },
+ {
+  "id": "Q-ab8610ae",
+  "my_answer": "17",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step mean"
+ },
+ {
+  "id": "Q-13b0e622",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Pythagorean 72-210-222 then sine ratio"
+ },
+ {
+  "id": "Q-ad419232",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Distance, radius, area; large numbers but fine"
+ },
+ {
+  "id": "Q-0bf3725b",
+  "my_answer": "12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear equation, easy"
+ },
+ {
+  "id": "Q-cd2eb388",
+  "my_answer": "5/12",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step probability"
+ },
+ {
+  "id": "Q-833022db",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Add sections then Pythagorean; two easy steps"
+ },
+ {
+  "id": "Q-0b3144a8",
+  "my_answer": "7",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Perimeter/area system giving double root"
+ },
+ {
+  "id": "Q-490d01b9",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare radical equation"
+ },
+ {
+  "id": "Q-d39e1734",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Standard easy system"
+ },
+ {
+  "id": "Q-bc8d4304",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare one-step inequality"
+ }
+]

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["The two price changes leave 1.15 \u00d7 0.80 = 0.92 of the original price.", "So the original price was 552 \u00f7 0.92 = 600.", "Answer: $600"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 122, "output_tokens": 119, "usd": "0.000627", "at": "2026-11-19T08:10:26+00:00"}}

@@ -1,0 +1,747 @@
+{
+ "_comment": "Synthetic. No real student data.",
+ "accounts": [
+  {
+   "id": "s1",
+   "birth_year": 1990
+  },
+  {
+   "id": "s2",
+   "birth_year": 1990
+  },
+  {
+   "id": "s3",
+   "birth_year": 1990
+  },
+  {
+   "id": "s4",
+   "birth_year": 1990
+  },
+  {
+   "id": "s5",
+   "birth_year": 1990
+  },
+  {
+   "id": "s6",
+   "birth_year": 1990
+  },
+  {
+   "id": "minor",
+   "birth_year": 2010,
+   "guardian_consent_at": "2026-11-01 00:00:00"
+  },
+  {
+   "id": "withdrew",
+   "birth_year": 1990
+  },
+  {
+   "id": "noconsent",
+   "birth_year": 1990
+  },
+  {
+   "id": "unknownage",
+   "birth_year": null
+  }
+ ],
+ "research": [
+  {
+   "student": "s1",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "s2",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "s3",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "s4",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "s5",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "s6",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "minor",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "withdrew",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  },
+  {
+   "student": "withdrew",
+   "accepted": 0,
+   "at": "2026-10-05 10:00:00"
+  },
+  {
+   "student": "unknownage",
+   "accepted": 1,
+   "at": "2026-10-01 10:00:00"
+  }
+ ],
+ "checks": [
+  {
+   "student": "s1",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "q1",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "ok"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "wrong"
+     },
+     {
+      "index": 3,
+      "text": "line 3",
+      "status": "after_error"
+     },
+     {
+      "index": 4,
+      "text": "line 4",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s1",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": null,
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "unchecked"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "look_again"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s2",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "q2",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "ok"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "wrong"
+     },
+     {
+      "index": 3,
+      "text": "line 3",
+      "status": "after_error"
+     },
+     {
+      "index": 4,
+      "text": "line 4",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s2",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": null,
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "unchecked"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "look_again"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s3",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "q3",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "ok"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "wrong"
+     },
+     {
+      "index": 3,
+      "text": "line 3",
+      "status": "after_error"
+     },
+     {
+      "index": 4,
+      "text": "line 4",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s3",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": null,
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "unchecked"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "look_again"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s4",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "q4",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "ok"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "wrong"
+     },
+     {
+      "index": 3,
+      "text": "line 3",
+      "status": "after_error"
+     },
+     {
+      "index": 4,
+      "text": "line 4",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s4",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": null,
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "unchecked"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "look_again"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s5",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "q5",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "ok"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "wrong"
+     },
+     {
+      "index": 3,
+      "text": "line 3",
+      "status": "after_error"
+     },
+     {
+      "index": 4,
+      "text": "line 4",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s5",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": null,
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "unchecked"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "look_again"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s6",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "q6",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "ok"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "wrong"
+     },
+     {
+      "index": 3,
+      "text": "line 3",
+      "status": "after_error"
+     },
+     {
+      "index": 4,
+      "text": "line 4",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s6",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": null,
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "unchecked"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "look_again"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s1",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qs1",
+     "matched_by": "id",
+     "exam": "SAT"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s2",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qs2",
+     "matched_by": "id",
+     "exam": "SAT"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "ok"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     },
+     {
+      "index": 2,
+      "text": "line 2",
+      "status": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "student": "minor",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qm",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "student": "withdrew",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qw",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "student": "noconsent",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qn",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "student": "unknownage",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qu",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "student": "ghost",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qg",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     },
+     {
+      "index": 1,
+      "text": "line 1",
+      "status": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "student": "s1",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qp",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     }
+    ]
+   },
+   "input_mode": "photo"
+  },
+  {
+   "student": "s1",
+   "result": {
+    "check_id": "c",
+    "verdict": "incorrect",
+    "question": {
+     "cartridge": "x",
+     "question_id": "qf",
+     "matched_by": "id",
+     "exam": "GRE"
+    },
+    "lines": [
+     {
+      "index": 0,
+      "text": "line 0",
+      "status": "wrong"
+     }
+    ]
+   },
+   "state": "failed"
+  }
+ ]
+}

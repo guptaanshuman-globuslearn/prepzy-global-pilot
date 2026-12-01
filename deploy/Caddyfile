@@ -1,0 +1,14 @@
+# /etc/caddy/Caddyfile on the Droplet (installed by deploy/bootstrap_droplet.sh).
+# Replace the host name if yours differs; the DNS A record must point at the Droplet's Reserved IP first.
+# Caddy obtains and renews the Let's Encrypt certificate itself and redirects HTTP to HTTPS.
+
+app.global.prepzy.ai {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+}
+
+# If the marketing site is served by the same app on the apex domain, uncomment:
+# global.prepzy.ai {
+# 	encode zstd gzip
+# 	reverse_proxy 127.0.0.1:8000
+# }

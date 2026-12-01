@@ -1,0 +1,1 @@
+{"payload": {"variables": {"t": "positive"}, "equations": ["t + 1/t = 5"], "target": "t**2 + 1/t**2 - 20"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1278, "output_tokens": 42, "usd": "0.0011475", "at": "2026-11-19T08:20:58+00:00"}}

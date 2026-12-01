@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "first positive integer", "b": "second positive integer"}, "equations": ["gcd(a, b) = 18", "lcm(a, b) = 378"], "target": "2**primenu(378/18)"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1291, "output_tokens": 58, "usd": "0.0040975", "at": "2026-11-19T08:20:31+00:00"}}

@@ -1,0 +1,327 @@
+[
+ {
+  "id": "Q-23326670",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a department plan, security initially represents 75% of the total allocation. The total allocation will remain unchanged. The amount for all categories other than security, taken together, will be reduced by 48%, and the amount for security will be increased. By what percent must the amount for security be increased?",
+  "choices": {
+   "A": "12",
+   "B": "48",
+   "C": "400/29",
+   "D": "144",
+   "E": "16"
+  }
+ },
+ {
+  "id": "Q-57cba352",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (y^2)^2 × y^3 = y^p, what is p?",
+  "choices": {
+   "A": "8",
+   "B": "7",
+   "C": "12",
+   "D": "4",
+   "E": "6"
+  }
+ },
+ {
+  "id": "Q-d4f7caae",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An office supply order includes 3 identical kits and 15 loose clips. Each kit contains 6 blue clips and n gray clips. The entire order contains 69 clips. What is n?",
+  "choices": {
+   "A": "16",
+   "B": "17",
+   "C": "12",
+   "D": "24",
+   "E": "18"
+  }
+ },
+ {
+  "id": "Q-c9b97268",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A work team processed an average of 30 forms per week for the first 2 weeks of a project. For the next 3 weeks, the team processed an average of r forms per week. If the average for all 5 weeks was 33 forms per week, what is r?",
+  "choices": {
+   "A": "21",
+   "B": "45",
+   "C": "35",
+   "D": "13",
+   "E": "36"
+  }
+ },
+ {
+  "id": "Q-bea1a69d",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (x^5)^2 × x^5 = x^p, what is p?",
+  "choices": {
+   "A": "12",
+   "B": "50",
+   "C": "16",
+   "D": "10",
+   "E": "15"
+  }
+ },
+ {
+  "id": "Q-517efdc9",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 9, the remainder is 5. What is the remainder when n + 12 is divided by 9?",
+  "choices": {
+   "A": "3",
+   "B": "8",
+   "C": "5",
+   "D": "17",
+   "E": "0"
+  }
+ },
+ {
+  "id": "Q-e3e82e7d",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A supply shelf has 9 sealed cartons with 7 markers in each carton and 4 additional loose markers. The markers will be put into packets of 5. After as many complete packets as possible are made, how many markers will be left over?",
+  "choices": {
+   "A": "7",
+   "B": "4",
+   "C": "3",
+   "D": "2",
+   "E": "13"
+  }
+ },
+ {
+  "id": "Q-44c17136",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A farming field can be ploughed by 6 tractors in 4 days. When 6 tractors work together, each of them ploughs 120 hectares a day. If two of the tractors were moved to another field, then the remaining 4 tractors could plough the same field in 5 days. How many hectares a day would one tractor plough then?",
+  "choices": {
+   "A": "324",
+   "B": "377",
+   "C": "136",
+   "D": "144",
+   "E": "222"
+  }
+ },
+ {
+  "id": "Q-b5537a20",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 11, the remainder is 10. What is the remainder when n + 11 is divided by 11?",
+  "choices": {
+   "A": "0",
+   "B": "10",
+   "C": "21",
+   "D": "11",
+   "E": "9"
+  }
+ },
+ {
+  "id": "Q-a684ebd9",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A beverage machine makes a drink by mixing syrup and seltzer in the ratio 3 to 6. It dispenses the finished drink at 18 ounces per minute for 18 minutes. How many ounces of syrup are dispensed?",
+  "choices": {
+   "A": "12",
+   "B": "108",
+   "C": "216",
+   "D": "162",
+   "E": "972"
+  }
+ },
+ {
+  "id": "Q-67ec1783",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If sqrt((2^40 * 4^(x + 9))/8^(x - 11)) = 16^5, what is x?",
+  "choices": {
+   "A": "51",
+   "B": "-69",
+   "C": "22",
+   "D": "3",
+   "E": "71"
+  }
+ },
+ {
+  "id": "Q-6242dbf9",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (y^3)^2 × y^5 = y^p, what is p?",
+  "choices": {
+   "A": "6",
+   "B": "11",
+   "C": "30",
+   "D": "12",
+   "E": "10"
+  }
+ },
+ {
+  "id": "Q-d4fb2cbc",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A work team processed an average of 15 support tickets per week for the first 2 weeks of a project. For the next 3 weeks, the team processed an average of r support tickets per week. If the average for all 5 weeks was 36 support tickets per week, what is r?",
+  "choices": {
+   "A": "50",
+   "B": "57",
+   "C": "26",
+   "D": "55",
+   "E": "30"
+  }
+ },
+ {
+  "id": "Q-a2f445a7",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If sqrt((4^(x + 2) * 8^2)/2^6) = 2^8, what is x?",
+  "choices": {
+   "A": "6",
+   "B": "0",
+   "C": "12",
+   "D": "2",
+   "E": "10"
+  }
+ },
+ {
+  "id": "Q-7d450fcf",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 7. What is the remainder when n + 4 is divided by 10?",
+  "choices": {
+   "A": "11",
+   "B": "2",
+   "C": "1",
+   "D": "4",
+   "E": "7"
+  }
+ },
+ {
+  "id": "Q-5c225d9c",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (y^2)^2 × y^2 = y^p, what is p?",
+  "choices": {
+   "A": "8",
+   "B": "7",
+   "C": "6",
+   "D": "4",
+   "E": "5"
+  }
+ },
+ {
+  "id": "Q-586bb6ef",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A list contains 8 positive numbers. The average of all 8 numbers is 42, and the average of the 7 numbers left after the greatest number is removed is 37. The greatest number is 64 greater than the least number. What is the average of the numbers left after both the greatest and least numbers are removed?",
+  "choices": {
+   "A": "34",
+   "B": "136/3",
+   "C": "30.75",
+   "D": "41",
+   "E": "37"
+  }
+ },
+ {
+  "id": "Q-62378a4a",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A service desk tracked repair tickets for several days. During the first 4 days, the desk averaged 20 repair tickets per day. During the next 4 days, it averaged 26 repair tickets per day. After one more day, the average over all the days was 25 repair tickets per day. How many repair tickets were handled on the final day?",
+  "choices": {
+   "A": "29",
+   "B": "25",
+   "C": "179",
+   "D": "41",
+   "E": "16"
+  }
+ },
+ {
+  "id": "Q-f34baccd",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A list contains 7 positive numbers. The average of all 7 numbers is 45, and the average of the 6 numbers left after the greatest number is removed is 37. The greatest number is 66 greater than the least number. What is the average of the numbers left after both the greatest and least numbers are removed?",
+  "choices": {
+   "A": "49.8",
+   "B": "39",
+   "C": "37",
+   "D": "30",
+   "E": "195/7"
+  }
+ },
+ {
+  "id": "Q-84ed8909",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A reservoir was 25% full. After 200 gallons of liquid were added, it was 45% full. What is the capacity of the reservoir, in gallons?",
+  "choices": {
+   "A": "2000/7",
+   "B": "4000/11",
+   "C": "1000",
+   "D": "800",
+   "E": "4000/9"
+  }
+ },
+ {
+  "id": "Q-0a9d97d1",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An astronaut weighing 211 pounds on Earth would weigh 182 pounds on Venus. The weight of the astronaut on Venus would be approximately what percent of the astronaut’s weight on Earth?",
+  "choices": {
+   "A": "50%",
+   "B": "60%",
+   "C": "70%",
+   "D": "86%",
+   "E": "90%"
+  }
+ },
+ {
+  "id": "Q-a85fd3ba",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "6 pigs cost the same as 9 sheep. 27 sheep cost the same as 30 goats. 50 goats cost the same as 3 elephants. If two elephants cost $4800, then the cost of one pig in dollar is",
+  "choices": {
+   "A": "120",
+   "B": "240",
+   "C": "125",
+   "D": "250",
+   "E": "350"
+  }
+ },
+ {
+  "id": "Q-2a079401",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 11, the remainder is 7. What is the remainder when n + 8 is divided by 11?",
+  "choices": {
+   "A": "7",
+   "B": "5",
+   "C": "4",
+   "D": "15",
+   "E": "8"
+  }
+ },
+ {
+  "id": "Q-d7077c2f",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "For the first 4 days of a project, a clerk sorted an average of 16 samples per day. For the next 8 days, the clerk had an average of r samples per day. If the clerk averaged 26 samples per day over all 12 days, what was the average number of samples sorted per day during the next 8 days?",
+  "choices": {
+   "A": "36",
+   "B": "26",
+   "C": "31",
+   "D": "18",
+   "E": "46"
+  }
+ },
+ {
+  "id": "Q-bf2efc53",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 6, the remainder is 4. What is the remainder when n + 6 is divided by 6?",
+  "choices": {
+   "A": "0",
+   "B": "10",
+   "C": "5",
+   "D": "4",
+   "E": "3"
+  }
+ }
+]

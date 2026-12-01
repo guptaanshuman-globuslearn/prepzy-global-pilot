@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let the wholesale cost be x.", "The sale price is 75% of 140% of x, so it is 1.05x.", "The profit is 1.05x - x = 12.", "0.05x = 12, so x = 240.", "Answer: 240"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 146, "output_tokens": 141, "usd": "0.000744", "at": "2026-11-19T08:12:27+00:00"}}

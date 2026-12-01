@@ -1,0 +1,90 @@
+# Nightly (docs/51_TESTING_AND_CICD.md): everything CI runs - lint, the Python 3.11/3.12/3.13 matrix,
+# PostgreSQL, browser e2e, the docker smoke - with the release gate enforced (benchmark, 150 per
+# template; the event is `schedule`, not `pull_request`), plus the quarantined tests. A failure opens
+# an issue labelled `nightly-failure`, or adds a comment to the one already open.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "30 20 * * *"          # 20:30 UTC = 02:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: full CI, release gate enforced
+    uses: ./.github/workflows/ci.yml
+
+  # Tests marked `quarantine` are excluded from blocking CI (pyproject addopts) and run here on both
+  # engines, so a quarantined test that starts passing reliably, or stops passing at all, is seen.
+  quarantine:
+    name: quarantined tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: prepzy
+          POSTGRES_DB: prepzy_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci,postgres]"
+      # exit status 5 = no test carries the marker, which is the healthy state
+      - name: quarantined tests on SQLite
+        run: |
+          rc=0
+          PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m quarantine -o addopts="" || rc=$?
+          [ "$rc" -eq 5 ] && rc=0
+          exit "$rc"
+      - name: quarantined tests on PostgreSQL
+        if: always()
+        env:
+          PREPZY_TEST_POSTGRES_URL: postgresql://postgres:prepzy@localhost:5432/prepzy_test
+        run: |
+          rc=0
+          PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m quarantine -o addopts="" || rc=$?
+          [ "$rc" -eq 5 ] && rc=0
+          exit "$rc"
+
+  report:
+    name: open an issue on failure
+    needs: [ci, quarantine]
+    if: ${{ failure() || cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      CI_RESULT: ${{ needs.ci.result }}
+      QUARANTINE_RESULT: ${{ needs.quarantine.result }}
+    steps:
+      - name: open or update the nightly-failure issue
+        run: |
+          gh label create nightly-failure --color B60205 --description "The nightly workflow failed" 2>/dev/null || true
+          body="$(printf 'The nightly run failed on %s (commit %s).\n\n| job | result |\n|---|---|\n| full CI, release gate enforced | %s |\n| quarantined tests | %s |\n\nRun: %s\n\nPolicy (docs/51_TESTING_AND_CICD.md): triage within one working day. Close this issue when a nightly is green again.\n' \
+            "$(date -u +%Y-%m-%d)" "${GITHUB_SHA::12}" "$CI_RESULT" "$QUARANTINE_RESULT" "$RUN_URL")"
+          open="$(gh issue list --label nightly-failure --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --title "Nightly failed $(date -u +%Y-%m-%d)" --label nightly-failure --body "$body"
+          fi

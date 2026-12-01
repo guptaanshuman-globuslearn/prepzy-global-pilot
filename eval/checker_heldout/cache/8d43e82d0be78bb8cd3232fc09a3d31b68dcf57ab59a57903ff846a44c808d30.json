@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "the variable in the inequality", "a": "the constant to determine"}, "equations": ["10*x - 5*a = 3*x + 14", "x = 4"], "target": "a"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1281, "output_tokens": 52, "usd": "0.0039825", "at": "2026-11-19T08:24:46+00:00"}}

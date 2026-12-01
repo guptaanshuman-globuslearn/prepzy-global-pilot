@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "the number"}, "equations": ["3 + 2*x = 5*x - 17"], "target": "x"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1271, "output_tokens": 36, "usd": "0.00111525", "at": "2026-11-19T08:24:19+00:00"}}

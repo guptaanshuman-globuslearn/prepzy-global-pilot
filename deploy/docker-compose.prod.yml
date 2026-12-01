@@ -1,0 +1,44 @@
+# Production stack for one DigitalOcean Droplet (docs/HOSTING_DIGITALOCEAN.md, path A).
+#
+#   docker compose -f deploy/docker-compose.prod.yml --env-file .env <command>      (run from the repo root)
+#   or simply: deploy/deploy.sh <git ref>
+#
+# Unlike the root docker-compose.yml (a laptop stack), this file has NO local PostgreSQL and NO Mailpit:
+# the database is DigitalOcean Managed PostgreSQL (DATABASE_URL in .env, sslmode=require) and mail goes to
+# a real transactional provider on an alternate SMTP port (Droplets block 25/465/587).
+# Caddy runs on the host and proxies https://<domain> -> 127.0.0.1:8000.
+
+x-app: &app
+  image: prepzy-check:current
+  env_file: ../.env
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
+
+services:
+  # Runs once per release (deploy.sh), applies forward-only migrations, then exits.
+  migrate:
+    <<: *app
+    build: {context: .., dockerfile: Dockerfile}
+    command: ["python", "-m", "prepzy_check.migrate", "up"]
+    restart: "no"
+    healthcheck: {disable: true}
+    profiles: ["release"]
+
+  app:
+    <<: *app
+    build: {context: .., dockerfile: Dockerfile}
+    environment:
+      PREPZY_AUTO_MIGRATE: "0"          # the migrate service owns the schema
+    ports:
+      - "127.0.0.1:8000:8000"           # only Caddy on the host can reach it
+
+  # Daily jobs. Run exactly ONE copy across all servers.
+  scheduler:
+    <<: *app
+    environment:
+      PREPZY_AUTO_MIGRATE: "0"
+    command: ["python", "scripts/daily_jobs.py", "--hour", "2"]
+    healthcheck: {disable: true}
+    depends_on: [app]

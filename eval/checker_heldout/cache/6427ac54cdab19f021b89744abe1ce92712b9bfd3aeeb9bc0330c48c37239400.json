@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let the wholesale cost be x dollars.", "The sale price was 0.75(1.4x) = 1.05x.", "So 1.05x - x = 12, giving 0.05x = 12.", "x = 240", "Answer: $240"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 144, "output_tokens": 134, "usd": "0.000711", "at": "2026-11-19T08:12:25+00:00"}}

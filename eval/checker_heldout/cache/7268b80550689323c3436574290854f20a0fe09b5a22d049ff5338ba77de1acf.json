@@ -1,0 +1,1 @@
+{"payload": {"lines": ["2(t - 3) \u2264 5 - t gives 3t \u2264 11, so t \u2264 11/3.", "5 - t < t + 9 gives -4 < 2t, so t > -2.", "The integers that fit both are -1, 0, 1, 2, 3.", "Answer: 5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 116, "output_tokens": 189, "usd": "0.0009375", "at": "2026-11-19T08:11:20+00:00"}}

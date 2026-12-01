@@ -1,0 +1,1 @@
+{"payload": {"lines": ["d^2+8^2=17^2", "d^2=225", "d=15", "Answer: 15"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 114, "output_tokens": 83, "usd": "0.000459", "at": "2026-11-19T08:10:25+00:00"}}

@@ -1,0 +1,45 @@
+{
+ "targets": 33,
+ "pairs": 59,
+ "no_generator": [
+  "gmat_di:di_msr:di.msr.complement",
+  "gmat_di:di_msr:di.msr.miscount",
+  "gmat_di:di_msr:di.msr.missed_condition",
+  "gmat_di:di_msr:di.msr.missed_source",
+  "gmat_di:di_msr:di.msr.order_of_operations",
+  "gmat_di:di_msr:di.msr.wrong_quantity"
+ ],
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-6-luna",
+ "cap_usd": "20",
+ "accepted": 25,
+ "rejected": [
+  "g_combine_sat_b51c",
+  "g_linint_sat_3565",
+  "g_slope_sat_fce6",
+  "g_ineq_sat_3227",
+  "g_absval_sat_c0cd",
+  "g_factors_gre_e04a",
+  "g_prob_gre_dc54",
+  "g_work_gre_2ef0"
+ ],
+ "spend_usd": "6.7981",
+ "by_task": {
+  "confirm": {
+   "calls": 84,
+   "input_tokens": 120383,
+   "output_tokens": 74651,
+   "usd": "0.0494"
+  },
+  "draft": {
+   "calls": 63,
+   "input_tokens": 90581,
+   "output_tokens": 209861,
+   "usd": "6.7487"
+  }
+ },
+ "snapshots": {
+  "drafter": "gpt-5.5-2026-04-23",
+  "confirmer": "gpt-6-luna"
+ }
+}

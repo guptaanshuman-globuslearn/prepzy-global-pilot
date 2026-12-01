@@ -1,0 +1,1 @@
+{"payload": {"message": "The square root takes half of the exponent, rather than doubling it. What exponent should replace the square-root term?", "final_answer": null}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 643, "output_tokens": 139, "usd": "0.0001338", "at": "2026-11-18T16:48:01+00:00"}}

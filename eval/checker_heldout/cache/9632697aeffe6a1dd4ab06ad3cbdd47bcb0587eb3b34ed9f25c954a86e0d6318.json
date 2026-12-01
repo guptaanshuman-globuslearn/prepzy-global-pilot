@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let the original salary be x.", "1.12 \u00d7 0.95 \u00d7 x = 31,920", "1.064x = 31,920", "x = 30,000", "Answer: $30,000"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 132, "output_tokens": 133, "usd": "0.0006975", "at": "2026-11-19T08:17:32+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "the exponent in 2^a = 32", "b": "the number whose square root is 9"}, "equations": ["2**a = 32", "sqrt(b) = 9"], "target": "a + b"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1269, "output_tokens": 58, "usd": "0.0040425", "at": "2026-11-19T08:23:18+00:00"}}

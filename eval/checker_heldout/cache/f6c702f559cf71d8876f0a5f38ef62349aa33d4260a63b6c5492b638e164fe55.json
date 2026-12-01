@@ -1,0 +1,1 @@
+{"payload": {"lines": ["The integers satisfying -3 < n < 4 are -2, -1, 0, 1, 2, 3.", "Checking 2n + 5 > n\u00b2, the integers that work are -1, 0, 1, 2, 3.", "Answer: 5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 111, "output_tokens": 180, "usd": "0.00089325", "at": "2026-11-19T08:11:51+00:00"}}

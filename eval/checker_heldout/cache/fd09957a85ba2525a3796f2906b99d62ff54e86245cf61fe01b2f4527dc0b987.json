@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Adjacent angles on a straight line add to 180\u00b0.", "(4x - 8) + (2x + 32) = 180", "6x + 24 = 180", "6x = 156", "x = 26", "Answer: 26"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 134, "output_tokens": 132, "usd": "0.0006945", "at": "2026-11-19T08:09:12+00:00"}}

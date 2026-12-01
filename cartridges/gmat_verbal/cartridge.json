@@ -1,0 +1,64 @@
+{
+  "id": "gmat_verbal",
+  "name": "GMAT Verbal Reasoning",
+  "exam": "GMAT",
+  "version": "2026.11-coverage1",
+  "source_note": "Original GMAT Verbal starter bank covering current Reading Comprehension and Critical Reasoning task families; no Sentence Correction legacy items.",
+  "content_areas": [
+    "Reading Comprehension",
+    "Critical Reasoning"
+  ],
+  "skills": {
+    "gmat.verbal.rc.main_idea": {
+      "name": "RC: Main idea",
+      "content_area": "Reading Comprehension"
+    },
+    "gmat.verbal.rc.detail": {
+      "name": "RC: Specific detail",
+      "content_area": "Reading Comprehension"
+    },
+    "gmat.verbal.rc.inference": {
+      "name": "RC: Inference",
+      "content_area": "Reading Comprehension"
+    },
+    "gmat.verbal.rc.structure": {
+      "name": "RC: Logical structure",
+      "content_area": "Reading Comprehension"
+    },
+    "gmat.verbal.rc.application": {
+      "name": "RC: Application",
+      "content_area": "Reading Comprehension"
+    },
+    "gmat.verbal.cr.assumption": {
+      "name": "CR: Assumption",
+      "content_area": "Critical Reasoning"
+    },
+    "gmat.verbal.cr.strengthen": {
+      "name": "CR: Strengthen",
+      "content_area": "Critical Reasoning"
+    },
+    "gmat.verbal.cr.weaken": {
+      "name": "CR: Weaken",
+      "content_area": "Critical Reasoning"
+    },
+    "gmat.verbal.cr.evaluate": {
+      "name": "CR: Evaluate",
+      "content_area": "Critical Reasoning"
+    },
+    "gmat.verbal.cr.flaw": {
+      "name": "CR: Identify the flaw",
+      "content_area": "Critical Reasoning"
+    },
+    "gmat.verbal.cr.method": {
+      "name": "CR: Argument method",
+      "content_area": "Critical Reasoning"
+    },
+    "gmat.verbal.cr.paradox": {
+      "name": "CR: Resolve a paradox",
+      "content_area": "Critical Reasoning"
+    }
+  },
+  "answer_formats": [
+    "multiple_choice_one"
+  ]
+}

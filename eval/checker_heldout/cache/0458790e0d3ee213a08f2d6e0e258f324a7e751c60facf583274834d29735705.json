@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x + 24) + (3x - 12) = 180", "4x + 12 = 180", "x = 42", "x + 24 = 66", "Answer: 66"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 127, "output_tokens": 121, "usd": "0.00063975", "at": "2026-11-19T08:07:09+00:00"}}

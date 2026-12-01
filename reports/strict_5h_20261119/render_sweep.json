@@ -1,0 +1,13 @@
+{
+ "batch": 200,
+ "by_defect": {},
+ "console_errors": [],
+ "defects": {},
+ "items": 3971,
+ "items_with_defects": 0,
+ "widths": [
+  360,
+  768,
+  1440
+ ]
+}

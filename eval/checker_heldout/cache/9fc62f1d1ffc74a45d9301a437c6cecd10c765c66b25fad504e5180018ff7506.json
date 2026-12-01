@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(27+30)/2=28.5", "35-x=18 \u27f9 x=17; median would be (24+27)/2=25.5", "x-22=18 \u27f9 x=40", "Answer: 40"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 138, "output_tokens": 257, "usd": "0.00126", "at": "2026-11-19T08:11:15+00:00"}}

@@ -1,0 +1,10 @@
+{
+ "gmat-quant-aqua-00095": {
+  "correct": "B",
+  "why": "6 + 8 defective of 200 parts = 7.0%; the dataset key (C, 7.5%) is wrong"
+ },
+ "gmat-quant-aqua-00174": {
+  "correct": "A",
+  "why": "240/n - 240/(n+4) = 5 gives n = 12 who went (16 planned); the dataset key (E) is the planned group"
+ }
+}

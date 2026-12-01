@@ -1,0 +1,45 @@
+{
+ "seeds": 3,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "2",
+ "ids": [
+  "gre-seed-005",
+  "gre-seed-040",
+  "gre-seed-097"
+ ],
+ "accepted": 0,
+ "rejected": 3,
+ "spend_usd": "0.0083",
+ "drafter_snapshot": "gpt-6-luna",
+ "confirmer_snapshot": null,
+ "rejections": [
+  {
+   "seed_id": "gre-seed-005",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: no value of the variables satisfies the givens (vacuous) (x122); QCError: stem: unfilled or stray brace (x78)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-040",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: not allowed in '1 + {p}/100': Set"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-097",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: why: unfilled or stray brace (x200)"
+   ],
+   "skipped": null
+  }
+ ]
+}

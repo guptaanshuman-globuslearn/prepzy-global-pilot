@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-9ce43978",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step weighted average rate problem; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-423be8ce",
+  "my_answer": "1890",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept percentage/fraction calculation; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-87d6d39f",
+  "my_answer": "39",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept median/range solve; straightforward GRE Quant below exam level."
+ },
+ {
+  "id": "Q-2b30d325",
+  "my_answer": "18",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Shared root r satisfies (r^2-20r+84)-(r^2-kr+48)=0, so (k-20)r=36; the distinct roots are {6,14,r} and 6·14·r=672 gives r=8, hence k=24. Wait: checking the equations gives the common root 8 and the other roots 12 and 4, so product 4·8·14=448—not 672; the stem is inconsistent, so a unique numeric ans"
+ },
+ {
+  "id": "Q-8415fbbe",
+  "my_answer": "30",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Set up with overlap: exactly one = S+P-2x = 32, and 35+P-x = 47, giving x=18 and P=30."
+ },
+ {
+  "id": "Q-747fb770",
+  "my_answer": "49",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept circle-area setup with straightforward arithmetic; easier than a typical GRE Quant item."
+ },
+ {
+  "id": "Q-90b24b82",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step conditional probability; too straightforward for GRE Quant."
+ },
+ {
+  "id": "Q-e257d90f",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation; much easier than GRE Quant level."
+ },
+ {
+  "id": "Q-97933bf3",
+  "my_answer": "22",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step mean equation; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-d384324b",
+  "my_answer": "9",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step arithmetic with remainder; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-b6889c13",
+  "my_answer": "468",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires setting up and solving a ratio equation; standard GRE Quant word problem of moderate complexity."
+ },
+ {
+  "id": "Q-8e2711a8",
+  "my_answer": "14",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step volume = length × width × depth; 952 ÷ (17×4) = 14, which is below GRE Quant level."
+ },
+ {
+  "id": "Q-bd0de0d1",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Arithmetic word problem is single-equation and drill-like; also wording error: '1 tubes left over' should be '1 tube left over'."
+ },
+ {
+  "id": "Q-38250935",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step sign reasoning; x>0 and x^2=49 imply x=7, so this is below GRE Quant level."
+ },
+ {
+  "id": "Q-9e944b4a",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step rate proportion problem; easier than real GRE Quant."
+ },
+ {
+  "id": "Q-3c697b7f",
+  "my_answer": "D",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step rate-time-distance problem; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-c9c822ec",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single linear equation with one step of setup; easier than GRE Quant exam level."
+ },
+ {
+  "id": "Q-01df0635",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder arithmetic; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-ce2074b2",
+  "my_answer": "7",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-concept quadratic factoring problem; trivial by exam standards."
+ },
+ {
+  "id": "Q-e02e77be",
+  "my_answer": "A, C, E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Straight lookup from a table; only one data-reading step, so below GRE Quant level."
+ },
+ {
+  "id": "Q-0a27489f",
+  "my_answer": "42",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Requires prime-exponent counting; within GRE Quant range and cleanly stated."
+ },
+ {
+  "id": "Q-fcd42464",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation; much easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-db0f6edf",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-variable percent equation with one straightforward setup; easier than typical GRE Quant."
+ },
+ {
+  "id": "Q-3c485bae",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step modular arithmetic via lcm(10,18,20)=180; least x>966 with remainder 4 is 964+180=1084, so this is straightforward."
+ },
+ {
+  "id": "Q-2f275cfc",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step linear equation; trivial below GRE Quant level."
+ }
+]

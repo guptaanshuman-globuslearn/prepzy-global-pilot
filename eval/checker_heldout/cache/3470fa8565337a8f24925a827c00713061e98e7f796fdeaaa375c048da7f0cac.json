@@ -1,0 +1,1 @@
+{"payload": {"lines": ["s\\sqrt{2}=2R", "r=\\frac{s}{2}=\\frac{R}{\\sqrt{2}}", "\\frac{\\pi r^2}{\\pi R^2}=\\frac{1}{2}", "Answer: 1/2"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 125, "output_tokens": 150, "usd": "0.00076875", "at": "2026-11-19T08:11:06+00:00"}}

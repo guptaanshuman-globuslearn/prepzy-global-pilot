@@ -1,0 +1,165 @@
+{
+ "seeds": 24,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "20",
+ "ids": [
+  "gre-seed-038",
+  "gre-seed-040",
+  "gre-seed-041",
+  "gre-seed-042",
+  "gre-seed-043",
+  "gre-seed-044",
+  "gre-seed-045",
+  "gre-seed-046",
+  "gre-seed-047",
+  "gre-seed-048",
+  "gre-seed-049",
+  "gre-seed-050",
+  "gre-seed-051",
+  "gre-seed-052",
+  "gre-seed-053",
+  "gre-seed-054",
+  "gre-seed-056",
+  "gre-seed-057",
+  "gre-seed-058",
+  "gre-seed-059",
+  "gre-seed-060",
+  "gre-seed-061",
+  "gre-seed-062",
+  "gre-seed-063"
+ ],
+ "accepted": 9,
+ "rejected": 15,
+ "spend_usd": "6.6941",
+ "drafter_snapshots": {
+  "luna": "gpt-6-luna",
+  "hard": "gpt-5.5-2026-04-23"
+ },
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed_id": "gre-seed-038",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-040",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 4 different questions in 200 seeds: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-041",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-042",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "10 of 200 seeds failed: SpecError: the trap for gen.triangles.reversed_angle_difference does not grade to it (x10)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-043",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-045",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-047",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-048",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: SpecError: corrected: unfilled or stray brace (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-049",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-051",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-052",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-053",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-056",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-058",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 6 different questions in 200 seeds: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-063",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  }
+ ]
+}

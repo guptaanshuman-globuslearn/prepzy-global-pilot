@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["V = 8\u00d75\u00d73"], "answer": null}, {"relations": ["V = 118"], "answer": null}, {"relations": [], "answer": "118"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 426, "output_tokens": 46, "usd": "0.0005265", "at": "2026-11-19T08:25:06+00:00"}}

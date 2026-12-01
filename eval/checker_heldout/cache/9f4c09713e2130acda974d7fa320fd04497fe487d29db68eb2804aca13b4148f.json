@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Substitute t = 2 into the model.", "M(2) = 24000(3/4)^2", "M(2) = 24000 \u00d7 9/16", "M(2) = 13500", "Answer: 13500"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 124, "output_tokens": 126, "usd": "0.00066", "at": "2026-11-19T08:09:32+00:00"}}

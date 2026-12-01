@@ -1,0 +1,1 @@
+{"payload": {"variables": {}, "equations": [], "target": "(binomial(5, 2)*binomial(4, 1))/(binomial(9, 3) - binomial(5, 3))"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1292, "output_tokens": 53, "usd": "0.004025", "at": "2026-11-19T08:21:46+00:00"}}

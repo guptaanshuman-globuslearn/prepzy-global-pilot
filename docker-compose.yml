@@ -1,0 +1,78 @@
+# Local production-like stack: app + PostgreSQL 16 + Mailpit (catches every outgoing e-mail).
+#   python scripts/make_local_env.py     # writes .env with fresh random secrets
+#   docker compose up --build
+#   app http://localhost:8000   mail inbox http://localhost:8025
+# The app runs with PREPZY_ENV=production so the strict start-up check is exercised; PREPZY_LOCAL_STACK=1
+# relaxes only the transport checks that cannot hold on a laptop (http URL, Postgres and SMTP without TLS).
+# Never use this file as a production deployment: see docs/42_DEPLOY_V016.md.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: prepzy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run python scripts/make_local_env.py first}
+      POSTGRES_DB: prepzy
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prepzy -d prepzy"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  mail:
+    image: axllent/mailpit:latest
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  migrate:
+    build: .
+    env_file: .env
+    command: ["python", "-m", "prepzy_check.migrate", "up"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      PREPZY_AUTO_MIGRATE: "0"          # the migrate service owns the schema
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  # Daily jobs (weekly learning-memory email; see scripts/daily_jobs.py for the job list). Same image,
+  # no cron daemon: a small Python loop that runs each job once per UTC day from --hour. Run one copy only.
+  scheduler:
+    build: .
+    env_file: .env
+    environment:
+      PREPZY_AUTO_MIGRATE: "0"          # the migrate service owns the schema
+    command: ["python", "scripts/daily_jobs.py", "--hour", "2"]
+    healthcheck:
+      disable: true                     # the image's HTTP health check is for the app only
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  pgdata:

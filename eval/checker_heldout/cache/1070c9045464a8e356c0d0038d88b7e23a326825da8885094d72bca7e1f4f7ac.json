@@ -1,0 +1,1 @@
+{"payload": {"lines": ["7x - 5 = 4x + 31", "11x + 26 = 180", "x = 14", "Answer: 14"], "what_changed": "At line 2, the angles were incorrectly treated as supplementary instead of equal."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 204, "output_tokens": 235, "usd": "0.0012105", "at": "2026-11-19T08:08:14+00:00"}}

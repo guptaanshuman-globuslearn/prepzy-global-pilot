@@ -1,0 +1,2925 @@
+{
+ "definition_version": "fws-supported-2026-11-18.1",
+ "systems": {
+  "v1_code": {
+   "title": "Checker V1 (live path, code only)",
+   "typed": {
+    "all": {
+     "submissions": {
+      "k": 4938,
+      "n": 4938,
+      "value": 1.0,
+      "lower95": 0.9992532397876829,
+      "upper95": 1.0,
+      "wrong": 3166,
+      "correct": 1772
+     },
+     "first_line_recall": {
+      "k": 75,
+      "n": 3166,
+      "value": 0.023689197725837018,
+      "lower95": 0.01867756322784838,
+      "upper95": 0.029605114795800462
+     },
+     "first_line_precision": {
+      "k": 75,
+      "n": 97,
+      "value": 0.7731958762886598,
+      "lower95": 0.6769959300036354,
+      "upper95": 0.8520739903565842
+     },
+     "misconception_accuracy": {
+      "k": 1,
+      "n": 12,
+      "value": 0.08333333333333333,
+      "lower95": 0.0021075932318602264,
+      "upper95": 0.38479616515094406
+     },
+     "misconception_recall": {
+      "k": 1,
+      "n": 1462,
+      "value": 0.0006839945280437756,
+      "lower95": 1.7317092180745442e-05,
+      "upper95": 0.0038050205111196437
+     },
+     "abstention_rate": {
+      "k": 4676,
+      "n": 4938,
+      "value": 0.9469420818144998,
+      "lower95": 0.9403198261352647,
+      "upper95": 0.9530294057530964
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 199,
+      "n": 4938,
+      "value": 0.04029971648440664,
+      "lower95": 0.03498663645406948,
+      "upper95": 0.04616458251561471
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 199,
+      "n": 262,
+      "value": 0.7595419847328244,
+      "lower95": 0.7031104929300751,
+      "upper95": 0.80999816622694
+     },
+     "wrong_verdicts": {
+      "k": 1,
+      "n": 158,
+      "value": 0.006329113924050633,
+      "lower95": 0.00016022645341031956,
+      "upper95": 0.03475760525687843
+     },
+     "false_alarms": {
+      "k": 62,
+      "n": 104,
+      "value": 0.5961538461538461,
+      "lower95": 0.495432310829084,
+      "upper95": 0.6912527833117448
+     },
+     "wrong_line_identified": {
+      "k": 22,
+      "n": 97,
+      "value": 0.2268041237113402,
+      "lower95": 0.14792600964341587,
+      "upper95": 0.3230040699963647
+     }
+    },
+    "supported": {
+     "submissions": {
+      "k": 3549,
+      "n": 3549,
+      "value": 1.0,
+      "lower95": 0.9989611262377763,
+      "upper95": 1.0,
+      "wrong": 2223,
+      "correct": 1326
+     },
+     "first_line_recall": {
+      "k": 73,
+      "n": 2223,
+      "value": 0.03283850652271705,
+      "lower95": 0.02582664333942978,
+      "upper95": 0.04111411687908104
+     },
+     "first_line_precision": {
+      "k": 73,
+      "n": 95,
+      "value": 0.7684210526315789,
+      "lower95": 0.6706438783506414,
+      "upper95": 0.8488226344441304
+     },
+     "misconception_accuracy": {
+      "k": 1,
+      "n": 10,
+      "value": 0.1,
+      "lower95": 0.0025285785444617848,
+      "upper95": 0.4450161170281954
+     },
+     "misconception_recall": {
+      "k": 1,
+      "n": 928,
+      "value": 0.0010775862068965517,
+      "lower95": 2.7281748519056347e-05,
+      "upper95": 0.00598915823782373
+     },
+     "abstention_rate": {
+      "k": 3302,
+      "n": 3549,
+      "value": 0.9304029304029304,
+      "lower95": 0.9215300775403014,
+      "upper95": 0.9385585384419094
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 187,
+      "n": 3549,
+      "value": 0.052690898844744996,
+      "lower95": 0.045570707212511025,
+      "upper95": 0.06055872235343276
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 187,
+      "n": 247,
+      "value": 0.757085020242915,
+      "lower95": 0.6986729153539939,
+      "upper95": 0.809213725757611
+     },
+     "wrong_verdicts": {
+      "k": 1,
+      "n": 147,
+      "value": 0.006802721088435374,
+      "lower95": 0.00017221515555504243,
+      "upper95": 0.03731818156658602
+     },
+     "false_alarms": {
+      "k": 59,
+      "n": 100,
+      "value": 0.59,
+      "lower95": 0.48714420376677076,
+      "upper95": 0.6873800234324292
+     },
+     "wrong_line_identified": {
+      "k": 22,
+      "n": 95,
+      "value": 0.23157894736842105,
+      "lower95": 0.15117736555586953,
+      "upper95": 0.3293561216493585
+     }
+    },
+    "supported_share_of_wrong": {
+     "k": 2223,
+     "n": 3166,
+     "value": 0.7021478205938092,
+     "lower95": 0.685878665093135,
+     "upper95": 0.7180427091532569
+    },
+    "supported_share_of_all": {
+     "k": 3549,
+     "n": 4938,
+     "value": 0.7187120291616039,
+     "lower95": 0.7059431831913532,
+     "upper95": 0.7312218282897571
+    }
+   },
+   "extras": {
+    "any_line_shown": {
+     "recall_any_line_shown": {
+      "k": 862,
+      "n": 3166,
+      "value": 0.2722678458622868,
+      "lower95": 0.2568208764266438,
+      "upper95": 0.2881365985623357
+     },
+     "precision_any_line_shown": {
+      "k": 862,
+      "n": 933,
+      "value": 0.9239013933547695,
+      "lower95": 0.9049782091131322,
+      "upper95": 0.9400910103357573
+     }
+    },
+    "key_audit": {
+     "questions_resolved": 22,
+     "questions": {
+      "rules:WRONG key": 13,
+      "rules:right key": 9
+     },
+     "rows": {
+      "rules:WRONG key": 155,
+      "rules:right key": 103
+     },
+     "false_alarms_on_wrong_key": 62,
+     "wrong_verdicts_on_wrong_key": 1,
+     "rows_with_no_key": 4680
+    },
+    "errors": 22,
+    "error_distinct_questions": 2,
+    "line_basis": {
+     "look_again": 46,
+     "proof": 51
+    },
+    "line_found_by_basis": {
+     "proof": 51,
+     "look_again": 24
+    },
+    "held_hint_line_matches": 787,
+    "held_hint_line_shown": 836,
+    "false_alarm_on_label_noise": 10,
+    "false_alarm_total": 62
+   },
+   "typed_ocr_noise": {
+    "all": {
+     "submissions": {
+      "k": 1712,
+      "n": 1712,
+      "value": 1.0,
+      "lower95": 0.9978476004339076,
+      "upper95": 1.0,
+      "wrong": 845,
+      "correct": 867
+     },
+     "first_line_recall": {
+      "k": 15,
+      "n": 845,
+      "value": 0.01775147928994083,
+      "lower95": 0.009968544935221372,
+      "upper95": 0.02910956916338817
+     },
+     "first_line_precision": {
+      "k": 15,
+      "n": 24,
+      "value": 0.625,
+      "lower95": 0.405936384007944,
+      "upper95": 0.8120070718039977
+     },
+     "misconception_accuracy": {
+      "k": 0,
+      "n": 2,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.841886116991581
+     },
+     "misconception_recall": {
+      "k": 0,
+      "n": 419,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0087653664471791
+     },
+     "abstention_rate": {
+      "k": 1622,
+      "n": 1712,
+      "value": 0.947429906542056,
+      "lower95": 0.9357751555008499,
+      "upper95": 0.9575185961321182
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 63,
+      "n": 1712,
+      "value": 0.036799065420560745,
+      "lower95": 0.02839102794231073,
+      "upper95": 0.04683857922441605
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 63,
+      "n": 90,
+      "value": 0.7,
+      "lower95": 0.5942787849570836,
+      "upper95": 0.7921181003136434
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 43,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.08221112115413848
+     },
+     "false_alarms": {
+      "k": 27,
+      "n": 47,
+      "value": 0.574468085106383,
+      "lower95": 0.4217847474246197,
+      "upper95": 0.717420993216501
+     },
+     "wrong_line_identified": {
+      "k": 9,
+      "n": 24,
+      "value": 0.375,
+      "lower95": 0.18799292819600225,
+      "upper95": 0.594063615992056
+     }
+    },
+    "supported": {
+     "submissions": {
+      "k": 1233,
+      "n": 1233,
+      "value": 1.0,
+      "lower95": 0.9970126790160706,
+      "upper95": 1.0,
+      "wrong": 578,
+      "correct": 655
+     },
+     "first_line_recall": {
+      "k": 15,
+      "n": 578,
+      "value": 0.025951557093425604,
+      "lower95": 0.014596024755570614,
+      "upper95": 0.04244232900203395
+     },
+     "first_line_precision": {
+      "k": 15,
+      "n": 24,
+      "value": 0.625,
+      "lower95": 0.405936384007944,
+      "upper95": 0.8120070718039977
+     },
+     "misconception_accuracy": {
+      "k": 0,
+      "n": 2,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.841886116991581
+     },
+     "misconception_recall": {
+      "k": 0,
+      "n": 265,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.013823860460125676
+     },
+     "abstention_rate": {
+      "k": 1147,
+      "n": 1233,
+      "value": 0.9302514193025142,
+      "lower95": 0.914575357352592,
+      "upper95": 0.9438348923247926
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 59,
+      "n": 1233,
+      "value": 0.047850770478507706,
+      "lower95": 0.03662267930320622,
+      "upper95": 0.061292826850806746
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 59,
+      "n": 86,
+      "value": 0.686046511627907,
+      "lower95": 0.5769698942854764,
+      "upper95": 0.7818816527900236
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 40,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.08809730287880237
+     },
+     "false_alarms": {
+      "k": 27,
+      "n": 46,
+      "value": 0.5869565217391305,
+      "lower95": 0.4322724075620193,
+      "upper95": 0.7300254221893003
+     },
+     "wrong_line_identified": {
+      "k": 9,
+      "n": 24,
+      "value": 0.375,
+      "lower95": 0.18799292819600225,
+      "upper95": 0.594063615992056
+     }
+    },
+    "supported_share_of_wrong": {
+     "k": 578,
+     "n": 845,
+     "value": 0.6840236686390533,
+     "lower95": 0.6514842023668348,
+     "upper95": 0.7152734589155814
+    },
+    "supported_share_of_all": {
+     "k": 1233,
+     "n": 1712,
+     "value": 0.7202102803738317,
+     "lower95": 0.6982892622266461,
+     "upper95": 0.7413738938141826
+    }
+   },
+   "taxonomy": {
+    "typed": {
+     "wrong": 3166,
+     "l3": {
+      "abstained": 3008,
+      "correct line identified": 75,
+      "no line identified": 78,
+      "wrong line identified": 4,
+      "incorrect verdict (said the working is right)": 1
+     },
+     "by_exam": {
+      "gmat_quant": {
+       "abstained": 864
+      },
+      "gre_quant": {
+       "correct line identified": 37,
+       "no line identified": 29,
+       "wrong line identified": 3,
+       "abstained": 1282,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "sat_math": {
+       "abstained": 862,
+       "no line identified": 49,
+       "correct line identified": 38,
+       "wrong line identified": 1
+      }
+     },
+     "by_family": {
+      "gmat_quant: exponents_roots": {
+       "abstained": 194
+      },
+      "gmat_quant: number_properties": {
+       "abstained": 240
+      },
+      "gmat_quant: percents": {
+       "abstained": 132
+      },
+      "gmat_quant: ratios_rates": {
+       "abstained": 138
+      },
+      "gmat_quant: statistics": {
+       "abstained": 113
+      },
+      "gmat_quant: word_problems": {
+       "abstained": 47
+      },
+      "gre_quant: algebraic_comparison": {
+       "correct line identified": 33,
+       "no line identified": 12,
+       "wrong line identified": 2,
+       "abstained": 8,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "gre_quant: averages": {
+       "abstained": 51
+      },
+      "gre_quant: circles": {
+       "abstained": 67
+      },
+      "gre_quant: data_interpretation": {
+       "abstained": 96
+      },
+      "gre_quant: fractions_percents": {
+       "abstained": 75
+      },
+      "gre_quant: integers_divisibility": {
+       "abstained": 100,
+       "no line identified": 7,
+       "correct line identified": 1
+      },
+      "gre_quant: median_mode_range": {
+       "abstained": 106
+      },
+      "gre_quant: percent_change": {
+       "no line identified": 10,
+       "correct line identified": 3,
+       "wrong line identified": 1
+      },
+      "gre_quant: primes_factors": {
+       "abstained": 150
+      },
+      "gre_quant: probability": {
+       "abstained": 172
+      },
+      "gre_quant: quadratic_equations": {
+       "abstained": 20
+      },
+      "gre_quant: quadrilaterals": {
+       "abstained": 86
+      },
+      "gre_quant: solids": {
+       "abstained": 100
+      },
+      "gre_quant: statistics_sets": {
+       "abstained": 56
+      },
+      "gre_quant: triangles": {
+       "abstained": 74
+      },
+      "gre_quant: word_problems_arithmetic": {
+       "abstained": 121
+      },
+      "sat_math: center_spread": {
+       "abstained": 62
+      },
+      "sat_math: circles": {
+       "abstained": 71
+      },
+      "sat_math: equivalent_expressions": {
+       "abstained": 64
+      },
+      "sat_math: exponential_equations": {
+       "abstained": 8
+      },
+      "sat_math: linear_functions": {
+       "abstained": 51,
+       "no line identified": 34,
+       "correct line identified": 17,
+       "wrong line identified": 1
+      },
+      "sat_math: linear_inequalities": {
+       "abstained": 27,
+       "no line identified": 11,
+       "correct line identified": 10
+      },
+      "sat_math: lines_angles": {
+       "abstained": 102
+      },
+      "sat_math: nonlinear_functions": {
+       "no line identified": 4,
+       "correct line identified": 11,
+       "abstained": 87
+      },
+      "sat_math: percentages": {
+       "abstained": 82
+      },
+      "sat_math: probability": {
+       "abstained": 169
+      },
+      "sat_math: quadratics": {
+       "abstained": 13
+      },
+      "sat_math: ratios_rates": {
+       "abstained": 21
+      },
+      "sat_math: right_triangles": {
+       "abstained": 26
+      },
+      "sat_math: trigonometry": {
+       "abstained": 79
+      }
+     },
+     "by_input": {
+      "typed": {
+       "abstained": 3008,
+       "correct line identified": 75,
+       "no line identified": 78,
+       "wrong line identified": 4,
+       "incorrect verdict (said the working is right)": 1
+      }
+     },
+     "by_l1": {
+      "incomplete working (no answer line)": {
+       "abstained": 19
+      },
+      "prose or meaning line (no equation to check)": {
+       "abstained": 913,
+       "correct line identified": 2,
+       "no line identified": 9
+      },
+      "readable typed working": {
+       "abstained": 2076,
+       "correct line identified": 73,
+       "no line identified": 69,
+       "wrong line identified": 4,
+       "incorrect verdict (said the working is right)": 1
+      }
+     },
+     "by_l2": {
+      "arithmetic": {
+       "abstained": 801,
+       "no line identified": 9,
+       "correct line identified": 35
+      },
+      "conceptual": {
+       "abstained": 1415,
+       "no line identified": 36,
+       "correct line identified": 11
+      },
+      "logical reasoning (dropped condition)": {
+       "correct line identified": 2,
+       "abstained": 1,
+       "no line identified": 3,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "misread a question number": {
+       "abstained": 395,
+       "no line identified": 15,
+       "correct line identified": 5,
+       "wrong line identified": 2
+      },
+      "sign": {
+       "correct line identified": 10,
+       "abstained": 2,
+       "no line identified": 2
+      },
+      "transposition (copying)": {
+       "wrong line identified": 1,
+       "abstained": 1,
+       "correct line identified": 5
+      },
+      "wrong formula": {
+       "abstained": 393,
+       "correct line identified": 7,
+       "wrong line identified": 1,
+       "no line identified": 13
+      }
+     },
+     "by_l4": {
+      "correct": {
+       "no line identified": 1
+      },
+      "incorrect": {
+       "correct line identified": 5,
+       "no line identified": 5,
+       "wrong line identified": 1
+      },
+      "none identified": {
+       "abstained": 3008,
+       "correct line identified": 70,
+       "no line identified": 72,
+       "wrong line identified": 3,
+       "incorrect verdict (said the working is right)": 1
+      }
+     },
+     "l1_by_l2_failed": {
+      "incomplete working (no answer line)": {
+       "conceptual": 17,
+       "misread a question number": 1,
+       "wrong formula": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "conceptual": 517,
+       "misread a question number": 108,
+       "arithmetic": 199,
+       "wrong formula": 98
+      },
+      "readable typed working": {
+       "conceptual": 917,
+       "arithmetic": 611,
+       "wrong formula": 308,
+       "misread a question number": 303,
+       "transposition (copying)": 2,
+       "sign": 4,
+       "logical reasoning (dropped condition)": 5
+      }
+     },
+     "l3_by_l4_failed": {
+      "abstained": {
+       "none identified": 3008
+      },
+      "incorrect verdict (said the working is right)": {
+       "none identified": 1
+      },
+      "no line identified": {
+       "none identified": 72,
+       "correct": 1,
+       "incorrect": 5
+      },
+      "wrong line identified": {
+       "none identified": 3,
+       "incorrect": 1
+      }
+     }
+    },
+    "typed_ocr_noise": {
+     "wrong": 845,
+     "l3": {
+      "abstained": 802,
+      "no line identified": 28,
+      "correct line identified": 15
+     },
+     "by_exam": {
+      "gmat_quant": {
+       "abstained": 228
+      },
+      "gre_quant": {
+       "no line identified": 11,
+       "abstained": 341,
+       "correct line identified": 7
+      },
+      "sat_math": {
+       "abstained": 233,
+       "no line identified": 17,
+       "correct line identified": 8
+      }
+     },
+     "by_family": {
+      "gmat_quant: exponents_roots": {
+       "abstained": 53
+      },
+      "gmat_quant: number_properties": {
+       "abstained": 61
+      },
+      "gmat_quant: percents": {
+       "abstained": 34
+      },
+      "gmat_quant: ratios_rates": {
+       "abstained": 38
+      },
+      "gmat_quant: statistics": {
+       "abstained": 30
+      },
+      "gmat_quant: word_problems": {
+       "abstained": 12
+      },
+      "gre_quant: algebraic_comparison": {
+       "no line identified": 5,
+       "abstained": 2,
+       "correct line identified": 7
+      },
+      "gre_quant: averages": {
+       "abstained": 14
+      },
+      "gre_quant: circles": {
+       "abstained": 19
+      },
+      "gre_quant: data_interpretation": {
+       "abstained": 27
+      },
+      "gre_quant: fractions_percents": {
+       "abstained": 20
+      },
+      "gre_quant: integers_divisibility": {
+       "abstained": 26,
+       "no line identified": 2
+      },
+      "gre_quant: median_mode_range": {
+       "abstained": 27
+      },
+      "gre_quant: percent_change": {
+       "no line identified": 4
+      },
+      "gre_quant: primes_factors": {
+       "abstained": 39
+      },
+      "gre_quant: probability": {
+       "abstained": 44
+      },
+      "gre_quant: quadratic_equations": {
+       "abstained": 6
+      },
+      "gre_quant: quadrilaterals": {
+       "abstained": 23
+      },
+      "gre_quant: solids": {
+       "abstained": 27
+      },
+      "gre_quant: statistics_sets": {
+       "abstained": 14
+      },
+      "gre_quant: triangles": {
+       "abstained": 21
+      },
+      "gre_quant: word_problems_arithmetic": {
+       "abstained": 32
+      },
+      "sat_math: center_spread": {
+       "abstained": 16
+      },
+      "sat_math: circles": {
+       "abstained": 20
+      },
+      "sat_math: equivalent_expressions": {
+       "abstained": 19
+      },
+      "sat_math: exponential_equations": {
+       "abstained": 2
+      },
+      "sat_math: linear_functions": {
+       "abstained": 12,
+       "no line identified": 13,
+       "correct line identified": 2
+      },
+      "sat_math: linear_inequalities": {
+       "abstained": 8,
+       "no line identified": 2,
+       "correct line identified": 4
+      },
+      "sat_math: lines_angles": {
+       "abstained": 26
+      },
+      "sat_math: nonlinear_functions": {
+       "no line identified": 2,
+       "correct line identified": 2,
+       "abstained": 24
+      },
+      "sat_math: percentages": {
+       "abstained": 25
+      },
+      "sat_math: probability": {
+       "abstained": 44
+      },
+      "sat_math: quadratics": {
+       "abstained": 4
+      },
+      "sat_math: ratios_rates": {
+       "abstained": 6
+      },
+      "sat_math: right_triangles": {
+       "abstained": 7
+      },
+      "sat_math: trigonometry": {
+       "abstained": 20
+      }
+     },
+     "by_input": {
+      "typed_ocr_noise": {
+       "abstained": 802,
+       "no line identified": 28,
+       "correct line identified": 15
+      }
+     },
+     "by_l1": {
+      "transcription noise (OCR-like)": {
+       "abstained": 802,
+       "no line identified": 28,
+       "correct line identified": 15
+      }
+     },
+     "by_l2": {
+      "arithmetic": {
+       "abstained": 43,
+       "correct line identified": 1
+      },
+      "conceptual": {
+       "abstained": 401,
+       "no line identified": 13,
+       "correct line identified": 5
+      },
+      "misread a question number": {
+       "abstained": 272,
+       "no line identified": 14,
+       "correct line identified": 4
+      },
+      "transposition (copying)": {
+       "no line identified": 1,
+       "abstained": 1,
+       "correct line identified": 5
+      },
+      "wrong formula": {
+       "abstained": 85
+      }
+     },
+     "by_l4": {
+      "incorrect": {
+       "correct line identified": 2
+      },
+      "none identified": {
+       "abstained": 802,
+       "no line identified": 28,
+       "correct line identified": 13
+      }
+     },
+     "l1_by_l2_failed": {
+      "transcription noise (OCR-like)": {
+       "conceptual": 414,
+       "misread a question number": 286,
+       "wrong formula": 85,
+       "arithmetic": 43,
+       "transposition (copying)": 2
+      }
+     },
+     "l3_by_l4_failed": {
+      "abstained": {
+       "none identified": 802
+      },
+      "no line identified": {
+       "none identified": 28
+      }
+     }
+    }
+   }
+  },
+  "v1_model": {
+   "title": "Checker V1 (live path, with a model extractor and step judge)",
+   "typed": {
+    "all": {
+     "submissions": {
+      "k": 4938,
+      "n": 4938,
+      "value": 1.0,
+      "lower95": 0.9992532397876829,
+      "upper95": 1.0,
+      "wrong": 3166,
+      "correct": 1772
+     },
+     "first_line_recall": {
+      "k": 244,
+      "n": 3166,
+      "value": 0.07706885660138976,
+      "lower95": 0.06801491200654008,
+      "upper95": 0.08691298915381739
+     },
+     "first_line_precision": {
+      "k": 244,
+      "n": 465,
+      "value": 0.524731182795699,
+      "lower95": 0.4782322133967923,
+      "upper95": 0.5709137229635516
+     },
+     "misconception_accuracy": {
+      "k": 1,
+      "n": 12,
+      "value": 0.08333333333333333,
+      "lower95": 0.0021075932318602264,
+      "upper95": 0.38479616515094406
+     },
+     "misconception_recall": {
+      "k": 1,
+      "n": 1462,
+      "value": 0.0006839945280437756,
+      "lower95": 1.7317092180745442e-05,
+      "upper95": 0.0038050205111196437
+     },
+     "abstention_rate": {
+      "k": 3964,
+      "n": 4938,
+      "value": 0.8027541514783313,
+      "lower95": 0.7913767037867181,
+      "upper95": 0.8137725220457356
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 776,
+      "n": 4938,
+      "value": 0.15714864317537464,
+      "lower95": 0.14710142054774286,
+      "upper95": 0.1676029487911245
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 776,
+      "n": 974,
+      "value": 0.7967145790554415,
+      "lower95": 0.7700472057985647,
+      "upper95": 0.8215742468638074
+     },
+     "wrong_verdicts": {
+      "k": 111,
+      "n": 519,
+      "value": 0.2138728323699422,
+      "lower95": 0.17934674537273915,
+      "upper95": 0.2516947743779421
+     },
+     "false_alarms": {
+      "k": 87,
+      "n": 455,
+      "value": 0.1912087912087912,
+      "lower95": 0.15608292402706028,
+      "upper95": 0.23040580943743916
+     },
+     "wrong_line_identified": {
+      "k": 221,
+      "n": 465,
+      "value": 0.4752688172043011,
+      "lower95": 0.42908627703644836,
+      "upper95": 0.5217677866032078
+     }
+    },
+    "supported": {
+     "submissions": {
+      "k": 3549,
+      "n": 3549,
+      "value": 1.0,
+      "lower95": 0.9989611262377763,
+      "upper95": 1.0,
+      "wrong": 2223,
+      "correct": 1326
+     },
+     "first_line_recall": {
+      "k": 190,
+      "n": 2223,
+      "value": 0.08547008547008547,
+      "lower95": 0.07417529738113522,
+      "upper95": 0.09787098651453519
+     },
+     "first_line_precision": {
+      "k": 190,
+      "n": 367,
+      "value": 0.5177111716621253,
+      "lower95": 0.46526109224518314,
+      "upper95": 0.5698733098673973
+     },
+     "misconception_accuracy": {
+      "k": 1,
+      "n": 10,
+      "value": 0.1,
+      "lower95": 0.0025285785444617848,
+      "upper95": 0.4450161170281954
+     },
+     "misconception_recall": {
+      "k": 1,
+      "n": 928,
+      "value": 0.0010775862068965517,
+      "lower95": 2.7281748519056347e-05,
+      "upper95": 0.00598915823782373
+     },
+     "abstention_rate": {
+      "k": 2722,
+      "n": 3549,
+      "value": 0.7669766131304593,
+      "lower95": 0.7527103444437432,
+      "upper95": 0.7808017862065345
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 643,
+      "n": 3549,
+      "value": 0.18117779656241195,
+      "lower95": 0.16863155581122788,
+      "upper95": 0.19425146509336322
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 643,
+      "n": 827,
+      "value": 0.777509068923821,
+      "lower95": 0.7475947267710646,
+      "upper95": 0.8054301643096089
+     },
+     "wrong_verdicts": {
+      "k": 109,
+      "n": 420,
+      "value": 0.25952380952380955,
+      "lower95": 0.21823089477788352,
+      "upper95": 0.30424200801888596
+     },
+     "false_alarms": {
+      "k": 75,
+      "n": 407,
+      "value": 0.18427518427518427,
+      "lower95": 0.1477931789950549,
+      "upper95": 0.22542145617906395
+     },
+     "wrong_line_identified": {
+      "k": 177,
+      "n": 367,
+      "value": 0.4822888283378747,
+      "lower95": 0.43012669013260274,
+      "upper95": 0.5347389077548168
+     }
+    },
+    "supported_share_of_wrong": {
+     "k": 2223,
+     "n": 3166,
+     "value": 0.7021478205938092,
+     "lower95": 0.685878665093135,
+     "upper95": 0.7180427091532569
+    },
+    "supported_share_of_all": {
+     "k": 3549,
+     "n": 4938,
+     "value": 0.7187120291616039,
+     "lower95": 0.7059431831913532,
+     "upper95": 0.7312218282897571
+    }
+   },
+   "extras": {
+    "any_line_shown": {
+     "recall_any_line_shown": {
+      "k": 1825,
+      "n": 3166,
+      "value": 0.5764371446620341,
+      "lower95": 0.559003313111772,
+      "upper95": 0.5937295919166672
+     },
+     "precision_any_line_shown": {
+      "k": 1825,
+      "n": 3154,
+      "value": 0.5786303107165505,
+      "lower95": 0.5611729021536003,
+      "upper95": 0.5959417207042335
+     }
+    },
+    "key_audit": {
+     "questions_resolved": 58,
+     "questions": {
+      "llm:WRONG key": 6,
+      "llm:right key": 30,
+      "rules:WRONG key": 13,
+      "rules:right key": 9
+     },
+     "rows": {
+      "llm:WRONG key": 66,
+      "llm:right key": 337,
+      "rules:WRONG key": 155,
+      "rules:right key": 103
+     },
+     "false_alarms_on_wrong_key": 86,
+     "wrong_verdicts_on_wrong_key": 1,
+     "rows_with_no_key": 4277
+    },
+    "errors": 22,
+    "error_distinct_questions": 2,
+    "line_basis": {
+     "look_again": 318,
+     "proof": 147
+    },
+    "line_found_by_basis": {
+     "proof": 122,
+     "look_again": 122
+    },
+    "held_hint_line_matches": 1581,
+    "held_hint_line_shown": 2689,
+    "false_alarm_on_label_noise": 11,
+    "false_alarm_total": 87
+   },
+   "taxonomy": {
+    "typed": {
+     "wrong": 3166,
+     "l3": {
+      "abstained": 2647,
+      "incorrect verdict (said the working is right)": 111,
+      "correct line identified": 244,
+      "wrong line identified": 143,
+      "no line identified": 21
+     },
+     "by_exam": {
+      "gmat_quant": {
+       "abstained": 825,
+       "incorrect verdict (said the working is right)": 39
+      },
+      "gre_quant": {
+       "correct line identified": 141,
+       "wrong line identified": 73,
+       "abstained": 1085,
+       "incorrect verdict (said the working is right)": 44,
+       "no line identified": 9
+      },
+      "sat_math": {
+       "abstained": 737,
+       "incorrect verdict (said the working is right)": 28,
+       "correct line identified": 103,
+       "wrong line identified": 70,
+       "no line identified": 12
+      }
+     },
+     "by_family": {
+      "gmat_quant: exponents_roots": {
+       "abstained": 194
+      },
+      "gmat_quant: number_properties": {
+       "abstained": 237,
+       "incorrect verdict (said the working is right)": 3
+      },
+      "gmat_quant: percents": {
+       "abstained": 120,
+       "incorrect verdict (said the working is right)": 12
+      },
+      "gmat_quant: ratios_rates": {
+       "abstained": 130,
+       "incorrect verdict (said the working is right)": 8
+      },
+      "gmat_quant: statistics": {
+       "abstained": 103,
+       "incorrect verdict (said the working is right)": 10
+      },
+      "gmat_quant: word_problems": {
+       "abstained": 41,
+       "incorrect verdict (said the working is right)": 6
+      },
+      "gre_quant: algebraic_comparison": {
+       "correct line identified": 40,
+       "wrong line identified": 6,
+       "abstained": 8,
+       "no line identified": 1,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "gre_quant: averages": {
+       "abstained": 42,
+       "incorrect verdict (said the working is right)": 2,
+       "correct line identified": 4,
+       "wrong line identified": 3
+      },
+      "gre_quant: circles": {
+       "abstained": 52,
+       "correct line identified": 11,
+       "wrong line identified": 3,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "gre_quant: data_interpretation": {
+       "correct line identified": 4,
+       "wrong line identified": 2,
+       "abstained": 83,
+       "incorrect verdict (said the working is right)": 7
+      },
+      "gre_quant: fractions_percents": {
+       "correct line identified": 18,
+       "no line identified": 1,
+       "abstained": 48,
+       "incorrect verdict (said the working is right)": 5,
+       "wrong line identified": 3
+      },
+      "gre_quant: integers_divisibility": {
+       "abstained": 98,
+       "incorrect verdict (said the working is right)": 2,
+       "correct line identified": 4,
+       "wrong line identified": 4
+      },
+      "gre_quant: median_mode_range": {
+       "abstained": 94,
+       "incorrect verdict (said the working is right)": 4,
+       "correct line identified": 6,
+       "wrong line identified": 2
+      },
+      "gre_quant: percent_change": {
+       "correct line identified": 10,
+       "no line identified": 3,
+       "wrong line identified": 1
+      },
+      "gre_quant: primes_factors": {
+       "abstained": 134,
+       "correct line identified": 6,
+       "wrong line identified": 8,
+       "no line identified": 2
+      },
+      "gre_quant: probability": {
+       "abstained": 164,
+       "correct line identified": 6,
+       "wrong line identified": 2
+      },
+      "gre_quant: quadratic_equations": {
+       "abstained": 20
+      },
+      "gre_quant: quadrilaterals": {
+       "abstained": 65,
+       "incorrect verdict (said the working is right)": 6,
+       "wrong line identified": 7,
+       "correct line identified": 7,
+       "no line identified": 1
+      },
+      "gre_quant: solids": {
+       "abstained": 90,
+       "incorrect verdict (said the working is right)": 3,
+       "wrong line identified": 5,
+       "correct line identified": 2
+      },
+      "gre_quant: statistics_sets": {
+       "abstained": 39,
+       "incorrect verdict (said the working is right)": 1,
+       "correct line identified": 6,
+       "wrong line identified": 10
+      },
+      "gre_quant: triangles": {
+       "abstained": 74
+      },
+      "gre_quant: word_problems_arithmetic": {
+       "abstained": 74,
+       "incorrect verdict (said the working is right)": 12,
+       "correct line identified": 17,
+       "wrong line identified": 17,
+       "no line identified": 1
+      },
+      "sat_math: center_spread": {
+       "abstained": 50,
+       "incorrect verdict (said the working is right)": 4,
+       "wrong line identified": 2,
+       "no line identified": 4,
+       "correct line identified": 2
+      },
+      "sat_math: circles": {
+       "abstained": 51,
+       "correct line identified": 11,
+       "wrong line identified": 8,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "sat_math: equivalent_expressions": {
+       "abstained": 58,
+       "correct line identified": 3,
+       "wrong line identified": 3
+      },
+      "sat_math: exponential_equations": {
+       "correct line identified": 7,
+       "wrong line identified": 1
+      },
+      "sat_math: linear_functions": {
+       "incorrect verdict (said the working is right)": 2,
+       "abstained": 42,
+       "wrong line identified": 28,
+       "correct line identified": 28,
+       "no line identified": 3
+      },
+      "sat_math: linear_inequalities": {
+       "abstained": 27,
+       "correct line identified": 12,
+       "wrong line identified": 8,
+       "no line identified": 1
+      },
+      "sat_math: lines_angles": {
+       "abstained": 94,
+       "incorrect verdict (said the working is right)": 8
+      },
+      "sat_math: nonlinear_functions": {
+       "correct line identified": 10,
+       "wrong line identified": 3,
+       "no line identified": 2,
+       "abstained": 85,
+       "incorrect verdict (said the working is right)": 2
+      },
+      "sat_math: percentages": {
+       "correct line identified": 19,
+       "wrong line identified": 7,
+       "no line identified": 1,
+       "abstained": 50,
+       "incorrect verdict (said the working is right)": 5
+      },
+      "sat_math: probability": {
+       "abstained": 161,
+       "incorrect verdict (said the working is right)": 1,
+       "correct line identified": 4,
+       "no line identified": 1,
+       "wrong line identified": 2
+      },
+      "sat_math: quadratics": {
+       "abstained": 13
+      },
+      "sat_math: ratios_rates": {
+       "abstained": 15,
+       "correct line identified": 2,
+       "incorrect verdict (said the working is right)": 4
+      },
+      "sat_math: right_triangles": {
+       "abstained": 25,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "sat_math: trigonometry": {
+       "abstained": 66,
+       "correct line identified": 5,
+       "wrong line identified": 8
+      }
+     },
+     "by_input": {
+      "typed": {
+       "abstained": 2647,
+       "incorrect verdict (said the working is right)": 111,
+       "correct line identified": 244,
+       "wrong line identified": 143,
+       "no line identified": 21
+      }
+     },
+     "by_l1": {
+      "incomplete working (no answer line)": {
+       "abstained": 18,
+       "correct line identified": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "abstained": 826,
+       "incorrect verdict (said the working is right)": 2,
+       "wrong line identified": 34,
+       "correct line identified": 53,
+       "no line identified": 9
+      },
+      "readable typed working": {
+       "abstained": 1803,
+       "incorrect verdict (said the working is right)": 109,
+       "correct line identified": 190,
+       "wrong line identified": 109,
+       "no line identified": 12
+      }
+     },
+     "by_l2": {
+      "arithmetic": {
+       "abstained": 731,
+       "correct line identified": 83,
+       "wrong line identified": 26,
+       "no line identified": 5
+      },
+      "conceptual": {
+       "abstained": 1267,
+       "incorrect verdict (said the working is right)": 37,
+       "correct line identified": 97,
+       "wrong line identified": 52,
+       "no line identified": 9
+      },
+      "logical reasoning (dropped condition)": {
+       "correct line identified": 5,
+       "abstained": 1,
+       "incorrect verdict (said the working is right)": 1
+      },
+      "misread a question number": {
+       "abstained": 320,
+       "incorrect verdict (said the working is right)": 40,
+       "correct line identified": 16,
+       "wrong line identified": 39,
+       "no line identified": 2
+      },
+      "sign": {
+       "correct line identified": 11,
+       "abstained": 2,
+       "wrong line identified": 1
+      },
+      "transposition (copying)": {
+       "wrong line identified": 1,
+       "abstained": 1,
+       "correct line identified": 5
+      },
+      "wrong formula": {
+       "abstained": 325,
+       "incorrect verdict (said the working is right)": 33,
+       "correct line identified": 27,
+       "wrong line identified": 24,
+       "no line identified": 5
+      }
+     },
+     "by_l4": {
+      "correct": {
+       "correct line identified": 1
+      },
+      "incorrect": {
+       "correct line identified": 4,
+       "no line identified": 3,
+       "wrong line identified": 4
+      },
+      "none identified": {
+       "abstained": 2647,
+       "incorrect verdict (said the working is right)": 111,
+       "correct line identified": 239,
+       "wrong line identified": 139,
+       "no line identified": 18
+      }
+     },
+     "l1_by_l2_failed": {
+      "incomplete working (no answer line)": {
+       "conceptual": 16,
+       "misread a question number": 1,
+       "wrong formula": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "conceptual": 484,
+       "misread a question number": 106,
+       "arithmetic": 189,
+       "wrong formula": 92
+      },
+      "readable typed working": {
+       "conceptual": 865,
+       "arithmetic": 573,
+       "wrong formula": 294,
+       "misread a question number": 294,
+       "transposition (copying)": 2,
+       "sign": 3,
+       "logical reasoning (dropped condition)": 2
+      }
+     },
+     "l3_by_l4_failed": {
+      "abstained": {
+       "none identified": 2647
+      },
+      "incorrect verdict (said the working is right)": {
+       "none identified": 111
+      },
+      "no line identified": {
+       "none identified": 18,
+       "incorrect": 3
+      },
+      "wrong line identified": {
+       "none identified": 139,
+       "incorrect": 4
+      }
+     }
+    }
+   }
+  },
+  "v2": {
+   "title": "Checker V2 .15 (final code, rows v2_15_rows.jsonl)",
+   "typed": {
+    "all": {
+     "submissions": {
+      "k": 4938,
+      "n": 4938,
+      "value": 1.0,
+      "lower95": 0.9992532397876829,
+      "upper95": 1.0,
+      "wrong": 3166,
+      "correct": 1772
+     },
+     "first_line_recall": {
+      "k": 828,
+      "n": 3166,
+      "value": 0.2615287428932407,
+      "lower95": 0.24628873637316956,
+      "upper95": 0.2772104975556108
+     },
+     "first_line_precision": {
+      "k": 828,
+      "n": 845,
+      "value": 0.9798816568047337,
+      "lower95": 0.9679834862496904,
+      "upper95": 0.9882377164324624
+     },
+     "misconception_accuracy": {
+      "k": 269,
+      "n": 858,
+      "value": 0.3135198135198135,
+      "lower95": 0.28258038067365315,
+      "upper95": 0.3457462006887108
+     },
+     "misconception_recall": {
+      "k": 269,
+      "n": 1462,
+      "value": 0.18399452804377564,
+      "lower95": 0.16444088568631524,
+      "upper95": 0.20482640308615593
+     },
+     "abstention_rate": {
+      "k": 525,
+      "n": 4938,
+      "value": 0.106318347509113,
+      "lower95": 0.0978542603418721,
+      "upper95": 0.11525096030594521
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 4413,
+      "n": 4938,
+      "value": 0.893681652490887,
+      "lower95": 0.8847490396940548,
+      "upper95": 0.9021457396581279
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 4413,
+      "n": 4413,
+      "value": 1.0,
+      "lower95": 0.9991644373228172,
+      "upper95": 1.0
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 3029,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0012171126139314391
+     },
+     "false_alarms": {
+      "k": 0,
+      "n": 1384,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.002661826369099965
+     },
+     "wrong_line_identified": {
+      "k": 17,
+      "n": 845,
+      "value": 0.020118343195266272,
+      "lower95": 0.011762283567537564,
+      "upper95": 0.032016513750309554
+     }
+    },
+    "supported": {
+     "submissions": {
+      "k": 3549,
+      "n": 3549,
+      "value": 1.0,
+      "lower95": 0.9989611262377763,
+      "upper95": 1.0,
+      "wrong": 2223,
+      "correct": 1326
+     },
+     "first_line_recall": {
+      "k": 721,
+      "n": 2223,
+      "value": 0.3243364822312191,
+      "lower95": 0.3048937524903694,
+      "upper95": 0.34424330449337065
+     },
+     "first_line_precision": {
+      "k": 721,
+      "n": 737,
+      "value": 0.9782903663500678,
+      "lower95": 0.9649838256929707,
+      "upper95": 0.9875413666672738
+     },
+     "misconception_accuracy": {
+      "k": 148,
+      "n": 579,
+      "value": 0.2556131260794473,
+      "lower95": 0.22054256857955903,
+      "upper95": 0.29319835835564034
+     },
+     "misconception_recall": {
+      "k": 148,
+      "n": 928,
+      "value": 0.15948275862068967,
+      "lower95": 0.1364981135210225,
+      "upper95": 0.18465165947148107
+     },
+     "abstention_rate": {
+      "k": 257,
+      "n": 3549,
+      "value": 0.07241476472245703,
+      "lower95": 0.06410200855855647,
+      "upper95": 0.0814397931492112
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 3292,
+      "n": 3549,
+      "value": 0.927585235277543,
+      "lower95": 0.9185602068507888,
+      "upper95": 0.9358979914414436
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 3292,
+      "n": 3292,
+      "value": 1.0,
+      "lower95": 0.9988800688266141,
+      "upper95": 1.0
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 2139,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0017230950890992146
+     },
+     "false_alarms": {
+      "k": 0,
+      "n": 1153,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.003194262521972336
+     },
+     "wrong_line_identified": {
+      "k": 16,
+      "n": 737,
+      "value": 0.021709633649932156,
+      "lower95": 0.01245863333272623,
+      "upper95": 0.03501617430702933
+     }
+    },
+    "supported_share_of_wrong": {
+     "k": 2223,
+     "n": 3166,
+     "value": 0.7021478205938092,
+     "lower95": 0.685878665093135,
+     "upper95": 0.7180427091532569
+    },
+    "supported_share_of_all": {
+     "k": 3549,
+     "n": 4938,
+     "value": 0.7187120291616039,
+     "lower95": 0.7059431831913532,
+     "upper95": 0.7312218282897571
+    }
+   },
+   "typed_ocr_noise": {
+    "all": {
+     "submissions": {
+      "k": 1712,
+      "n": 1712,
+      "value": 1.0,
+      "lower95": 0.9978476004339076,
+      "upper95": 1.0,
+      "wrong": 845,
+      "correct": 867
+     },
+     "first_line_recall": {
+      "k": 77,
+      "n": 845,
+      "value": 0.09112426035502959,
+      "lower95": 0.07258208614718818,
+      "upper95": 0.11257365769729596
+     },
+     "first_line_precision": {
+      "k": 77,
+      "n": 79,
+      "value": 0.9746835443037974,
+      "lower95": 0.9115230072043964,
+      "upper95": 0.99691921921458
+     },
+     "misconception_accuracy": {
+      "k": 72,
+      "n": 226,
+      "value": 0.3185840707964602,
+      "lower95": 0.2583701754476398,
+      "upper95": 0.3836330114889467
+     },
+     "misconception_recall": {
+      "k": 72,
+      "n": 419,
+      "value": 0.1718377088305489,
+      "lower95": 0.13694986448947674,
+      "upper95": 0.21143761000330458
+     },
+     "abstention_rate": {
+      "k": 275,
+      "n": 1712,
+      "value": 0.16063084112149534,
+      "lower95": 0.1435383441401298,
+      "upper95": 0.17889514923442212
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 1437,
+      "n": 1712,
+      "value": 0.8393691588785047,
+      "lower95": 0.8211048507655778,
+      "upper95": 0.8564616558598702
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 1437,
+      "n": 1437,
+      "value": 1.0,
+      "lower95": 0.9974362222008871,
+      "upper95": 1.0
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 806,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.004566316048264541
+     },
+     "false_alarms": {
+      "k": 0,
+      "n": 631,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.005829029611471639
+     },
+     "wrong_line_identified": {
+      "k": 2,
+      "n": 79,
+      "value": 0.02531645569620253,
+      "lower95": 0.0030807807854199734,
+      "upper95": 0.08847699279560357
+     }
+    },
+    "supported": {
+     "submissions": {
+      "k": 1233,
+      "n": 1233,
+      "value": 1.0,
+      "lower95": 0.9970126790160706,
+      "upper95": 1.0,
+      "wrong": 578,
+      "correct": 655
+     },
+     "first_line_recall": {
+      "k": 71,
+      "n": 578,
+      "value": 0.12283737024221453,
+      "lower95": 0.09719603454899127,
+      "upper95": 0.15240491172512263
+     },
+     "first_line_precision": {
+      "k": 71,
+      "n": 73,
+      "value": 0.9726027397260274,
+      "lower95": 0.9045108361622107,
+      "upper95": 0.9966646711068833
+     },
+     "misconception_accuracy": {
+      "k": 38,
+      "n": 147,
+      "value": 0.2585034013605442,
+      "lower95": 0.18987880639717208,
+      "upper95": 0.3371257553391429
+     },
+     "misconception_recall": {
+      "k": 38,
+      "n": 265,
+      "value": 0.14339622641509434,
+      "lower95": 0.10351568349601946,
+      "upper95": 0.19147011396311658
+     },
+     "abstention_rate": {
+      "k": 137,
+      "n": 1233,
+      "value": 0.1111111111111111,
+      "lower95": 0.09410744681715323,
+      "upper95": 0.1299935487953358
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 1096,
+      "n": 1233,
+      "value": 0.8888888888888888,
+      "lower95": 0.8700064512046641,
+      "upper95": 0.9058925531828468
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 1096,
+      "n": 1096,
+      "value": 1.0,
+      "lower95": 0.9966398919154097,
+      "upper95": 1.0
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 556,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.006612714413739798
+     },
+     "false_alarms": {
+      "k": 0,
+      "n": 540,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.006807978244467779
+     },
+     "wrong_line_identified": {
+      "k": 2,
+      "n": 73,
+      "value": 0.0273972602739726,
+      "lower95": 0.0033353288931166616,
+      "upper95": 0.09548916383778924
+     }
+    },
+    "supported_share_of_wrong": {
+     "k": 578,
+     "n": 845,
+     "value": 0.6840236686390533,
+     "lower95": 0.6514842023668348,
+     "upper95": 0.7152734589155814
+    },
+    "supported_share_of_all": {
+     "k": 1233,
+     "n": 1712,
+     "value": 0.7202102803738317,
+     "lower95": 0.6982892622266461,
+     "upper95": 0.7413738938141826
+    }
+   },
+   "taxonomy": {
+    "typed": {
+     "wrong": 3166,
+     "l3": {
+      "correct line identified": 828,
+      "no line identified": 2184,
+      "wrong line identified": 17,
+      "abstained": 137
+     },
+     "by_exam": {
+      "gmat_quant": {
+       "correct line identified": 312,
+       "no line identified": 526,
+       "wrong line identified": 11,
+       "abstained": 15
+      },
+      "gre_quant": {
+       "correct line identified": 324,
+       "wrong line identified": 5,
+       "no line identified": 946,
+       "abstained": 77
+      },
+      "sat_math": {
+       "no line identified": 712,
+       "correct line identified": 192,
+       "abstained": 45,
+       "wrong line identified": 1
+      }
+     },
+     "by_family": {
+      "gmat_quant: exponents_roots": {
+       "correct line identified": 145,
+       "no line identified": 47,
+       "wrong line identified": 2
+      },
+      "gmat_quant: number_properties": {
+       "no line identified": 152,
+       "correct line identified": 72,
+       "wrong line identified": 7,
+       "abstained": 9
+      },
+      "gmat_quant: percents": {
+       "no line identified": 105,
+       "correct line identified": 22,
+       "abstained": 5
+      },
+      "gmat_quant: ratios_rates": {
+       "no line identified": 105,
+       "correct line identified": 32,
+       "wrong line identified": 1
+      },
+      "gmat_quant: statistics": {
+       "no line identified": 82,
+       "correct line identified": 29,
+       "wrong line identified": 1,
+       "abstained": 1
+      },
+      "gmat_quant: word_problems": {
+       "no line identified": 35,
+       "correct line identified": 12
+      },
+      "gre_quant: algebraic_comparison": {
+       "correct line identified": 43,
+       "wrong line identified": 2,
+       "no line identified": 11
+      },
+      "gre_quant: averages": {
+       "no line identified": 38,
+       "correct line identified": 13
+      },
+      "gre_quant: circles": {
+       "no line identified": 53,
+       "correct line identified": 14
+      },
+      "gre_quant: data_interpretation": {
+       "correct line identified": 26,
+       "no line identified": 62,
+       "abstained": 8
+      },
+      "gre_quant: fractions_percents": {
+       "no line identified": 50,
+       "correct line identified": 20,
+       "abstained": 5
+      },
+      "gre_quant: integers_divisibility": {
+       "correct line identified": 27,
+       "no line identified": 75,
+       "abstained": 6
+      },
+      "gre_quant: median_mode_range": {
+       "no line identified": 89,
+       "correct line identified": 17
+      },
+      "gre_quant: percent_change": {
+       "no line identified": 12,
+       "correct line identified": 2
+      },
+      "gre_quant: primes_factors": {
+       "abstained": 48,
+       "correct line identified": 27,
+       "no line identified": 75
+      },
+      "gre_quant: probability": {
+       "no line identified": 135,
+       "correct line identified": 35,
+       "wrong line identified": 2
+      },
+      "gre_quant: quadratic_equations": {
+       "no line identified": 20
+      },
+      "gre_quant: quadrilaterals": {
+       "no line identified": 68,
+       "correct line identified": 16,
+       "abstained": 2
+      },
+      "gre_quant: solids": {
+       "no line identified": 74,
+       "correct line identified": 18,
+       "abstained": 8
+      },
+      "gre_quant: statistics_sets": {
+       "no line identified": 43,
+       "correct line identified": 12,
+       "wrong line identified": 1
+      },
+      "gre_quant: triangles": {
+       "correct line identified": 18,
+       "no line identified": 56
+      },
+      "gre_quant: word_problems_arithmetic": {
+       "no line identified": 85,
+       "correct line identified": 36
+      },
+      "sat_math: center_spread": {
+       "no line identified": 53,
+       "correct line identified": 9
+      },
+      "sat_math: circles": {
+       "correct line identified": 16,
+       "no line identified": 55
+      },
+      "sat_math: equivalent_expressions": {
+       "correct line identified": 11,
+       "no line identified": 53
+      },
+      "sat_math: exponential_equations": {
+       "no line identified": 4,
+       "correct line identified": 4
+      },
+      "sat_math: linear_functions": {
+       "no line identified": 73,
+       "correct line identified": 22,
+       "abstained": 7,
+       "wrong line identified": 1
+      },
+      "sat_math: linear_inequalities": {
+       "no line identified": 48
+      },
+      "sat_math: lines_angles": {
+       "correct line identified": 25,
+       "no line identified": 76,
+       "abstained": 1
+      },
+      "sat_math: nonlinear_functions": {
+       "no line identified": 57,
+       "correct line identified": 31,
+       "abstained": 14
+      },
+      "sat_math: percentages": {
+       "no line identified": 61,
+       "correct line identified": 21
+      },
+      "sat_math: probability": {
+       "no line identified": 137,
+       "correct line identified": 32
+      },
+      "sat_math: quadratics": {
+       "no line identified": 9,
+       "correct line identified": 4
+      },
+      "sat_math: ratios_rates": {
+       "no line identified": 15,
+       "correct line identified": 6
+      },
+      "sat_math: right_triangles": {
+       "no line identified": 19,
+       "correct line identified": 7
+      },
+      "sat_math: trigonometry": {
+       "abstained": 23,
+       "no line identified": 52,
+       "correct line identified": 4
+      }
+     },
+     "by_input": {
+      "typed": {
+       "correct line identified": 828,
+       "no line identified": 2184,
+       "wrong line identified": 17,
+       "abstained": 137
+      }
+     },
+     "by_l1": {
+      "incomplete working (no answer line)": {
+       "no line identified": 15,
+       "abstained": 3,
+       "correct line identified": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "correct line identified": 106,
+       "no line identified": 767,
+       "wrong line identified": 1,
+       "abstained": 50
+      },
+      "readable typed working": {
+       "correct line identified": 721,
+       "no line identified": 1402,
+       "wrong line identified": 16,
+       "abstained": 84
+      }
+     },
+     "by_l2": {
+      "arithmetic": {
+       "correct line identified": 600,
+       "no line identified": 207,
+       "wrong line identified": 3,
+       "abstained": 35
+      },
+      "conceptual": {
+       "correct line identified": 143,
+       "no line identified": 1239,
+       "wrong line identified": 10,
+       "abstained": 70
+      },
+      "logical reasoning (dropped condition)": {
+       "correct line identified": 3,
+       "no line identified": 4
+      },
+      "misread a question number": {
+       "no line identified": 387,
+       "correct line identified": 11,
+       "abstained": 17,
+       "wrong line identified": 2
+      },
+      "sign": {
+       "correct line identified": 13,
+       "no line identified": 1
+      },
+      "transposition (copying)": {
+       "no line identified": 1,
+       "correct line identified": 6
+      },
+      "wrong formula": {
+       "correct line identified": 52,
+       "no line identified": 345,
+       "wrong line identified": 2,
+       "abstained": 15
+      }
+     },
+     "by_l4": {
+      "correct": {
+       "correct line identified": 10,
+       "no line identified": 257,
+       "wrong line identified": 2
+      },
+      "incorrect": {
+       "correct line identified": 78,
+       "no line identified": 510,
+       "wrong line identified": 1
+      },
+      "none identified": {
+       "correct line identified": 740,
+       "no line identified": 1417,
+       "wrong line identified": 14,
+       "abstained": 137
+      }
+     },
+     "l1_by_l2_failed": {
+      "incomplete working (no answer line)": {
+       "conceptual": 16,
+       "misread a question number": 1,
+       "wrong formula": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "conceptual": 513,
+       "misread a question number": 108,
+       "arithmetic": 102,
+       "wrong formula": 95
+      },
+      "readable typed working": {
+       "conceptual": 790,
+       "misread a question number": 297,
+       "arithmetic": 143,
+       "wrong formula": 266,
+       "transposition (copying)": 1,
+       "logical reasoning (dropped condition)": 4,
+       "sign": 1
+      }
+     },
+     "l3_by_l4_failed": {
+      "abstained": {
+       "none identified": 137
+      },
+      "no line identified": {
+       "none identified": 1417,
+       "incorrect": 510,
+       "correct": 257
+      },
+      "wrong line identified": {
+       "none identified": 14,
+       "incorrect": 1,
+       "correct": 2
+      }
+     }
+    },
+    "typed_ocr_noise": {
+     "wrong": 845,
+     "l3": {
+      "no line identified": 727,
+      "correct line identified": 77,
+      "abstained": 39,
+      "wrong line identified": 2
+     },
+     "by_exam": {
+      "gmat_quant": {
+       "no line identified": 186,
+       "correct line identified": 38,
+       "abstained": 4
+      },
+      "gre_quant": {
+       "no line identified": 316,
+       "correct line identified": 19,
+       "abstained": 22,
+       "wrong line identified": 2
+      },
+      "sat_math": {
+       "no line identified": 225,
+       "correct line identified": 20,
+       "abstained": 13
+      }
+     },
+     "by_family": {
+      "gmat_quant: exponents_roots": {
+       "no line identified": 23,
+       "correct line identified": 30
+      },
+      "gmat_quant: number_properties": {
+       "no line identified": 55,
+       "correct line identified": 4,
+       "abstained": 2
+      },
+      "gmat_quant: percents": {
+       "no line identified": 33,
+       "abstained": 1
+      },
+      "gmat_quant: ratios_rates": {
+       "no line identified": 35,
+       "abstained": 1,
+       "correct line identified": 2
+      },
+      "gmat_quant: statistics": {
+       "no line identified": 28,
+       "correct line identified": 2
+      },
+      "gmat_quant: word_problems": {
+       "no line identified": 12
+      },
+      "gre_quant: algebraic_comparison": {
+       "no line identified": 5,
+       "correct line identified": 8,
+       "wrong line identified": 1
+      },
+      "gre_quant: averages": {
+       "no line identified": 14
+      },
+      "gre_quant: circles": {
+       "no line identified": 18,
+       "correct line identified": 1
+      },
+      "gre_quant: data_interpretation": {
+       "no line identified": 21,
+       "abstained": 4,
+       "correct line identified": 2
+      },
+      "gre_quant: fractions_percents": {
+       "no line identified": 19,
+       "abstained": 1
+      },
+      "gre_quant: integers_divisibility": {
+       "correct line identified": 2,
+       "no line identified": 24,
+       "abstained": 2
+      },
+      "gre_quant: median_mode_range": {
+       "no line identified": 27
+      },
+      "gre_quant: percent_change": {
+       "no line identified": 4
+      },
+      "gre_quant: primes_factors": {
+       "abstained": 13,
+       "no line identified": 25,
+       "correct line identified": 1
+      },
+      "gre_quant: probability": {
+       "no line identified": 41,
+       "correct line identified": 2,
+       "wrong line identified": 1
+      },
+      "gre_quant: quadratic_equations": {
+       "no line identified": 6
+      },
+      "gre_quant: quadrilaterals": {
+       "no line identified": 22,
+       "correct line identified": 1
+      },
+      "gre_quant: solids": {
+       "no line identified": 25,
+       "abstained": 2
+      },
+      "gre_quant: statistics_sets": {
+       "no line identified": 14
+      },
+      "gre_quant: triangles": {
+       "no line identified": 20,
+       "correct line identified": 1
+      },
+      "gre_quant: word_problems_arithmetic": {
+       "no line identified": 31,
+       "correct line identified": 1
+      },
+      "sat_math: center_spread": {
+       "no line identified": 16
+      },
+      "sat_math: circles": {
+       "no line identified": 17,
+       "correct line identified": 3
+      },
+      "sat_math: equivalent_expressions": {
+       "correct line identified": 2,
+       "no line identified": 17
+      },
+      "sat_math: exponential_equations": {
+       "no line identified": 2
+      },
+      "sat_math: linear_functions": {
+       "no line identified": 22,
+       "correct line identified": 3,
+       "abstained": 2
+      },
+      "sat_math: linear_inequalities": {
+       "no line identified": 14
+      },
+      "sat_math: lines_angles": {
+       "no line identified": 26
+      },
+      "sat_math: nonlinear_functions": {
+       "no line identified": 19,
+       "correct line identified": 5,
+       "abstained": 4
+      },
+      "sat_math: percentages": {
+       "no line identified": 20,
+       "correct line identified": 5
+      },
+      "sat_math: probability": {
+       "no line identified": 43,
+       "correct line identified": 1
+      },
+      "sat_math: quadratics": {
+       "no line identified": 4
+      },
+      "sat_math: ratios_rates": {
+       "no line identified": 6
+      },
+      "sat_math: right_triangles": {
+       "no line identified": 6,
+       "correct line identified": 1
+      },
+      "sat_math: trigonometry": {
+       "abstained": 7,
+       "no line identified": 13
+      }
+     },
+     "by_input": {
+      "typed_ocr_noise": {
+       "no line identified": 727,
+       "correct line identified": 77,
+       "abstained": 39,
+       "wrong line identified": 2
+      }
+     },
+     "by_l1": {
+      "transcription noise (OCR-like)": {
+       "no line identified": 727,
+       "correct line identified": 77,
+       "abstained": 39,
+       "wrong line identified": 2
+      }
+     },
+     "by_l2": {
+      "arithmetic": {
+       "correct line identified": 20,
+       "no line identified": 22,
+       "abstained": 2
+      },
+      "conceptual": {
+       "no line identified": 365,
+       "correct line identified": 33,
+       "abstained": 21
+      },
+      "misread a question number": {
+       "no line identified": 267,
+       "correct line identified": 7,
+       "abstained": 14,
+       "wrong line identified": 2
+      },
+      "transposition (copying)": {
+       "no line identified": 1,
+       "correct line identified": 6
+      },
+      "wrong formula": {
+       "correct line identified": 11,
+       "no line identified": 72,
+       "abstained": 2
+      }
+     },
+     "by_l4": {
+      "correct": {
+       "no line identified": 71,
+       "correct line identified": 1
+      },
+      "incorrect": {
+       "no line identified": 142,
+       "correct line identified": 12
+      },
+      "none identified": {
+       "no line identified": 514,
+       "correct line identified": 64,
+       "abstained": 39,
+       "wrong line identified": 2
+      }
+     },
+     "l1_by_l2_failed": {
+      "transcription noise (OCR-like)": {
+       "conceptual": 386,
+       "misread a question number": 283,
+       "wrong formula": 74,
+       "arithmetic": 24,
+       "transposition (copying)": 1
+      }
+     },
+     "l3_by_l4_failed": {
+      "abstained": {
+       "none identified": 39
+      },
+      "no line identified": {
+       "none identified": 514,
+       "incorrect": 142,
+       "correct": 71
+      },
+      "wrong line identified": {
+       "none identified": 2
+      }
+     }
+    }
+   }
+  },
+  "v2_strong": {
+   "title": "Checker V2 .15 earlier strong snapshot (rows v2_15_strong_rows.jsonl)",
+   "typed": {
+    "all": {
+     "submissions": {
+      "k": 4938,
+      "n": 4938,
+      "value": 1.0,
+      "lower95": 0.9992532397876829,
+      "upper95": 1.0,
+      "wrong": 3166,
+      "correct": 1772
+     },
+     "first_line_recall": {
+      "k": 814,
+      "n": 3166,
+      "value": 0.2571067593177511,
+      "lower95": 0.24195538487421173,
+      "upper95": 0.2727081066222433
+     },
+     "first_line_precision": {
+      "k": 814,
+      "n": 832,
+      "value": 0.9783653846153846,
+      "lower95": 0.9660228562512061,
+      "upper95": 0.9871287599255022
+     },
+     "misconception_accuracy": {
+      "k": 268,
+      "n": 857,
+      "value": 0.31271878646441076,
+      "lower95": 0.2817857242336864,
+      "upper95": 0.3449458760818656
+     },
+     "misconception_recall": {
+      "k": 268,
+      "n": 1462,
+      "value": 0.18331053351573187,
+      "lower95": 0.16378688266379837,
+      "upper95": 0.2041152242574222
+     },
+     "abstention_rate": {
+      "k": 628,
+      "n": 4938,
+      "value": 0.12717699473471042,
+      "lower95": 0.11800548881815377,
+      "upper95": 0.1367916980086177
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 4310,
+      "n": 4938,
+      "value": 0.8728230052652896,
+      "lower95": 0.8632083019913823,
+      "upper95": 0.8819945111818462
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 4310,
+      "n": 4310,
+      "value": 1.0,
+      "lower95": 0.9991444776636574,
+      "upper95": 1.0
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 3029,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0012171126139314391
+     },
+     "false_alarms": {
+      "k": 0,
+      "n": 1281,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0028755449954370317
+     },
+     "wrong_line_identified": {
+      "k": 18,
+      "n": 832,
+      "value": 0.021634615384615384,
+      "lower95": 0.012871240074497851,
+      "upper95": 0.03397714374879387
+     }
+    },
+    "supported": {
+     "submissions": {
+      "k": 3549,
+      "n": 3549,
+      "value": 1.0,
+      "lower95": 0.9989611262377763,
+      "upper95": 1.0,
+      "wrong": 2223,
+      "correct": 1326
+     },
+     "first_line_recall": {
+      "k": 711,
+      "n": 2223,
+      "value": 0.31983805668016196,
+      "lower95": 0.3004723986322783,
+      "upper95": 0.3396797178673722
+     },
+     "first_line_precision": {
+      "k": 711,
+      "n": 727,
+      "value": 0.9779917469050894,
+      "lower95": 0.9645055061700027,
+      "upper95": 0.987369297204457
+     },
+     "misconception_accuracy": {
+      "k": 148,
+      "n": 579,
+      "value": 0.2556131260794473,
+      "lower95": 0.22054256857955903,
+      "upper95": 0.29319835835564034
+     },
+     "misconception_recall": {
+      "k": 148,
+      "n": 928,
+      "value": 0.15948275862068967,
+      "lower95": 0.1364981135210225,
+      "upper95": 0.18465165947148107
+     },
+     "abstention_rate": {
+      "k": 320,
+      "n": 3549,
+      "value": 0.09016624401239785,
+      "lower95": 0.0809426361440741,
+      "upper95": 0.10007118641490483
+     },
+     "verdict_accuracy_end_to_end": {
+      "k": 3229,
+      "n": 3549,
+      "value": 0.9098337559876022,
+      "lower95": 0.8999288135850951,
+      "upper95": 0.9190573638559258
+     },
+     "verdict_accuracy_of_judged": {
+      "k": 3229,
+      "n": 3229,
+      "value": 1.0,
+      "lower95": 0.9988582306818059,
+      "upper95": 1.0
+     },
+     "wrong_verdicts": {
+      "k": 0,
+      "n": 2139,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0017230950890992146
+     },
+     "false_alarms": {
+      "k": 0,
+      "n": 1090,
+      "value": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.003378572812189882
+     },
+     "wrong_line_identified": {
+      "k": 16,
+      "n": 727,
+      "value": 0.02200825309491059,
+      "lower95": 0.012630702795543045,
+      "upper95": 0.035494493829997274
+     }
+    },
+    "supported_share_of_wrong": {
+     "k": 2223,
+     "n": 3166,
+     "value": 0.7021478205938092,
+     "lower95": 0.685878665093135,
+     "upper95": 0.7180427091532569
+    },
+    "supported_share_of_all": {
+     "k": 3549,
+     "n": 4938,
+     "value": 0.7187120291616039,
+     "lower95": 0.7059431831913532,
+     "upper95": 0.7312218282897571
+    }
+   },
+   "taxonomy": {
+    "typed": {
+     "wrong": 3166,
+     "l3": {
+      "correct line identified": 814,
+      "no line identified": 2197,
+      "wrong line identified": 18,
+      "abstained": 137
+     },
+     "by_exam": {
+      "gmat_quant": {
+       "correct line identified": 304,
+       "no line identified": 533,
+       "wrong line identified": 12,
+       "abstained": 15
+      },
+      "gre_quant": {
+       "correct line identified": 320,
+       "wrong line identified": 5,
+       "no line identified": 950,
+       "abstained": 77
+      },
+      "sat_math": {
+       "no line identified": 714,
+       "correct line identified": 190,
+       "abstained": 45,
+       "wrong line identified": 1
+      }
+     },
+     "by_family": {
+      "gmat_quant: exponents_roots": {
+       "correct line identified": 133,
+       "no line identified": 58,
+       "wrong line identified": 3
+      },
+      "gmat_quant: number_properties": {
+       "no line identified": 152,
+       "correct line identified": 72,
+       "wrong line identified": 7,
+       "abstained": 9
+      },
+      "gmat_quant: percents": {
+       "no line identified": 105,
+       "correct line identified": 22,
+       "abstained": 5
+      },
+      "gmat_quant: ratios_rates": {
+       "no line identified": 101,
+       "correct line identified": 36,
+       "wrong line identified": 1
+      },
+      "gmat_quant: statistics": {
+       "no line identified": 82,
+       "correct line identified": 29,
+       "wrong line identified": 1,
+       "abstained": 1
+      },
+      "gmat_quant: word_problems": {
+       "no line identified": 35,
+       "correct line identified": 12
+      },
+      "gre_quant: algebraic_comparison": {
+       "correct line identified": 43,
+       "wrong line identified": 2,
+       "no line identified": 11
+      },
+      "gre_quant: averages": {
+       "no line identified": 38,
+       "correct line identified": 13
+      },
+      "gre_quant: circles": {
+       "no line identified": 59,
+       "correct line identified": 8
+      },
+      "gre_quant: data_interpretation": {
+       "correct line identified": 26,
+       "no line identified": 62,
+       "abstained": 8
+      },
+      "gre_quant: fractions_percents": {
+       "no line identified": 50,
+       "correct line identified": 20,
+       "abstained": 5
+      },
+      "gre_quant: integers_divisibility": {
+       "correct line identified": 27,
+       "no line identified": 75,
+       "abstained": 6
+      },
+      "gre_quant: median_mode_range": {
+       "no line identified": 89,
+       "correct line identified": 17
+      },
+      "gre_quant: percent_change": {
+       "no line identified": 12,
+       "correct line identified": 2
+      },
+      "gre_quant: primes_factors": {
+       "abstained": 48,
+       "correct line identified": 27,
+       "no line identified": 75
+      },
+      "gre_quant: probability": {
+       "no line identified": 135,
+       "correct line identified": 35,
+       "wrong line identified": 2
+      },
+      "gre_quant: quadratic_equations": {
+       "no line identified": 20
+      },
+      "gre_quant: quadrilaterals": {
+       "no line identified": 67,
+       "correct line identified": 17,
+       "abstained": 2
+      },
+      "gre_quant: solids": {
+       "no line identified": 73,
+       "correct line identified": 19,
+       "abstained": 8
+      },
+      "gre_quant: statistics_sets": {
+       "no line identified": 43,
+       "correct line identified": 12,
+       "wrong line identified": 1
+      },
+      "gre_quant: triangles": {
+       "correct line identified": 18,
+       "no line identified": 56
+      },
+      "gre_quant: word_problems_arithmetic": {
+       "no line identified": 85,
+       "correct line identified": 36
+      },
+      "sat_math: center_spread": {
+       "no line identified": 53,
+       "correct line identified": 9
+      },
+      "sat_math: circles": {
+       "correct line identified": 14,
+       "no line identified": 57
+      },
+      "sat_math: equivalent_expressions": {
+       "correct line identified": 11,
+       "no line identified": 53
+      },
+      "sat_math: exponential_equations": {
+       "no line identified": 4,
+       "correct line identified": 4
+      },
+      "sat_math: linear_functions": {
+       "no line identified": 73,
+       "correct line identified": 22,
+       "abstained": 7,
+       "wrong line identified": 1
+      },
+      "sat_math: linear_inequalities": {
+       "no line identified": 48
+      },
+      "sat_math: lines_angles": {
+       "correct line identified": 25,
+       "no line identified": 76,
+       "abstained": 1
+      },
+      "sat_math: nonlinear_functions": {
+       "no line identified": 57,
+       "correct line identified": 31,
+       "abstained": 14
+      },
+      "sat_math: percentages": {
+       "no line identified": 61,
+       "correct line identified": 21
+      },
+      "sat_math: probability": {
+       "no line identified": 137,
+       "correct line identified": 32
+      },
+      "sat_math: quadratics": {
+       "no line identified": 9,
+       "correct line identified": 4
+      },
+      "sat_math: ratios_rates": {
+       "no line identified": 15,
+       "correct line identified": 6
+      },
+      "sat_math: right_triangles": {
+       "no line identified": 19,
+       "correct line identified": 7
+      },
+      "sat_math: trigonometry": {
+       "abstained": 23,
+       "no line identified": 52,
+       "correct line identified": 4
+      }
+     },
+     "by_input": {
+      "typed": {
+       "correct line identified": 814,
+       "no line identified": 2197,
+       "wrong line identified": 18,
+       "abstained": 137
+      }
+     },
+     "by_l1": {
+      "incomplete working (no answer line)": {
+       "no line identified": 15,
+       "abstained": 3,
+       "correct line identified": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "correct line identified": 102,
+       "no line identified": 770,
+       "wrong line identified": 2,
+       "abstained": 50
+      },
+      "readable typed working": {
+       "correct line identified": 711,
+       "no line identified": 1412,
+       "wrong line identified": 16,
+       "abstained": 84
+      }
+     },
+     "by_l2": {
+      "arithmetic": {
+       "correct line identified": 592,
+       "no line identified": 214,
+       "wrong line identified": 4,
+       "abstained": 35
+      },
+      "conceptual": {
+       "correct line identified": 140,
+       "no line identified": 1243,
+       "wrong line identified": 9,
+       "abstained": 70
+      },
+      "logical reasoning (dropped condition)": {
+       "correct line identified": 3,
+       "no line identified": 4
+      },
+      "misread a question number": {
+       "no line identified": 387,
+       "correct line identified": 11,
+       "abstained": 17,
+       "wrong line identified": 2
+      },
+      "sign": {
+       "correct line identified": 13,
+       "no line identified": 1
+      },
+      "transposition (copying)": {
+       "no line identified": 1,
+       "correct line identified": 6
+      },
+      "wrong formula": {
+       "correct line identified": 49,
+       "wrong line identified": 3,
+       "no line identified": 347,
+       "abstained": 15
+      }
+     },
+     "by_l4": {
+      "correct": {
+       "correct line identified": 9,
+       "no line identified": 257,
+       "wrong line identified": 2
+      },
+      "incorrect": {
+       "correct line identified": 74,
+       "no line identified": 514,
+       "wrong line identified": 1
+      },
+      "none identified": {
+       "correct line identified": 731,
+       "no line identified": 1426,
+       "wrong line identified": 15,
+       "abstained": 137
+      }
+     },
+     "l1_by_l2_failed": {
+      "incomplete working (no answer line)": {
+       "conceptual": 16,
+       "misread a question number": 1,
+       "wrong formula": 1
+      },
+      "prose or meaning line (no equation to check)": {
+       "conceptual": 513,
+       "misread a question number": 108,
+       "arithmetic": 106,
+       "wrong formula": 95
+      },
+      "readable typed working": {
+       "conceptual": 793,
+       "misread a question number": 297,
+       "arithmetic": 147,
+       "wrong formula": 269,
+       "transposition (copying)": 1,
+       "logical reasoning (dropped condition)": 4,
+       "sign": 1
+      }
+     },
+     "l3_by_l4_failed": {
+      "abstained": {
+       "none identified": 137
+      },
+      "no line identified": {
+       "none identified": 1426,
+       "incorrect": 514,
+       "correct": 257
+      },
+      "wrong line identified": {
+       "none identified": 15,
+       "incorrect": 1,
+       "correct": 2
+      }
+     }
+    }
+   }
+  }
+ },
+ "supported_share": {
+  "typed": {
+   "k": 2223,
+   "n": 3166,
+   "value": 0.7021478205938092,
+   "lower95": 0.685878665093135,
+   "upper95": 0.7180427091532569
+  },
+  "typed with OCR-like noise": {
+   "k": 578,
+   "n": 845,
+   "value": 0.6840236686390533,
+   "lower95": 0.6514842023668348,
+   "upper95": 0.7152734589155814
+  },
+  "both": {
+   "k": 2801,
+   "n": 4011,
+   "value": 0.6983295936175518,
+   "lower95": 0.6838599118749451,
+   "upper95": 0.7125098352555714
+  }
+ }
+}

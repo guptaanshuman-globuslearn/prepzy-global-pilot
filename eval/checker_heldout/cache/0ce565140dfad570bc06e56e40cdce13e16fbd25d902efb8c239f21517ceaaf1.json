@@ -1,0 +1,1 @@
+{"payload": {"lines": ["h(x+4)-h(x)=18", "4m=18", "m=\\frac{9}{2}", "h(x)=7+\\frac{9}{2}(x-1)", "52=7+\\frac{9}{2}(x-1)", "x=11", "Answer: 11"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 125, "output_tokens": 153, "usd": "0.00078225", "at": "2026-11-19T08:09:25+00:00"}}

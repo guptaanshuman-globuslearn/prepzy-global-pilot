@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Multiply both sides by 21:", "105 - 6(3y - 1) = 7(y + 4)", "105 - 18y + 6 = 7y + 28", "111 - 18y = 7y + 28", "83 = 25y", "y = 83/25", "Answer: 83/25"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 123, "output_tokens": 183, "usd": "0.00091575", "at": "2026-11-19T08:08:44+00:00"}}

@@ -1,0 +1,232 @@
+[
+ {
+  "id": "Q-ccf4fff9",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A rectangular sheet is 33 inches by 14 inches. A trapezoidal label on the sheet has parallel sides of 14 inches and 8 inches and a height of 7 inches. The part of the sheet not covered by the label has an area of how many square inches?"
+ },
+ {
+  "id": "Q-109c6561",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "An annular sector is bounded by two concentric circular arcs and two radial segments. The outer radius is 5 feet longer than the inner radius. The outer arc is 22 feet longer than the inner arc, and the area of the sector is 165 square feet. What is the outer radius, in feet?"
+ },
+ {
+  "id": "Q-26dc6ac3",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 10, the remainder is 9. What is the remainder when n + 8 is divided by 10?",
+  "choices": {
+   "A": "8",
+   "B": "9",
+   "C": "7",
+   "D": "17",
+   "E": "6"
+  }
+ },
+ {
+  "id": "Q-24e1aefd",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Of 74 students, 19 take French, 13 take Spanish and 3 take both. A student who takes Spanish is chosen at random. What is the probability that the student also takes French?",
+  "choices": {
+   "A": "3/13",
+   "B": "13/74",
+   "C": "19/74",
+   "D": "3/74",
+   "E": "3/19"
+  }
+ },
+ {
+  "id": "Q-86a3c253",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 4 numbers is 13. 3 of the numbers are 8, 14 and 11. What is the remaining number?"
+ },
+ {
+  "id": "Q-1adb2f56",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A decorative panel consists of a rectangle with a trapezoid attached along its top edge. The rectangle is 18 inches wide and 5 inches high. The trapezoid has parallel sides of lengths 18 inches and 10 inches. The total area of the panel is 118 square inches. If the trapezoid's height is x inches, what is x?"
+ },
+ {
+  "id": "Q-27f3942d",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "In triangle ABC, AB = AC, and point D lies on BC between B and C. The measure of angle BAD is 3 times the measure of angle DAC. If the measure of angle ADC is 109 degrees, what is the measure of angle ACB, in degrees?"
+ },
+ {
+  "id": "Q-73f5b16b",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "For the following 8 shipment weights, what is the sum of the median, the mode, and the range?\n\n48, 17, 51, 24, 42, 10, 48, 32",
+  "choices": {
+   "A": "101",
+   "B": "136",
+   "C": "126",
+   "D": "122",
+   "E": "121"
+  }
+ },
+ {
+  "id": "Q-4cbc7fb2",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 3x + 1 = 16. Quantity A: x. Quantity B: 6.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-47c65449",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 5, the remainder is 4. What is the remainder when n + 4 is divided by 5?",
+  "choices": {
+   "A": "8",
+   "B": "3",
+   "C": "4",
+   "D": "2",
+   "E": "6"
+  }
+ },
+ {
+  "id": "Q-de3f3451",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In triangle ABC, the measure of angle A is (x + 24)°, and the measure of angle B is (2x - 18)°. An exterior angle at C, formed by extending one side of the triangle, measures 114°. What is the value of x?",
+  "choices": {
+   "A": "20",
+   "B": "54",
+   "C": "36",
+   "D": "96",
+   "E": "24"
+  }
+ },
+ {
+  "id": "Q-0f8a2306",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When an item is sold for Rs. 18,700 the owner loses 15%. At what price should that plot be sold for a gain of 15%?",
+  "choices": {
+   "A": "25000",
+   "B": "25300",
+   "C": "26000",
+   "D": "26300",
+   "E": "27000"
+  }
+ },
+ {
+  "id": "Q-f2591318",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 5x + 2 = 22. Quantity A: x. Quantity B: 3.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-d5efa3ad",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 3x + 7 = 16. Quantity A: x. Quantity B: 2.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-ad80ab08",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A circular fountain is centered in a square courtyard. The square courtyard has side length 24 feet, and the shortest distance from the edge of the fountain to each side of the courtyard is 1 feet. The area of the fountain is xπ square feet. What is x?"
+ },
+ {
+  "id": "Q-23c4b3f2",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "What is the sum of the solutions of x² − 13x + 40 = 0?"
+ },
+ {
+  "id": "Q-047edc1d",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A shipment label lists the total number of small parts as 30^2 - 27^2. The total is known to be 9 times a prime number x. What is x?"
+ },
+ {
+  "id": "Q-61526170",
+  "exam": "GRE Quant",
+  "answer_format": "Quantitative comparison: reply A, B, C or D.",
+  "stem": "Given: 2x + 3 = 19. Quantity A: x. Quantity B: 7.",
+  "choices": {
+   "A": "Quantity A is greater.",
+   "B": "Quantity B is greater.",
+   "C": "The two quantities are equal.",
+   "D": "The relationship cannot be determined from the information given."
+  }
+ },
+ {
+  "id": "Q-01cd568e",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "Over seven shifts, a clerk recorded the following numbers of applications processed: 21, 13, 26, 17, 21, 24, 17. What is the range of these seven numbers?"
+ },
+ {
+  "id": "Q-38902dd9",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A file box contains 4 green folders and 8 yellow folders. Two folders are selected at random without replacement. What is the probability that exactly one of the folders selected is yellow?",
+  "choices": {
+   "A": "4/9",
+   "B": "0.5",
+   "C": "10/11",
+   "D": "8/33",
+   "E": "16/33"
+  }
+ },
+ {
+  "id": "Q-dfa7fd10",
+  "exam": "GRE Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 6, the remainder is 4. What is the remainder when n + 6 is divided by 6?",
+  "choices": {
+   "A": "5",
+   "B": "0",
+   "C": "4",
+   "D": "10",
+   "E": "3"
+  }
+ },
+ {
+  "id": "Q-adb40a87",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 5 numbers is 10. 4 of the numbers are 4, 7, 5 and 8. What is the remaining number?"
+ },
+ {
+  "id": "Q-408f77d5",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "In a batch of tiles, 1/6 of the items were rejected during an initial check. Of the items not rejected, 40 percent were set aside for review. The remaining 143 items were shipped. How many items were in the batch originally?"
+ },
+ {
+  "id": "Q-cadedd23",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "A price is increased by 10% and the new price is then decreased by 10%. By what percent has the original price changed overall? (Use a negative number for a decrease.)"
+ },
+ {
+  "id": "Q-cadb9a9f",
+  "exam": "GRE Quant",
+  "answer_format": "Numeric entry: reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 4 numbers is 19. 3 of the numbers are 14, 13 and 25. What is the remaining number?"
+ }
+]

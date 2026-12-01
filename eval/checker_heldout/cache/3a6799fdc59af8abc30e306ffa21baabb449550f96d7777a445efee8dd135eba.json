@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let x be the fraction invested in Fund X.", "1.2x + 0.9(1 - x) = 1.08", "0.3x = 0.18", "x = 0.6 = 3/5", "Answer: 3/5"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 141, "output_tokens": 127, "usd": "0.00067725", "at": "2026-11-19T08:17:48+00:00"}}

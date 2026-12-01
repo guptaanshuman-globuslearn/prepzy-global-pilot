@@ -1,0 +1,51 @@
+{
+  "id": "toefl_english",
+  "name": "TOEFL English — multistage Reading and Listening, Build a Sentence",
+  "exam": "TOEFL",
+  "version": "2026.11-multistage1",
+  "source_note": "Original template-generated practice content only. These are not official TOEFL questions. Completion keys are reconstructed from original source words; sentence-order keys are reconstructed from canonical authored tile sequences. The 2026 task naming is based on the official ETS overview linked in docs/19_P1_ENGLISH_VERBAL.md. v0.16 adds one original multistage Form A (router + easier + harder module) for Reading and Listening and a ten-item Build a Sentence set; see docs/41_TOEFL_V016.md.",
+  "content_areas": [
+    "Reading",
+    "Writing",
+    "Listening"
+  ],
+  "answer_formats": [
+    "multiple_choice_one",
+    "word_completion",
+    "word_order"
+  ],
+  "skills": {
+    "toefl.reading.complete_the_words": {
+      "name": "Complete the Words",
+      "content_area": "Reading"
+    },
+    "toefl.writing.build_sentence": {
+      "name": "Build a Sentence",
+      "content_area": "Writing"
+    },
+    "toefl.reading.read_in_daily_life": {
+      "name": "Read in Daily Life",
+      "content_area": "Reading"
+    },
+    "toefl.reading.read_academic_passage": {
+      "name": "Read an Academic Passage",
+      "content_area": "Reading"
+    },
+    "toefl.listening.choose_a_response": {
+      "name": "Listen and Choose a Response",
+      "content_area": "Listening"
+    },
+    "toefl.listening.conversation": {
+      "name": "Listen to a Conversation",
+      "content_area": "Listening"
+    },
+    "toefl.listening.announcement": {
+      "name": "Listen to an Announcement",
+      "content_area": "Listening"
+    },
+    "toefl.listening.academic_talk": {
+      "name": "Listen to an Academic Talk",
+      "content_area": "Listening"
+    }
+  }
+}

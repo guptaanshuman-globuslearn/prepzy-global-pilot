@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-9ce43978",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Total 234/6=39; two-step context, band 1"
+ },
+ {
+  "id": "Q-423be8ce",
+  "my_answer": "1890",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "3500*.9*3/5; two-step context"
+ },
+ {
+  "id": "Q-87d6d39f",
+  "my_answer": "25",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Range gives x=25 or 61; median selects 25"
+ },
+ {
+  "id": "Q-2b30d325",
+  "my_answer": "14",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Roots 6,14; common root 6 gives 6,8,14 product 672"
+ },
+ {
+  "id": "Q-8415fbbe",
+  "my_answer": "27",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Union 47, both 15, photo 27"
+ },
+ {
+  "id": "Q-747fb770",
+  "my_answer": "25",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "r=12, outer 13, area 25pi; grammar: 'width 1 feet'"
+ },
+ {
+  "id": "Q-90b24b82",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single step 6/10=3/5; bare conditional probability"
+ },
+ {
+  "id": "Q-e257d90f",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=2; single-step QC"
+ },
+ {
+  "id": "Q-97933bf3",
+  "my_answer": "22",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single concept, two bare steps, no context"
+ },
+ {
+  "id": "Q-d384324b",
+  "my_answer": "4",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "49-22+10=37, mod 11 =4; easy band 1"
+ },
+ {
+  "id": "Q-b6889c13",
+  "my_answer": "612",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "k=68, total 9k=612; solid multi-step"
+ },
+ {
+  "id": "Q-8e2711a8",
+  "my_answer": "14",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single step 952/68"
+ },
+ {
+  "id": "Q-bd0de0d1",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "x=240; grammar: '1 tubes left over'"
+ },
+ {
+  "id": "Q-38250935",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=7; trivial QC"
+ },
+ {
+  "id": "Q-9e944b4a",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step proportion; 36"
+ },
+ {
+  "id": "Q-3c697b7f",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Distance 3 km, 30 min; low band 1"
+ },
+ {
+  "id": "Q-c9c822ec",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "15+10n=90+5n, n=15; easy"
+ },
+ {
+  "id": "Q-01df0635",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single step: 17 mod 12 =5"
+ },
+ {
+  "id": "Q-ce2074b2",
+  "my_answer": "7",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Sum of roots =7, bare drill"
+ },
+ {
+  "id": "Q-e02e77be",
+  "my_answer": "A, C, E",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Table lookup; stem 'more than 100 hundred books' confusing (units); Fairley 100 boundary"
+ },
+ {
+  "id": "Q-0a27489f",
+  "my_answer": "9",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "b=1, a in 2..4, c 0..2 =9"
+ },
+ {
+  "id": "Q-fcd42464",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=5<6; trivial QC"
+ },
+ {
+  "id": "Q-db0f6edf",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "21n/32=15750, n=24000"
+ },
+ {
+  "id": "Q-3c485bae",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=180k+4 >966 gives 1084"
+ },
+ {
+  "id": "Q-2f275cfc",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=9>8; trivial QC"
+ }
+]

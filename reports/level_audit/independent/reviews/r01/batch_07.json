@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-ccf4fff9",
+  "my_answer": "385",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Rectangle minus trapezoid, 3 steps; low-end GRE geometry"
+ },
+ {
+  "id": "Q-109c6561",
+  "my_answer": "10",
+  "key_right": null,
+  "level": "above",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Annular sector needs arc-angle insight; calculus-free but multi-step, upper-core"
+ },
+ {
+  "id": "Q-26dc6ac3",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder drill"
+ },
+ {
+  "id": "Q-24e1aefd",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step conditional probability; irrelevant 74 total"
+ },
+ {
+  "id": "Q-86a3c253",
+  "my_answer": "19",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare mean drill, 2 steps"
+ },
+ {
+  "id": "Q-1adb2f56",
+  "my_answer": "2",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Composite area, 3 steps; foundation"
+ },
+ {
+  "id": "Q-27f3942d",
+  "my_answer": "52",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Isosceles plus angle chase; multi-step"
+ },
+ {
+  "id": "Q-73f5b16b",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Median/mode/range combined; routine but multi-part"
+ },
+ {
+  "id": "Q-4cbc7fb2",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step linear equation QC (x=5)"
+ },
+ {
+  "id": "Q-47c65449",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder drill"
+ },
+ {
+  "id": "Q-de3f3451",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Exterior angle then linear equation; foundation"
+ },
+ {
+  "id": "Q-0f8a2306",
+  "my_answer": "B",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Two-step profit/loss; stem says 'item' then 'plot' inconsistently"
+ },
+ {
+  "id": "Q-f2591318",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step linear equation QC (x=4)"
+ },
+ {
+  "id": "Q-d5efa3ad",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step linear equation QC (x=3)"
+ },
+ {
+  "id": "Q-ad80ab08",
+  "my_answer": "121",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "Short geometry; grammar defect '1 feet'"
+ },
+ {
+  "id": "Q-23c4b3f2",
+  "my_answer": "13",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Sum of roots drill, single concept"
+ },
+ {
+  "id": "Q-047edc1d",
+  "my_answer": "19",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Difference of squares plus prime; 3 steps"
+ },
+ {
+  "id": "Q-61526170",
+  "my_answer": "A",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "One-step linear equation QC (x=8)"
+ },
+ {
+  "id": "Q-01cd568e",
+  "my_answer": "13",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare range drill, single step"
+ },
+ {
+  "id": "Q-38902dd9",
+  "my_answer": "E",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Two-case probability without replacement; foundation"
+ },
+ {
+  "id": "Q-dfa7fd10",
+  "my_answer": "C",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Single-step remainder drill (trivial: adding the divisor)"
+ },
+ {
+  "id": "Q-adb40a87",
+  "my_answer": "26",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare mean drill, 2 steps"
+ },
+ {
+  "id": "Q-408f77d5",
+  "my_answer": "286",
+  "key_right": null,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Sequential fractions/percent, 3 steps in context"
+ },
+ {
+  "id": "Q-cadedd23",
+  "my_answer": "-1",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Classic well-known two-step percent trick, no context"
+ },
+ {
+  "id": "Q-cadb9a9f",
+  "my_answer": "24",
+  "key_right": null,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "Bare mean drill, 2 steps"
+ }
+]

@@ -1,0 +1,1 @@
+{"payload": {"work": "For a linear function, slope = (23-11)/(5-2) = 12/3 = 4. So f(x)=4x+b. Using f(2)=11 gives 8+b=11, so b=3. Therefore f(0)=3.", "answer": "3"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 63, "output_tokens": 71, "usd": "0.0012225", "at": "2026-11-19T08:05:02+00:00"}}

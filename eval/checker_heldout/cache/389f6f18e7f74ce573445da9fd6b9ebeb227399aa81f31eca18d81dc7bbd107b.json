@@ -1,0 +1,1 @@
+{"payload": {"lines": ["$315 is 75% of the marked price, so marked price = 315 \u00f7 0.75 = $420.", "$420 is 140% of the cost, so cost = 420 \u00f7 1.4 = $300.", "Answer: 300"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 139, "output_tokens": 158, "usd": "0.00081525", "at": "2026-11-19T08:17:07+00:00"}}

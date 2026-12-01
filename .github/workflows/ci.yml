@@ -1,0 +1,437 @@
+# Prepzy Global CI (docs/51_TESTING_AND_CICD.md, section 2a "Test stages").
+#
+#   stage      pytest selection                      when
+#   fast       -m fast                                every push to any branch and every pull request
+#   standard   -m "fast or standard"                  pull request to main, push to main, nightly, tag
+#   nightly    -m "fast or standard or nightly"       nightly schedule (nightly.yml calls this file), manual run, tag
+#                                                     (run as two jobs: `standard` above, then `-m nightly`)
+#
+# Also on every run: lint, secret scan of the full history, dependency audit.
+# Pull request to main, nightly, manual run and tag: PostgreSQL, browser e2e, content audit, docker smoke.
+# Release gate (benchmark, 150 per template, enforced): push to main, nightly, manual run, tag (deploy.yml).
+# Pull requests get the small release-audit, reported and never blocking.
+# The schedule itself lives in nightly.yml, which calls this workflow (so `github.event_name` is `schedule` here).
+#
+# No secrets are needed by this workflow. Tool versions are pinned in `env` below and in pyproject [ci].
+# Memory: pytest-xdist uses `-n 2` at most (GitHub runners have 4 cores; the 2-core build machine and a larger
+# worker count both ran out of memory with the bank and generation tests). The browser tests run serially.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request or branch cancels the run in progress. Runs on main and on tags
+# are never cancelled: each of them is a release-gate record.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  PYTHON_DEFAULT: "3.12"            # the Dockerfile's Python
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONPATH: src
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.18.4
+  HADOLINT_IMAGE: hadolint/hadolint:v2.12.0
+
+jobs:
+  # ------------------------------------------------------------------------------------------- plan
+  # One place that decides which stages this event runs; every other job reads these outputs.
+  plan:
+    name: plan (which stages run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      standard: ${{ steps.decide.outputs.standard }}
+      full: ${{ steps.decide.outputs.full }}
+      gate: ${{ steps.decide.outputs.gate }}
+    steps:
+      - id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          standard=false; full=false; gate=false
+          if [ "$EVENT" = "pull_request" ] && [ "$BASE_REF" = "main" ]; then standard=true; fi
+          if [ "$REF" = "refs/heads/main" ] && [ "$EVENT" = "push" ]; then standard=true; gate=true; fi
+          case "$EVENT" in schedule|workflow_dispatch) full=true ;; esac
+          case "$REF" in refs/tags/v*) full=true ;; esac
+          if [ "$full" = true ]; then standard=true; gate=true; fi
+          { echo "standard=$standard"; echo "full=$full"; echo "gate=$gate"; } >> "$GITHUB_OUTPUT"
+          echo "standard=$standard full=$full gate=$gate (event $EVENT, ref $REF)"
+
+  # ------------------------------------------------------------------------------------------- lint
+  lint:
+    name: lint and static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # gitleaks scans the history, not only the tip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: install lint tools
+        run: pip install -e ".[ci]"
+      - name: ruff (rule set in pyproject.toml)
+        run: python -m ruff check --output-format=github src tests scripts
+      - name: every module compiles
+        run: python -m compileall -q src tests scripts
+      - name: no eval() or exec() in src
+        # ruff S102/S307 cover the same ground; this grep is the independent second check.
+        # A method call such as poly.eval(x) is not the builtin and is allowed.
+        run: |
+          if grep -RnE '(^|[^.[:alnum:]_])(eval|exec)[[:space:]]*\(' src --include='*.py' \
+               | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(#|def )'; then
+            echo "::error::eval()/exec() found in src"
+            exit 1
+          fi
+      - name: shell scripts (shellcheck)
+        run: shellcheck --severity=warning scripts/*.sh
+      - name: test shards cover every test file exactly once
+        run: python scripts/ci_split.py --shards 2 --check
+      - name: every test file has exactly one stage (fast, standard or nightly)
+        run: python scripts/test_stages.py --check
+      - name: secret scan (gitleaks, findings redacted)
+        run: >-
+          docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" detect --source /repo
+          --config /repo/.gitleaks.toml --redact --no-banner --exit-code 1
+      - name: dependency audit of the production lock (pip-audit)
+        run: python -m pip_audit --requirement requirements.lock --require-hashes --disable-pip --strict --progress-spinner off
+      - name: Dockerfile lint (hadolint)
+        run: docker run --rm -i "$HADOLINT_IMAGE" hadolint --failure-threshold warning - < Dockerfile
+
+  # ------------------------------------------------------------------------------------------- unit
+  # ------------------------------------------------------------------------------------------- fast
+  # Stage 1. Every push and every pull request. Target: under 5 minutes (docs/51 section 2a for the measured time).
+  fast:
+    name: fast stage (SQLite, Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci]"
+      - name: pytest -m fast
+        run: python -m pytest -q -p no:cacheprovider -m fast -n 2 --dist loadfile --junitxml=junit-fast.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-fast
+          path: junit-fast.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------------------- standard
+  # Stage 2 (cumulative: fast plus standard). Pull request to main, push to main, nightly, tag.
+  standard:
+    name: standard stage (SQLite, Python ${{ matrix.python }})
+    needs: [plan, fast]
+    if: ${{ needs.plan.outputs.standard == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci]"
+      - name: pytest -m "fast or standard" (coverage data kept for the floor check on full runs)
+        env:
+          COVERAGE_FILE: .coverage.standard
+        run: >-
+          python -m pytest -q -p no:cacheprovider -m "fast or standard" -n 2 --dist loadfile
+          --cov --cov-report= --junitxml=junit-standard.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: standard-py${{ matrix.python }}
+          path: |
+            .coverage.standard
+            junit-standard.xml
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------------------- nightly
+  # Stage 3, the slow tier: bank and generation verification, mock/adaptive, robustness sweep. Together with
+  # `standard` (which already ran fast and standard in this workflow) it is the full suite.
+  nightly-stage:
+    name: nightly stage (slow tier, SQLite, Python 3.12)
+    needs: [plan, fast]
+    if: ${{ needs.plan.outputs.full == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci]"
+      - name: pytest -m nightly
+        env:
+          COVERAGE_FILE: .coverage.nightly
+        run: >-
+          python -m pytest -q -p no:cacheprovider -m nightly -n 2 --dist loadfile
+          --cov --cov-report= --durations=25 --junitxml=junit-nightly.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-stage
+          path: |
+            .coverage.nightly
+            junit-nightly.xml
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # --------------------------------------------------------------------------------------- coverage
+  # The floor in .github/coverage-floor.txt applies to the whole suite, so it is checked on full runs only,
+  # on the combined data of the standard stage (Python 3.12) and the nightly stage.
+  coverage:
+    name: coverage floor (full runs)
+    needs: [plan, standard, nightly-stage]
+    if: ${{ needs.plan.outputs.full == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci]"
+      - uses: actions/download-artifact@v4
+        with:
+          name: standard-py3.12
+          path: cov
+      - uses: actions/download-artifact@v4
+        with:
+          name: nightly-stage
+          path: cov
+      - name: combine and check the floor
+        run: |
+          floor="$(tr -d '[:space:]' < .github/coverage-floor.txt)"
+          cp cov/.coverage.standard cov/.coverage.nightly .
+          python -m coverage combine .coverage.standard .coverage.nightly
+          python -m coverage report --skip-covered --fail-under="$floor" | tee coverage.txt
+          { echo "Line coverage floor ${floor}%"; echo '```'; tail -n 3 coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # --------------------------------------------------------------------------------------- postgres
+  # With PREPZY_TEST_POSTGRES_URL set every ephemeral test store is a throw-away schema on this server
+  # (db.py), so the whole suite exercises the Postgres path, including tests/regression parity.
+  postgres:
+    name: tests and migrations (PostgreSQL 16)
+    needs: plan
+    if: ${{ needs.plan.outputs.standard == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: prepzy          # throw-away service container, not a secret
+          POSTGRES_DB: prepzy_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PREPZY_TEST_POSTGRES_URL: postgresql://postgres:prepzy@localhost:5432/prepzy_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci,postgres]"
+      # First, while the database is still empty: the production release step.
+      - name: migrate up from an empty database
+        run: DATABASE_URL="$PREPZY_TEST_POSTGRES_URL" python -m prepzy_check.migrate up
+      - name: migrate status reports nothing pending
+        run: DATABASE_URL="$PREPZY_TEST_POSTGRES_URL" python -m prepzy_check.migrate status
+      - name: migrations replay, upgrade from every earlier release
+        run: python scripts/migration_check.py replay --url "$PREPZY_TEST_POSTGRES_URL"
+      - name: SQLite and PostgreSQL schemas match
+        run: python scripts/migration_check.py parity --url "$PREPZY_TEST_POSTGRES_URL"
+      - name: suite on PostgreSQL, serial (parallel runs on one server are not verified yet); full suite on full runs
+        env:
+          FULL: ${{ needs.plan.outputs.full }}
+        run: |
+          if [ "$FULL" = true ]; then expr='fast or standard or nightly'; else expr='fast or standard'; fi
+          python -m pytest -q -p no:cacheprovider -m "$expr" --junitxml=junit-postgres.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postgres-junit
+          path: junit-postgres.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # -------------------------------------------------------------------------------------------- e2e
+  e2e:
+    name: browser end-to-end (Playwright)
+    needs: plan
+    if: ${{ needs.plan.outputs.standard == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PREPZY_E2E_TRACE_DIR: e2e-traces       # tests/e2e/conftest.py keeps the trace of each failed test here
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci,e2e]"
+      - run: python -m playwright install --with-deps chromium
+      # serial on purpose: no xdist here, browser workers crash on memory
+      - run: python -m pytest -q -p no:cacheprovider -m e2e tests/e2e --junitxml=junit-e2e.xml
+      - name: upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-traces
+          path: |
+            e2e-traces/
+            junit-e2e.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ------------------------------------------------------------------------------------------ audit
+  audit:
+    name: content audit and release gate
+    needs: plan
+    if: ${{ needs.plan.outputs.standard == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ci]"
+      - name: content-audit (any error fails)
+        run: python -m prepzy_check.tools content-audit > content-audit.txt || { grep -E '^\S|ERROR' content-audit.txt; exit 1; }
+      - name: content-audit summary
+        if: always()
+        run: |
+          {
+            echo "### content-audit"
+            echo '```'
+            grep -E '^\S' content-audit.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Pull requests: the small release-audit is informative. It is reported in the job summary and as a
+      # warning annotation and does not block the merge (docs/16: at 2 cases per template the statistical
+      # bound cannot be met; the enforced gate is the benchmark below).
+      - name: release-audit, small (pull requests - reported, not blocking)
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p reports/ci
+          rc=0
+          python -m prepzy_check.tools release-audit --per-template 2 --seed 7 --out reports/ci/release-audit > release-audit.txt || rc=$?
+          {
+            echo "### release-audit (small, informative on pull requests)"
+            echo '```'
+            grep -E '^\S' release-audit.txt || true
+            echo '```'
+            echo "Exit status $rc. The enforced release gate (benchmark, 150 per template) runs on main and on tags."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning title=release-audit::small release-audit not met on this pull request (informative; enforced on main and tags)"
+          fi
+
+      # main, tags, nightly, manual runs: the release gate. A non-PASS row makes the command exit 1 and
+      # that fails this job. There is no `|| true`, no continue-on-error and no warning fallback here.
+      - name: release gate - benchmark, 150 per template (enforced)
+        if: needs.plan.outputs.gate == 'true'
+        run: |
+          mkdir -p reports
+          set -o pipefail
+          python -m prepzy_check.tools benchmark --per-template 150 --out reports/ci | tee benchmark.txt | tail -n 60
+      - name: release gate summary
+        if: always() && needs.plan.outputs.gate == 'true' && hashFiles('reports/ci.md') != ''
+        run: cat reports/ci.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-reports
+          path: |
+            content-audit.txt
+            release-audit.txt
+            benchmark.txt
+            reports/ci.md
+            reports/ci.json
+            reports/ci/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # ----------------------------------------------------------------------------------------- docker
+  docker:
+    name: image build and compose smoke
+    needs: plan
+    if: ${{ needs.plan.outputs.standard == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE: docker compose --env-file .env.ci -f docker-compose.yml -f docker-compose.ci.yml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_DEFAULT }}
+      - uses: docker/setup-buildx-action@v3
+      - name: build the image (layer cache from earlier runs)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: prepzy-check:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: the image runs as a non-root user
+        run: test "$(docker run --rm --entrypoint id prepzy-check:ci -u)" = "10001"
+      - name: fresh random secrets for the stack (never printed)
+        run: python scripts/make_local_env.py --out .env.ci --force > /dev/null
+      - name: compose up with the image built above (PostgreSQL, Mailpit, migrate, app)
+        run: $COMPOSE up -d db mail app
+      - name: smoke test (verify-mode sign-up finished through Mailpit)
+        run: SMOKE_TIMEOUT=180 MAILPIT_URL=http://127.0.0.1:8025 bash scripts/smoke.sh http://127.0.0.1:8000
+      - name: container state and logs
+        if: failure()
+        run: |
+          $COMPOSE ps -a
+          $COMPOSE logs --no-color --tail 120 migrate app
+      - name: compose down
+        if: always()
+        run: |
+          $COMPOSE down -v --remove-orphans
+          rm -f .env.ci

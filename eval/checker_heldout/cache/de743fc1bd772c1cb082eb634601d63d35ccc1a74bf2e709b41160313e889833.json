@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Let a student ticket cost x dollars, so an adult ticket costs x+8.", "The total is 3(x+8)+5x=88.", "8x+24=88", "8x=64", "x=8", "Answer: 8"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 131, "output_tokens": 125, "usd": "0.00066075", "at": "2026-11-19T08:17:29+00:00"}}

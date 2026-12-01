@@ -1,0 +1,1 @@
+{"payload": {"work": "Mean 14 for 5 numbers gives total 5\u00d714=70. The four known numbers sum to 8+12+15+19=54. Fifth number = 70\u221254=16.", "answer": "16"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 76, "output_tokens": 56, "usd": "0.00103", "at": "2026-11-19T08:05:56+00:00"}}

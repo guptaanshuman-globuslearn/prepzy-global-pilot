@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "nonzero constant", "x": "variable"}, "equations": ["2*a**2 - 10 + 3 = 0"], "target": "5/a - 2"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1284, "output_tokens": 46, "usd": "0.00117", "at": "2026-11-19T08:21:44+00:00"}}

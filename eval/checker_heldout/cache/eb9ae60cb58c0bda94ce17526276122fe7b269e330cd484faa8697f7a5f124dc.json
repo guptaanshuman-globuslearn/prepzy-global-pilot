@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "angle A", "p": "intersection point of the internal angle bisectors of angles B and C"}, "equations": ["a = 68"], "target": "90 + a/2"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1286, "output_tokens": 48, "usd": "0.0011805", "at": "2026-11-19T08:21:13+00:00"}}

@@ -1,0 +1,29 @@
+{
+  "id": "act_science",
+  "name": "ACT Science (optional section)",
+  "exam": "ACT",
+  "version": "2026.11-v15",
+  "source_note": "Original fictional experiments; every chart is drawn from stored data and every data-question key is computed by prepzy_check.act_science. Not official ACT items.",
+  "content_areas": [
+    "Interpretation of Data",
+    "Scientific Investigation",
+    "Evaluation of Models, Inferences and Experimental Results"
+  ],
+  "answer_formats": [
+    "multiple_choice"
+  ],
+  "skills": {
+    "act.science.data_representation": {
+      "name": "Reading and interpreting data",
+      "content_area": "Interpretation of Data"
+    },
+    "act.science.research_summaries": {
+      "name": "Experimental design and investigation",
+      "content_area": "Scientific Investigation"
+    },
+    "act.science.conflicting_viewpoints": {
+      "name": "Evaluating models and viewpoints",
+      "content_area": "Evaluation of Models, Inferences and Experimental Results"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"y": "positive number"}, "equations": ["y**(1/2)*y**(1/4) = 27"], "target": "y**(1/4)"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1282, "output_tokens": 229, "usd": "0.01328", "at": "2026-11-19T08:23:11+00:00"}}

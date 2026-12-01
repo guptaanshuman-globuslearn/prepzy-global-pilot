@@ -1,0 +1,215 @@
+{
+ "seeds_total": 55,
+ "to_run": 30,
+ "drafter": "gpt-5.5-2026-04-23",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "9",
+ "accepted": 4,
+ "rejected": [
+  {
+   "seed_id": "gmat-seed-032",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-004",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 2 is below the target band 3: add reasoning steps or combine concepts"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-018",
+   "budget": null,
+   "error": null,
+   "last_errors": []
+  },
+  {
+   "seed_id": "gmat-seed-039",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3778",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-059",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3784",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-064",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3784",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-067",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3784",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-072",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3776",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-074",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3766",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-076",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3783",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-006",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3790",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-011",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3799",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-023",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3790",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-025",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3790",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-041",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3799",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-045",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3798",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-047",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3807",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-048",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3799",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-050",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3789",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-052",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3798",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-057",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3790",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-060",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3805",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-069",
+   "budget": "cap 9 USD: spent 8.7540, this call could cost 0.3798",
+   "error": null,
+   "last_errors": null
+  },
+  {
+   "seed_id": "gmat-seed-040",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 seeds failed: UnsafeExpressionError: characters or keywords not allowed (x200)"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-030",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "1 of 200 seeds failed: SpecError: the worked solution checks incorrect, not correct (x1)"
+   ]
+  },
+  {
+   "seed_id": "gmat-seed-053",
+   "budget": "cap 9 USD: spent 8.7906, this call could cost 0.3785",
+   "error": null,
+   "last_errors": null
+  }
+ ],
+ "gate_stats": {
+  "gmat-seed-019": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-018": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-035": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-039": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-046": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-053": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  },
+  "gmat-seed-043": {
+   "near_copy_worst_overlap": 0.0,
+   "same_number_set_items": 0,
+   "level_share_at_or_above_target": 1.0
+  }
+ },
+ "near_copy_rejected_seeds": [],
+ "drafter_snapshot": "gpt-5.5-2026-04-23",
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "spend_usd": "8.6984"
+}

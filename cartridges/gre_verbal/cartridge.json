@@ -1,0 +1,32 @@
+{
+  "id": "gre_verbal",
+  "name": "GRE Verbal Reasoning",
+  "exam": "GRE",
+  "version": "2026.11-coverage1",
+  "source_note": "Original reading passages, text-completion templates and a small curated synonym-pair set for sentence equivalence. No official or published questions are copied or paraphrased. Passage questions require exact supporting spans and code-generated distractors. No GRE scaled score is reported by this section mock.",
+  "content_areas": [
+    "Reading Comprehension",
+    "Text Completion",
+    "Sentence Equivalence"
+  ],
+  "answer_formats": [
+    "multi_blank_choice",
+    "multiple_choice_multi",
+    "multiple_choice_one",
+    "passage_select"
+  ],
+  "skills": {
+    "gre.verbal.reading_comprehension": {
+      "name": "Reading Comprehension",
+      "content_area": "Reading Comprehension"
+    },
+    "gre.verbal.text_completion": {
+      "name": "Text Completion",
+      "content_area": "Text Completion"
+    },
+    "gre.verbal.sentence_equivalence": {
+      "name": "Sentence Equivalence",
+      "content_area": "Sentence Equivalence"
+    }
+  }
+}

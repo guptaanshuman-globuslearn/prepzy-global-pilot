@@ -1,0 +1,248 @@
+[
+ {
+  "id": "Q-11f77919",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In an archive, 51% of the documents contain a table, 69% contain a graph, and 17% contain neither a table nor a graph. One document is chosen at random from the documents that contain exactly one of a table or a graph. What is the probability that the chosen document contains a table?",
+  "choices": {
+   "A": "7/23",
+   "B": "0.4375",
+   "C": "0.14",
+   "D": "16/23"
+  }
+ },
+ {
+  "id": "Q-8da9f00d",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 20% discount, a backpack sells for $256. What was the price before the discount?",
+  "choices": {
+   "A": "$204.8",
+   "B": "$320",
+   "C": "$330",
+   "D": "$307.2"
+  }
+ },
+ {
+  "id": "Q-1249742c",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 6 numbers is 13. 5 of the numbers are 14, 7, 14, 8 and 9. What is the remaining number?"
+ },
+ {
+  "id": "Q-cc549fa5",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The mean of 4 numbers is 10. 3 of the numbers are 7, 11 and 10. What is the remaining number?"
+ },
+ {
+  "id": "Q-5632db72",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A data set contains 13 numbers. Its median is 53. The 6 numbers less than the median have a mean of 41. Of the 6 numbers greater than the median, 5 have a mean of 59, and the remaining number is x. If the mean of the whole data set is 52, what is the value of x?"
+ },
+ {
+  "id": "Q-66ba1c99",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A lamp costs $140 after a 50% discount. What was its original price?",
+  "choices": {
+   "A": "$70",
+   "B": "$210",
+   "C": "$290",
+   "D": "$280"
+  }
+ },
+ {
+  "id": "Q-4a599b1e",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "In a triangle-shaped support, two interior angles measure x° and (x + 23)°. At the third vertex, an exterior angle adjacent to the triangle's interior angle measures 83°. What is the value of x?"
+ },
+ {
+  "id": "Q-676db3b6",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "The height, in feet, of a fountain spray t seconds after leaving a nozzle is modeled by -4t^2 + 32t + 22. The fountain spray reaches a greatest height of 86 feet. At what value of t, in seconds, does it reach this greatest height?"
+ },
+ {
+  "id": "Q-b2544f5d",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bicycle now sells for $352, which is 60% more than it used to cost. What did it cost before?",
+  "choices": {
+   "A": "$230",
+   "B": "$140.8",
+   "C": "$292",
+   "D": "$220"
+  }
+ },
+ {
+  "id": "Q-3cbe5c6d",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If f(x) = 5x − 2 and g(x) = x² + 9, what is the value of f(g(3))?",
+  "choices": {
+   "A": "234",
+   "B": "88",
+   "C": "178",
+   "D": "43"
+  }
+ },
+ {
+  "id": "Q-e265e08b",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bag holds 3 red, 9 blue and 6 green marbles. One marble is drawn at random. What is the probability that it is not red?",
+  "choices": {
+   "A": "1/6",
+   "B": "5/6",
+   "C": "1/2",
+   "D": "5"
+  }
+ },
+ {
+  "id": "Q-4792cb94",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "What is the solution to √(4x + 21) = 5?"
+ },
+ {
+  "id": "Q-1a368992",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A community garden had collected 25% of its fundraising goal. After receiving $336 more, it had collected 60% of the goal. What was the fundraising goal, in dollars?",
+  "choices": {
+   "A": "$560",
+   "B": "$3840",
+   "C": "$1600",
+   "D": "$960"
+  }
+ },
+ {
+  "id": "Q-9d858ab3",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bag holds 8 red, 2 blue and 7 green marbles. One marble is drawn at random. What is the probability that it is not red?",
+  "choices": {
+   "A": "2/17",
+   "B": "8/17",
+   "C": "9/8",
+   "D": "9/17"
+  }
+ },
+ {
+  "id": "Q-eb5be7b7",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If f(x) = 6x + 1 and g(x) = x² + 9, what is the value of f(g(−2))?",
+  "choices": {
+   "A": "-143",
+   "B": "79",
+   "C": "130",
+   "D": "25"
+  }
+ },
+ {
+  "id": "Q-6d517f9c",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A machine processes 150 labels in 15 minutes. If the machine works at the same rate for 4 hours, how many labels does it process?"
+ },
+ {
+  "id": "Q-e4ce0d7f",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "After a 40% price increase, a camera costs $280. What was the price before the increase?",
+  "choices": {
+   "A": "$168",
+   "B": "$210",
+   "C": "$240",
+   "D": "$200"
+  }
+ },
+ {
+  "id": "Q-6c74f759",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "The mean of five numbers is 12. Four of the numbers are 10, 14, 8 and 15. What is the fifth number?",
+  "choices": {
+   "A": "11.75",
+   "B": "12",
+   "C": "13",
+   "D": "47"
+  }
+ },
+ {
+  "id": "Q-c9683cd7",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a lab trial, the actual pressure in a chamber changes linearly with time t, in minutes after the trial begins. At t = 6, the actual pressure is 59 kilopascals, and at t = 10, the actual pressure is 75 kilopascals. A gauge reports a value 20 kilopascals greater than the actual pressure. At what time t will the gauge report 151 kilopascals?",
+  "choices": {
+   "A": "24",
+   "B": "12",
+   "C": "294",
+   "D": "29"
+  }
+ },
+ {
+  "id": "Q-5f43d94a",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A packing machine seals 30 envelopes in 6 minutes. At the same constant rate, how many minutes will it take the machine to seal 90 envelopes?",
+  "choices": {
+   "A": "66",
+   "B": "18",
+   "C": "450",
+   "D": "3"
+  }
+ },
+ {
+  "id": "Q-870b4643",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A bag holds 5 red, 9 blue and 7 green marbles. One marble is drawn at random. What is the probability that it is not red?",
+  "choices": {
+   "A": "5/21",
+   "B": "16/21",
+   "C": "16/5",
+   "D": "3/7"
+  }
+ },
+ {
+  "id": "Q-3b74ac00",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A paint mixture requires 12 milliliters of colored paint per 1 liter of neutral mixing paint. How many liters of colored paint are needed for 15 liters of neutral mixing paint? (1 liter = 1,000 ml)",
+  "choices": {
+   "A": "$0.012$ liters",
+   "B": "$0.15$ liters",
+   "C": "$0.18$ liters",
+   "D": "$1.8$ liters"
+  }
+ },
+ {
+  "id": "Q-a98e86b2",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "A recycling club collected some bottles on Monday. On Tuesday, it collected 50% more bottles than on Monday. On Wednesday, it collected 8 fewer bottles than on Tuesday. The club collected 1232 bottles in all over the 3 days. How many bottles did it collect on Monday?"
+ },
+ {
+  "id": "Q-1f44450c",
+  "exam": "SAT Math",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A car's wheel rotates $3\\pi/4$ radians during a turn. What is the measure of this rotation in degrees?",
+  "choices": {
+   "A": "$135 degrees$",
+   "B": "$45 degrees$",
+   "C": "$240 degrees$",
+   "D": "$270 degrees$"
+  }
+ },
+ {
+  "id": "Q-5fcfd0d6",
+  "exam": "SAT Math",
+  "answer_format": "Student-produced response: no choices; reply with a number (integer, decimal or fraction).",
+  "stem": "In a lab, a cell culture has 3 thousand cells 2 hours after monitoring begins. From that time on, the number of cells is multiplied by 3 every 3 hours. If h is the number of hours after monitoring begins when the culture has 243 thousand cells, what is the value of h?"
+ }
+]

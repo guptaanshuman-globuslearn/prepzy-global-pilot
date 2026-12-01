@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Prepzy checks your working: what we verify</title>
+<meta name="description" content="How Prepzy decides a line is wrong, what it does when it can&#x27;t tell, how the demo was made, and what has and has not been tested.">
+<link rel="canonical" href="{{BASE_URL}}/how-we-verify">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prepzy Global">
+<meta property="og:title" content="How Prepzy checks your working: what we verify">
+<meta property="og:description" content="How Prepzy decides a line is wrong, what it does when it can&#x27;t tell, how the demo was made, and what has and has not been tested.">
+<meta property="og:url" content="{{BASE_URL}}/how-we-verify">
+<meta property="og:image" content="{{BASE_URL}}/assets/og/trust.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prepzy: published error rates from the release benchmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Prepzy checks your working: what we verify">
+<meta name="twitter:description" content="How Prepzy decides a line is wrong, what it does when it can&#x27;t tell, how the demo was made, and what has and has not been tested.">
+<meta name="twitter:image" content="{{BASE_URL}}/assets/og/trust.png">
+<meta name="twitter:image:alt" content="Prepzy: published error rates from the release benchmark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=561b4674b5">
+<script src="/assets/site.js?v=09e1ce8524"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{BASE_URL}}/#org",
+  "name": "GlobusLearn Services India Private Limited",
+  "legalName": "GlobusLearn Services India Private Limited",
+  "alternateName": "Prepzy Global",
+  "brand": {
+    "@type": "Brand",
+    "name": "Prepzy Global"
+  },
+  "url": "{{BASE_URL}}/home",
+  "logo": "{{BASE_URL}}/icons/icon-512.png",
+  "email": "contact@prepzy.ai",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "First Floor, SCF 27, Phase IX, Sector 63",
+    "addressLocality": "Mohali",
+    "addressRegion": "Punjab",
+    "postalCode": "160062",
+    "addressCountry": "IN"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CIN (India)",
+    "value": "U85500PB2024PTC060905"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@prepzy.ai",
+    "availableLanguage": [
+      "en"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{BASE_URL}}/home"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How we verify",
+      "item": "{{BASE_URL}}/how-we-verify"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{BASE_URL}}/how-we-verify#page",
+  "name": "How Prepzy checks your working: what we verify",
+  "url": "{{BASE_URL}}/how-we-verify",
+  "description": "How Prepzy decides a line is wrong, what it does when it can't tell, how the demo was made, and what has and has not been tested.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "{{BASE_URL}}/#site"
+  },
+  "publisher": {
+    "@id": "{{BASE_URL}}/#org"
+  },
+  "dateModified": "2026-11-20"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="/home" aria-label="Prepzy Global home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<nav class="nav" aria-label="Main">
+<span class="nav-links"><a class="l" href="/home#how">How it works</a><a class="l" href="/exams">Exams</a><a class="l" href="/how-we-verify">How we verify</a><a class="l" href="/home#pricing">Pricing</a><a class="l" href="/guides">Guides</a><a class="l" href="/home#faq">FAQ</a></span>
+<a class="btn sm" href="{{APP_URL}}/">Open the app</a>
+<button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div><a href="/home#how">How it works</a><a href="/exams">Exams</a><a href="/how-we-verify">How we verify</a><a href="/home#pricing">Pricing</a><a href="/guides">Guides</a><a href="/home#faq">FAQ</a></div></details>
+</nav>
+</div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/home">Home</a></li><li aria-current="page">How we verify</li></ol></div></nav><main id="main" class="hp">
+<section><div class="wrap prose">
+<p class="eyebrow">How we verify</p><h1>How Prepzy checks your working</h1>
+<p class="lede">Short version: code checks every line, and when code can't prove something, Prepzy says so.</p>
+<h2>1. Each line is re-derived</h2>
+<p>Prepzy reads your working one line at a time and works out, with maths software, whether each line follows from the one before and fits the stored answer key. A line is marked wrong only when that can be proved.</p>
+<h2>2. If it can't prove it, it says so</h2>
+<p>When the answer doesn't match the key but no single line can be proved wrong, you see &ldquo;I can't pin down the line&rdquo;, with three next steps: compare your lines with the worked steps, try a similar question, or ask Prepzy. It does not point at a line to look clever. That costs some coverage and protects your trust.</p>
+<h2>3. A model never decides</h2>
+<p>An AI model may help explain a mistake in words. It never decides whether a line is right, and it never writes an answer key.</p>
+<h2>4. How the demo on the home page was made</h2>
+<p>The examples are recorded. When this site was built, the same checker ran on those exact lines and its results were saved. The page replays them: nothing is checked live and no AI model wrote any verdict. A test rebuilds the examples and fails if any result changes.</p>
+<h2>5. What has been tested, and what has not</h2>
+<p>11 of 20 in-scope test slices meet our limit on how often Prepzy declines to judge; 9 fail on abstention: Prepzy declined to judge too often rather than guess. Across all 20, we observed 0 wrong verdicts and 0 correct steps marked wrong (95% upper bound at most 0.4%). Synthetic benchmark, v0.22.1-dev (17 Nov 2026): template-generated questions with typed working and seeded errors. It does not measure real student photos, handwriting or real exam wording.</p>
+<ul><li>Not measured: photos and handwriting, and real exam wording.</li><li>Not yet available to everyone: photo and handwriting input.</li><li>Not claimed: official scores, score gains, or reviews from students.</li></ul>
+<p><a href="/trust">Every test slice, with sample sizes and bounds &rarr;</a></p>
+<p class="small muted">Source: Prepzy release benchmark v0.22.1-dev, run 2026-11-17, 150 cases per template, one-sided exact (Clopper-Pearson) 95% confidence bounds. <a href="/evidence/benchmark-v0.22.1-dev.md">Raw report</a> &middot; <a href="/trust">every slice</a>.</p>
+<h2>6. How often it can pinpoint the line</h2>
+<p class="notice"><strong>Synthetic regression figures, not results for real students.</strong> They were measured on 4,938 typed workings written by a computer model, for questions outside our bank, using a test version of the checker that is not switched on for students. Nothing here is a promise about your own working.</p>
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="How often the checker finds the line, scrolls sideways on small screens"><table>
+<caption>Measured rates, with the count behind each and a 95% range.</caption>
+<thead><tr><th>What was measured</th><th class="num">Rate</th><th class="num">Count</th><th class="num">95% range</th><th>Note</th></tr></thead><tbody><tr><th scope="row">It marks a correct working as wrong</th><td class="num">0.0%</td><td class="num">0 of 1,281</td><td class="num">0.0% to 0.3%</td><td>None seen.</td></tr><tr><th scope="row">It says a wrong working is right</th><td class="num">0.0%</td><td class="num">0 of 3,029</td><td class="num">0.0% to 0.1%</td><td>None seen.</td></tr><tr><th scope="row">It gives a verdict instead of declining</th><td class="num">87.3%</td><td class="num">4,310 of 4,938</td><td class="num">86.3% to 88.2%</td><td>The rest it declines to judge.</td></tr><tr><th scope="row">First wrong line found, of the wrong working it judged</th><td class="num">26.9%</td><td class="num">814 of 3,029</td><td class="num">25.3% to 28.5%</td><td>Most of the time it cannot say which line.</td></tr><tr><th scope="row">First wrong line found, of all wrong working</th><td class="num">25.7%</td><td class="num">814 of 3,166</td><td class="num">24.2% to 27.3%</td><td>Declined working counts as a miss.</td></tr><tr><th scope="row">The line it names is not the right one</th><td class="num">2.2%</td><td class="num">18 of 832</td><td class="num">1.3% to 3.4%</td><td>When it names a line it is usually right: 814 of 832.</td></tr><tr><th scope="row">It names the right mistake pattern</th><td class="num">19.2%</td><td class="num">268 of 1,392</td><td class="num">17.2% to 21.4%</td><td>Of the workings labelled with one.</td></tr></tbody></table></div>
+<p><strong>What this means.</strong> The checker is good at deciding whether working is wrong and rarely wrong when it names a line, but it names the first wrong line only about one time in four. The rest of the time it can say the working is wrong without being able to prove which line broke. Then it tells you so (&ldquo;I can't pin down the line&rdquo;) and offers the worked steps, a similar question, or Ask Prepzy. That is why Prepzy describes itself as marking <em>the first line it can prove false</em>, not as always finding your mistake.</p>
+<ul><li>The denominators differ on purpose: wrong working it judged, all wrong working (declines counted as misses), and working labelled with a mistake pattern.</li>
+<li>The working was written by a model and the lines were labelled by code. Two independent human tutors have not yet labelled a set, so these figures can be off in ways we have not measured.</li>
+<li>It covers typed working only, on questions outside our bank. We have not yet measured the checker students use today on real student working; that is planned for the closed pilot.</li>
+<li>The release benchmark above finds a seeded line far more often because its working is generated from templates. Do not read the two as one number.</li></ul>
+
+<p class="small muted">Source: an internal regression report, kept with our evidence files. Figures are synthetic and will change as the checker is tested on labelled real working.</p>
+<div class="cta-row"><a class="btn" href="{{APP_URL}}/">Check my own working</a><a class="btn ghost" href="/home#try">Try the example</a></div>
+<p class="updated small muted">Last updated <time datetime="2026-11-20">20 November 2026</time> &middot; Published by GlobusLearn Services India Private Limited</p>
+</div></section>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="/home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
+<p class="muted">{{COPY:footer_tagline}}</p>
+<address>GlobusLearn Services India Private Limited<br>First Floor, SCF 27, Phase IX, Sector 63, Mohali, Punjab 160062, India<br>CIN U85500PB2024PTC060905<br>GSTIN 03AALCG0755A1Z5<br>
+<a href="mailto:contact@prepzy.ai">contact@prepzy.ai</a></address>
+</div>
+<div><h2>Exams</h2><ul><li><a href="/exams">All exams</a></li><li><a href="/exams/sat">SAT</a></li><li><a href="/exams/act">ACT</a></li><li><a href="/exams/gre">GRE</a></li><li><a href="/exams/gmat">GMAT</a></li><li><a href="/exams/lsat">LSAT</a></li><li><a href="/exams/ielts">IELTS</a></li><li><a href="/exams/toefl">TOEFL</a></li></ul></div>
+<div><h2>Product</h2><ul>
+<li><a href="/home#how">How it works</a></li><li><a href="/how-we-verify">How we verify</a></li><li><a href="/trust">Why trust us</a></li>
+<li><a href="/facts">Fact sheet</a></li><li><a href="/guides/how-step-checking-works">How Prepzy checks your working</a></li><li><a href="/guides/fix-repeated-math-mistakes">How to fix repeated maths mistakes on the SAT</a></li>
+<li><a href="/home#pricing">Pricing</a></li><li><a href="/home#institutes">For institutes</a></li>
+<li><a href="/home#faq">FAQ</a></li><li><a href="{{APP_URL}}/">Open the app</a></li></ul></div>
+<div><h2>Legal</h2><ul>
+<li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/terms">Terms of use</a></li>
+<li><a href="/legal/refund">Refund policy</a></li><li><a href="/legal/guardian-consent">Guardian consent</a></li>
+<li><a href="mailto:contact@prepzy.ai">Grievances: contact@prepzy.ai</a></li></ul></div>
+</div>
+<p class="fine">Prepzy is independent and is not affiliated with, sponsored by or endorsed by the College Board, ACT, ETS, GMAC, LSAC or the IELTS partners (British Council, IDP IELTS and Cambridge University Press &amp; Assessment). SAT, ACT, GRE, GMAT, LSAT, IELTS, TOEFL and other exam names are trademarks of their respective owners and are used only to say which exams Prepzy helps you practise for. Practice scores are estimates, never official scores. Accuracy figures are from a synthetic benchmark on typed working. &copy; GlobusLearn Services India Private Limited.</p>
+</div>
+</footer>
+</body>
+</html>

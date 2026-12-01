@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "unknown"}, "equations": ["1/(x - 1) + 1/(x + 2) = 1/2"], "target": "x"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1280, "output_tokens": 44, "usd": "0.001158", "at": "2026-11-19T08:23:09+00:00"}}

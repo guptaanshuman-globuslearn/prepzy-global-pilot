@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "a possible value satisfying the reciprocal equation"}, "equations": ["1/(x - 1) + 1/(x + 2) = 1/2"], "target": "-6"}, "meta": {"model": "gpt-5.5-2026-04-23", "snapshot": "gpt-5.5-2026-04-23", "system_fingerprint": null, "input_tokens": 1280, "output_tokens": 569, "usd": "0.02347", "at": "2026-11-19T08:23:21+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(x - 5)^2 = (-2 - 5)^2 = 49", "x^2 + 10 = (-2)^2 + 10 = 14", "49 - 14 = 35", "Answer: 35"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 112, "output_tokens": 115, "usd": "0.0006015", "at": "2026-11-19T08:10:30+00:00"}}

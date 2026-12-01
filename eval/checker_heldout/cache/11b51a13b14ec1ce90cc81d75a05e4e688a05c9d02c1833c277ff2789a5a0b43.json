@@ -1,0 +1,1 @@
+{"payload": {"variables": {"n": "an integer satisfying the given bounds"}, "equations": [], "target": "count(-2,-1,0,1,2,3) where 2*n + 5 > n**2"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1273, "output_tokens": 51, "usd": "0.0039475", "at": "2026-11-19T08:22:01+00:00"}}

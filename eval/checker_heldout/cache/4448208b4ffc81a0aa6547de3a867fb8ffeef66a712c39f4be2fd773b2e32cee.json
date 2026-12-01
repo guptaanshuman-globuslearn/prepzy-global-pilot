@@ -1,0 +1,1 @@
+{"payload": {"lines": ["10% of $90 is $9.", "30% is 3 \u00d7 $9 = $27.", "$90 \u2212 $27 = $63.", "Answer: $63"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 111, "output_tokens": 101, "usd": "0.00053775", "at": "2026-11-19T08:15:12+00:00"}}

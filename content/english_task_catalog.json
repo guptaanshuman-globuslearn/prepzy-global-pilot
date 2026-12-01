@@ -1,0 +1,135 @@
+{
+  "version": "2026.11-coverage1",
+  "policy": "No official questions copied or closely paraphrased. Prompt-only and audio-pending tasks are not scored as exam results.",
+  "exams": {
+    "SAT": {
+      "cartridges": [
+        "sat_math",
+        "sat_rw"
+      ],
+      "english": [
+        "central_ideas",
+        "command_of_evidence_text",
+        "command_of_evidence_quantitative",
+        "inferences",
+        "words_in_context",
+        "text_structure_and_purpose",
+        "cross_text_connections",
+        "rhetorical_synthesis",
+        "transitions",
+        "boundaries",
+        "form_structure_and_sense"
+      ],
+      "status": "objective starter bank; expand item volume and improve adaptive module fidelity"
+    },
+    "ACT": {
+      "cartridges": [
+        "act_math",
+        "act_english"
+      ],
+      "english": [
+        "production_of_writing.topic_development",
+        "production_of_writing.organization_unity_cohesion",
+        "knowledge_of_language.precision_concision",
+        "knowledge_of_language.style_tone",
+        "conventions.sentence_formation",
+        "conventions.punctuation",
+        "conventions.usage",
+        "reading.key_ideas_details",
+        "reading.craft_structure",
+        "reading.integration_of_knowledge_ideas",
+        "optional_writing_essay"
+      ],
+      "status": "English/Reading objective starter bank; writing prompt only"
+    },
+    "GRE": {
+      "cartridges": [
+        "gre_quant",
+        "gre_verbal"
+      ],
+      "english": [
+        "reading_comprehension.single_select",
+        "reading_comprehension.multiple_select",
+        "reading_comprehension.select_in_passage",
+        "text_completion.one_blank",
+        "text_completion.two_or_three_blanks",
+        "sentence_equivalence",
+        "analytical_writing.analyze_an_issue"
+      ],
+      "status": "objective starter bank; GRE AWA prompt only"
+    },
+    "GMAT": {
+      "cartridges": [
+        "gmat_quant",
+        "gmat_di",
+        "gmat_verbal"
+      ],
+      "english": [
+        "reading_comprehension.main_idea",
+        "reading_comprehension.detail",
+        "reading_comprehension.inference",
+        "reading_comprehension.logical_structure",
+        "reading_comprehension.application",
+        "critical_reasoning.assumption",
+        "critical_reasoning.strengthen",
+        "critical_reasoning.weaken",
+        "critical_reasoning.evaluate",
+        "critical_reasoning.flaw",
+        "critical_reasoning.method",
+        "critical_reasoning.paradox"
+      ],
+      "status": "objective starter bank; current Focus verbal types only (no legacy Sentence Correction)"
+    },
+    "IELTS": {
+      "cartridges": [
+        "ielts_english"
+      ],
+      "english": [
+        "reading.multiple_choice",
+        "reading.true_false_not_given",
+        "reading.yes_no_not_given",
+        "reading.matching_information",
+        "reading.matching_headings",
+        "reading.matching_features",
+        "reading.matching_sentence_endings",
+        "reading.sentence_completion",
+        "reading.summary_note_table_completion",
+        "reading.diagram_label_completion",
+        "reading.short_answer",
+        "listening.multiple_choice",
+        "listening.matching",
+        "listening.map_labelling",
+        "listening.form_note_table_flowchart_completion",
+        "listening.short_answer",
+        "writing.academic_task1",
+        "writing.academic_task2",
+        "writing.general_task1_letter",
+        "writing.general_task2",
+        "speaking.part1",
+        "speaking.part2_cue_card",
+        "speaking.part3"
+      ],
+      "status": "Reading objective starter bank; listening scripts awaiting audio; writing/speaking prompt bank only"
+    },
+    "TOEFL": {
+      "cartridges": [
+        "toefl_english"
+      ],
+      "english": [
+        "reading.complete_the_words",
+        "reading.read_in_daily_life",
+        "reading.read_an_academic_passage",
+        "listening.listen_and_choose_a_response",
+        "listening.conversation",
+        "listening.announcement",
+        "listening.academic_talk",
+        "writing.build_a_sentence",
+        "writing.write_an_email",
+        "writing.academic_discussion",
+        "speaking.listen_and_repeat",
+        "speaking.take_an_interview"
+      ],
+      "status": "Complete the Words, Build a Sentence and Reading live; listening scripts awaiting audio; writing/speaking prompts not calibrated"
+    }
+  }
+}

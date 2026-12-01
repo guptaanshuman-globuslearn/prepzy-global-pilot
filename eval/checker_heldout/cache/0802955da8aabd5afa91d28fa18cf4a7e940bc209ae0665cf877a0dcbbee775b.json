@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["\u230a50/6\u230b = 8"], "answer": null}, {"relations": ["8/(50-1) = 8/49"], "answer": null}, {"relations": [], "answer": "8/49"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 399, "output_tokens": 57, "usd": "0.00055575", "at": "2026-11-19T08:20:58+00:00"}}

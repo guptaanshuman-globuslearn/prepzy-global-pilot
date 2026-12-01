@@ -1,0 +1,1 @@
+{"payload": {"lines": ["\\(\\frac{a_6}{a_2}=\\frac{Cr^6}{Cr^2}=\\frac{3072}{12}\\)", "\\(r^4=256\\)", "\\(r=4\\)", "Answer: 4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 131, "output_tokens": 115, "usd": "0.00061575", "at": "2026-11-19T08:08:49+00:00"}}

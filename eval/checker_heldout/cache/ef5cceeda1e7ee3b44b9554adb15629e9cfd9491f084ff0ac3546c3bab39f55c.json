@@ -1,0 +1,1 @@
+{"payload": {"lines": ["4n\u00b2 - 20n = 11n - 55", "4n\u00b2 - 31n + 55 = 0", "(4n - 11)(n - 5) = 0", "n = 11/4 or n = 5", "Answer: 11/4"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 116, "output_tokens": 185, "usd": "0.0009195", "at": "2026-11-19T08:08:39+00:00"}}

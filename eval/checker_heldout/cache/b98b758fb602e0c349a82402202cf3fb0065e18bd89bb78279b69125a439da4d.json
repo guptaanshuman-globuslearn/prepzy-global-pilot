@@ -1,0 +1,1 @@
+{"payload": {"variables": {"a": "angle A", "b": "angle B", "c": "angle C"}, "equations": ["a = 180 - 128", "b = c + 17", "a + b + c = 180"], "target": "c"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1294, "output_tokens": 57, "usd": "0.001227", "at": "2026-11-19T08:23:50+00:00"}}

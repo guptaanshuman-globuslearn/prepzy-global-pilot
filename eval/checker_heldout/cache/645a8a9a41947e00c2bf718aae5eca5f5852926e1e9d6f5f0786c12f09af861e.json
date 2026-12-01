@@ -1,0 +1,1 @@
+{"payload": {"lines": ["12-4=8", "9-4=6", "8+6=14", "14/25", "Answer: 14/25"], "what_changed": "Changed 9-4 to 6, then carried that arithmetic error through the remaining lines."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 216, "output_tokens": 139, "usd": "0.0007875", "at": "2026-11-19T08:10:43+00:00"}}

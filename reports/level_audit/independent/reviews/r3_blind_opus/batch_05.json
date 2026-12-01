@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-8c616d96",
+  "my_answer": "6",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "vertex time"
+ },
+ {
+  "id": "Q-a83bded4",
+  "my_answer": "B, C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "table read; Delph equals 145 trap"
+ },
+ {
+  "id": "Q-c46bbcce",
+  "my_answer": "73",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare Pythagorean computation"
+ },
+ {
+  "id": "Q-f888c771",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=+-6 classic QC"
+ },
+ {
+  "id": "Q-7ed5fd82",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "trivial subtraction; 'they employees' broken"
+ },
+ {
+  "id": "Q-17ed21ec",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "tax on part of charge"
+ },
+ {
+  "id": "Q-a270f7ae",
+  "my_answer": "24",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-da39821f",
+  "my_answer": "10",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder of product; odd wording"
+ },
+ {
+  "id": "Q-519b9760",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "cylinder plus sphere volume"
+ },
+ {
+  "id": "Q-fb18303b",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-cf1655cc",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "plain cylinder volume"
+ },
+ {
+  "id": "Q-b47d6fb1",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": false,
+  "note": "difference of squares factor; 'A inventory'"
+ },
+ {
+  "id": "Q-6a27449d",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x^2 vs x depends on x"
+ },
+ {
+  "id": "Q-a7537410",
+  "my_answer": "19",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-f8ce24b0",
+  "my_answer": "104",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare Pythagorean computation"
+ },
+ {
+  "id": "Q-1dc7a80d",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "one-step rate with minutes"
+ },
+ {
+  "id": "Q-62ee6ed1",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "radius from circumference then volume"
+ },
+ {
+  "id": "Q-78e8843f",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-ca70d566",
+  "my_answer": "95",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare Pythagorean computation"
+ },
+ {
+  "id": "Q-1cb79dd6",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "overlapping sets exactly one"
+ },
+ {
+  "id": "Q-3d783f71",
+  "my_answer": "13",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "linear fee equation"
+ },
+ {
+  "id": "Q-091fa46a",
+  "my_answer": "20",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "table totals difference"
+ },
+ {
+  "id": "Q-cf06e9b4",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "profit percent"
+ },
+ {
+  "id": "Q-5bebb1d3",
+  "my_answer": "54",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio change"
+ },
+ {
+  "id": "Q-f4adbace",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "x=+-3 classic QC"
+ }
+]

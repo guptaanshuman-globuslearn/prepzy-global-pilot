@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.env
+.data/
+.profiles/
+.claude/
+.coverage*
+reports/regression/
+.env.ci
+.ruff_cache/
+.DS_Store
+reports/regression/
+reports/generation/cache/
+reports/generation/cache_seed_gmat/

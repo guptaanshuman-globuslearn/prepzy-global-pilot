@@ -1,0 +1,327 @@
+[
+ {
+  "id": "Q-6161271d",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Pipe X fills a tank in 6 hours and pipe Y fills it in 12 hours. Working together, how many hours do they take to fill the tank?",
+  "choices": {
+   "A": "9",
+   "B": "6",
+   "C": "5",
+   "D": "4",
+   "E": "18"
+  }
+ },
+ {
+  "id": "Q-6796f27a",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "The total weight of a tin and the cookies it contains is 2 pounds. After 3/4 of the cookies are eaten, the tin and the remaining cookies weigh 0.8 pounds. What is the weight of the empty tin in pounds?",
+  "choices": {
+   "A": "0.9",
+   "B": "0.6",
+   "C": "0.4",
+   "D": "0.3",
+   "E": "0.1"
+  }
+ },
+ {
+  "id": "Q-65ec9e79",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If sqrt((4^(x + 2) * 8^4)/2^6) = 2^20, what is x?",
+  "choices": {
+   "A": "25",
+   "B": "30",
+   "C": "5",
+   "D": "9",
+   "E": "15"
+  }
+ },
+ {
+  "id": "Q-f11531eb",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "An office supply order includes 4 identical kits and 16 loose clips. Each kit contains 8 blue clips and n gray clips. The entire order contains 76 clips. What is n?",
+  "choices": {
+   "A": "15",
+   "B": "7",
+   "C": "11",
+   "D": "23",
+   "E": "13"
+  }
+ },
+ {
+  "id": "Q-e06ea127",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (x^2)^4 × x^1 = x^p, what is p?",
+  "choices": {
+   "A": "9",
+   "B": "10",
+   "C": "7",
+   "D": "8",
+   "E": "18"
+  }
+ },
+ {
+  "id": "Q-be5b01ad",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Pipe X fills a tank in 6 hours and pipe Y fills it in 30 hours. Working together, how many hours do they take to fill the tank?",
+  "choices": {
+   "A": "18",
+   "B": "4",
+   "C": "6",
+   "D": "5",
+   "E": "36"
+  }
+ },
+ {
+  "id": "Q-78ebce21",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A supply shelf has 7 sealed cartons with 11 markers in each carton and 3 additional loose markers. The markers will be put into packets of 5. After as many complete packets as possible are made, how many markers will be left over?",
+  "choices": {
+   "A": "3",
+   "B": "16",
+   "C": "2",
+   "D": "0",
+   "E": "5"
+  }
+ },
+ {
+  "id": "Q-a263e7b0",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (a^5)^2 × a^2 = a^p, what is p?",
+  "choices": {
+   "A": "20",
+   "B": "10",
+   "C": "13",
+   "D": "9",
+   "E": "12"
+  }
+ },
+ {
+  "id": "Q-e6966d05",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "All 250 files on Sam's hard drive are infected by either a virus or a worm or both. The number of files that are infected only by a worm is 2.5 times the number of files that are infected by both a virus and a worm. If 50% of the files were not infected by a virus, how many of Sam's files were NOT infected by a worm?",
+  "choices": {
+   "A": "50",
+   "B": "70",
+   "C": "75",
+   "D": "100",
+   "E": "125"
+  }
+ },
+ {
+  "id": "Q-ed0887fb",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 7, the remainder is 5. What is the remainder when n + 5 is divided by 7?",
+  "choices": {
+   "A": "10",
+   "B": "5",
+   "C": "4",
+   "D": "3",
+   "E": "2"
+  }
+ },
+ {
+  "id": "Q-f288f778",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A warehouse printer printed 25% fewer labels on Tuesday than on Monday. If it printed 168 labels on Tuesday, how many labels did it print on Monday?",
+  "choices": {
+   "A": "224",
+   "B": "126",
+   "C": "193",
+   "D": "672",
+   "E": "210"
+  }
+ },
+ {
+  "id": "Q-4b63009c",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "In a data check, a signal measure is defined as N = sqrt((2^8)(2^4))/2^2. If N = 2^x, what is x?",
+  "choices": {
+   "A": "8",
+   "B": "10",
+   "C": "4",
+   "D": "14",
+   "E": "5"
+  }
+ },
+ {
+  "id": "Q-9ab738cf",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A beverage machine makes a drink by mixing syrup and water in the ratio 2 to 3. It dispenses the finished drink at 15 ounces per minute for 20 minutes. How many ounces of syrup are dispensed?",
+  "choices": {
+   "A": "180",
+   "B": "120",
+   "C": "750",
+   "D": "14",
+   "E": "200"
+  }
+ },
+ {
+  "id": "Q-64121e54",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "The mean of 6 numbers is 19. 5 of the numbers are 22, 14, 19, 17 and 15. What is the remaining number?",
+  "choices": {
+   "A": "54",
+   "B": "8",
+   "C": "27",
+   "D": "28",
+   "E": "29"
+  }
+ },
+ {
+  "id": "Q-545c8790",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "The average of 5 numbers is 21. When one more number is added, the average of the 6 numbers is 19. What number was added?",
+  "choices": {
+   "A": "-10",
+   "B": "14",
+   "C": "19",
+   "D": "9",
+   "E": "8"
+  }
+ },
+ {
+  "id": "Q-11faa3db",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (a^5)^3 × a^2 = a^p, what is p?",
+  "choices": {
+   "A": "30",
+   "B": "15",
+   "C": "18",
+   "D": "17",
+   "E": "10"
+  }
+ },
+ {
+  "id": "Q-f03b1fe1",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "For 18 shifts, a counter showed an average of 44 items processed per shift. In a review, 6 of the shift counts must each be increased by the same number x, while each of the remaining shift counts must be decreased by 3. After these corrections, the average is 52 items per shift. What is x?",
+  "choices": {
+   "A": "10",
+   "B": "118",
+   "C": "8",
+   "D": "30",
+   "E": "18"
+  }
+ },
+ {
+  "id": "Q-640e43e6",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 7, the remainder is 4. What is the remainder when n + 5 is divided by 7?",
+  "choices": {
+   "A": "5",
+   "B": "4",
+   "C": "3",
+   "D": "2",
+   "E": "9"
+  }
+ },
+ {
+  "id": "Q-a5b85a77",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 6, the remainder is 2. What is the remainder when n + 9 is divided by 6?",
+  "choices": {
+   "A": "5",
+   "B": "11",
+   "C": "3",
+   "D": "2",
+   "E": "0"
+  }
+ },
+ {
+  "id": "Q-48107d2f",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "Machine A can complete one order in 44 hours, and machine B can complete one order in 88 hours. They work together for 24 hours. Then machine A is reassigned, and machine B works alone until the order is complete. For how many more hours does machine B work alone?",
+  "choices": {
+   "A": "8",
+   "B": "72",
+   "C": "56",
+   "D": "52",
+   "E": "16"
+  }
+ },
+ {
+  "id": "Q-aa4aa641",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A warehouse began the day with 188 packets in stock. A delivery increased the stock by 25%. By the end of the day, after orders were filled, 94 packets remained. The end-of-day stock was what percent lower than the stock just after the delivery?",
+  "choices": {
+   "A": "75",
+   "B": "50",
+   "C": "40",
+   "D": "150",
+   "E": "60"
+  }
+ },
+ {
+  "id": "Q-0beb7d76",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A tank was 1/3 full when a pump was turned on. The pump can fill the empty tank in 12 hours. A leak, which can drain the full tank in 16 hours, was open at first and was then sealed; the pump ran the entire time. If the tank became full 11 hours after the pump was turned on, for how many hours did the pump run after the leak was sealed?",
+  "choices": {
+   "A": "7",
+   "B": "5.75",
+   "C": "4",
+   "D": "5/3",
+   "E": "65/7"
+  }
+ },
+ {
+  "id": "Q-ba52c9a9",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "When the positive integer n is divided by 12, the remainder is 2. What is the remainder when n + 21 is divided by 12?",
+  "choices": {
+   "A": "23",
+   "B": "2",
+   "C": "11",
+   "D": "9",
+   "E": "0"
+  }
+ },
+ {
+  "id": "Q-0d23be5b",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "A sorting machine processes 16 boxes in 6 minutes. At the same constant rate, how many boxes will it process in 24 minutes?",
+  "choices": {
+   "A": "34",
+   "B": "4",
+   "C": "9",
+   "D": "64",
+   "E": "384"
+  }
+ },
+ {
+  "id": "Q-c72c81f6",
+  "exam": "GMAT Quant",
+  "answer_format": "Multiple choice: select one answer. Reply with its letter.",
+  "stem": "If (a^2)^4 × a^3 = a^p, what is p?",
+  "choices": {
+   "A": "12",
+   "B": "24",
+   "C": "11",
+   "D": "8",
+   "E": "9"
+  }
+ }
+]

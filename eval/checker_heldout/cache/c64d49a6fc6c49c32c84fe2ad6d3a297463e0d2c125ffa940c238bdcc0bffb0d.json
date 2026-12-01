@@ -1,0 +1,1 @@
+{"payload": {"lines": ["7+5+8=20", "20/5=4", "Answer: 4"], "what_changed": "Used the total number of fruits divided by the number of oranges as the probability formula."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 184, "output_tokens": 168, "usd": "0.000894", "at": "2026-11-19T08:09:30+00:00"}}

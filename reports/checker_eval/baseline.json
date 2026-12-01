@@ -1,0 +1,1888 @@
+{
+ "all": {
+  "working": 6650,
+  "coverage": {
+   "k": 858,
+   "n": 6650,
+   "value": 0.129,
+   "lower95": 0.1211,
+   "upper95": 0.1373
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 819,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0045
+  },
+  "false_alarm": {
+   "k": 25,
+   "n": 39,
+   "value": 0.641,
+   "lower95": 0.4718,
+   "upper95": 0.788
+  },
+  "localisation": {
+   "k": 800,
+   "n": 819,
+   "value": 0.9768,
+   "lower95": 0.964,
+   "upper95": 0.986
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 207,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0177
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 5792
+  }
+ },
+ "exam|gmat_quant": {
+  "working": 1785,
+  "coverage": {
+   "k": 299,
+   "n": 1785,
+   "value": 0.1675,
+   "lower95": 0.1505,
+   "upper95": 0.1857
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 293,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0125
+  },
+  "false_alarm": {
+   "k": 5,
+   "n": 6,
+   "value": 0.8333,
+   "lower95": 0.3588,
+   "upper95": 0.9958
+  },
+  "localisation": {
+   "k": 289,
+   "n": 293,
+   "value": 0.9863,
+   "lower95": 0.9654,
+   "upper95": 0.9963
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 115,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0316
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 1486
+  }
+ },
+ "exam|gre_quant": {
+  "working": 2808,
+  "coverage": {
+   "k": 343,
+   "n": 2808,
+   "value": 0.1222,
+   "lower95": 0.1103,
+   "upper95": 0.1348
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 325,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0113
+  },
+  "false_alarm": {
+   "k": 8,
+   "n": 18,
+   "value": 0.4444,
+   "lower95": 0.2153,
+   "upper95": 0.6924
+  },
+  "localisation": {
+   "k": 315,
+   "n": 325,
+   "value": 0.9692,
+   "lower95": 0.9441,
+   "upper95": 0.9851
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 52,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0685
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 2465
+  }
+ },
+ "exam|sat_math": {
+  "working": 2057,
+  "coverage": {
+   "k": 216,
+   "n": 2057,
+   "value": 0.105,
+   "lower95": 0.0921,
+   "upper95": 0.1191
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 201,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0182
+  },
+  "false_alarm": {
+   "k": 12,
+   "n": 15,
+   "value": 0.8,
+   "lower95": 0.5191,
+   "upper95": 0.9567
+  },
+  "localisation": {
+   "k": 196,
+   "n": 201,
+   "value": 0.9751,
+   "lower95": 0.9429,
+   "upper95": 0.9919
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 40,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0881
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 1841
+  }
+ },
+ "exam_input|gmat_quant|typed": {
+  "working": 1328,
+  "coverage": {
+   "k": 264,
+   "n": 1328,
+   "value": 0.1988,
+   "lower95": 0.1776,
+   "upper95": 0.2213
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 259,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0141
+  },
+  "false_alarm": {
+   "k": 4,
+   "n": 5,
+   "value": 0.8,
+   "lower95": 0.2836,
+   "upper95": 0.9949
+  },
+  "localisation": {
+   "k": 257,
+   "n": 259,
+   "value": 0.9923,
+   "lower95": 0.9724,
+   "upper95": 0.9991
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 93,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0389
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 1064
+  }
+ },
+ "exam_input|gmat_quant|typed_ocr_noise": {
+  "working": 457,
+  "coverage": {
+   "k": 35,
+   "n": 457,
+   "value": 0.0766,
+   "lower95": 0.0539,
+   "upper95": 0.1049
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 34,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1028
+  },
+  "false_alarm": {
+   "k": 1,
+   "n": 1,
+   "value": 1.0,
+   "lower95": 0.025,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 32,
+   "n": 34,
+   "value": 0.9412,
+   "lower95": 0.8032,
+   "upper95": 0.9928
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 22,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1544
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 422
+  }
+ },
+ "exam_input|gre_quant|typed": {
+  "working": 2088,
+  "coverage": {
+   "k": 309,
+   "n": 2088,
+   "value": 0.148,
+   "lower95": 0.133,
+   "upper95": 0.164
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 297,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0123
+  },
+  "false_alarm": {
+   "k": 6,
+   "n": 12,
+   "value": 0.5,
+   "lower95": 0.2109,
+   "upper95": 0.7891
+  },
+  "localisation": {
+   "k": 290,
+   "n": 297,
+   "value": 0.9764,
+   "lower95": 0.952,
+   "upper95": 0.9905
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 41,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.086
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 1779
+  }
+ },
+ "exam_input|gre_quant|typed_ocr_noise": {
+  "working": 720,
+  "coverage": {
+   "k": 34,
+   "n": 720,
+   "value": 0.0472,
+   "lower95": 0.0329,
+   "upper95": 0.0654
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 28,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1234
+  },
+  "false_alarm": {
+   "k": 2,
+   "n": 6,
+   "value": 0.3333,
+   "lower95": 0.0433,
+   "upper95": 0.7772
+  },
+  "localisation": {
+   "k": 25,
+   "n": 28,
+   "value": 0.8929,
+   "lower95": 0.7177,
+   "upper95": 0.9773
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 11,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.2849
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 686
+  }
+ },
+ "exam_input|sat_math|typed": {
+  "working": 1522,
+  "coverage": {
+   "k": 185,
+   "n": 1522,
+   "value": 0.1216,
+   "lower95": 0.1055,
+   "upper95": 0.139
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 176,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0207
+  },
+  "false_alarm": {
+   "k": 7,
+   "n": 9,
+   "value": 0.7778,
+   "lower95": 0.3999,
+   "upper95": 0.9719
+  },
+  "localisation": {
+   "k": 171,
+   "n": 176,
+   "value": 0.9716,
+   "lower95": 0.935,
+   "upper95": 0.9907
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 30,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1157
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 1337
+  }
+ },
+ "exam_input|sat_math|typed_ocr_noise": {
+  "working": 535,
+  "coverage": {
+   "k": 31,
+   "n": 535,
+   "value": 0.0579,
+   "lower95": 0.0397,
+   "upper95": 0.0812
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 25,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1372
+  },
+  "false_alarm": {
+   "k": 5,
+   "n": 6,
+   "value": 0.8333,
+   "lower95": 0.3588,
+   "upper95": 0.9958
+  },
+  "localisation": {
+   "k": 25,
+   "n": 25,
+   "value": 1.0,
+   "lower95": 0.8628,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 10,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3085
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 504
+  }
+ },
+ "exam_skill|gmat_quant|exponents_roots": {
+  "working": 411,
+  "coverage": {
+   "k": 140,
+   "n": 411,
+   "value": 0.3406,
+   "lower95": 0.2949,
+   "upper95": 0.3887
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 136,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0268
+  },
+  "false_alarm": {
+   "k": 3,
+   "n": 4,
+   "value": 0.75,
+   "lower95": 0.1941,
+   "upper95": 0.9937
+  },
+  "localisation": {
+   "k": 133,
+   "n": 136,
+   "value": 0.9779,
+   "lower95": 0.9369,
+   "upper95": 0.9954
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 85,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0425
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 271
+  }
+ },
+ "exam_skill|gmat_quant|number_properties": {
+  "working": 490,
+  "coverage": {
+   "k": 75,
+   "n": 490,
+   "value": 0.1531,
+   "lower95": 0.1223,
+   "upper95": 0.188
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 73,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0493
+  },
+  "false_alarm": {
+   "k": 2,
+   "n": 2,
+   "value": 1.0,
+   "lower95": 0.1581,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 72,
+   "n": 73,
+   "value": 0.9863,
+   "lower95": 0.926,
+   "upper95": 0.9997
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 24,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1425
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 415
+  }
+ },
+ "exam_skill|gmat_quant|percents": {
+  "working": 268,
+  "coverage": {
+   "k": 25,
+   "n": 268,
+   "value": 0.0933,
+   "lower95": 0.0613,
+   "upper95": 0.1346
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 25,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1372
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 25,
+   "n": 25,
+   "value": 1.0,
+   "lower95": 0.8628,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 3,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.7076
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 243
+  }
+ },
+ "exam_skill|gmat_quant|ratios_rates": {
+  "working": 293,
+  "coverage": {
+   "k": 29,
+   "n": 293,
+   "value": 0.099,
+   "lower95": 0.0673,
+   "upper95": 0.139
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 29,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1194
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 29,
+   "n": 29,
+   "value": 1.0,
+   "lower95": 0.8806,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 264
+  }
+ },
+ "exam_skill|gmat_quant|statistics": {
+  "working": 231,
+  "coverage": {
+   "k": 22,
+   "n": 231,
+   "value": 0.0952,
+   "lower95": 0.0607,
+   "upper95": 0.1406
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 22,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1544
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 22,
+   "n": 22,
+   "value": 1.0,
+   "lower95": 0.8456,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 3,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.7076
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 209
+  }
+ },
+ "exam_skill|gmat_quant|word_problems": {
+  "working": 92,
+  "coverage": {
+   "k": 8,
+   "n": 92,
+   "value": 0.087,
+   "lower95": 0.0383,
+   "upper95": 0.1642
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 8,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3694
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 8,
+   "n": 8,
+   "value": 1.0,
+   "lower95": 0.6306,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 84
+  }
+ },
+ "exam_skill|gre_quant|algebraic_comparison": {
+  "working": 112,
+  "coverage": {
+   "k": 48,
+   "n": 112,
+   "value": 0.4286,
+   "lower95": 0.3355,
+   "upper95": 0.5255
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 37,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.0949
+  },
+  "false_alarm": {
+   "k": 3,
+   "n": 11,
+   "value": 0.2727,
+   "lower95": 0.0602,
+   "upper95": 0.6097
+  },
+  "localisation": {
+   "k": 34,
+   "n": 37,
+   "value": 0.9189,
+   "lower95": 0.7809,
+   "upper95": 0.983
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 64
+  }
+ },
+ "exam_skill|gre_quant|averages": {
+  "working": 107,
+  "coverage": {
+   "k": 13,
+   "n": 107,
+   "value": 0.1215,
+   "lower95": 0.0663,
+   "upper95": 0.1988
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 13,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.2471
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 13,
+   "n": 13,
+   "value": 1.0,
+   "lower95": 0.7529,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 1,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.975
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 94
+  }
+ },
+ "exam_skill|gre_quant|circles": {
+  "working": 138,
+  "coverage": {
+   "k": 13,
+   "n": 138,
+   "value": 0.0942,
+   "lower95": 0.0511,
+   "upper95": 0.1557
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 11,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.2849
+  },
+  "false_alarm": {
+   "k": 2,
+   "n": 2,
+   "value": 1.0,
+   "lower95": 0.1581,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 10,
+   "n": 11,
+   "value": 0.9091,
+   "lower95": 0.5872,
+   "upper95": 0.9977
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 1,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.975
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 125
+  }
+ },
+ "exam_skill|gre_quant|data_interpretation": {
+  "working": 217,
+  "coverage": {
+   "k": 25,
+   "n": 217,
+   "value": 0.1152,
+   "lower95": 0.076,
+   "upper95": 0.1654
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 25,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1372
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 25,
+   "n": 25,
+   "value": 1.0,
+   "lower95": 0.8628,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 4,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.6024
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 192
+  }
+ },
+ "exam_skill|gre_quant|fractions_percents": {
+  "working": 155,
+  "coverage": {
+   "k": 20,
+   "n": 155,
+   "value": 0.129,
+   "lower95": 0.0806,
+   "upper95": 0.1922
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 20,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1684
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 20,
+   "n": 20,
+   "value": 1.0,
+   "lower95": 0.8316,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 2,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.8419
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 135
+  }
+ },
+ "exam_skill|gre_quant|integers_divisibility": {
+  "working": 218,
+  "coverage": {
+   "k": 34,
+   "n": 218,
+   "value": 0.156,
+   "lower95": 0.1105,
+   "upper95": 0.2111
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 32,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1089
+  },
+  "false_alarm": {
+   "k": 2,
+   "n": 2,
+   "value": 1.0,
+   "lower95": 0.1581,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 29,
+   "n": 32,
+   "value": 0.9062,
+   "lower95": 0.7498,
+   "upper95": 0.9802
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 15,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.218
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 184
+  }
+ },
+ "exam_skill|gre_quant|median_mode_range": {
+  "working": 224,
+  "coverage": {
+   "k": 19,
+   "n": 224,
+   "value": 0.0848,
+   "lower95": 0.0518,
+   "upper95": 0.1293
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 19,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1765
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 19,
+   "n": 19,
+   "value": 1.0,
+   "lower95": 0.8235,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 205
+  }
+ },
+ "exam_skill|gre_quant|percent_change": {
+  "working": 30,
+  "coverage": {
+   "k": 3,
+   "n": 30,
+   "value": 0.1,
+   "lower95": 0.0211,
+   "upper95": 0.2653
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 3,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.7076
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 3,
+   "n": 3,
+   "value": 1.0,
+   "lower95": 0.2924,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 27
+  }
+ },
+ "exam_skill|gre_quant|primes_factors": {
+  "working": 302,
+  "coverage": {
+   "k": 32,
+   "n": 302,
+   "value": 0.106,
+   "lower95": 0.0736,
+   "upper95": 0.1463
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 32,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1089
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 32,
+   "n": 32,
+   "value": 1.0,
+   "lower95": 0.8911,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 9,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3363
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 270
+  }
+ },
+ "exam_skill|gre_quant|probability": {
+  "working": 348,
+  "coverage": {
+   "k": 29,
+   "n": 348,
+   "value": 0.0833,
+   "lower95": 0.0565,
+   "upper95": 0.1175
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 28,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1234
+  },
+  "false_alarm": {
+   "k": 1,
+   "n": 1,
+   "value": 1.0,
+   "lower95": 0.025,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 25,
+   "n": 28,
+   "value": 0.8929,
+   "lower95": 0.7177,
+   "upper95": 0.9773
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 319
+  }
+ },
+ "exam_skill|gre_quant|quadratic_equations": {
+  "working": 44,
+  "coverage": {
+   "k": 4,
+   "n": 44,
+   "value": 0.0909,
+   "lower95": 0.0253,
+   "upper95": 0.2167
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 4,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.6024
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 4,
+   "n": 4,
+   "value": 1.0,
+   "lower95": 0.3976,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 1,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.975
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 40
+  }
+ },
+ "exam_skill|gre_quant|quadrilaterals": {
+  "working": 184,
+  "coverage": {
+   "k": 18,
+   "n": 184,
+   "value": 0.0978,
+   "lower95": 0.059,
+   "upper95": 0.1502
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 18,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1853
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 18,
+   "n": 18,
+   "value": 1.0,
+   "lower95": 0.8147,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 1,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.975
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 166
+  }
+ },
+ "exam_skill|gre_quant|solids": {
+  "working": 203,
+  "coverage": {
+   "k": 30,
+   "n": 203,
+   "value": 0.1478,
+   "lower95": 0.102,
+   "upper95": 0.2042
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 30,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1157
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 30,
+   "n": 30,
+   "value": 1.0,
+   "lower95": 0.8843,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 10,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3085
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 173
+  }
+ },
+ "exam_skill|gre_quant|statistics_sets": {
+  "working": 112,
+  "coverage": {
+   "k": 4,
+   "n": 112,
+   "value": 0.0357,
+   "lower95": 0.0098,
+   "upper95": 0.0889
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 4,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.6024
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 4,
+   "n": 4,
+   "value": 1.0,
+   "lower95": 0.3976,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 108
+  }
+ },
+ "exam_skill|gre_quant|triangles": {
+  "working": 169,
+  "coverage": {
+   "k": 23,
+   "n": 169,
+   "value": 0.1361,
+   "lower95": 0.0883,
+   "upper95": 0.1972
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 21,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1611
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 2,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.8419
+  },
+  "localisation": {
+   "k": 21,
+   "n": 21,
+   "value": 1.0,
+   "lower95": 0.8389,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 3,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.7076
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 146
+  }
+ },
+ "exam_skill|gre_quant|word_problems_arithmetic": {
+  "working": 245,
+  "coverage": {
+   "k": 28,
+   "n": 245,
+   "value": 0.1143,
+   "lower95": 0.0773,
+   "upper95": 0.1609
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 28,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1234
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 28,
+   "n": 28,
+   "value": 1.0,
+   "lower95": 0.8766,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 5,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.5218
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 217
+  }
+ },
+ "exam_skill|sat_math|center_spread": {
+  "working": 126,
+  "coverage": {
+   "k": 9,
+   "n": 126,
+   "value": 0.0714,
+   "lower95": 0.0332,
+   "upper95": 0.1313
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 9,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3363
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 9,
+   "n": 9,
+   "value": 1.0,
+   "lower95": 0.6637,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 117
+  }
+ },
+ "exam_skill|sat_math|circles": {
+  "working": 157,
+  "coverage": {
+   "k": 12,
+   "n": 157,
+   "value": 0.0764,
+   "lower95": 0.0401,
+   "upper95": 0.1297
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 12,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.2646
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 12,
+   "n": 12,
+   "value": 1.0,
+   "lower95": 0.7354,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 145
+  }
+ },
+ "exam_skill|sat_math|equivalent_expressions": {
+  "working": 143,
+  "coverage": {
+   "k": 12,
+   "n": 143,
+   "value": 0.0839,
+   "lower95": 0.0441,
+   "upper95": 0.142
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 9,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3363
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 3,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.7076
+  },
+  "localisation": {
+   "k": 9,
+   "n": 9,
+   "value": 1.0,
+   "lower95": 0.6637,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 6,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.4593
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 131
+  }
+ },
+ "exam_skill|sat_math|exponential_equations": {
+  "working": 16,
+  "coverage": {
+   "k": 3,
+   "n": 16,
+   "value": 0.1875,
+   "lower95": 0.0405,
+   "upper95": 0.4565
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 3,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.7076
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 3,
+   "n": 3,
+   "value": 1.0,
+   "lower95": 0.2924,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 2,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.8419
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 13
+  }
+ },
+ "exam_skill|sat_math|linear_functions": {
+  "working": 239,
+  "coverage": {
+   "k": 24,
+   "n": 239,
+   "value": 0.1004,
+   "lower95": 0.0654,
+   "upper95": 0.1457
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 24,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1425
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 24,
+   "n": 24,
+   "value": 1.0,
+   "lower95": 0.8575,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 4,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.6024
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 215
+  }
+ },
+ "exam_skill|sat_math|linear_inequalities": {
+  "working": 104,
+  "coverage": {
+   "k": 27,
+   "n": 104,
+   "value": 0.2596,
+   "lower95": 0.1786,
+   "upper95": 0.3548
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 24,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1425
+  },
+  "false_alarm": {
+   "k": 3,
+   "n": 3,
+   "value": 1.0,
+   "lower95": 0.2924,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 22,
+   "n": 24,
+   "value": 0.9167,
+   "lower95": 0.73,
+   "upper95": 0.9897
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 7,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.4096
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 77
+  }
+ },
+ "exam_skill|sat_math|lines_angles": {
+  "working": 206,
+  "coverage": {
+   "k": 25,
+   "n": 206,
+   "value": 0.1214,
+   "lower95": 0.0801,
+   "upper95": 0.1739
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 25,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1372
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 25,
+   "n": 25,
+   "value": 1.0,
+   "lower95": 0.8628,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 2,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.8419
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 181
+  }
+ },
+ "exam_skill|sat_math|nonlinear_functions": {
+  "working": 214,
+  "coverage": {
+   "k": 23,
+   "n": 214,
+   "value": 0.1075,
+   "lower95": 0.0694,
+   "upper95": 0.1569
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 18,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1853
+  },
+  "false_alarm": {
+   "k": 5,
+   "n": 5,
+   "value": 1.0,
+   "lower95": 0.4782,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 17,
+   "n": 18,
+   "value": 0.9444,
+   "lower95": 0.7271,
+   "upper95": 0.9986
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 10,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3085
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 191
+  }
+ },
+ "exam_skill|sat_math|percentages": {
+  "working": 177,
+  "coverage": {
+   "k": 28,
+   "n": 177,
+   "value": 0.1582,
+   "lower95": 0.1078,
+   "upper95": 0.2205
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 24,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1425
+  },
+  "false_alarm": {
+   "k": 4,
+   "n": 4,
+   "value": 1.0,
+   "lower95": 0.3976,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 22,
+   "n": 24,
+   "value": 0.9167,
+   "lower95": 0.73,
+   "upper95": 0.9897
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 1,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.975
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 149
+  }
+ },
+ "exam_skill|sat_math|probability": {
+  "working": 345,
+  "coverage": {
+   "k": 28,
+   "n": 345,
+   "value": 0.0812,
+   "lower95": 0.0546,
+   "upper95": 0.1152
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 28,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.1234
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 28,
+   "n": 28,
+   "value": 1.0,
+   "lower95": 0.8766,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 317
+  }
+ },
+ "exam_skill|sat_math|quadratics": {
+  "working": 30,
+  "coverage": {
+   "k": 2,
+   "n": 30,
+   "value": 0.0667,
+   "lower95": 0.0082,
+   "upper95": 0.2207
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 2,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.8419
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 2,
+   "n": 2,
+   "value": 1.0,
+   "lower95": 0.1581,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 28
+  }
+ },
+ "exam_skill|sat_math|ratios_rates": {
+  "working": 47,
+  "coverage": {
+   "k": 6,
+   "n": 47,
+   "value": 0.1277,
+   "lower95": 0.0483,
+   "upper95": 0.2574
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 6,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.4593
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 6,
+   "n": 6,
+   "value": 1.0,
+   "lower95": 0.5407,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 41
+  }
+ },
+ "exam_skill|sat_math|right_triangles": {
+  "working": 57,
+  "coverage": {
+   "k": 7,
+   "n": 57,
+   "value": 0.1228,
+   "lower95": 0.0508,
+   "upper95": 0.2368
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 7,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.4096
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 7,
+   "n": 7,
+   "value": 1.0,
+   "lower95": 0.5904,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 4,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.6024
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 50
+  }
+ },
+ "exam_skill|sat_math|trigonometry": {
+  "working": 196,
+  "coverage": {
+   "k": 10,
+   "n": 196,
+   "value": 0.051,
+   "lower95": 0.0247,
+   "upper95": 0.0918
+  },
+  "wrong_verdict": {
+   "k": 0,
+   "n": 10,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.3085
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "lower95": 0.0,
+   "upper95": 1.0
+  },
+  "localisation": {
+   "k": 10,
+   "n": 10,
+   "value": 1.0,
+   "lower95": 0.6915,
+   "upper95": 1.0
+  },
+  "diagnosis": {
+   "k": 0,
+   "n": 4,
+   "value": 0.0,
+   "lower95": 0.0,
+   "upper95": 0.6024
+  },
+  "abstention_reasons": {
+   "could_not_map_question": 186
+  }
+ }
+}

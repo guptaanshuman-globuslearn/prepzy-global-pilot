@@ -1,0 +1,1 @@
+{"payload": {"work": "Complete the square: 4x^2-20x+31 = 4(x^2-5x)+31 = 4[(x-5/2)^2-25/4]+31 = 4(x-5/2)^2-25+31 = 4(x-5/2)^2+6. Thus h=5/2 and k=6, so h+k=17/2.", "answer": "17/2"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 77, "output_tokens": 103, "usd": "0.0017375", "at": "2026-11-19T08:05:13+00:00"}}

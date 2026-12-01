@@ -1,0 +1,1 @@
+{"payload": {"work": "Let the original price be x. After a 12% increase: 1.12x. Then a 25% decrease gives 0.75(1.12x)=168. So 0.84x=168, hence x=168/0.84=200.", "answer": "200"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 79, "output_tokens": 72, "usd": "0.0012775", "at": "2026-11-19T08:05:11+00:00"}}

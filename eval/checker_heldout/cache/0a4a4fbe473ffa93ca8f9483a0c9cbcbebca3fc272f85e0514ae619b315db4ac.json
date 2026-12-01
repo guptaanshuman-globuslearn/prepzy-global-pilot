@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Expand the brackets: 4(3x - 2) - 5x = 12x - 8 - 5x", "Collect the x terms: 12x - 5x - 8 = 7x - 8", "So a = 7", "Answer: 7"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 124, "output_tokens": 115, "usd": "0.0006105", "at": "2026-11-19T08:07:05+00:00"}}

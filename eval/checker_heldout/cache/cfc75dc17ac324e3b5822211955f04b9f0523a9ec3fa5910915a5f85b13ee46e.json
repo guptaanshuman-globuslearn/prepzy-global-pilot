@@ -1,0 +1,1 @@
+{"payload": {"lines": ["\\frac{11+3a}{4}=2\\left(\\frac{7-a}{5}\\right)", "5(11+3a)=8(7-a)", "55+15a=56-8a", "23a=1", "a=\\frac{1}{23}", "Answer: \\frac{1}{23}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 124, "output_tokens": 172, "usd": "0.000867", "at": "2026-11-19T08:11:33+00:00"}}

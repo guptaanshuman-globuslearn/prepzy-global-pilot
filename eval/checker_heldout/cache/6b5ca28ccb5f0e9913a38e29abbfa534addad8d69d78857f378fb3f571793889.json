@@ -1,0 +1,1 @@
+{"payload": {"variables": {"total_respondents": "total number of respondents in the survey"}, "equations": ["0.4*total_respondents = 28"], "target": "total_respondents"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 1277, "output_tokens": 46, "usd": "0.0038825", "at": "2026-11-19T08:21:25+00:00"}}

@@ -1,0 +1,1 @@
+{"payload": {"variables": {"x": "variable", "n": "unknown parameter"}, "equations": ["(x - 4)*(x + n) + 18 = x**2 + 3*x - 10"], "target": "n"}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 1283, "output_tokens": 52, "usd": "0.00119625", "at": "2026-11-19T08:21:01+00:00"}}

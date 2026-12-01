@@ -1,0 +1,41 @@
+{
+ "decided_by": "independent blind review (Opus), 20 Nov 2026",
+ "reason": "families rated below exam level in every sampled served item",
+ "families": [
+  "equations_inequalities/g_xgma_6b6019_b1",
+  "exponents_roots/g_xgma_014908_b2",
+  "ratios_rates/g_xgma_44dbb8_b1"
+ ],
+ "retired_ids": [
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0001",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0002",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0003",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0004",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0005",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0006",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0007",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0008",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0009",
+  "gmat-quant-gen-g_xgma_014908_b2-2026-0010",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0001",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0002",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0003",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0004",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0005",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0006",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0007",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0008",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0009",
+  "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0010",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0001",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0002",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0003",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0004",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0005",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0006",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0007",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0008",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0009",
+  "gmat-quant-gen-g_xgma_6b6019_b1-2026-0010"
+ ]
+}

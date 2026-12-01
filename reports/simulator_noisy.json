@@ -1,0 +1,51 @@
+{
+  "parameters": {
+    "guess_mc": 0.25,
+    "guess_value": 0.02,
+    "slip": 0.08,
+    "learn_on_feedback": 0.45,
+    "learn_on_correct": 0.15,
+    "relapse_per_day": 0.03,
+    "max_steps": 40,
+    "learners": 12
+  },
+  "by_cartridge": {
+    "sat_math": {
+      "learners": 960,
+      "mastered": 953,
+      "false_mastery": 0,
+      "false_mastery_rate": 0.0,
+      "churn": 7,
+      "median_steps_to_mastery": 7,
+      "median_days_to_mastery": 3
+    },
+    "gre_quant": {
+      "learners": 1104,
+      "mastered": 1085,
+      "false_mastery": 1,
+      "false_mastery_rate": 0.0009,
+      "churn": 19,
+      "median_steps_to_mastery": 7,
+      "median_days_to_mastery": 3
+    },
+    "gmat_quant": {
+      "learners": 372,
+      "mastered": 366,
+      "false_mastery": 0,
+      "false_mastery_rate": 0.0,
+      "churn": 6,
+      "median_steps_to_mastery": 6,
+      "median_days_to_mastery": 3
+    },
+    "gmat_di": {
+      "learners": 36,
+      "mastered": 36,
+      "false_mastery": 0,
+      "false_mastery_rate": 0.0,
+      "churn": 0,
+      "median_steps_to_mastery": 7,
+      "median_days_to_mastery": 3
+    }
+  },
+  "false_mastery_rate": 0.0004
+}

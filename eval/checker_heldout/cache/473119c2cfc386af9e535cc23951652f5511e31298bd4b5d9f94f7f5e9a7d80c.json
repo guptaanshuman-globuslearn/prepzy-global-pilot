@@ -1,0 +1,1 @@
+{"payload": {"lines": ["\\text{base}=\\sqrt{10^2-8^2}=6", "\\cos(\\theta)=\\frac{6}{10}=\\frac{3}{5}", "Answer: \\frac{3}{5}"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 129, "output_tokens": 110, "usd": "0.00059175", "at": "2026-11-19T08:09:02+00:00"}}

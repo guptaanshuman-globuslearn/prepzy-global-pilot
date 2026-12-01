@@ -1,0 +1,1 @@
+{"payload": {"lines": [{"relations": ["0.15 \u00d7 120 = -18"], "answer": null}, {"relations": ["120 + (-18) = 102"], "answer": null}, {"relations": [], "answer": "102"}]}, "meta": {"model": "gpt-5.4-mini-2026-03-17", "snapshot": "gpt-5.4-mini-2026-03-17", "system_fingerprint": null, "input_tokens": 432, "output_tokens": 51, "usd": "0.0005535", "at": "2026-11-19T08:26:55+00:00"}}

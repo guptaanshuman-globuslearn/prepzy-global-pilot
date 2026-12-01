@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Q-ed44dfd6",
+  "my_answer": "5",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "3-4-5 drill"
+ },
+ {
+  "id": "Q-3f6bf363",
+  "my_answer": "1",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "sum of roots drill; odd form"
+ },
+ {
+  "id": "Q-5cc6b743",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "trapezoid area equation"
+ },
+ {
+  "id": "Q-e1dde505",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent change from table"
+ },
+ {
+  "id": "Q-261652e7",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent of total from table"
+ },
+ {
+  "id": "Q-613b122f",
+  "my_answer": "9/26",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "complement probability two groups"
+ },
+ {
+  "id": "Q-a895ec58",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "perfect square quadratic"
+ },
+ {
+  "id": "Q-495479f6",
+  "my_answer": "-12",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "successive percent change"
+ },
+ {
+  "id": "Q-0dd054f5",
+  "my_answer": "66",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "isosceles trapezoid bases"
+ },
+ {
+  "id": "Q-0c2fc811",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-b9253c05",
+  "my_answer": "C",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "trivial QC x=5"
+ },
+ {
+  "id": "Q-6f53bc06",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "mean with extremes removed"
+ },
+ {
+  "id": "Q-2f725450",
+  "my_answer": "D",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "algebraic averages"
+ },
+ {
+  "id": "Q-9e12b0a6",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-a91564a4",
+  "my_answer": "5",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "vertex time"
+ },
+ {
+  "id": "Q-9f7f7b39",
+  "my_answer": "4.65",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "weighted percent change"
+ },
+ {
+  "id": "Q-9ea80ddd",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-86385988",
+  "my_answer": "14",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare mean drill"
+ },
+ {
+  "id": "Q-ed8abf11",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "ratio change"
+ },
+ {
+  "id": "Q-abc16679",
+  "my_answer": "21",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "overlapping sets"
+ },
+ {
+  "id": "Q-6ebcb52b",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "percent full tank"
+ },
+ {
+  "id": "Q-ce184d1f",
+  "my_answer": "E",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "remainder arithmetic"
+ },
+ {
+  "id": "Q-7b593ba5",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "below",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "bare linear solve QC"
+ },
+ {
+  "id": "Q-a70b205a",
+  "my_answer": "A",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "average algebra"
+ },
+ {
+  "id": "Q-bc212ec4",
+  "my_answer": "B",
+  "key_right": true,
+  "level": "at",
+  "ambiguity": false,
+  "grammar_ok": true,
+  "note": "distance-rate-time"
+ }
+]

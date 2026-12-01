@@ -1,0 +1,2378 @@
+{
+ "agreement": {
+  "ambiguity_kappa": 0.4975,
+  "key_right_agree": 0.5,
+  "key_right_kappa": 0.0065,
+  "level_agree": 0.73,
+  "level_kappa": 0.274,
+  "n": 300,
+  "same_answer_when_both_disagree_with_key": 1
+ },
+ "banks": {
+  "gmat_quant": {
+   "both_below": {
+    "k": 64,
+    "n": 100,
+    "share": 0.64,
+    "upper95": 0.72
+   },
+   "by_difficulty": {
+    "easy": {
+     "ambiguous": 0,
+     "below": 38,
+     "grammar_not_ok": 1,
+     "key_wrong": 1,
+     "n": 45
+    },
+    "hard": {
+     "ambiguous": 1,
+     "below": 0,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 14
+    },
+    "medium": {
+     "ambiguous": 0,
+     "below": 26,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 41
+    }
+   },
+   "by_family": {
+    "aqua_rat": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 14
+    },
+    "avgnew": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "exp": {
+     "ambiguous": 0,
+     "below": 11,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 11
+    },
+    "g_xgma_014908_b2": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgma_246c0b_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgma_30c9a0_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgma_31bb32_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_37a7b3_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_44dbb8_b1": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgma_4814c8_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_493047_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_4a8b20_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_4c0d35_b1": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "g_xgma_5112d6_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_546ccf_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_6853d0_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "g_xgma_6b6019_b1": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "g_xgma_787357_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_7a7ead_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_7b1b28_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_7ec3e1_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_7f6011_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_8338ce_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_922323_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_96d37f_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_9780dc_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgma_99d440_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_a5b531_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_a7a5ce_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_c1c147_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_cf8d55_b3": {
+     "ambiguous": 1,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_d69bbb_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_dbbc47_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_e6ce34_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_ea6875_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_ec7870_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_ed3c44_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgma_efe784_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_f146c4_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_f43a71_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_f61924_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_f93a05_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgma_fba829_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "mean": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "rem": {
+     "ambiguous": 0,
+     "below": 18,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 18
+    },
+    "work": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    }
+   },
+   "by_origin": {
+    "imported": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 14
+    },
+    "spec_family": {
+     "ambiguous": 1,
+     "below": 23,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 52
+    },
+    "template": {
+     "ambiguous": 0,
+     "below": 34,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 34
+    }
+   },
+   "by_skill": {
+    "equations_inequalities": {
+     "ambiguous": 1,
+     "below": 4,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 10
+    },
+    "exponents_roots": {
+     "ambiguous": 0,
+     "below": 14,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 17
+    },
+    "number_properties": {
+     "ambiguous": 0,
+     "below": 23,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 25
+    },
+    "percents": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 3,
+     "key_wrong": 0,
+     "n": 12
+    },
+    "ratios_rates": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 10
+    },
+    "statistics": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 14
+    },
+    "word_problems": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 12
+    }
+   },
+   "either_below": {
+    "k": 92,
+    "n": 100,
+    "share": 0.92,
+    "upper95": 0.9596
+   },
+   "exam": "GMAT Quant",
+   "key_wrong_confirmed_by_both": {
+    "k": 1,
+    "n": 100,
+    "share": 0.01,
+    "upper95": 0.0466
+   },
+   "primary": {
+    "above": 0.0,
+    "ambiguity": {
+     "k": 1,
+     "n": 100,
+     "share": 0.01,
+     "upper95": 0.0466
+    },
+    "below": {
+     "k": 64,
+     "n": 100,
+     "share": 0.64,
+     "upper95": 0.72
+    },
+    "grammar_not_ok": {
+     "k": 5,
+     "n": 100,
+     "share": 0.05,
+     "upper95": 0.1023
+    },
+    "key_wrong": {
+     "k": 1,
+     "n": 100,
+     "share": 0.01,
+     "upper95": 0.0466
+    },
+    "n": 100,
+    "weighted_below_share": 0.6308,
+    "weighted_key_wrong_share": 0.0098
+   },
+   "reviewed": 100,
+   "sampled": 100,
+   "second": {
+    "above": 0.01,
+    "ambiguity": {
+     "k": 0,
+     "n": 100,
+     "share": 0.0,
+     "upper95": 0.0295
+    },
+    "below": {
+     "k": 92,
+     "n": 100,
+     "share": 0.92,
+     "upper95": 0.9596
+    },
+    "grammar_not_ok": {
+     "k": 3,
+     "n": 100,
+     "share": 0.03,
+     "upper95": 0.0757
+    },
+    "key_wrong": {
+     "k": 63,
+     "n": 100,
+     "share": 0.63,
+     "upper95": 0.7106
+    },
+    "n": 100,
+    "weighted_below_share": 0.9108,
+    "weighted_key_wrong_share": 0.6332
+   }
+  },
+  "gre_quant": {
+   "both_below": {
+    "k": 61,
+    "n": 100,
+    "share": 0.61,
+    "upper95": 0.6919
+   },
+   "by_difficulty": {
+    "easy": {
+     "ambiguous": 0,
+     "below": 39,
+     "grammar_not_ok": 5,
+     "key_wrong": 0,
+     "n": 52
+    },
+    "hard": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 17
+    },
+    "medium": {
+     "ambiguous": 1,
+     "below": 20,
+     "grammar_not_ok": 6,
+     "key_wrong": 0,
+     "n": 31
+    }
+   },
+   "by_family": {
+    "aqua_rat": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 9
+    },
+    "avg": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 7
+    },
+    "cylvol": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_003ce7_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_06052d_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_0edb13_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_0f1f61_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_21dd1b_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_25bb87_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_26d0fd_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_2cf8fc_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_2e43a3_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_30db6b_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_36e270_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_3e2821_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_40fa22_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_4b4d4f_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_514fb1_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_53d1fa_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_5b3425_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_6c5c2e_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_722808_b3": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_7acb61_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_864764_b1": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgre_86e6ff_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_8dac58_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_8eefca_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_91c362_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_9641f6_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_9fa23f_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_ab7474_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_b4f6c0_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_c18c1e_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_c68004_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xgre_cae0d6_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_d1bf14_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_d1f41d_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_d7fb5f_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_e51cfb_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_ebd2da_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_ee49b5_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_f53d6b_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_f95b97_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xgre_fcbc7f_b2": {
+     "ambiguous": 1,
+     "below": 1,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "original_author": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "original_template": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 3,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "probint": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "qc": {
+     "ambiguous": 0,
+     "below": 12,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 14
+    },
+    "rate": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "rem": {
+     "ambiguous": 0,
+     "below": 8,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 8
+    },
+    "rootsum": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "succ": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "tri": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 4
+    }
+   },
+   "by_origin": {
+    "hand": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "imported": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 9
+    },
+    "spec_family": {
+     "ambiguous": 1,
+     "below": 12,
+     "grammar_not_ok": 5,
+     "key_wrong": 0,
+     "n": 43
+    },
+    "template": {
+     "ambiguous": 0,
+     "below": 44,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 47
+    }
+   },
+   "by_skill": {
+    "algebraic_comparison": {
+     "ambiguous": 0,
+     "below": 12,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 15
+    },
+    "averages": {
+     "ambiguous": 0,
+     "below": 8,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 11
+    },
+    "circles": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "data_interpretation": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 3,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "fractions_percents": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "integers_divisibility": {
+     "ambiguous": 1,
+     "below": 9,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 11
+    },
+    "linear_equations": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 4
+    },
+    "median_mode_range": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "percent_change": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "primes_factors": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "probability": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 4
+    },
+    "quadratic_equations": {
+     "ambiguous": 0,
+     "below": 6,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 7
+    },
+    "quadrilaterals": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 4
+    },
+    "ratios_algebra": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 4
+    },
+    "solids": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 4
+    },
+    "statistics_sets": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "triangles": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 6
+    },
+    "word_problems_arithmetic": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 3,
+     "key_wrong": 0,
+     "n": 5
+    }
+   },
+   "either_below": {
+    "k": 90,
+    "n": 100,
+    "share": 0.9,
+    "upper95": 0.9447
+   },
+   "exam": "GRE Quant",
+   "key_wrong_confirmed_by_both": {
+    "k": 0,
+    "n": 100,
+    "share": 0.0,
+    "upper95": 0.0295
+   },
+   "primary": {
+    "above": 0.01,
+    "ambiguity": {
+     "k": 1,
+     "n": 100,
+     "share": 0.01,
+     "upper95": 0.0466
+    },
+    "below": {
+     "k": 61,
+     "n": 100,
+     "share": 0.61,
+     "upper95": 0.6919
+    },
+    "grammar_not_ok": {
+     "k": 13,
+     "n": 100,
+     "share": 0.13,
+     "upper95": 0.1987
+    },
+    "key_wrong": {
+     "k": 0,
+     "n": 100,
+     "share": 0.0,
+     "upper95": 0.0295
+    },
+    "n": 100,
+    "weighted_below_share": 0.5868,
+    "weighted_key_wrong_share": 0.0
+   },
+   "quantitative_comparison": {
+    "above": 0.0,
+    "ambiguity": {
+     "k": 0,
+     "n": 15,
+     "share": 0.0,
+     "upper95": 0.181
+    },
+    "below": {
+     "k": 12,
+     "n": 15,
+     "share": 0.8,
+     "upper95": 0.9432
+    },
+    "grammar_not_ok": {
+     "k": 0,
+     "n": 15,
+     "share": 0.0,
+     "upper95": 0.181
+    },
+    "key_wrong": {
+     "k": 0,
+     "n": 15,
+     "share": 0.0,
+     "upper95": 0.181
+    },
+    "n": 15,
+    "weighted_below_share": 0.8333,
+    "weighted_key_wrong_share": 0.0
+   },
+   "reviewed": 100,
+   "sampled": 100,
+   "second": {
+    "above": 0.0,
+    "ambiguity": {
+     "k": 0,
+     "n": 100,
+     "share": 0.0,
+     "upper95": 0.0295
+    },
+    "below": {
+     "k": 90,
+     "n": 100,
+     "share": 0.9,
+     "upper95": 0.9447
+    },
+    "grammar_not_ok": {
+     "k": 4,
+     "n": 100,
+     "share": 0.04,
+     "upper95": 0.0892
+    },
+    "key_wrong": {
+     "k": 50,
+     "n": 100,
+     "share": 0.5,
+     "upper95": 0.5864
+    },
+    "n": 100,
+    "weighted_below_share": 0.8981,
+    "weighted_key_wrong_share": 0.4945
+   }
+  },
+  "sat_math": {
+   "both_below": {
+    "k": 71,
+    "n": 100,
+    "share": 0.71,
+    "upper95": 0.7841
+   },
+   "by_difficulty": {
+    "easy": {
+     "ambiguous": 0,
+     "below": 39,
+     "grammar_not_ok": 4,
+     "key_wrong": 1,
+     "n": 46
+    },
+    "hard": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 15
+    },
+    "medium": {
+     "ambiguous": 1,
+     "below": 31,
+     "grammar_not_ok": 2,
+     "key_wrong": 1,
+     "n": 39
+    }
+   },
+   "by_family": {
+    "absval": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "circle": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "combine": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "crmq": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "expand": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "fog": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "g_xsat_04fa72_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_0af210_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_129ba8_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_149e83_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_2e56a7_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_39b08c_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_44e232_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_4bf177_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_4bf70a_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_544cb8_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_5bf2e0_b2": {
+     "ambiguous": 1,
+     "below": 0,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_5ea65a_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "g_xsat_60c36d_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_6497fa_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_692553_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_6b1814_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_6c06f8_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_79241c_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_82bcd5_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_8f5b04_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_909b84_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_9257c8_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_ad2ac6_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_ae3e60_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_b6e488_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_bcba7e_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_be28d4_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_c2019e_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_c5ce1e_b2": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_e3df96_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_ea6b91_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_ec4ee0_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_eeb9e1_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_faf371_b2": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_fca2e0_b3": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_feea0d_b1": {
+     "ambiguous": 0,
+     "below": 0,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "g_xsat_ff1690_b1": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    },
+    "growth": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "ineq": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 7
+    },
+    "markup": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "mean": {
+     "ambiguous": 0,
+     "below": 6,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 6
+    },
+    "original_author": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "pct": {
+     "ambiguous": 0,
+     "below": 8,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 8
+    },
+    "prob": {
+     "ambiguous": 0,
+     "below": 6,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 6
+    },
+    "pyth": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "quad": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "radeq": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "trig": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 1
+    }
+   },
+   "by_origin": {
+    "hand": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "imported": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 4,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "spec_family": {
+     "ambiguous": 1,
+     "below": 12,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 38
+    },
+    "template": {
+     "ambiguous": 0,
+     "below": 52,
+     "grammar_not_ok": 0,
+     "key_wrong": 2,
+     "n": 52
+    }
+   },
+   "by_skill": {
+    "center_spread": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 9
+    },
+    "circles": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 2,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "equivalent_expressions": {
+     "ambiguous": 0,
+     "below": 5,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 7
+    },
+    "exponential_equations": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 4
+    },
+    "linear_equations_one_variable": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "linear_functions": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "linear_inequalities": {
+     "ambiguous": 0,
+     "below": 8,
+     "grammar_not_ok": 0,
+     "key_wrong": 1,
+     "n": 9
+    },
+    "linear_systems": {
+     "ambiguous": 0,
+     "below": 2,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    },
+    "lines_angles": {
+     "ambiguous": 1,
+     "below": 0,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 2
+    },
+    "nonlinear_functions": {
+     "ambiguous": 0,
+     "below": 11,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 11
+    },
+    "percentages": {
+     "ambiguous": 0,
+     "below": 13,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 16
+    },
+    "probability": {
+     "ambiguous": 0,
+     "below": 7,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 10
+    },
+    "quadratics": {
+     "ambiguous": 0,
+     "below": 3,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "ratios_rates": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "right_triangles": {
+     "ambiguous": 0,
+     "below": 4,
+     "grammar_not_ok": 1,
+     "key_wrong": 0,
+     "n": 5
+    },
+    "trigonometry": {
+     "ambiguous": 0,
+     "below": 1,
+     "grammar_not_ok": 0,
+     "key_wrong": 0,
+     "n": 3
+    }
+   },
+   "either_below": {
+    "k": 93,
+    "n": 100,
+    "share": 0.93,
+    "upper95": 0.9667
+   },
+   "exam": "SAT Math",
+   "key_wrong_confirmed_by_both": {
+    "k": 1,
+    "n": 100,
+    "share": 0.01,
+    "upper95": 0.0466
+   },
+   "primary": {
+    "above": 0.0,
+    "ambiguity": {
+     "k": 1,
+     "n": 100,
+     "share": 0.01,
+     "upper95": 0.0466
+    },
+    "below": {
+     "k": 72,
+     "n": 100,
+     "share": 0.72,
+     "upper95": 0.7931
+    },
+    "grammar_not_ok": {
+     "k": 6,
+     "n": 100,
+     "share": 0.06,
+     "upper95": 0.115
+    },
+    "key_wrong": {
+     "k": 2,
+     "n": 100,
+     "share": 0.02,
+     "upper95": 0.0616
+    },
+    "n": 100,
+    "weighted_below_share": 0.7466,
+    "weighted_key_wrong_share": 0.0203
+   },
+   "reviewed": 100,
+   "sampled": 100,
+   "second": {
+    "above": 0.0,
+    "ambiguity": {
+     "k": 1,
+     "n": 100,
+     "share": 0.01,
+     "upper95": 0.0466
+    },
+    "below": {
+     "k": 92,
+     "n": 100,
+     "share": 0.92,
+     "upper95": 0.9596
+    },
+    "grammar_not_ok": {
+     "k": 1,
+     "n": 100,
+     "share": 0.01,
+     "upper95": 0.0466
+    },
+    "key_wrong": {
+     "k": 38,
+     "n": 100,
+     "share": 0.38,
+     "upper95": 0.4668
+    },
+    "n": 100,
+    "weighted_below_share": 0.932,
+    "weighted_key_wrong_share": 0.368
+   }
+  }
+ },
+ "failing_families": [
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "aqua_rat",
+   "flagged": 7,
+   "flags": {
+    "below": 7,
+    "grammar": 2
+   },
+   "items": [
+    "gmat-quant-aqua-00383",
+    "gmat-quant-aqua-00250",
+    "gmat-quant-aqua-00299",
+    "gmat-quant-aqua-00079",
+    "gmat-quant-aqua-00375",
+    "gmat-quant-aqua-00410",
+    "gmat-quant-aqua-00402"
+   ],
+   "sampled": 14
+  },
+  {
+   "action": "retire and regenerate",
+   "bank": "gmat_quant",
+   "family": "exp",
+   "flagged": 11,
+   "flags": {
+    "below": 11,
+    "key_wrong": 1
+   },
+   "items": [
+    "gmat-quant-gen-exp-7-0139",
+    "gmat-quant-gen-exp-7-0054",
+    "gmat-quant-gen-exp-7-0035",
+    "gmat-quant-gen-exp-7-0080",
+    "gmat-quant-gen-exp-7-0059",
+    "gmat-quant-gen-exp-7-0089",
+    "gmat-quant-gen-exp-7-0147",
+    "gmat-quant-gen-exp-7-0055",
+    "gmat-quant-gen-exp-7-0146",
+    "gmat-quant-gen-exp-7-0028",
+    "gmat-quant-gen-exp-7-0107"
+   ],
+   "sampled": 11
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "g_xgma_014908_b2",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "gmat-quant-gen-g_xgma_014908_b2-2026-0008",
+    "gmat-quant-gen-g_xgma_014908_b2-2026-0005"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "g_xgma_44dbb8_b1",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0010",
+    "gmat-quant-gen-g_xgma_44dbb8_b1-2026-0004"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "g_xgma_4c0d35_b1",
+   "flagged": 3,
+   "flags": {
+    "below": 3
+   },
+   "items": [
+    "gmat-quant-gen-g_xgma_4c0d35_b1-2026-0001",
+    "gmat-quant-gen-g_xgma_4c0d35_b1-2026-0004",
+    "gmat-quant-gen-g_xgma_4c0d35_b1-2026-0009"
+   ],
+   "sampled": 3
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "g_xgma_6b6019_b1",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "gmat-quant-gen-g_xgma_6b6019_b1-2026-0010",
+    "gmat-quant-gen-g_xgma_6b6019_b1-2026-0003"
+   ],
+   "sampled": 3
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "rem",
+   "flagged": 18,
+   "flags": {
+    "below": 18
+   },
+   "items": [
+    "gmat-quant-gen-rem-7-0087",
+    "gmat-quant-gen-rem-7-0147",
+    "gmat-quant-gen-rem-7-0120",
+    "gmat-quant-gen-rem-7-0014",
+    "gmat-quant-gen-rem-7-0056",
+    "gmat-quant-gen-rem-7-0002",
+    "gmat-quant-gen-rem-7-0121",
+    "gmat-quant-gen-rem-7-0060",
+    "gmat-quant-gen-rem-7-0128",
+    "gmat-quant-gen-rem-7-0091",
+    "gmat-quant-gen-rem-7-0076",
+    "gmat-quant-gen-rem-7-0093",
+    "gmat-quant-gen-rem-7-0141",
+    "gmat-quant-gen-rem-7-0053",
+    "gmat-quant-gen-rem-7-0034",
+    "gmat-quant-gen-rem-7-0127",
+    "gmat-quant-gen-rem-7-0145",
+    "gmat-quant-gen-rem-7-0139"
+   ],
+   "sampled": 18
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gmat_quant",
+   "family": "work",
+   "flagged": 3,
+   "flags": {
+    "below": 3
+   },
+   "items": [
+    "gmat-quant-gen-work-7-0009",
+    "gmat-quant-gen-work-7-0002",
+    "gmat-quant-gen-work-7-0016"
+   ],
+   "sampled": 3
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "aqua_rat",
+   "flagged": 6,
+   "flags": {
+    "below": 5,
+    "grammar": 2
+   },
+   "items": [
+    "gre-quant-aqua-00015",
+    "gre-quant-aqua-00375",
+    "gre-quant-aqua-00224",
+    "gre-quant-aqua-00202",
+    "gre-quant-aqua-00282",
+    "gre-quant-aqua-00402"
+   ],
+   "sampled": 9
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "avg",
+   "flagged": 7,
+   "flags": {
+    "below": 7
+   },
+   "items": [
+    "gre-quant-gen-avg-7-0083",
+    "gre-quant-gen-avg-7-0102",
+    "gre-quant-gen-avg-7-0060",
+    "gre-quant-gen-avg-7-0096",
+    "gre-quant-gen-avg-7-0041",
+    "gre-quant-gen-avg-7-0030",
+    "gre-quant-gen-avg-7-0052"
+   ],
+   "sampled": 7
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "g_xgre_864764_b1",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "gre-quant-gen-g_xgre_864764_b1-2026-0004",
+    "gre-quant-gen-g_xgre_864764_b1-2026-0005"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "original_template",
+   "flagged": 4,
+   "flags": {
+    "below": 4
+   },
+   "items": [
+    "gre-quant-di-16-010-1",
+    "gre-quant-di-16-006-3",
+    "gre-quant-di-15-024-3",
+    "gre-quant-di-15-022-1"
+   ],
+   "sampled": 5
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "probint",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "gre-quant-gen-probint-2026-0015",
+    "gre-quant-gen-probint-2026-0003"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "qc",
+   "flagged": 12,
+   "flags": {
+    "below": 12
+   },
+   "items": [
+    "gre-quant-gen-qc-7-0016",
+    "gre-quant-gen-qc-7-0035",
+    "gre-quant-gen-qc-7-0007",
+    "gre-quant-gen-qc-7-0019",
+    "gre-quant-gen-qc-7-0032",
+    "gre-quant-gen-qc-7-0004",
+    "gre-quant-gen-qc-7-0030",
+    "gre-quant-gen-qc-7-0001",
+    "gre-quant-gen-qc-7-0025",
+    "gre-quant-gen-qc-7-0038",
+    "gre-quant-gen-qc-7-0022",
+    "gre-quant-gen-qc-7-0031"
+   ],
+   "sampled": 14
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "rem",
+   "flagged": 8,
+   "flags": {
+    "below": 8
+   },
+   "items": [
+    "gre-quant-gen-rem-7-0116",
+    "gre-quant-gen-rem-7-0039",
+    "gre-quant-gen-rem-7-0052",
+    "gre-quant-gen-rem-7-0004",
+    "gre-quant-gen-rem-7-0088",
+    "gre-quant-gen-rem-7-0041",
+    "gre-quant-gen-rem-7-0140",
+    "gre-quant-gen-rem-7-0058"
+   ],
+   "sampled": 8
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "rootsum",
+   "flagged": 3,
+   "flags": {
+    "below": 3
+   },
+   "items": [
+    "gre-quant-gen-rootsum-7-0040",
+    "gre-quant-gen-rootsum-7-0094",
+    "gre-quant-gen-rootsum-7-0114"
+   ],
+   "sampled": 3
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "succ",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "gre-quant-gen-succ-7-0006",
+    "gre-quant-gen-succ-7-0014"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "gre_quant",
+   "family": "tri",
+   "flagged": 4,
+   "flags": {
+    "below": 4
+   },
+   "items": [
+    "gre-quant-gen-tri-7-0050",
+    "gre-quant-gen-tri-7-0043",
+    "gre-quant-gen-tri-7-0034",
+    "gre-quant-gen-tri-7-0003"
+   ],
+   "sampled": 4
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "absval",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "sat-math-gen-absval-7-0035",
+    "sat-math-gen-absval-7-0013"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "combine",
+   "flagged": 3,
+   "flags": {
+    "below": 3
+   },
+   "items": [
+    "sat-math-gen-combine-7-0001",
+    "sat-math-gen-combine-7-0016",
+    "sat-math-gen-combine-7-0038"
+   ],
+   "sampled": 3
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "crmq",
+   "flagged": 4,
+   "flags": {
+    "below": 3,
+    "grammar": 1
+   },
+   "items": [
+    "sat-math-crmq-0290",
+    "sat-math-crmq-0199",
+    "sat-math-crmq-0295",
+    "sat-math-crmq-0114"
+   ],
+   "sampled": 5
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "fog",
+   "flagged": 3,
+   "flags": {
+    "below": 3
+   },
+   "items": [
+    "sat-math-gen-fog-7-0030",
+    "sat-math-gen-fog-7-0050",
+    "sat-math-gen-fog-7-0033"
+   ],
+   "sampled": 3
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "growth",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "sat-math-gen-growth-7-0037",
+    "sat-math-gen-growth-7-0049"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire and regenerate",
+   "bank": "sat_math",
+   "family": "ineq",
+   "flagged": 7,
+   "flags": {
+    "below": 7,
+    "key_wrong": 1
+   },
+   "items": [
+    "sat-math-gen-ineq-7-0097",
+    "sat-math-gen-ineq-7-0080",
+    "sat-math-gen-ineq-7-0092",
+    "sat-math-gen-ineq-7-0003",
+    "sat-math-gen-ineq-7-0107",
+    "sat-math-gen-ineq-7-0139",
+    "sat-math-gen-ineq-7-0115"
+   ],
+   "sampled": 7
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "markup",
+   "flagged": 5,
+   "flags": {
+    "below": 5
+   },
+   "items": [
+    "sat-math-gen-markup-7-0055",
+    "sat-math-gen-markup-7-0007",
+    "sat-math-gen-markup-7-0100",
+    "sat-math-gen-markup-7-0079",
+    "sat-math-gen-markup-7-0002"
+   ],
+   "sampled": 5
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "mean",
+   "flagged": 6,
+   "flags": {
+    "below": 6
+   },
+   "items": [
+    "sat-math-gen-mean-7-0074",
+    "sat-math-gen-mean-7-0044",
+    "sat-math-gen-mean-7-0092",
+    "sat-math-gen-mean-7-0101",
+    "sat-math-gen-mean-7-0094",
+    "sat-math-gen-mean-7-0040"
+   ],
+   "sampled": 6
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "original_author",
+   "flagged": 5,
+   "flags": {
+    "below": 5
+   },
+   "items": [
+    "sat-adv-002",
+    "sat-psd-003",
+    "sat-adv-004",
+    "sat-psd-004",
+    "sat-alg-001"
+   ],
+   "sampled": 5
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "pct",
+   "flagged": 8,
+   "flags": {
+    "below": 8
+   },
+   "items": [
+    "sat-math-gen-pct-7-0119",
+    "sat-math-gen-pct-7-0094",
+    "sat-math-gen-pct-7-0038",
+    "sat-math-gen-pct-7-0147",
+    "sat-math-gen-pct-7-0064",
+    "sat-math-gen-pct-7-0133",
+    "sat-math-gen-pct-7-0146",
+    "sat-math-gen-pct-7-0049"
+   ],
+   "sampled": 8
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "prob",
+   "flagged": 6,
+   "flags": {
+    "below": 6
+   },
+   "items": [
+    "sat-math-gen-prob-7-0056",
+    "sat-math-gen-prob-7-0113",
+    "sat-math-gen-prob-7-0095",
+    "sat-math-gen-prob-7-0136",
+    "sat-math-gen-prob-7-0068",
+    "sat-math-gen-prob-7-0082"
+   ],
+   "sampled": 6
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "pyth",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "sat-math-gen-pyth-7-0033",
+    "sat-math-gen-pyth-7-0011"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "quad",
+   "flagged": 2,
+   "flags": {
+    "below": 2
+   },
+   "items": [
+    "sat-math-gen-quad-7-0012",
+    "sat-math-gen-quad-7-0072"
+   ],
+   "sampled": 2
+  },
+  {
+   "action": "retire or regenerate at exam level",
+   "bank": "sat_math",
+   "family": "radeq",
+   "flagged": 3,
+   "flags": {
+    "below": 3
+   },
+   "items": [
+    "sat-math-gen-radeq-7-0009",
+    "sat-math-gen-radeq-7-0023",
+    "sat-math-gen-radeq-7-0007"
+   ],
+   "sampled": 3
+  }
+ ],
+ "judges": 2,
+ "validation": {
+  "primary": {
+   "duplicates": [],
+   "malformed": [],
+   "missing": [],
+   "records": 300,
+   "unknown_ids": []
+  },
+  "second": {
+   "duplicates": [],
+   "malformed": [],
+   "missing": [],
+   "records": 300,
+   "unknown_ids": []
+  }
+ }
+}

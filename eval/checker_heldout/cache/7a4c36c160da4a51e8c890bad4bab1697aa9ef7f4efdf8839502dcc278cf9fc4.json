@@ -1,0 +1,1 @@
+{"payload": {"work": "Let the number be x. Then 2x + 3 = 5x - 17. Rearranging: 20 = 3x, so x = 20/3.", "answer": "20/3"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 61, "output_tokens": 55, "usd": "0.0009775", "at": "2026-11-19T08:05:48+00:00"}}

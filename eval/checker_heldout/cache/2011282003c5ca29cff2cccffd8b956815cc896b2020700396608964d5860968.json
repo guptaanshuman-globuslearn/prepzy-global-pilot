@@ -1,0 +1,1 @@
+{"payload": {"lines": ["Saturday: 250 visitors", "Sunday was 15% greater: 250 \u00d7 1.15 = 287.5", "Monday was 20% less than Sunday: 287.5 \u00d7 0.8 = 230", "Answer: 230"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 145, "output_tokens": 118, "usd": "0.00063975", "at": "2026-11-19T08:08:00+00:00"}}

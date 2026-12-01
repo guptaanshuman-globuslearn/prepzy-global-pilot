@@ -1,0 +1,249 @@
+{
+ "seeds": 40,
+ "drafter": "gpt-6-luna",
+ "confirmer": "gpt-5.4-2026-03-05",
+ "cap_usd": "25",
+ "ids": [
+  "gre-seed-001",
+  "gre-seed-002",
+  "gre-seed-003",
+  "gre-seed-004",
+  "gre-seed-005",
+  "gre-seed-006",
+  "gre-seed-007",
+  "gre-seed-008",
+  "gre-seed-009",
+  "gre-seed-010",
+  "gre-seed-011",
+  "gre-seed-012",
+  "gre-seed-013",
+  "gre-seed-014",
+  "gre-seed-015",
+  "gre-seed-016",
+  "gre-seed-017",
+  "gre-seed-018",
+  "gre-seed-019",
+  "gre-seed-020",
+  "gre-seed-021",
+  "gre-seed-022",
+  "gre-seed-023",
+  "gre-seed-024",
+  "gre-seed-025",
+  "gre-seed-026",
+  "gre-seed-027",
+  "gre-seed-028",
+  "gre-seed-029",
+  "gre-seed-030",
+  "gre-seed-031",
+  "gre-seed-032",
+  "gre-seed-033",
+  "gre-seed-034",
+  "gre-seed-035",
+  "gre-seed-036",
+  "gre-seed-037",
+  "gre-seed-038",
+  "gre-seed-039",
+  "gre-seed-040"
+ ],
+ "accepted": 17,
+ "rejected": 23,
+ "spend_usd": "12.5527",
+ "drafter_snapshots": {
+  "luna": "gpt-6-luna",
+  "hard": "gpt-5.5-2026-04-23"
+ },
+ "confirmer_snapshot": "gpt-5.4-2026-03-05",
+ "rejections": [
+  {
+   "seed_id": "gre-seed-003",
+   "budget": null,
+   "error": null,
+   "last_errors": null,
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-005",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 6 different questions in 200 draws: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-006",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-007",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: measured band 2 is below the target band 3 (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-008",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "30 of 200 draws failed: QCError: near copy of the source (overlap 0.5, same numbers False) (x30)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-009",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'a' in 'a'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-010",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-011",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-013",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: measured band 2 is below the target band 3 (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-015",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-017",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-018",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-022",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-024",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: near copy of the source (overlap 0.1667, same numbers False) (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-025",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-026",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 3 different questions in 200 draws: widen the parameters or words"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-027",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-029",
+   "budget": null,
+   "error": null,
+   "last_errors": [],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-031",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "structure: unknown name 'x' in 'x'"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-032",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: measured band 2 is below the target band 3 (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-033",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "200 of 200 draws failed: QCError: no value of the variables satisfies the givens (vacuous) (x200)"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-038",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "measured band 1 is below the target band 3: add reasoning steps or combine concepts"
+   ],
+   "skipped": null
+  },
+  {
+   "seed_id": "gre-seed-040",
+   "budget": null,
+   "error": null,
+   "last_errors": [
+    "only 4 different questions in 200 seeds: widen the parameters or words"
+   ],
+   "skipped": null
+  }
+ ]
+}

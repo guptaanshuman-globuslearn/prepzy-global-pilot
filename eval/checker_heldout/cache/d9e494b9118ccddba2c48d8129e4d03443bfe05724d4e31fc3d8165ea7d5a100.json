@@ -1,0 +1,1 @@
+{"payload": {"lines": ["35% of 150 notebooks were blue.", "0.35 \u00d7 150 = 52.5", "Answer: 52.5"], "what_changed": "Copied 160 as 150 in line 1, then correctly calculated using 150."}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 182, "output_tokens": 280, "usd": "0.0013965", "at": "2026-11-19T08:08:24+00:00"}}

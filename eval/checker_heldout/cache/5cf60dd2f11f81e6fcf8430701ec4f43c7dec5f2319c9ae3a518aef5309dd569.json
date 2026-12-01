@@ -1,0 +1,1 @@
+{"payload": {"lines": ["(3x+4)+(2x+16)+2(x+5)=180", "7x+30=180", "x=\\frac{150}{7}", "\\angle BAC=2(x+5)=\\frac{370}{7}", "Answer: \\frac{370}{7}\u00b0"]}, "meta": {"model": "gpt-6-luna", "snapshot": "gpt-6-luna", "system_fingerprint": null, "input_tokens": 172, "output_tokens": 157, "usd": "0.0008355", "at": "2026-11-19T08:09:34+00:00"}}

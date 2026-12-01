@@ -1,0 +1,1 @@
+{"payload": {"work": "Mean 84 for 5 scores gives total 5\u00d784=420. The four known scores sum to 72+85+91+88=336. Fifth score = 420\u2212336=84.", "answer": "84"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 72, "output_tokens": 56, "usd": "0.00102", "at": "2026-11-19T07:58:36+00:00"}}

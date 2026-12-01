@@ -1,0 +1,4954 @@
+{
+ "meta": {
+  "seed": 20261203,
+  "stress": false,
+  "images": 120,
+  "lines": 513,
+  "error_lines": 194,
+  "error_fraction": 0.3782,
+  "error_kinds": {
+   "arith": 131,
+   "distrib": 3,
+   "drop": 20,
+   "sign": 40
+  },
+  "illegible_lines": 15,
+  "images_with_skipped_line": 4,
+  "families": {
+   "average": 11,
+   "distrib": 11,
+   "exp": 10,
+   "expand": 11,
+   "ineq": 11,
+   "linear": 11,
+   "percent": 11,
+   "quad": 11,
+   "slope": 11,
+   "system": 11,
+   "twosided": 11
+  },
+  "fonts": {
+   "Caveat": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+   "PatrickHand": "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc",
+   "IndieFlower": "ccc94b22b156e9c5dfe50fd051f01b097600b252c24473e624bb43a143140a94",
+   "Kalam": "57cecb63d4608019371954274ae1d8c397764debd5b19d4a33c1efa4dc923c0b",
+   "GloriaHallelujah": "eb59f2762ce8785a292bebb2af3b3e6aa21454913d791f5f25441d1d57ead9fc",
+   "ReenieBeanie": "0ea608aa325bf9e11c9590cc0b63dcf7cd215e270784f1ebbe6fad4927b31ff8",
+   "ArchitectsDaughter": "6159718a08898e34bc1cb7354086141a5f9a70b73e54dbec27ead0d59a697359",
+   "ShadowsIntoLight": "1347863151acdc00fa281daaba1a3543dbce5870b55f9cf7479a15bb84007681"
+  }
+ },
+ "images": [
+  {
+   "image": "w000.jpg",
+   "family": "linear",
+   "font": "Caveat",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 72,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "4x - 4 = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x = 4 - 4",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "4x = 4 + 4",
+     "illegible": false
+    },
+    {
+     "truth": "4x = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 0/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 0",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w001.jpg",
+   "family": "distrib",
+   "font": "PatrickHand",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 58,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5(x + 6) + 4x = 93",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x + 30 + 4x = 93",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-x + 30 = 93",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "9x + 30 = 93",
+     "illegible": false
+    },
+    {
+     "truth": "-x = 93 - 30",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-x = 73",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "-x = 63",
+     "illegible": false
+    },
+    {
+     "truth": "x = -73/1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -72",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = -73",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w002.jpg",
+   "family": "twosided",
+   "font": "IndieFlower",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 48,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "6x + 6 = x + 16",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "7x + 6 = 16",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "5x + 6 = 16",
+     "illegible": false
+    },
+    {
+     "truth": "7x = 16 + 6",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "7x = 16 - 6",
+     "illegible": false
+    },
+    {
+     "truth": "7x = 24",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "7x = 22",
+     "illegible": false
+    },
+    {
+     "truth": "x = 24/7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w003.jpg",
+   "family": "quad",
+   "font": "Kalam",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 75,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 + x - 30 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 7)(x - 5) = 0",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "(x + 6)(x - 5) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x + 7 = 0 or x - 5 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -7 or x = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w004.jpg",
+   "family": "ineq",
+   "font": "GloriaHallelujah",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 74,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-4x + 2 > -22",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > -22 - 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > -24",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x < 7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < 6",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w005.jpg",
+   "family": "percent",
+   "font": "ReenieBeanie",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 55,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.1P = 144",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.1P = 144",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "0.9P = 144",
+     "illegible": false
+    },
+    {
+     "truth": "P = 144/0.1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 72/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 1440",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w006.jpg",
+   "family": "slope",
+   "font": "ArchitectsDaughter",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 87,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (3 - 15)/(2 - (-1))",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = (15 - 3)/(2 - (-1))",
+     "illegible": false
+    },
+    {
+     "truth": "m = -12/3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w007.jpg",
+   "family": "expand",
+   "font": "ShadowsIntoLight",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 55,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 4)(x - 6)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "x^2 + 6x - 4x + 24",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x^2 - 6x - 4x + 24",
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + x + 24",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x^2 + 2x + 24",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w008.jpg",
+   "family": "average",
+   "font": "Caveat",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 62,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (27 + 11 + 11 + 29)/5",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "avg = (27 + 11 + 11 + 29 + 28)/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 78/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 15.6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w009.jpg",
+   "family": "system",
+   "font": "PatrickHand",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 88,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 12 + 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 14",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = 3",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 5",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w010.jpg",
+   "family": "exp",
+   "font": "IndieFlower",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 74,
+   "omitted_truth": "3^(x + 2) = 3^3",
+   "lines": [
+    {
+     "truth": "3^(x + 2) = 27",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 2 = 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 3 + 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 3 - 2",
+     "illegible": false
+    },
+    {
+     "truth": "x = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w011.jpg",
+   "family": "linear",
+   "font": "Kalam",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 50,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3x - 7 = 14",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x = 14 + 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x = 21",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 3/21",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 21/3",
+     "illegible": false
+    },
+    {
+     "truth": "x = 71/7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 1/7",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w012.jpg",
+   "family": "distrib",
+   "font": "GloriaHallelujah",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 81,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "4(x + 3) + 3x = 26",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x + 3 + 3x = 26",
+     "error": true,
+     "kind": "distrib",
+     "counterpart": "4x + 12 + 3x = 26",
+     "illegible": false
+    },
+    {
+     "truth": "10x + 3 = 26",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "7x + 3 = 26",
+     "illegible": false
+    },
+    {
+     "truth": "10x = 26",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "10x = 26 - 3",
+     "illegible": false
+    },
+    {
+     "truth": "x = 26/10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 13/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w013.jpg",
+   "family": "twosided",
+   "font": "ReenieBeanie",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 73,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "9x - 7 = 4x + 23",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "15x - 7 = 23",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "5x - 7 = 23",
+     "illegible": false
+    },
+    {
+     "truth": "15x = 23 + 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "15x = 28",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "15x = 30",
+     "illegible": false
+    },
+    {
+     "truth": "x = 28/15",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w014.jpg",
+   "family": "quad",
+   "font": "ArchitectsDaughter",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 61,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 + 2x - 3 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 3)(x - 1) = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - 3 = 0 or x + 1 = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x + 3 = 0 or x - 1 = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x = 3 or x = -1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w015.jpg",
+   "family": "ineq",
+   "font": "ShadowsIntoLight",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 75,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-3x + 2 > -4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-3x > -4 - 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-3x > -6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "x < 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w016.jpg",
+   "family": "percent",
+   "font": "Caveat",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 68,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.1P = 180",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.1P = 180",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "0.9P = 180",
+     "illegible": false
+    },
+    {
+     "truth": "P = 180/0.1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 18",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 1800",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w017.jpg",
+   "family": "slope",
+   "font": "PatrickHand",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 53,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (4 - 2)/(2 - 0)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = 0/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = 2/2",
+     "illegible": false
+    },
+    {
+     "truth": "m = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w018.jpg",
+   "family": "expand",
+   "font": "IndieFlower",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 85,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 2)(x + 3)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 3x - 2x - 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 2x - 6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x^2 + x - 6",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w019.jpg",
+   "family": "average",
+   "font": "Kalam",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 73,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (26 + 20 + 25 + 6 + 24)/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 101/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 15.2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 20.2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w020.jpg",
+   "family": "system",
+   "font": "GloriaHallelujah",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = -2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 12",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "2x = 12 - 2",
+     "illegible": false
+    },
+    {
+     "truth": "x = 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = -4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 6",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w021.jpg",
+   "family": "exp",
+   "font": "ReenieBeanie",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 75,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2^(x + 2) = 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2^(x + 2) = 2^3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 2 = 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 3 - 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w022.jpg",
+   "family": "linear",
+   "font": "ArchitectsDaughter",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 56,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "9x + 4 = 31",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "9x = 31 - 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "9x = 25",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "9x = 27",
+     "illegible": false
+    },
+    {
+     "truth": "x = 9/25",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 25/9",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w023.jpg",
+   "family": "distrib",
+   "font": "ShadowsIntoLight",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 51,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3(x + 3) + 4x = 58",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x + 9 + 4x = 58",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "10x + 9 = 58",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "7x + 9 = 58",
+     "illegible": false
+    },
+    {
+     "truth": "10x = 58 - 9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "10x = 49",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 49/10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w024.jpg",
+   "family": "twosided",
+   "font": "Caveat",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 80,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "6x - 7 = x + 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "15x - 7 = 3",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "5x - 7 = 3",
+     "illegible": false
+    },
+    {
+     "truth": "15x = 3 + 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "15x = 12",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "15x = 10",
+     "illegible": false
+    },
+    {
+     "truth": "x = 15/12",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 12/15",
+     "illegible": false
+    },
+    {
+     "truth": "x = 5/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w025.jpg",
+   "family": "quad",
+   "font": "PatrickHand",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 69,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 - 4x - 21 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 7)(x - 3) = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "(x - 7)(x + 3) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x - 7 = 0 or x + 3 = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x + 7 = 0 or x - 3 = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x = -7 or x = 3",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 7 or x = -3",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w026.jpg",
+   "family": "ineq",
+   "font": "IndieFlower",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 48,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-4x - 4 > -16",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > -16 + 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > -12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x < 6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < 3",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w027.jpg",
+   "family": "percent",
+   "font": "Kalam",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 88,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.25P = 150",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.25P = 150",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "0.75P = 150",
+     "illegible": false
+    },
+    {
+     "truth": "P = 150/0.25",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 75/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 600",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w028.jpg",
+   "family": "slope",
+   "font": "GloriaHallelujah",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 70,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (5 - 13)/(5 - 1)",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = (13 - 5)/(5 - 1)",
+     "illegible": false
+    },
+    {
+     "truth": "m = -6/4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -8/4",
+     "illegible": false
+    },
+    {
+     "truth": "m = 1/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -3/2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w029.jpg",
+   "family": "expand",
+   "font": "ReenieBeanie",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 51,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 5)(x - 2)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 2x - 5x + 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 7x + 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w030.jpg",
+   "family": "average",
+   "font": "ArchitectsDaughter",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 78,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (11 + 26 + 27)/4",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "avg = (28 + 11 + 26 + 27)/4",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 64/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 17",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 16",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w031.jpg",
+   "family": "system",
+   "font": "ShadowsIntoLight",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "2x = 8 + 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = -6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 4",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w032.jpg",
+   "family": "exp",
+   "font": "Caveat",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 55,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2^(x + 1) = 16",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2^(x + 1) = 2^4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 1 = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4 - 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 3",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w033.jpg",
+   "family": "linear",
+   "font": "PatrickHand",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 88,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2x - 3 = 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 7 - 3",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "2x = 7 + 3",
+     "illegible": false
+    },
+    {
+     "truth": "2x = 3",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x = 4",
+     "illegible": false
+    },
+    {
+     "truth": "x = 2/3",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 3/2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w034.jpg",
+   "family": "distrib",
+   "font": "IndieFlower",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 68,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5(x - 4) + 1x = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x - 4 + 1x = 4",
+     "error": true,
+     "kind": "distrib",
+     "counterpart": "5x - 20 + 1x = 4",
+     "illegible": false
+    },
+    {
+     "truth": "-4x - 4 = 4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "6x - 4 = 4",
+     "illegible": false
+    },
+    {
+     "truth": "-4x = 4",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "-4x = 4 + 4",
+     "illegible": false
+    },
+    {
+     "truth": "x = -4/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w035.jpg",
+   "family": "twosided",
+   "font": "Kalam",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 49,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "8x + 2 = 3x + 42",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x + 2 = 42",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 42 - 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 39",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "5x = 40",
+     "illegible": false
+    },
+    {
+     "truth": "x = 39/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w036.jpg",
+   "family": "quad",
+   "font": "GloriaHallelujah",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 75,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 - 4x + 3 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x - 3)(x - 1) = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - 3 = 0 or x - 1 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 3 or x = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w037.jpg",
+   "family": "ineq",
+   "font": "ReenieBeanie",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 67,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-4x + 6 > 30",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > 30 - 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > 23",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "-4x > 24",
+     "illegible": false
+    },
+    {
+     "truth": "x < -23/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w038.jpg",
+   "family": "percent",
+   "font": "ArchitectsDaughter",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 50,
+   "omitted_truth": "0.75P = 150",
+   "lines": [
+    {
+     "truth": "P - 0.25P = 150",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 150/0.75",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 200",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w039.jpg",
+   "family": "slope",
+   "font": "ShadowsIntoLight",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 77,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (5 - 15)/(3 - 1)",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = (15 - 5)/(3 - 1)",
+     "illegible": false
+    },
+    {
+     "truth": "m = -10/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    }
+   ]
+  },
+  {
+   "image": "w040.jpg",
+   "family": "expand",
+   "font": "Caveat",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 61,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 5)(x + 1)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + x - 5x - 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 4x - 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w041.jpg",
+   "family": "average",
+   "font": "PatrickHand",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 51,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (19 + 20 + 27 + 30)/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 99/4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 96/4",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 23.75",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 24.75",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w042.jpg",
+   "family": "system",
+   "font": "IndieFlower",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 70,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 4 - 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "2x = 4 + 2",
+     "illegible": false
+    },
+    {
+     "truth": "2x = 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = 5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 3",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w043.jpg",
+   "family": "exp",
+   "font": "Kalam",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 58,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5^(x + 3) = 625",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5^(x + 3) = 5^5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "5^(x + 3) = 5^4",
+     "illegible": false
+    },
+    {
+     "truth": "x + 3 = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 5 + 3",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 5 - 3",
+     "illegible": false
+    },
+    {
+     "truth": "x = 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w044.jpg",
+   "family": "linear",
+   "font": "GloriaHallelujah",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 45,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "4x - 9 = -1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x = -1",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "4x = -1 + 9",
+     "illegible": false
+    },
+    {
+     "truth": "x = -4/1",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = -1/4",
+     "illegible": false
+    },
+    {
+     "truth": "x = -4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w045.jpg",
+   "family": "distrib",
+   "font": "ReenieBeanie",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 73,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5(x - 1) + 4x = 58",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x - 5 + 4x = 58",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "11x - 5 = 58",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "9x - 5 = 58",
+     "illegible": false
+    },
+    {
+     "truth": "11x = 58 + 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "11x = 62",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "11x = 63",
+     "illegible": false
+    },
+    {
+     "truth": "x = 62/11",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w046.jpg",
+   "family": "twosided",
+   "font": "ArchitectsDaughter",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 67,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5x + 3 = 3x + 9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x + 3 = 9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 9 - 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x = 6",
+     "illegible": false
+    },
+    {
+     "truth": "x = 4/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w047.jpg",
+   "family": "quad",
+   "font": "ShadowsIntoLight",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 49,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 + 2x - 8 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x - 4)(x + 2) = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "(x + 4)(x - 2) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x - 4 = 0 or x + 2 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "x = -4 or x = 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 4 or x = -2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w048.jpg",
+   "family": "ineq",
+   "font": "Caveat",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 86,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-4x - 7 > -3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > -3",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "-4x > -3 + 7",
+     "illegible": false
+    },
+    {
+     "truth": "x < 15/4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < 3/4",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w049.jpg",
+   "family": "percent",
+   "font": "PatrickHand",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 57,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.25P = 15",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "1.25P = 15",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "0.75P = 15",
+     "illegible": false
+    },
+    {
+     "truth": "P = 15/1.25",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w050.jpg",
+   "family": "slope",
+   "font": "IndieFlower",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 56,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (-9 - (-1))/(0 - (-2))",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -8/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -4",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w051.jpg",
+   "family": "expand",
+   "font": "Kalam",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 83,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 5)(x + 7)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 7x - 5x - 35",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 2x - 35",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w052.jpg",
+   "family": "average",
+   "font": "GloriaHallelujah",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 69,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (10 + 25 + 13 + 23)/5",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "avg = (10 + 25 + 13 + 13 + 23)/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 71/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 14.7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 14.2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w053.jpg",
+   "family": "system",
+   "font": "ReenieBeanie",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 45,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = -4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 12 - 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 10",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x = 8",
+     "illegible": false
+    },
+    {
+     "truth": "x = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = 10",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 7",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w054.jpg",
+   "family": "exp",
+   "font": "ArchitectsDaughter",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 77,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2^(x + 2) = 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2^(x + 2) = 2^4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2^(x + 2) = 2^3",
+     "illegible": false
+    },
+    {
+     "truth": "x + 2 = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4 + 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 4 - 2",
+     "illegible": false
+    },
+    {
+     "truth": "x = 16",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 6",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w055.jpg",
+   "family": "linear",
+   "font": "ShadowsIntoLight",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 55,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5x - 9 = 11",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 11 + 9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "5x = 20",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 20/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w056.jpg",
+   "family": "distrib",
+   "font": "Caveat",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 59,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3(x + 5) + 1x = 23",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x - 15 + 1x = 23",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "3x + 15 + 1x = 23",
+     "illegible": false
+    },
+    {
+     "truth": "4x - 15 = 23",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x = 23",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "4x = 23 + 15",
+     "illegible": false
+    },
+    {
+     "truth": "x = 23/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w057.jpg",
+   "family": "twosided",
+   "font": "PatrickHand",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 86,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "7x + 2 = 2x + 12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "9x + 2 = 12",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "5x + 2 = 12",
+     "illegible": false
+    },
+    {
+     "truth": "9x = 12 + 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "9x = 12 - 2",
+     "illegible": false
+    },
+    {
+     "truth": "9x = 17",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "9x = 14",
+     "illegible": false
+    },
+    {
+     "truth": "x = 9/17",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 17/9",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w058.jpg",
+   "family": "quad",
+   "font": "IndieFlower",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 56,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 - x - 20 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x - 4)(x + 5) = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "(x + 4)(x - 5) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x - 4 = 0 or x + 5 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4 or x = -5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w059.jpg",
+   "family": "ineq",
+   "font": "Kalam",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 52,
+   "omitted_truth": "-6x > 20 + 4",
+   "lines": [
+    {
+     "truth": "-6x - 4 > 20",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-6x > 24",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x < -4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w060.jpg",
+   "family": "percent",
+   "font": "GloriaHallelujah",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 86,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.2P = 32",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "1.2P = 32",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "0.8P = 32",
+     "illegible": false
+    },
+    {
+     "truth": "P = 32/1.2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 80/3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w061.jpg",
+   "family": "slope",
+   "font": "ReenieBeanie",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 74,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (-3 - 7)/(3 - 1)",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = (7 - (-3))/(3 - 1)",
+     "illegible": false
+    },
+    {
+     "truth": "m = -10/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w062.jpg",
+   "family": "expand",
+   "font": "ArchitectsDaughter",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 57,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 2)(x + 5)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 5x - 2x - 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 3x - 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w063.jpg",
+   "family": "average",
+   "font": "ShadowsIntoLight",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 77,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (10 + 8 + 15 + 5 + 5)/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 33/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 43/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 6.6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    }
+   ]
+  },
+  {
+   "image": "w064.jpg",
+   "family": "system",
+   "font": "Caveat",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 64,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 11",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = -3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 11 - 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x = 8",
+     "illegible": false
+    },
+    {
+     "truth": "x = 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = 9",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 8",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w065.jpg",
+   "family": "exp",
+   "font": "PatrickHand",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 57,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2^(x + 3) = 16",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2^(x + 3) = 2^4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "x + 3 = 4",
+     "illegible": false
+    },
+    {
+     "truth": "x = 1 - 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -3",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = -2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w066.jpg",
+   "family": "linear",
+   "font": "IndieFlower",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 74,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5x - 9 = 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 6 + 9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "5x = 15",
+     "illegible": false
+    },
+    {
+     "truth": "x = 5/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 11",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 1",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w067.jpg",
+   "family": "distrib",
+   "font": "Kalam",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 65,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "4(x - 5) + 2x = 28",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x + 20 + 2x = 28",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "4x - 20 + 2x = 28",
+     "illegible": false
+    },
+    {
+     "truth": "7x + 20 = 28",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "6x + 20 = 28",
+     "illegible": false
+    },
+    {
+     "truth": "7x = 28 - 20",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "7x = 7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "7x = 8",
+     "illegible": false
+    },
+    {
+     "truth": "x = 7/7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w068.jpg",
+   "family": "twosided",
+   "font": "GloriaHallelujah",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 54,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "6x - 2 = 3x + 25",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "6x - 2 = 25",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "3x - 2 = 25",
+     "illegible": false
+    },
+    {
+     "truth": "6x = 25 + 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "6x = 26",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "6x = 27",
+     "illegible": false
+    },
+    {
+     "truth": "x = 6/26",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 26/6",
+     "illegible": false
+    },
+    {
+     "truth": "x = 3/13",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w069.jpg",
+   "family": "quad",
+   "font": "ReenieBeanie",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 82,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 + x - 42 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 7)(x - 6) = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 7 = 0 or x - 6 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -7 or x = 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w070.jpg",
+   "family": "ineq",
+   "font": "ArchitectsDaughter",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 64,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-2x + 1 > 11",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-2x > 11",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "-2x > 11 - 1",
+     "illegible": false
+    },
+    {
+     "truth": "x < -11/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w071.jpg",
+   "family": "percent",
+   "font": "ShadowsIntoLight",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.4P = 48",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.6P = 48",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 48/0.6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 80",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    }
+   ]
+  },
+  {
+   "image": "w072.jpg",
+   "family": "slope",
+   "font": "Caveat",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 71,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (3 - 5)/(0 - (-2))",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = (5 - 3)/(0 - (-2))",
+     "illegible": false
+    },
+    {
+     "truth": "m = -2/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -11",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -1",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w073.jpg",
+   "family": "expand",
+   "font": "PatrickHand",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x + 3)(x + 7)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 7x + 3x + 21",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x^2 + 7x + 3x + 21",
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 6x + 21",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x^2 - 4x + 21",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w074.jpg",
+   "family": "average",
+   "font": "IndieFlower",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 59,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (23 + 5 + 21 + 15 + 22)/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 89/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 86/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 17.8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w075.jpg",
+   "family": "system",
+   "font": "Kalam",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 86,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 15",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 15",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "2x = 15 + 1",
+     "illegible": false
+    },
+    {
+     "truth": "x = 35/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 15/2",
+     "illegible": false
+    },
+    {
+     "truth": "y = 17/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w076.jpg",
+   "family": "exp",
+   "font": "GloriaHallelujah",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 71,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3^(x + 2) = 81",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3^(x + 2) = 3^5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "3^(x + 2) = 3^4",
+     "illegible": false
+    },
+    {
+     "truth": "x + 2 = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 5 - 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w077.jpg",
+   "family": "linear",
+   "font": "ReenieBeanie",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 50,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "8x + 3 = 27",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "8x = 27",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "8x = 27 - 3",
+     "illegible": false
+    },
+    {
+     "truth": "x = 8/27",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 27/8",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w078.jpg",
+   "family": "distrib",
+   "font": "ArchitectsDaughter",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 85,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2(x + 3) + 2x = 18",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x + 3 + 2x = 18",
+     "error": true,
+     "kind": "distrib",
+     "counterpart": "2x + 6 + 2x = 18",
+     "illegible": false
+    },
+    {
+     "truth": "4x + 3 = 18",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x = 18 - 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x = 15",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4/15",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 15/4",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w079.jpg",
+   "family": "twosided",
+   "font": "ShadowsIntoLight",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 71,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "8x - 7 = 4x + 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "12x - 7 = 1",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "4x - 7 = 1",
+     "illegible": false
+    },
+    {
+     "truth": "12x = 1 - 7",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "12x = 1 + 7",
+     "illegible": false
+    },
+    {
+     "truth": "12x = -6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -12/6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = -6/12",
+     "illegible": false
+    },
+    {
+     "truth": "x = -2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    }
+   ]
+  },
+  {
+   "image": "w080.jpg",
+   "family": "quad",
+   "font": "Caveat",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 54,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 + 9x + 18 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 4)(x + 6) = 0",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "(x + 3)(x + 6) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x + 4 = 0 or x + 6 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -4 or x = -6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w081.jpg",
+   "family": "ineq",
+   "font": "PatrickHand",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 82,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-5x - 2 > -12",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-5x > -12 + 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-5x > -10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x < 0",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < 2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w082.jpg",
+   "family": "percent",
+   "font": "IndieFlower",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 69,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.1P = 180",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.9P = 180",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 180/0.9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 162",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 200",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w083.jpg",
+   "family": "slope",
+   "font": "Kalam",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 53,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (-3 - 5)/(4 - 2)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -6/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -8/2",
+     "illegible": false
+    },
+    {
+     "truth": "m = -3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w084.jpg",
+   "family": "expand",
+   "font": "GloriaHallelujah",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 77,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x + 7)(x - 3)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 3x + 7x - 21",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x^2 - 3x + 7x - 21",
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 12x - 21",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x^2 + 10x - 21",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w085.jpg",
+   "family": "average",
+   "font": "ReenieBeanie",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 68,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (19 + 19 + 25 + 17)/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 80/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 20.5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 20",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w086.jpg",
+   "family": "system",
+   "font": "ArchitectsDaughter",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 52,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 6 + 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 12",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x = 10",
+     "illegible": false
+    },
+    {
+     "truth": "x = 5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 6",
+     "illegible": false
+    },
+    {
+     "truth": "y = -2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w087.jpg",
+   "family": "exp",
+   "font": "ShadowsIntoLight",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 82,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3^(x + 1) = 81",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3^(x + 1) = 3^5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "3^(x + 1) = 3^4",
+     "illegible": false
+    },
+    {
+     "truth": "x + 1 = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "x = 5 + 1",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 5 - 1",
+     "illegible": false
+    },
+    {
+     "truth": "x = -4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 6",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w088.jpg",
+   "family": "linear",
+   "font": "Caveat",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 74,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2x + 3 = 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 7 + 3",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "2x = 7 - 3",
+     "illegible": false
+    },
+    {
+     "truth": "2x = 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 10/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 5",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w089.jpg",
+   "family": "distrib",
+   "font": "PatrickHand",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 47,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "4(x + 6) + 4x = 88",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x + 24 + 4x = 88",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "8x + 24 = 88",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "8x = 88 + 24",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "8x = 88 - 24",
+     "illegible": false
+    },
+    {
+     "truth": "8x = 112",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 112/8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 15",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 14",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w090.jpg",
+   "family": "twosided",
+   "font": "IndieFlower",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 77,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3x + 9 = x + 23",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x + 9 = 23",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 23",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "2x = 23 - 9",
+     "illegible": false
+    },
+    {
+     "truth": "x = 2/23",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 23/2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w091.jpg",
+   "family": "quad",
+   "font": "Kalam",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 73,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 - 6x + 5 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x - 5)(x - 1) = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 5 = 0 or x + 1 = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x - 5 = 0 or x - 1 = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x = 5 or x = 1",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = -5 or x = -1",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w092.jpg",
+   "family": "ineq",
+   "font": "GloriaHallelujah",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 54,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-4x + 4 > 24",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > 24 - 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-4x > 21",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "-4x > 20",
+     "illegible": false
+    },
+    {
+     "truth": "x < -17/4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < -21/4",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w093.jpg",
+   "family": "percent",
+   "font": "ReenieBeanie",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 87,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.1P = 18",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.1P = 18",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "0.9P = 18",
+     "illegible": false
+    },
+    {
+     "truth": "P = 18/0.1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 9/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 180",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w094.jpg",
+   "family": "slope",
+   "font": "ArchitectsDaughter",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 68,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (-12 - 4)/(-1 - 3)",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "m = (-12 - 4)/(3 - (-1))",
+     "illegible": false
+    },
+    {
+     "truth": "m = 18/4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = 16/4",
+     "illegible": false
+    },
+    {
+     "truth": "m = 5/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = 9/2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w095.jpg",
+   "family": "expand",
+   "font": "ShadowsIntoLight",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 58,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 3)(x + 5)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 5x - 3x",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "x^2 + 5x - 3x - 15",
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 2x",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    }
+   ]
+  },
+  {
+   "image": "w096.jpg",
+   "family": "average",
+   "font": "Caveat",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 82,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (13 + 17 + 28 + 25 + 26)/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 112/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 109/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 22.4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w097.jpg",
+   "family": "system",
+   "font": "PatrickHand",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 56,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = -2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 10 + 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "2x = 10 - 2",
+     "illegible": false
+    },
+    {
+     "truth": "2x = 2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x = 12",
+     "illegible": false
+    },
+    {
+     "truth": "x = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "y = 7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 9",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w098.jpg",
+   "family": "exp",
+   "font": "IndieFlower",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 56,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3^(x + 1) = 9",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3^(x + 1) = 3^2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 1 = 2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 2 - 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 1",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w099.jpg",
+   "family": "linear",
+   "font": "Kalam",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 81,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "3x - 4 = 20",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x = 20 + 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x = 24",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 24/3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = -2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 8",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w100.jpg",
+   "family": "distrib",
+   "font": "GloriaHallelujah",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 61,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "4(x + 5) + 3x = 69",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x + 20 + 3x = 69",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "8x + 20 = 69",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "7x + 20 = 69",
+     "illegible": false
+    },
+    {
+     "truth": "8x = 69 - 20",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "8x = 51",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "8x = 49",
+     "illegible": false
+    },
+    {
+     "truth": "x = 8/51",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 51/8",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w101.jpg",
+   "family": "twosided",
+   "font": "ReenieBeanie",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 48,
+   "omitted_truth": "4x = 8",
+   "lines": [
+    {
+     "truth": "5x - 1 = 3x + 7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "4x - 1 = 7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "2x - 1 = 7",
+     "illegible": false
+    },
+    {
+     "truth": "4x = 7 + 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 8/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w102.jpg",
+   "family": "quad",
+   "font": "ArchitectsDaughter",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 82,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 - 4x + 3 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 1)(x - 3) = 0",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "(x - 1)(x - 3) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x + 1 = 0 or x - 3 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 1 or x = -3",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = -1 or x = 3",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w103.jpg",
+   "family": "ineq",
+   "font": "ShadowsIntoLight",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 67,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-6x + 5 > -13",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "-6x > -13",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "-6x > -13 - 5",
+     "illegible": false
+    },
+    {
+     "truth": "x < 19/6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < 13/6",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w104.jpg",
+   "family": "percent",
+   "font": "Caveat",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 58,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.3P = 28",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.7P = 28",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 28/0.7",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 98/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 40",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w105.jpg",
+   "family": "slope",
+   "font": "PatrickHand",
+   "tier": 0,
+   "ruled": false,
+   "jpeg_quality": 84,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (12 - 4)/(0 - 4)",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "m = (12 - 4)/(4 - 0)",
+     "illegible": false
+    },
+    {
+     "truth": "m = -8/4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = 0",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w106.jpg",
+   "family": "expand",
+   "font": "IndieFlower",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 4)(x + 2)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 + 2x - 4x - 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 2x - 8",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w107.jpg",
+   "family": "average",
+   "font": "Kalam",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (19 + 17 + 17 + 18 + 11)/5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "avg = 83/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 82/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 16.6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w108.jpg",
+   "family": "system",
+   "font": "GloriaHallelujah",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 75,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 10",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x - y = -4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 10",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "2x = 10 - 4",
+     "illegible": false
+    },
+    {
+     "truth": "x = 3",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 5",
+     "illegible": false
+    },
+    {
+     "truth": "y = 5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = 3",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w109.jpg",
+   "family": "exp",
+   "font": "ReenieBeanie",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 66,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "2^(x + 3) = 16",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2^(x + 3) = 2^4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x + 3 = 4",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 4 - 3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w110.jpg",
+   "family": "linear",
+   "font": "ArchitectsDaughter",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 53,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5x - 6 = 24",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 24 + 6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x = 30",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 5/30",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 30/5",
+     "illegible": false
+    },
+    {
+     "truth": "x = 1/6",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w111.jpg",
+   "family": "distrib",
+   "font": "ShadowsIntoLight",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 81,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5(x - 5) + 3x = 31",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "5x - 25 + 3x = 31",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "8x - 25 = 31",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "8x = 31",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "8x = 31 + 25",
+     "illegible": false
+    },
+    {
+     "truth": "x = 8/31",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 31/8",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w112.jpg",
+   "family": "twosided",
+   "font": "Caveat",
+   "tier": 1,
+   "ruled": false,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "5x - 2 = 2x + 13",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x - 2 = 13",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "3x = 13 - 2",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "3x = 13 + 2",
+     "illegible": false
+    },
+    {
+     "truth": "3x = 12",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "3x = 11",
+     "illegible": false
+    },
+    {
+     "truth": "x = 12/3",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x = 14",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 4",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w113.jpg",
+   "family": "quad",
+   "font": "PatrickHand",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 61,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x^2 + 7x + 10 = 0",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "(x + 3)(x + 5) = 0",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "(x + 2)(x + 5) = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x - 3 = 0 or x - 5 = 0",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x + 3 = 0 or x + 5 = 0",
+     "illegible": false
+    },
+    {
+     "truth": "x = -3 or x = -5",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x = 3 or x = 5",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w114.jpg",
+   "family": "ineq",
+   "font": "IndieFlower",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 70,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "-6x - 1 > 29",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-6x > 29 + 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "-6x > 30",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x < -6",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x < -5",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w115.jpg",
+   "family": "percent",
+   "font": "Kalam",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 57,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "P - 0.25P = 60",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "0.25P = 60",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "0.75P = 60",
+     "illegible": false
+    },
+    {
+     "truth": "P = 60/0.25",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "P = 15",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "P = 240",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w116.jpg",
+   "family": "slope",
+   "font": "GloriaHallelujah",
+   "tier": 2,
+   "ruled": false,
+   "jpeg_quality": 60,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "m = (15 - 5)/(3 - 5)",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "m = (15 - 5)/(5 - 3)",
+     "illegible": false
+    },
+    {
+     "truth": "m = -10/2",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "m = -7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "m = -5",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w117.jpg",
+   "family": "expand",
+   "font": "ReenieBeanie",
+   "tier": 0,
+   "ruled": true,
+   "jpeg_quality": 73,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "(x - 7)(x + 2)",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 2x - 7x - 14",
+     "error": true,
+     "kind": "sign",
+     "counterpart": "x^2 + 2x - 7x - 14",
+     "illegible": false
+    },
+    {
+     "truth": "x^2 - 9x - 14",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w118.jpg",
+   "family": "average",
+   "font": "ArchitectsDaughter",
+   "tier": 1,
+   "ruled": true,
+   "jpeg_quality": 74,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "avg = (16 + 23 + 15 + 28)/5",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "avg = (16 + 23 + 15 + 23 + 28)/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 81/5",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 82/5",
+     "illegible": false
+    },
+    {
+     "truth": "avg = 16.7",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "avg = 16.2",
+     "illegible": false
+    }
+   ]
+  },
+  {
+   "image": "w119.jpg",
+   "family": "system",
+   "font": "ShadowsIntoLight",
+   "tier": 2,
+   "ruled": true,
+   "jpeg_quality": 55,
+   "omitted_truth": null,
+   "lines": [
+    {
+     "truth": "x + y = 5",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": true
+    },
+    {
+     "truth": "x - y = 1",
+     "error": false,
+     "kind": null,
+     "counterpart": null,
+     "illegible": false
+    },
+    {
+     "truth": "2x = 5",
+     "error": true,
+     "kind": "drop",
+     "counterpart": "2x = 5 + 1",
+     "illegible": false
+    },
+    {
+     "truth": "x = 9/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "x = 5/2",
+     "illegible": false
+    },
+    {
+     "truth": "y = 5/2",
+     "error": true,
+     "kind": "arith",
+     "counterpart": "y = -15/2",
+     "illegible": false
+    }
+   ]
+  }
+ ]
+}

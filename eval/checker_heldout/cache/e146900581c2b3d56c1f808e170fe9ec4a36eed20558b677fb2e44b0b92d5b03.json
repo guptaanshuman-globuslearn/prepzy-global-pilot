@@ -1,0 +1,1 @@
+{"payload": {"work": "Substitute x = -2. Then (x-5)^2 = (-7)^2 = 49, and x^2 + 10 = 4 + 10 = 14. The positive difference is 49 - 14 = 35.", "answer": "35"}, "meta": {"model": "gpt-5.4-2026-03-05", "snapshot": "gpt-5.4-2026-03-05", "system_fingerprint": null, "input_tokens": 64, "output_tokens": 66, "usd": "0.00115", "at": "2026-11-19T08:05:22+00:00"}}
