@@ -35,7 +35,7 @@ from urllib.parse import urlsplit
 from xml.sax.saxutils import escape as xml_escape
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import RedirectResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 
 from prepzy_check import marketing_copy as MC, site_content as C
 from prepzy_check.billing import FREE_LIMITS, PAID_LIMITS, PLANS
@@ -58,12 +58,17 @@ APP_SHELL_PAGES = frozenset({"app.html", "offline.html", "admin.html", "cms.html
 NOT_INDEXED = frozenset({"404.html"})       # site pages that are never in the sitemap and carry noindex
 
 ASSETS = {"site.css": "text/css; charset=utf-8", "site.js": "text/javascript; charset=utf-8",
-          "home.css": "text/css; charset=utf-8", "home.js": "text/javascript; charset=utf-8"}
+          "home.css": "text/css; charset=utf-8", "home.js": "text/javascript; charset=utf-8",
+          "demo-request.js": "text/javascript; charset=utf-8"}      # 1 Dec: the home page "Request a demo" form
 # fetched by site.js only when the marketing chat is switched on (no page references them, so no ?v= token)
 LAZY_ASSETS = {"site-chat.css": "text/css; charset=utf-8", "site-chat.js": "text/javascript; charset=utf-8",
                # R7 step 6: the handwriting-style note on the demo ("Here it goes wrong."): Patrick Hand (SIL OFL 1.1) subset to Latin
                # letters, digits and basic punctuation, about 10 KB, font-display: swap; the licence is served beside it
                "hand-note.woff2": "font/woff2", "hand-note-OFL.txt": "text/plain; charset=utf-8"}
+# The "How it works" video on the home (scripts/record_how_it_works.py): served as files, with byte ranges for the
+# player, never gzipped (already compressed). Only these three names; nothing else under assets/ by extension.
+MEDIA_ASSETS = {"how-it-works.webm": "video/webm", "how-it-works.jpg": "image/jpeg",
+                "how-it-works.vtt": "text/vtt; charset=utf-8"}
 OG_NAME = re.compile(r"^[a-z0-9-]{1,40}\.png$")
 # The release report the pages cite, served verbatim (synthetic benchmark; no student data).
 EVIDENCE = {f"benchmark-{C.BENCHMARK_RUN['version']}.md": C.BENCHMARK_REPORT_MD}
@@ -484,6 +489,10 @@ def _static(request: Request, fp: Path, media: str, compress: bool) -> Response:
 
 @site_router.api_route("/assets/{name}", methods=GET_HEAD, include_in_schema=False)
 def asset(request: Request, name: str) -> Response:
+    if name in MEDIA_ASSETS:
+        cache = IMMUTABLE if request.query_params.get("v") else "public, max-age=3600"
+        return FileResponse(WEB / "assets" / name, media_type=MEDIA_ASSETS[name],
+                            headers={"Cache-Control": cache, "X-Content-Type-Options": "nosniff"})
     media = ASSETS.get(name) or LAZY_ASSETS.get(name)
     if media is None:
         raise HTTPException(status_code=404, detail="unknown asset")

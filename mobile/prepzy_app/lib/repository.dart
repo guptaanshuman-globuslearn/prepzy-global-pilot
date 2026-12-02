@@ -1,9 +1,12 @@
 import 'dart:math';
 
 import 'api/api_client.dart';
+import 'api/api_exception.dart';
+import 'api/fix_api.dart';
 import 'models/auth.dart';
 import 'models/check.dart';
 import 'models/exams.dart';
+import 'models/fix.dart';
 import 'models/me.dart';
 import 'models/mistake.dart';
 import 'models/practice.dart';
@@ -11,7 +14,7 @@ import 'util/json.dart';
 
 /// Everything the app asks the server. Every method is one API call; the comment on each names it.
 /// The server decides correctness, limits and consent; this layer only sends and parses.
-class Repository {
+class Repository implements FixApi {
   Repository(this._api);
 
   final ApiClient _api;
@@ -59,14 +62,17 @@ class Repository {
     return SignUpOutcome.signedIn(session);
   }
 
-  /// POST /v1/auth/logout (best effort; the caller clears the device whatever happens)
-  Future<void> signOutOnServer() async {
-    final refresh = _api.tokens.refresh;
+  /// POST /v1/auth/logout (best effort; the caller clears the device whatever happens). The server ends the session
+  /// from the refresh token alone, so this can run after the device has already forgotten its tokens.
+  Future<void> signOutOnServer({String? refreshToken}) async {
+    final refresh = refreshToken ?? _api.tokens.refresh;
     try {
       await _api.post('/v1/auth/logout',
           body: <String, dynamic>{
             if (refresh != null) 'refresh_token': refresh,
-          });
+          },
+          auth: false,
+          timeout: const Duration(seconds: 10));
     } on Exception {
       // Signing out on this device does not wait for the network.
     }
@@ -149,6 +155,7 @@ class Repository {
     if (seconds != null) body['seconds'] = seconds;
     final r = await _api.post('/v1/practice/sessions/$sessionId/answer',
         body: body, retry: true);
+    _requireVerdict(r, r.map['correct'] is bool);
     return AnswerResult.fromJson(r.map);
   }
 
@@ -188,18 +195,60 @@ class Repository {
     if (secondsSpent != null) body['seconds_spent'] = secondsSpent;
     final r = await _api.post('/v1/check',
         body: body, retry: true, timeout: const Duration(seconds: 60));
+    final verdict = r.map['verdict'];
+    _requireVerdict(r, verdict is String && verdict.isNotEmpty);
     return CheckResult.fromJson(r.map);
   }
 
   // ---- mistakes -------------------------------------------------------------------------------------------
 
   /// GET /v1/learning/mistakes?cartridge=
+  @override
   Future<List<Mistake>> mistakes(String cartridge) async {
     final r = await _api.get('/v1/learning/mistakes',
         query: <String, String>{'cartridge': cartridge});
     return asList(r.map['mistakes'])
         .map((e) => Mistake.fromJson(asMap(e)))
         .toList(growable: false);
+  }
+
+  // ---- fix this line, then a fresh question (web: viewFix) ------------------------------------------------
+
+  /// POST /v1/learning/mistakes/{mid}/repair. The rewritten lines from the wrong line on; the server keeps the lines
+  /// before it and runs the same checker. 409 nothing_to_repair / repair_unavailable when there is no line to check.
+  @override
+  Future<RepairOutcome> repairLine(String mistakeId, String working) async {
+    final r = await _api.post('/v1/learning/mistakes/${Uri.encodeComponent(mistakeId)}/repair',
+        body: <String, dynamic>{'working': working});
+    return RepairOutcome.fromJson(r.map);
+  }
+
+  /// POST /v1/learning/mistakes/{mid}/next: the fresh question for this mistake (or why there is none yet).
+  @override
+  Future<FixNext> fixNext(String mistakeId) async {
+    final r = await _api.post('/v1/learning/mistakes/${Uri.encodeComponent(mistakeId)}/next');
+    return FixNext.fromJson(r.map);
+  }
+
+  /// POST /v1/learning/mistakes/{mid}/answer. Safe to repeat: the server records the same answer once.
+  @override
+  Future<FixAnswer> fixAnswer(String mistakeId, String itemId, Object response,
+      {String? working}) async {
+    final r = await _api.post('/v1/learning/mistakes/${Uri.encodeComponent(mistakeId)}/answer',
+        body: <String, dynamic>{
+          'item_id': itemId,
+          'response': response,
+          if (working != null) 'working': working,
+        },
+        retry: true);
+    _requireVerdict(r, r.map['correct'] is bool);
+    return FixAnswer.fromJson(r.map);
+  }
+
+  /// A marking reply without the server's verdict is never shown as one (no "Not correct" invented from a missing
+  /// field): the student sees "could not read the reply" and can send again (the server replays the first result).
+  static void _requireVerdict(ApiResult r, bool present) {
+    if (!present) throw ApiException(status: r.status, code: 'bad_response');
   }
 }
 

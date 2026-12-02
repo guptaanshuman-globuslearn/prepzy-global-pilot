@@ -180,6 +180,8 @@ class ErrorPanel extends StatelessWidget {
     final canRetry = onRetry != null &&
         !error.needsPass &&
         error.code != 'coming_soon' &&
+        // a wrong password sent again is still wrong (and spends sign-in attempts)
+        error.code != 'bad_credentials' &&
         !error.isLegalReaccept;
     return Semantics(
       liveRegion: true,

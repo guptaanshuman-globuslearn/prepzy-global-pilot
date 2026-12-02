@@ -14,6 +14,9 @@ class Mistake {
     this.underReview = false,
     this.evidenceNote,
     this.occurrences = 0,
+    this.misconception,
+    this.cartridge = '',
+    this.repair,
   });
 
   final String id;
@@ -28,6 +31,13 @@ class Mistake {
   final bool underReview;
   final String? evidenceNote;
   final int occurrences;
+
+  /// Mistake-library id, or null for "mistakes on this skill (no pattern identified)".
+  final String? misconception;
+  final String cartridge;
+
+  /// The proven wrong line to rewrite first, when there is one (web: m.repair).
+  final RepairTarget? repair;
 
   /// Plain-language state for a student.
   String get stateLabel {
@@ -66,6 +76,45 @@ class Mistake {
       underReview: boolOf(j['under_review']),
       evidenceNote: strOrNull(j['evidence_note']),
       occurrences: intOf(j['occurrences']),
+      misconception: strOrNull(j['misconception']),
+      cartridge: str(j['cartridge']),
+      repair: RepairTarget.fromJson(j['repair']),
+    );
+  }
+}
+
+/// The first PROVEN wrong line of the latest checked working for a mistake, while it has not been repaired
+/// (learning.repair_context in src/prepzy_check/learning.py). Null on the server when there is no line to fix.
+class RepairTarget {
+  const RepairTarget({
+    required this.itemId,
+    required this.line,
+    required this.text,
+    this.before = const <String>[],
+    this.prompt = '',
+  });
+
+  final String itemId;
+
+  /// 1-based line number of the first wrong line.
+  final int line;
+  final String text;
+
+  /// The student's lines before the wrong one; the server keeps them as they are.
+  final List<String> before;
+  final String prompt;
+
+  static RepairTarget? fromJson(Object? v) {
+    if (v is! Map) return null;
+    final j = asMap(v);
+    final line = intOrNull(j['line']);
+    if (line == null) return null;
+    return RepairTarget(
+      itemId: str(j['item_id']),
+      line: line,
+      text: str(j['text']),
+      before: strList(j['before']),
+      prompt: str(j['prompt']),
     );
   }
 }

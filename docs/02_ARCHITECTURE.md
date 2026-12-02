@@ -156,6 +156,11 @@ Imports were renamed from `app.` to `engine.`. Nothing else in the kept files ch
 | 0032 | `check_verdict_reports` ("this verdict looks wrong" reports from the check result; erasure, export, 90-day retention) |
 | 0033 | `content_person_approvals` (a person's CMS override approval of an item whose key code could not prove; staff data) |
 | 0034 | `check_outcomes_exam` (the daily verdict counts per exam section, for abstention by exam and input mode; erasure, 180-day retention) |
+| 0035 | `mistake_spacing` (where a fixed pattern's 1/3/7/21-day retention ladder restarts, behind the off-by-default `mistake_spacing` flag) and `memory_resets` (the student's own "reset what Prepzy remembers": when, and row counts only); both erased and exported (personal.py) |
+| 0036 | `review_reminders` (the daily "reviews due" email: the student's on/off choice and the last day one was sent; erasure, export, kept while the account lives) |
+| 0037 | `feedback_ratings` (in-app "How helpful was this?" 1-5 ratings with an optional comment, the screen, exam and input mode, once per student per day; Owner site-approval fields; erasure, export, 365-day retention) and `feedback_publish_consent` (the student's own consent to be quoted on the website, first name and exam only; adults only; erasure, export, kept while the account lives) |
+| 0038 | `demo_requests` ("Request a demo" on the home page, demo_requests.py: name, email, exam, role, optional message, consent version, a keyed hash of the network address for the rate limit, contacted status; no student column; 180 days in retention.py, erased by email and with an erased account's email; CMS > Demo requests, Owner and Support, audited) |
+| 0039 | `handwriting_image_optin` (D45: the adult student's opt-in to keep handwritten pages 12 months, each choice with time, text version and where; erasure, export, kept while the account lives) and `tx_submissions.keep_images` (set at upload when opted in; retention.py keeps those uploads `HANDWRITING_OPTIN_DAYS` = 365 instead of 30; cleared on withdrawal) |
 
 Migrations are forward-only, checksummed and recorded in `schema_migrations` (`migrate.py`). Tables from 0009
 to 0013 hold no student data; 0014 and the learning, check, guided-session and legal tables after it hold student data. Every student-keyed table is covered by `erasure.py`, the export and

@@ -6,6 +6,7 @@
   "tests/test_erasure.py": 25.58,
   "tests/test_error_codes.py": 12.5,
   "tests/test_exam_tutor.py": 14.47,
+  "tests/test_golden_set.py": 18.11,
   "tests/test_password_reset.py": 25.5,
   "tests/test_pwa.py": 17.39,
   "tests/test_site.py": 10.63,

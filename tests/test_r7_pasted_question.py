@@ -200,7 +200,7 @@ def test_the_chat_route_withholds_by_default(monkeypatch, carts):
 from tests.test_v25_funnel_trial import _settings, world  # noqa: E402,F401  (the fixture and the settings helper)
 
 
-def test_the_pasted_question_policy_changes_only_through_the_two_person_queue(world):
+def test_the_pasted_question_policy_changes_only_through_the_two_person_queue(world):  # noqa: F811 (pytest fixture imported by name)
     from cms_helpers import make_staff
     client, db, _ = world
     _, ha = make_staff(client, "content_lead", ["sat_math"])

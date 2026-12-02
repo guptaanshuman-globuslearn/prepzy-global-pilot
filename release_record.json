@@ -1,10 +1,10 @@
 {
   "benchmark_fingerprint": "71392245300180c9b6958d48e69fa22498051a6f1b211999a1ef2613fa26f8ad",
   "calibration_fingerprint": null,
-  "content_fingerprint": "aa47162d171857f87b775934cb900c9c08297a76ca9e98d02bb233aa4708c915",
+  "content_fingerprint": "c24280ae421a335a02aa96ff5cb3bc2a74f1cd57620f79ab0298ff500171980a",
   "engine": "1.0.32-satgre-ref",
   "release": "0.22.1-dev",
   "schema": "prepzy-release-2",
-  "source_fingerprint": "855119e9ae5a129a7c7c6f0646e6991c72105f709f9f8e27208a9ae2a22bab76",
+  "source_fingerprint": "b7eb0c0158f98cef850fb4ed281e7dc52c082b0e6cd9cc608bb34709e3ac5fbb",
   "taxonomy": "taxonomy-2"
 }

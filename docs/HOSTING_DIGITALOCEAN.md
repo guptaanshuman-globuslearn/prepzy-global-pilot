@@ -59,7 +59,7 @@ Not included in these figures: the domain, the email provider, AiSensy messages,
 2. A domain you control, for example `prepzy.example`; the app will live at `app.prepzy.example`.
 3. A transactional email account (section 6.4) with the sending domain verified (SPF, DKIM).
 4. The keys: OpenAI (for the live AI features) and Mathpix (required for handwriting in the pilot). AiSensy (docs/WHATSAPP_VERIFICATION.md section 9) is optional and not needed for the pilot. Keep them in a password manager until step 7.
-5. The release you will deploy: tag `pilot-freeze-2026-11-30` (the export named in docs/PILOT_PACK_2026-12-01.md section 4).
+5. The release you will deploy: tag `pilot-release-2026-12-02` (the export named in docs/PILOT_PACK_2026-12-01.md section 4).
 
 ## 5. Step by step (path A: Droplet)
 

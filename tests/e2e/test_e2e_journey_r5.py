@@ -77,9 +77,12 @@ def test_today_next_action_card_new_then_with_mistakes(live_server, server_app, 
     assert no_horizontal_overflow(pg)
     diagnostic(live_server, server_app, acct["token"], wrong=9)
     pg.reload()
-    pg.wait_for_selector(".nextcard")
+    pg.wait_for_selector(".primary-next #diag")
     txt = pg.inner_text("#main")
-    assert "do this first" in txt.lower() and "About" in txt and "Evidence still pending" in txt
+    # B5 (1 Dec): the unfinished baseline is the ONE top card; the next action does not stack beside it
+    assert pg.locator(".primary-next").count() == 1 and pg.locator("#diag").count() == 1
+    assert "Finish your baseline (3 left)" in txt and "do this first" not in txt.lower()
+    assert "Evidence still pending" in txt
     assert "Three skills to focus on" in txt and "See why" in txt
     for q in QUICK:
         assert q in txt, q
@@ -137,3 +140,21 @@ def test_today_shows_recent_progress_after_a_fix_and_no_raw_streak(live_server, 
     txt = pg.inner_text("#recent").lower()
     assert "fixed on your own" in txt and "last 7 days" in txt
     assert "in a row" not in pg.inner_text("#main").lower()
+
+
+def test_today_shows_one_top_card_setup_then_baseline_then_next(live_server, server_app, page):
+    """B5 (1 Dec): setup, the last setup step, the baseline resume and the next action never stack. One top card, in the
+    order finish setup > resume baseline > the next action."""
+    a = new_account(live_server)
+    diagnostic(live_server, server_app, a["token"], wrong=3)                  # a baseline in progress, no goal yet
+    sign_in(page, live_server, a)
+    page.wait_for_selector(".primary-next")
+    txt = page.inner_text("#main")
+    assert page.locator(".primary-next").count() == 1 and page.locator("#setupcard").count() == 1
+    assert "Finish setting up" in txt and "Finish your baseline" not in txt and "One last setup step" not in txt
+    call(live_server, a["token"], "PUT", "/v1/goals", {"exam": "sat", "target": 1350, "hours_per_week": 6})
+    page.reload()
+    page.wait_for_selector(".primary-next #diag")
+    txt = page.inner_text("#main")
+    assert page.locator(".primary-next").count() == 1 and page.locator("#diag").count() == 1
+    assert "Finish setting up" not in txt and "Do this first" not in txt and txt.count("Finish your baseline") == 2

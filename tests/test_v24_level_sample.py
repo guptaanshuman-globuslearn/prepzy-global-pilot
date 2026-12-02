@@ -193,7 +193,7 @@ def test_difficulty_mix_is_over_the_whole_served_bank(carts):
         qs = list(carts[cid].questions.values())
         assert mix[cid]["items"] == len(qs)
         assert mix[cid]["hard_share"] == round(sum(q.difficulty == "hard" for q in qs) / len(qs), 4)
-        for s, v in mix[cid]["skills"].items():
+        for _s, v in mix[cid]["skills"].items():
             assert v["passes"] == (v["hard_share"] >= 0.30 and v["easy_share"] <= 0.25)
 
 

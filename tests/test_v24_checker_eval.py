@@ -165,7 +165,7 @@ def test_v2_bounds_work_before_evaluating():
     from prepzy_check.checker_v2 import _sym
     for t in ("9**9**9", "factorial(100000)", "Mod(9**9**9, 7)", "x.subs(x, 2)"):
         t0 = time.time()
-        with pytest.raises(Exception):
+        with pytest.raises(Exception):  # noqa: B017 (any refusal passes; the test checks it is quick)
             _sym(t, {"x"})
         assert time.time() - t0 < 2
 

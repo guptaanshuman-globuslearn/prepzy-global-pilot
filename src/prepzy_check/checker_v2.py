@@ -450,7 +450,7 @@ def _residue_value(model: dict, names: set[str], question: str | None):
     for t in [*defs.values(), target]:
         if any(w not in allnames and w != "Mod" and not w[0].isdigit() for w in _TOKEN.findall(t)):
             return None                                 # a name nothing defines: not a closed residue problem
-    for var, rhs in defs.items():
+    for _var, rhs in defs.items():
         if any(w in defs for w in _TOKEN.findall(rhs)) or "/" in rhs or "**" in rhs:
             return None                                 # keep it linear in the parameters, no division
     # P(k) mod m repeats with period m for a polynomial of k with integer coefficients, so the period needed is the

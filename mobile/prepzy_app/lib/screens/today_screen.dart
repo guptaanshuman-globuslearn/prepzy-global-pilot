@@ -6,6 +6,7 @@ import '../models/me.dart';
 import '../repository.dart';
 import '../state/app_state.dart';
 import '../state/practice_controller.dart';
+import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/exam_picker.dart';
 import 'coming_soon_screen.dart';
@@ -153,6 +154,7 @@ class _GuardianBannerState extends State<GuardianBanner> {
   String? _message;
 
   Future<void> _ask() async {
+    if (_busy) return;
     final repo = context.read<Repository>();
     setState(() {
       _busy = true;
@@ -186,11 +188,19 @@ class _GuardianBannerState extends State<GuardianBanner> {
               unknownAge
                   ? 'Features that use AI stay off until we know your age. You can add it on the Prepzy website. Practice works now.'
                   : 'Features that use AI stay off until your parent or guardian approves. Practice works now.',
-              style: const TextStyle(color: Color(0xFF1F1E1B)),
+              style: const TextStyle(color: Brand.ink),
             ),
             if (!unknownAge && me.guardianState != 'under_13') ...[
               const SizedBox(height: 12),
               OutlinedButton(
+                key: const Key('guardian-ask'),
+                // The card is always the light highlight colour, so the button keeps dark ink in dark mode too (the
+                // dark theme's light-blue primary on yellow is unreadable).
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Brand.ink,
+                  disabledForegroundColor: Brand.ink.withValues(alpha: 0.6),
+                  side: const BorderSide(color: Brand.ink),
+                ),
                 onPressed: _busy ? null : _ask,
                 child: Text(_busy
                     ? 'Sending...'
@@ -203,7 +213,7 @@ class _GuardianBannerState extends State<GuardianBanner> {
                 child: Semantics(
                   liveRegion: true,
                   child: Text(_message!,
-                      style: const TextStyle(color: Color(0xFF1F1E1B))),
+                      style: const TextStyle(color: Brand.ink)),
                 ),
               ),
           ],

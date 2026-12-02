@@ -321,3 +321,6 @@ def install_routes(app, release: str, env=None) -> None:
         ready = {k: v is True for k, v in readiness(app).items()}
         return PlainTextResponse(METRICS.render(release, ready), headers={
             "Content-Type": "text/plain; version=0.0.4; charset=utf-8", "Cache-Control": "no-store"})
+
+    from prepzy_check import canary                       # GET /canary, same token as /metrics (backlog section 9)
+    canary.install_route(app, env)

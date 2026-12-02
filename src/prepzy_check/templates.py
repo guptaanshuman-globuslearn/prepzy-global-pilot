@@ -645,6 +645,9 @@ from prepzy_check import templates_v22_transfer  # noqa: E402,F401  (dev(7) P0.1
 from prepzy_check import family_spec as _family_spec  # noqa: E402  (Session 2: model-drafted, code-verified)
 TEMPLATES.extend(_family_spec.load_dir())
 TEMPLATES.extend(_family_spec.load_dir(_family_spec.FAMILIES_DIR / "bank"))   # A4: exam-level bank families
+from prepzy_check import templates_twins  # noqa: E402,F401  (2 Dec: twins for the figure-bank SAT traps)
+from prepzy_check import seed_gen_gre as _seed_gen_gre  # noqa: E402  (2 Dec: GRE QC families as twins, keys proved)
+TEMPLATES.extend(_seed_gen_gre.qc_templates())
 
 
 def top_up_choices(item: dict[str, Any], want: int) -> bool:

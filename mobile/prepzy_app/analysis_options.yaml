@@ -4,6 +4,10 @@ analyzer:
   errors:
     # Student text must never be printed or logged.
     avoid_print: error
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
 
 linter:
   rules:

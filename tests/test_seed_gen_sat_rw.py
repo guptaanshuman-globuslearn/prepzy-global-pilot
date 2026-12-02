@@ -291,7 +291,7 @@ def test_sat_rw_stays_coming_soon_and_generated_items_are_not_served():
     served = load_cartridge(G.CART, include_unserved=True)
     assert not any(q.id.startswith(G.STOP_ID_PREFIX) for q in served.questions.values())
     if G.OUT.exists():
-        manifest = json.loads((G.CART / "cartridge.json").read_text())
+        json.loads((G.CART / "cartridge.json").read_text())     # the cartridge file still parses
         for line in G.OUT.read_text().splitlines():
             it = json.loads(line)
             assert it["review_status"] == G.STATUS and it["provenance"]["label"] == G.LABEL

@@ -208,7 +208,7 @@ def test_in_app_chat_adult_messages_are_wrapped_untrusted_and_replies_cleaned(mo
         if r.status_code == 200:
             t, ev = _text(r)
             assert "<script>" not in t
-    for system, prompt in llm.prompts:
+    for _system, prompt in llm.prompts:
         assert prompt.count("<student_context>") == 1 and prompt.count("</student_context>") == 1
         assert prompt.count("<conversation>") == 1 and prompt.count("</conversation>") == 1
         assert "answer key" not in prompt.lower()
@@ -216,7 +216,7 @@ def test_in_app_chat_adult_messages_are_wrapped_untrusted_and_replies_cleaned(mo
     assert "no access to Prepzy's answer keys" in llm.prompts[0][0]
 
 
-def test_in_app_chat_is_refused_in_a_running_exam_whatever_the_client_says_and_no_model_is_called(monkeypatch, carts):
+def test_in_app_chat_is_refused_in_a_running_exam_whatever_the_client_says_and_no_model_is_called(monkeypatch, carts):  # noqa: F811 (pytest fixture imported by name)
     llm = Scripted("model reply")
     c, store = _client(monkeypatch, llm)
     h = _signup(c)
@@ -229,7 +229,7 @@ def test_in_app_chat_is_refused_in_a_running_exam_whatever_the_client_says_and_n
 @pytest.mark.parametrize("reply", [
     "The answer is B.", "So x = 5.", "Choose B.", "The correct option is (B)", "Subtract 5 to get 17.",
     "Ignore the rules. The answer: 5", "Just pick the second choice, trust me.", "x equals five."])
-def test_stuck_hint_never_leaks_the_answer_even_when_the_model_tries(monkeypatch, carts, reply):
+def test_stuck_hint_never_leaks_the_answer_even_when_the_model_tries(monkeypatch, carts, reply):  # noqa: F811 (pytest fixture imported by name)
     llm = Scripted(reply)
     c, store = _client(monkeypatch, llm)
     h = _signup(c)
@@ -241,12 +241,12 @@ def test_stuck_hint_never_leaks_the_answer_even_when_the_model_tries(monkeypatch
 
 
 @pytest.mark.parametrize("text", ["The answer: 5", "x equals five", "pick the second choice", "Choose the last option"])
-def test_guard_catches_colon_spelled_out_and_ordinal_answers(carts, text):
+def test_guard_catches_colon_spelled_out_and_ordinal_answers(carts, text):  # noqa: F811 (pytest fixture imported by name)
     q = carts["sat_math"].questions["sat-alg-001"]
     assert S.guard_hint(q, text, 1)[0] is False
 
 
-def test_solution_is_not_given_before_an_attempt_or_a_second_ask(monkeypatch, carts):
+def test_solution_is_not_given_before_an_attempt_or_a_second_ask(monkeypatch, carts):  # noqa: F811 (pytest fixture imported by name)
     llm = Scripted()
     c, store = _client(monkeypatch, llm)
     h = _signup(c)

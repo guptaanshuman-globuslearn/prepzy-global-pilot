@@ -129,6 +129,11 @@ VARS: tuple[Var, ...] = (
         default="3"),
     Var("PREPZY_MAIL_FROM", "Mail", "From header; must be a verified sender/domain at your mail provider.",
         REQUIRED_PROD, default="Prepzy <no-reply@localhost>", example="Prepzy <no-reply@prepzy.ai>"),
+    Var("PREPZY_DEMO_REQUEST_EMAIL", "Mail", "Owner address that receives each \"Request a demo\" form from the "
+        "home page (demo_requests.py; sent with the app's mail settings). Unset: PREPZY_ALERT_EMAIL; neither set: the "
+        "request is stored for the CMS and only logged.", example="owner@prepzy.ai"),
+    Var("PREPZY_REVIEW_REMINDER_EMAIL", "Mail", "The daily reviews-due email (review_reminders.py, release B4): "
+        "on unless set to `0`. One email per student per UTC day, default on for adults only.", default="1"),
     Var("PREPZY_SES_CONFIGURATION_SET", "Mail", "Optional Amazon SES configuration set name (bounce and "
         "complaint tracking); sent as X-SES-CONFIGURATION-SET."),
     # ------------------------------------------------------------------ WhatsApp phone verification

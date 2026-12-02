@@ -130,7 +130,7 @@ def test_no_module_reads_bank_files_directly_except_the_listed_ones():
     readers = {p.name for p in SRC.glob("*.py") if re.search(r'["\']generated["\']|["\']imported["\']|questions\.jsonl', p.read_text(encoding="utf-8"))}
     allowed = {"cartridge.py", "cms_content.py", "review.py", "bank_integrity.py", "bank_gen.py", "seed_gen_gmat.py", "seed_gen_sat.py",
                "seed_gen_gre.py", "seed_gen_sat_rw.py", "seed_gen_sat_figures.py", "family_gen.py", "content_v15.py", "english_bank.py",
-               "english_coverage.py", "level_audit.py", "level_compare.py", "level_sample.py", "release.py", "tools.py", "auto_review.py", "diagnosis_gen.py", "datasets.py", "G.py", "bank_export.py"}  # bank_export: the files->database export reads every item and reports the gate verdict
+               "english_coverage.py", "level_audit.py", "level_compare.py", "level_sample.py", "release.py", "tools.py", "auto_review.py", "diagnosis_gen.py", "datasets.py", "G.py", "bank_export.py", "question_gates.py"}  # question_gates: a read-only staff audit (never serves); bank_export: the files->database export reads every item and reports the gate verdict
     assert readers <= allowed, sorted(readers - allowed)
 
 

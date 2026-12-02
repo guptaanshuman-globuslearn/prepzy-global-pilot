@@ -61,7 +61,9 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "flags.manage": frozenset(_OWNER),                               # feature flags and kill switches
     "marketing.edit": frozenset(_OWNER | {"marketing_editor"}),      # site copy, FAQs, announcements
     "support.lookup": frozenset(_OWNER | {"support"}),               # student lookup; every view is logged
+    "ratings.approve": frozenset(_OWNER),                            # approve a consented student comment for the site
     "consent.record": frozenset(_OWNER),                             # record a guardian's signed paper consent (pilot)
+    "handwriting.export": frozenset(_OWNER),                         # D45: ZIP of opted-in handwritten pages (audited)
     "analytics.read": frozenset(_OWNER | _LEAD | {"analyst"}),       # de-identified dashboards and exports
     "ai.generate": frozenset({"approver", "admin"} | {"owner", "content_lead", "automation_generate"}),                  # run question generation into drafts
     # Round 4 session 4.6: control room, settings registry, two-person change requests

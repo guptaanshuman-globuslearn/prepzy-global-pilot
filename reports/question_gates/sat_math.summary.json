@@ -1,0 +1,116 @@
+{
+ "cartridge": "sat_math",
+ "di_sets": {
+  "items": 0,
+  "only_shown_data": 0
+ },
+ "g3_option_paths": {
+  "described": 740,
+  "named": 2268,
+  "none": 16
+ },
+ "g5_groups_spanning_families": 1,
+ "g5_near_copy_groups": 239,
+ "g6_items_measured": null,
+ "g8_words_by_band": {
+  "easy": {
+   "items": 627,
+   "max": 57,
+   "median": 23,
+   "p90": 43
+  },
+  "hard": {
+   "items": 618,
+   "max": 106,
+   "median": 39,
+   "p90": 64
+  },
+  "medium": {
+   "items": 849,
+   "max": 67,
+   "median": 32,
+   "p90": 52
+  }
+ },
+ "gates": {
+  "g10_provenance": {
+   "flag": 354,
+   "flag_kinds": {
+    "plain_solution_falls_back": 95,
+    "plain_trap_note_falls_back": 259
+   },
+   "n/a": 0,
+   "name": "Provenance",
+   "pass": 1740
+  },
+  "g1_independent_key": {
+   "flag": 0,
+   "n/a": 424,
+   "name": "Independent key",
+   "pass": 1670
+  },
+  "g2_blind_solve": {
+   "flag": 0,
+   "n/a": 2094,
+   "name": "Blind solve (paid, opt-in)",
+   "pass": 0
+  },
+  "g3_distractors": {
+   "flag": 16,
+   "n/a": 1086,
+   "name": "Distractor audit",
+   "pass": 992
+  },
+  "g4_uniqueness": {
+   "flag": 2,
+   "flag_kinds": {
+    "equivalent_options": 2
+   },
+   "n/a": 0,
+   "name": "Uniqueness",
+   "pass": 2092
+  },
+  "g5_near_copy": {
+   "flag": 2040,
+   "n/a": 0,
+   "name": "Near-copy",
+   "pass": 54
+  },
+  "g6_difficulty_reality": {
+   "flag": 0,
+   "n/a": 2094,
+   "name": "Difficulty vs reality",
+   "pass": 0
+  },
+  "g7_authenticity": {
+   "flag": 13,
+   "flag_kinds": {
+    "grid_in_answer_too_long": 13
+   },
+   "n/a": 0,
+   "name": "Authenticity",
+   "pass": 2081
+  },
+  "g8_reading_load": {
+   "flag": 0,
+   "n/a": 0,
+   "name": "Reading load",
+   "pass": 2094
+  },
+  "g9_solution_quality": {
+   "flag": 2,
+   "n/a": 662,
+   "name": "Solution quality",
+   "pass": 1430
+  }
+ },
+ "generated": "2026-12-01",
+ "note": "Audit only: nothing here changes what students are served. Flags are for review, not verdicts.",
+ "qc_cannot_be_determined": {
+  "items": 0,
+  "two_different_substitutions": 0
+ },
+ "rules_version": "gates-2026-12-01.1",
+ "served_items": 2094,
+ "serving_changed": false
+}

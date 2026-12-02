@@ -107,7 +107,8 @@ def test_next_wake_sleeps_until_due_but_never_longer_than_the_poll():
 def test_job_registry_runs_the_weekly_email_and_list_works(capsys):
     assert [j.argv for j in dj.JOBS] == [("-m", "prepzy_check.memory"),
                                          ("-m", "prepzy_check.flags", "--check-transcription"),   # round 3 (D8)
-                                         ("-m", "prepzy_check.flags", "--check-checker-v2")]      # round 5 kill switch
+                                         ("-m", "prepzy_check.flags", "--check-checker-v2"),      # round 5 kill switch
+                                         ("-m", "prepzy_check.review_reminders")]                 # release B4
     assert len({j.name for j in dj.JOBS}) == len(dj.JOBS)
     assert dj.main(["--list"]) == 0
     assert "prepzy_check.memory" in capsys.readouterr().out

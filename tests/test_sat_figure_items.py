@@ -59,7 +59,12 @@ def test_file_is_the_generators_exact_output():
 def test_every_item_loads_and_its_figure_is_what_its_spec_draws():
     cart = load_cartridge(ROOT / "cartridges" / "sat_math", include_unserved=True)
     assert len(ITEMS) >= 400
+    import json as _json
+    qp = ROOT / "cartridges" / "sat_math" / "retired" / "quarantine.json"
+    held = set(_json.loads(qp.read_text(encoding="utf-8")).get("quarantined_ids", ())) if qp.exists() else set()
     for item in ITEMS:
+        if item["id"] in held:                    # deliberately held (quarantine.json, 1 Dec review): never loaded
+            continue
         assert item["id"] in cart.questions
         charts.check_figure(item["stimulus"]["figure"])                      # the image is exactly the spec's drawing
         fig = item["stimulus"]["figure"]
@@ -129,7 +134,7 @@ def test_parallel_lines_by_ray_geometry():
         th = math.radians(s["theta"])
         rays = [(1.0, 0.0), (math.cos(th), math.sin(th)), (-1.0, 0.0), (-math.cos(th), -math.sin(th))]
 
-        def angle(slot):
+        def angle(slot, rays=rays):
             a, b = slots[slot]
             return round(_angle_between(rays[a], rays[b]))
         given = [(k, v) for k, v in s["angles"].items() if v != "x°"][0]

@@ -118,6 +118,9 @@ class CheckResult {
     this.coaching = const <String>[],
     this.questionText,
     this.aiPaused,
+    this.misconception,
+    this.questionId,
+    this.cartridge,
   });
 
   /// correct | incorrect | confirm_reading | no_answer | needs_review
@@ -132,6 +135,17 @@ class CheckResult {
   final List<String> coaching;
   final String? questionText;
   final String? aiPaused;
+
+  /// The mistake-library id behind the error, when a known one matched (names the mistake to fix).
+  final String? misconception;
+
+  /// The bank question that was checked (question.question_id / question.cartridge).
+  final String? questionId;
+  final String? cartridge;
+
+  /// The server proved a line wrong (not a known trap, not an AI suggestion). Only then is "Fix this line" offered.
+  bool get hasProvenWrongLine =>
+      verdict == 'incorrect' && firstWrongStep?.basis == 'proof';
 
   /// The server could not decide without guessing: shown as "I can't pin down the line".
   bool get abstained => verdict == 'needs_review';
@@ -153,6 +167,9 @@ class CheckResult {
       coaching: strList(j['coaching']),
       questionText: strOrNull(asMap(j['question'])['question']),
       aiPaused: strOrNull(j['ai_paused']),
+      misconception: strOrNull(j['misconception']),
+      questionId: strOrNull(asMap(j['question'])['question_id']),
+      cartridge: strOrNull(asMap(j['question'])['cartridge']),
     );
   }
 }

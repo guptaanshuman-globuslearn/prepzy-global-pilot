@@ -109,9 +109,9 @@ void main() {
       Future<void> at(double width) async {
         tester.view.physicalSize = Size(width, 900);
         tester.view.devicePixelRatio = 1.0;
-        await tester.pumpWidget(MaterialApp(
+        await tester.pumpWidget(const MaterialApp(
           home: Scaffold(
-            body: TwoPane(primary: const Text('PRIMARY'), secondary: const Text('SECONDARY')),
+            body: TwoPane(primary: Text('PRIMARY'), secondary: Text('SECONDARY')),
           ),
         ));
       }
@@ -144,8 +144,8 @@ void main() {
     });
 
     testWidgets('an abstention is shown honestly with next steps and no guessed line', (tester) async {
-      await tester.pumpWidget(_wrap(CheckResultView(
-        result: const CheckResult(
+      await tester.pumpWidget(_wrap(const CheckResultView(
+        result: CheckResult(
           verdict: 'needs_review',
           headline: 'This could not be decided.',
           lines: [CheckedLine(index: 0, text: 'x = 5', status: 'unchecked')],
@@ -159,8 +159,8 @@ void main() {
     });
 
     testWidgets('a correct check says so', (tester) async {
-      await tester.pumpWidget(_wrap(CheckResultView(
-        result: const CheckResult(verdict: 'correct', headline: 'Your answer is correct.'),
+      await tester.pumpWidget(_wrap(const CheckResultView(
+        result: CheckResult(verdict: 'correct', headline: 'Your answer is correct.'),
       )));
       expect(find.text('Your working is correct'), findsOneWidget);
     });

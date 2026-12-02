@@ -89,6 +89,12 @@ class Memory:
         return getattr(cart, "name", None) or cid
 
     def _attempts(self, student: str) -> list[dict]:
+        from prepzy_check.personal import reset_at
+        since = reset_at(self.db, student)          # answers before a memory reset are not read (personal.py)
+        if since:
+            return [dict(r) for r in self.db.all(
+                "SELECT id, session, cartridge, item_id, skill, correct, misconception, seconds, at "
+                "FROM attempts WHERE student=? AND at>? ORDER BY id", (student, since))]
         return [dict(r) for r in self.db.all(
             "SELECT id, session, cartridge, item_id, skill, correct, misconception, seconds, at "
             "FROM attempts WHERE student=? ORDER BY id", (student,))]

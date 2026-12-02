@@ -1,0 +1,109 @@
+{
+ "cartridge": "gre_quant",
+ "di_sets": {
+  "items": 0,
+  "only_shown_data": 0
+ },
+ "g3_option_paths": {
+  "named": 2070,
+  "none": 22
+ },
+ "g5_groups_spanning_families": 0,
+ "g5_near_copy_groups": 181,
+ "g6_items_measured": null,
+ "g8_words_by_band": {
+  "easy": {
+   "items": 324,
+   "max": 52,
+   "median": 37,
+   "p90": 49
+  },
+  "hard": {
+   "items": 378,
+   "max": 83,
+   "median": 44,
+   "p90": 71
+  },
+  "medium": {
+   "items": 519,
+   "max": 60,
+   "median": 34,
+   "p90": 48
+  }
+ },
+ "gates": {
+  "g10_provenance": {
+   "flag": 184,
+   "flag_kinds": {
+    "plain_solution_falls_back": 27,
+    "plain_trap_note_falls_back": 157
+   },
+   "n/a": 0,
+   "name": "Provenance",
+   "pass": 1037
+  },
+  "g1_independent_key": {
+   "flag": 0,
+   "n/a": 4,
+   "name": "Independent key",
+   "pass": 1217
+  },
+  "g2_blind_solve": {
+   "flag": 0,
+   "n/a": 1221,
+   "name": "Blind solve (paid, opt-in)",
+   "pass": 0
+  },
+  "g3_distractors": {
+   "flag": 8,
+   "n/a": 698,
+   "name": "Distractor audit",
+   "pass": 515
+  },
+  "g4_uniqueness": {
+   "flag": 0,
+   "n/a": 0,
+   "name": "Uniqueness",
+   "pass": 1221
+  },
+  "g5_near_copy": {
+   "flag": 1130,
+   "n/a": 0,
+   "name": "Near-copy",
+   "pass": 91
+  },
+  "g6_difficulty_reality": {
+   "flag": 0,
+   "n/a": 1221,
+   "name": "Difficulty vs reality",
+   "pass": 0
+  },
+  "g7_authenticity": {
+   "flag": 0,
+   "n/a": 0,
+   "name": "Authenticity",
+   "pass": 1221
+  },
+  "g8_reading_load": {
+   "flag": 0,
+   "n/a": 0,
+   "name": "Reading load",
+   "pass": 1221
+  },
+  "g9_solution_quality": {
+   "flag": 0,
+   "n/a": 231,
+   "name": "Solution quality",
+   "pass": 990
+  }
+ },
+ "generated": "2026-12-01",
+ "note": "Audit only: nothing here changes what students are served. Flags are for review, not verdicts.",
+ "qc_cannot_be_determined": {
+  "items": 39,
+  "two_different_substitutions": 39
+ },
+ "rules_version": "gates-2026-12-01.1",
+ "served_items": 1221,
+ "serving_changed": false
+}

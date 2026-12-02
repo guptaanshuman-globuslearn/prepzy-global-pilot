@@ -57,6 +57,8 @@ def _populate(client, db, sid, h):
         c.execute("INSERT INTO check_outcomes_exam(student, day, cartridge, verdict, input_mode, n) VALUES (?, '2026-11-30', 'sat_math', 'abstain', 'typed', 1)", (sid,))
         c.execute("INSERT INTO check_verdict_reports(id, student, check_id, verdict, working) VALUES ('cvr_t', ?, 'abc123abc123', 'incorrect', 'x = 1')", (sid,))
         c.execute("INSERT INTO guided_sessions(id, student, cartridge, item_id) VALUES ('gs_x', ?, 'sat_math', 'q')", (sid,))
+        c.execute("INSERT INTO mistake_spacing(mistake_id, student, start_step) VALUES ('mk_e', ?, 1)", (sid,))
+        c.execute("INSERT INTO memory_resets(student, at, counts) VALUES (?, '2026-12-01 10:00:00', '{}')", (sid,))
         c.execute("INSERT INTO subscriptions(student, plan, status, provider, provider_ref, "
                   "current_period_end) VALUES (?, 'pass_month', 'active', 'stripe', 'co_paid', "
                   "'2099-01-01T00:00:00+00:00')", (sid,))
@@ -88,6 +90,12 @@ def _populate(client, db, sid, h):
                   "VALUES (?, 'assistant', 50, 'beta tester', '2099-01-01 00:00:00', 'staff1')", (sid,))   # migration 0024
         c.execute("INSERT INTO goals(student, exam, hours_per_week) VALUES (?, 'sat', 5)", (sid,))
         c.execute("INSERT INTO report_prefs(student, weekly_email) VALUES (?, 1)", (sid,))
+        c.execute("INSERT INTO review_reminders(student, email, last_sent_day) VALUES (?, 1, '2026-12-01')", (sid,))   # 0036
+        c.execute("INSERT INTO feedback_ratings(id, student, day, rating, comment, screen) "
+                  "VALUES ('fr_x', ?, '2026-12-01', 5, 'very helpful', 'fix_success')", (sid,))   # 0037
+        c.execute("INSERT INTO feedback_publish_consent(student, consent) VALUES (?, 1)", (sid,))   # 0037
+        c.execute("INSERT INTO handwriting_image_optin(student, accepted, text_version, method) "
+                  "VALUES (?, 1, 'handwriting-images-2026-12-v1', 'settings')", (sid,))   # 0039 (D45)
         c.execute("INSERT INTO item_reports(student, cartridge, item_id, reason, note) "
                   "VALUES (?, 'sat_math', 'q1', 'other', 'note')", (sid,))
         c.execute("INSERT INTO assistant_messages(student, thread, role, content) VALUES (?, 'th_x', 'user', 'hi')", (sid,))

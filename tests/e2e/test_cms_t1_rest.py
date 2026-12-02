@@ -11,7 +11,7 @@ pytestmark = pytest.mark.e2e
 HELD = "sat-adv-001"
 
 
-def test_held_back_item_and_figure_preview(live_server, server_app, ctx_for):
+def test_held_back_item_and_figure_preview(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     _, email = new_staff(server_app, "owner", exams=("*",))
     pg = ctx_for(width=1280)
     sign_in(pg, live_server, email)
@@ -34,7 +34,7 @@ def test_held_back_item_and_figure_preview(live_server, server_app, ctx_for):
     check_page(pg, "figure preview")
 
 
-def test_owner_commercial_and_checker_v2_screens(live_server, server_app, ctx_for):
+def test_owner_commercial_and_checker_v2_screens(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     _, email = new_staff(server_app, "owner", exams=("*",))
     for width, dark in ((1280, False), (390, True)):
         pg = ctx_for(width=width, height=900 if width > 600 else 800, dark=dark)

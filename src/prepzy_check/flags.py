@@ -33,6 +33,14 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                    "label": "Checker v2 for typed questions not in the bank (models parse, code proves)"},
     "guided_solve": {"on": True, "percent": 100, "exams": [], "plans": [], "paused": False,
                      "label": "Solve it step by step"},
+    # backlog section 5 (personal.py): change learning behaviour or Today, so OFF until staff turn them on. Routes ask
+    # `enabled` (never `allows`), so an unconfigured flag serves nobody in every environment.
+    "mistake_spacing": {"on": False, "percent": 0, "exams": [], "plans": [], "paused": False,
+                        "label": "Retention checks for fixed mistakes at 1, 3, 7, 21 days (a miss steps back)"},
+    "today_rules": {"on": False, "percent": 0, "exams": [], "plans": [], "paused": False,
+                    "label": "Today plan rules: recurring mistakes first, under-10-minute version, mistake-type advice"},
+    "memory_reset": {"on": False, "percent": 0, "exams": [], "plans": [], "paused": False,
+                     "label": "Students can reset what Prepzy remembers"},
 }
 
 

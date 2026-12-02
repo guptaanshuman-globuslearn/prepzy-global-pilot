@@ -10,7 +10,10 @@ All figures built on this are from synthetic, model-written working: a regressio
 """
 from __future__ import annotations
 
+import json
 import re
+from collections import Counter, defaultdict
+from pathlib import Path
 
 # ----------------------------------------------------------------------------------------- FROZEN: begin
 DEFINITION_VERSION = "fws-supported-2026-11-18.1"
@@ -121,10 +124,6 @@ def supported_readable(row: dict) -> bool:
 # ======================================================================================================================
 # Part 2: the metric dictionary (docs/70) and the four-level taxonomy, recomputed from rows. Pure code, no model call.
 # ======================================================================================================================
-import json
-from collections import Counter, defaultdict
-from pathlib import Path
-
 JUDGED_INCORRECT = {"incorrect", "error_found"}
 
 

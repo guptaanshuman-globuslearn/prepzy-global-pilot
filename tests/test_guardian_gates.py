@@ -87,13 +87,24 @@ CLASSIFICATION.update({p: PUBLIC for p in (
     "/home/", "/trust/", "/how-we-verify/", "/facts/", "/exams/", "/guides/", "/exams/{slug}/", "/guides/{slug}/", "/legal/{doc}/")})
 # --- v0.16 operations (observability.py): liveness, readiness and token-gated metrics. They carry no
 # student data and call no model (intended change: new routes to classify).
-CLASSIFICATION.update({p: PUBLIC for p in ("/healthz", "/readyz", "/metrics")})
+CLASSIFICATION.update({p: PUBLIC for p in ("/healthz", "/readyz", "/metrics", "/canary")})   # /canary: metrics token, no student data
 # --- v0.17 learning memory (memory_routes.py). The memory views are computed by code from the student's
 # own rows. ask-question follows /v1/assistant/chat: the route decides `use_ai` from consent.py, so a
 # minor without consent gets the code-checked text and no model call (tests/test_v17_memory.py).
 CLASSIFICATION.update({"/v1/memory": ACCOUNT, "/v1/memory/weekly": ACCOUNT, "/v1/memory/weekly/email": ACCOUNT,
                        "/v1/memory/patterns": ACCOUNT, "/v1/assistant/ask-question": ACCOUNT,
                        "/v1/memory/weekly/unsubscribe": PUBLIC, "/v1/admin/north-star": ADMIN})
+# backlog section 5 (personal.py): the student's own read-outs and reset, computed by code
+CLASSIFICATION.update({"/v1/memory/insights": ACCOUNT, "/v1/memory/remembered": ACCOUNT, "/v1/memory/reset": ACCOUNT})
+# release checklist B4 (review_reminders.py): the student's own on/off switch, and the signed stop link in the email
+CLASSIFICATION.update({"/v1/me/review-reminders": ACCOUNT, "/v1/reminders/review/unsubscribe": PUBLIC})
+# 1 Dec owner request (ratings.py, migration 0037): the student's own rating, comment and quote consent; no model
+CLASSIFICATION.update({"/v1/feedback/rating": ACCOUNT, "/v1/feedback/publish-consent": ACCOUNT})
+# D45 (handwriting_optin.py, migration 0039): the student's own choice to keep handwritten pages 12 months; adults only, no model
+CLASSIFICATION.update({"/v1/me/handwriting-images": ACCOUNT})
+# backlog section 6 (revision_routes.py): signed-in, own data only, no external model
+CLASSIFICATION.update({p: ACCOUNT for p in ("/v1/revision/notes", "/v1/revision/notes/{skill}", "/v1/revision/strategy",
+                                             "/v1/revision/trap-alerts", "/v1/revision/sheet", "/v1/revision/flashcards")})
 
 
 # --- v0.17 "Report a problem" (trust_routes.py): student reports (no model), public reasons list, and
@@ -115,6 +126,9 @@ CLASSIFICATION.update({"/v1/journey/diagnostic": ACCOUNT, "/v1/journey/diagnosti
 # Session 4.4 marketing chat (site_chat_routes.py): public, no account, no student data, facts only; the model (if any)
 # sees only the visitor's one question and the site's own facts (tests/test_v24_site_chat.py)
 CLASSIFICATION.update({"/v1/site/chat/config": PUBLIC, "/v1/site/chat": PUBLIC, "/v1/site/contact": PUBLIC})
+# 1 Dec 2026 "Request a demo" (demo_requests.py): public, no account, no model; rate-limited per network and per email,
+# honeypot. The CMS list (/v1/cms/demo-requests*) is STAFF by the rule below (tests/test_demo_requests.py)
+CLASSIFICATION.update({"/v1/demo-requests": PUBLIC})
 # Round 5 (A5, A6): the funnel, the upgrade decision and prompts (no model), the demo hand-off, the one-time tutor trial
 # (a model route: consent gate first, then eligibility; docs/64_TUTOR_TRIAL.md) and the aggregate admin funnel.
 CLASSIFICATION.update({"/v1/onboarding/demo-attempt": ACCOUNT, "/v1/upgrade/decision": ACCOUNT,

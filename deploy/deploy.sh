@@ -23,6 +23,13 @@ compose build app
 echo "==> production config check"
 compose run --rm --no-deps app python -m prepzy_check.config check
 
+echo "==> pre-release backup (docs/ROLLBACK_PLAN.md)"
+if command -v rclone >/dev/null && rclone listremotes 2>/dev/null | grep -q '^spaces:'; then
+  deploy/backup.sh
+else
+  echo "    !! rclone remote 'spaces' not configured: NO backup taken (set it up before inviting students)"
+fi
+
 echo "==> migrate"
 compose --profile release run --rm --no-deps migrate
 

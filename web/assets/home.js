@@ -273,3 +273,18 @@
   }
   }
 })();
+/* "How it works" video: nothing loads until the reader opens it (preload="none"). On open it plays muted, unless the
+   reader asks for reduced motion; then it waits for the play button. It never plays with sound on its own. */
+(function () {
+  "use strict";
+  var box = document.getElementById("hiw-video");
+  var v = box && box.querySelector("video");
+  if (!v) return;
+  box.addEventListener("toggle", function () {
+    if (!box.open) { v.pause(); return; }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.muted = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* the controls are there; the reader presses play */ });
+  });
+})();

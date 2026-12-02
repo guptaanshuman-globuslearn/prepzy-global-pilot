@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../api/api_client.dart';
@@ -57,9 +59,22 @@ class AppState extends ChangeNotifier {
 
   /// Reads the saved session and the public platform info, then the account.
   Future<void> start() async {
-    await api.tokens.load();
-    final saved = await _kv.read(_kExam);
-    if (saved != null) selectedCartridge = saved;
+    try {
+      final saved = await _kv.read(_kExam);
+      if (saved != null) selectedCartridge = saved;
+    } on Exception {
+      // The remembered exam is a convenience; the first open exam is used.
+    }
+    try {
+      await api.tokens.load();
+    } on Exception {
+      // Secure storage could not be read (a locked or reset keystore): show sign-in instead of an endless spinner.
+      await _forgetDevice(drafts: false);
+      status = AuthStatus.signedOut;
+      notifyListeners();
+      await refreshPlatform();
+      return;
+    }
     await refreshPlatform();
     if (api.tokens.hasSession) {
       await refreshMe();
@@ -109,9 +124,37 @@ class AppState extends ChangeNotifier {
 
   Future<void> selectExam(String cartridge) async {
     selectedCartridge = cartridge;
-    await _kv.write(_kExam, cartridge);
     notifyListeners();
+    try {
+      await _kv.write(_kExam, cartridge);
+    } on Exception {
+      // Remembering the choice is a convenience; the choice itself already applies.
+    }
   }
+
+  /// Removes the tokens and (optionally) this account's drafts from the device. A storage failure never keeps the
+  /// student signed in: the in-memory session is dropped whatever the keystore says.
+  Future<void> _forgetDevice({required bool drafts, String account = ''}) async {
+    try {
+      await api.tokens.clear();
+    } on Exception {
+      // TokenStore.clear drops the in-memory tokens before touching storage.
+    }
+    if (!drafts) return;
+    try {
+      if (account.isEmpty) {
+        await this.drafts.clearAll();
+      } else {
+        await this.drafts.clearAccount(account);
+      }
+    } on Exception {
+      // Drafts left in storage are keyed to this account and unreadable to anyone signing in as someone else.
+    }
+  }
+
+  /// Cartridge ids that are open now (not coming soon, not switched off), from GET /v1/platform.
+  Set<String> get openCartridges =>
+      platform.open.map((e) => e.cartridge).toSet();
 
   ExamSection get selectedSection => openExamSections.firstWhere(
         (e) => e.cartridge == selectedCartridge,
@@ -169,18 +212,18 @@ class AppState extends ChangeNotifier {
   /// Explicit sign-out: tells the server (best effort), then clears tokens and every draft of this account.
   Future<void> signOut() async {
     final account = accountId;
-    await repo.signOutOnServer();
-    await api.tokens.clear();
-    if (account.isEmpty) {
-      await drafts.clearAll();
-    } else {
-      await drafts.clearAccount(account);
-    }
+    final refresh = api.tokens.refresh;
+    // The device signs out at once; the server is told in the background (it needs only the refresh token).
+    final cleared = _forgetDevice(drafts: true, account: account);
     me = null;
     legalRequired = const <String>[];
     sessionExpired = false;
     status = AuthStatus.signedOut;
     notifyListeners();
+    await cleared;
+    if (refresh != null && refresh.isNotEmpty) {
+      unawaited(repo.signOutOnServer(refreshToken: refresh));
+    }
   }
 
   /// POST /v1/me/erase (Apple 5.1.1(v): deletion is started inside the app). The server needs the password and the
@@ -188,12 +231,7 @@ class AppState extends ChangeNotifier {
   Future<void> deleteAccount(String password) async {
     final account = accountId;
     await repo.eraseAccount(password);
-    await api.tokens.clear();
-    if (account.isEmpty) {
-      await drafts.clearAll();
-    } else {
-      await drafts.clearAccount(account);
-    }
+    await _forgetDevice(drafts: true, account: account);
     me = null;
     legalRequired = const <String>[];
     sessionExpired = false;
@@ -227,6 +265,7 @@ class AppState extends ChangeNotifier {
   // ---- callbacks from the API client ----------------------------------------------------------------------
 
   void _onSessionEnded() {
+    if (status == AuthStatus.signedOut) return; // already showing sign-in
     // The session ran out. Drafts stay on this device so the student can sign in again and find them.
     me = null;
     sessionExpired = true;

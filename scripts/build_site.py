@@ -568,6 +568,8 @@ X-API-Key: &lt;your key&gt;
 </div>
 </section>
 
+{SH.demo_request_html()}
+
 <section class="final-cta" aria-labelledby="cta-h">
 <div class="wrap">
 <h2 id="cta-h">{MC.tok("final_cta_heading")}</h2>
@@ -584,12 +586,14 @@ X-API-Key: &lt;your key&gt;
 
 
 HOME_CSS, HOME_JS = "home.css", "home.js"
+DEMO_JS = "demo-request.js"             # 1 Dec: the "Request a demo" form (site_home.demo_request_html)
 # Fonts: system stack only (docs/50 rule kept). Self-hosting the brand typeface (Gilroy and Geist Mono, about 100 KB of woff2) was not adopted: it would add that to a slow-phone first load for a swap after first paint, and LCP is no worse than the old home without it.
 
 
 def home_head_extra() -> str:
     return (f'<link rel="stylesheet" href="/assets/{HOME_CSS}?v={asset_version(HOME_CSS)}">\n'
-            f'<script src="/assets/{HOME_JS}?v={asset_version(HOME_JS)}" defer></script>')
+            f'<script src="/assets/{HOME_JS}?v={asset_version(HOME_JS)}" defer></script>\n'
+            f'<script src="/assets/{DEMO_JS}?v={asset_version(DEMO_JS)}" defer></script>')
 
 
 def build_pack() -> dict:
@@ -634,7 +638,9 @@ def home_ctx() -> dict:
     limited = [C.GATED_CLAIMS[f][0] for f in C.ALWAYS_LIMITED if f in FL.DEFAULTS] + [C.GATED_CLAIMS["full_mocks"][0], "The step-by-step tutor"]
     return {"included": included_rows(FL.DEFAULTS), "passed": BS["passed"], "slices": BS["slices"], "evidence": HOME_EVIDENCE_LINE, "pack": PACK, "app": APP, "pm": PM, "pq": PQ, "free": FREE_LIMITS, "paid": PAID_LIMITS, "inr": inr, "usd": usd,
             "save": f"{inr(SAVE_INR)} / {usd(SAVE_USD)}", "open": open_, "soon": soon, "limited": limited,
-            "features": lambda p: advertised_features(p.features, tutor_ready=False)}
+            "features": lambda p: advertised_features(p.features, tutor_ready=False),
+            "media_v": {n: asset_version(n) for n in ("how-it-works.webm", "how-it-works.jpg", "how-it-works.vtt")
+                        if (WEB / "assets" / n).is_file()}}
 
 
 # ----------------------------------------------------------------------------- trust page

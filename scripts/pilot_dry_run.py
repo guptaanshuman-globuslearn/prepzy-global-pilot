@@ -138,7 +138,7 @@ def main() -> int:
         step(who, "upgrade_decision", c.get("/v1/upgrade/decision", headers=h))
     # direct: a day-7 return for two students and one payment
     f = c.app.state.funnel
-    for ex, i, sid, h in students[:2]:
+    for ex, i, sid, _h in students[:2]:
         created = datetime.now(timezone.utc) - timedelta(days=9)
         with db.tx() as cx:
             cx.execute("UPDATE accounts SET created=? WHERE id=?", (created.strftime("%Y-%m-%d %H:%M:%S"), sid))
@@ -146,7 +146,7 @@ def main() -> int:
                        (f"ev_dry{i}{ex[:3]}", sid, ex, "attempt:practice", 1, 1, (created + timedelta(days=8)).isoformat()))
         f.sync(sid)
     c.app.state.billing.on_paid(students[0][2], "1-month prep pass", "2099-01-01")      # direct: no gateway in a dry run
-    for ex, i, sid, h in students:
+    for _ex, _i, sid, _h in students:
         f.sync(sid)
 
     # the ten events, counted per subject straight from the tables

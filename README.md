@@ -29,8 +29,8 @@ Current version: 0.22.1-dev (development build; the last release candidate was 0
 
 ### Exams and question banks
 
-Thirteen cartridges (question banks kept as files under `cartridges/`), 6,893 items served as of 30 Nov 2026 (the serve gate withholds the rest), of which
-3,954 are in the three open sections (`cartridge.load_all()`; the numbers move as content is added; a test keeps them
+Thirteen cartridges (question banks kept as files under `cartridges/`), 6,787 items served as of 1 Dec 2026 (the serve gate withholds the rest), of which
+3,848 are in the three open sections (`cartridge.load_all()`; the numbers move as content is added; a test keeps them
 equal to the code):
 
 | Exam | Cartridges |

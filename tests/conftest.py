@@ -4,6 +4,7 @@ os.environ.setdefault("PREPZY_DB", ":memory:")      # tests never write a databa
 os.environ.setdefault("PREPZY_COMING_SOON", "none")
 # older tests sign up without the Terms checkbox; tests/test_v23_consent_legal.py turns the requirement on
 os.environ.setdefault("PREPZY_REQUIRE_TERMS", "0")
+import json as _json
 import sys
 from pathlib import Path
 
@@ -40,7 +41,6 @@ def check(checker):
 # Every file under tests/ (except tests/e2e, which has its own marker and job) gets exactly one stage marker from
 # tests/stages.json; a file that is not listed there is `fast`. The stage commands are cumulative:
 #   fast = -m fast      standard = -m "fast or standard"      nightly = -m "fast or standard or nightly" (everything)
-import json as _json
 
 _STAGES_FILE = Path(__file__).resolve().parent / "stages.json"
 

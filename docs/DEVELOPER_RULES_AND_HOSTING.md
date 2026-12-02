@@ -40,7 +40,7 @@ Read this with `ARCHITECTURE_AND_DEVELOPER_NOTES.md`. It states the rules the pr
 5. Only questions that pass the serve gate (section 5) are ever used for any of this.
 
 ## 5. Questions and the serve gate
-In the three open banks (`sat_math`, `gre_quant`, `gmat_quant`) an item is served only if its deterministic checks pass and **its answer key is proved by code or a person's approval is on record**. 6,893 questions serve (3,954 in the open exams); the rest are held back for review. The loader `cartridge.load_cartridge` is the only door; never add a bypass. A person can approve held-back items through the review tools, and each approval makes the item serve.
+In the three open banks (`sat_math`, `gre_quant`, `gmat_quant`) an item is served only if its deterministic checks pass and **its answer key is proved by code or a person's approval is on record**. 6,878 questions serve (3,939 in the open exams); the rest are held back for review. The loader `cartridge.load_cartridge` is the only door; never add a bypass. A person can approve held-back items through the review tools, and each approval makes the item serve.
 
 ## 6. Host it: no-nonsense steps (aim: a pilot URL in 1 to 2 days)
 **What you are running:** one container image (`Dockerfile`) + PostgreSQL 16 + a scheduler process. Nothing else. TLS at the load balancer.

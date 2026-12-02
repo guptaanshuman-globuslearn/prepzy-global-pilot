@@ -86,7 +86,7 @@ def read_set(set_dir: Path, names: list[str], limit: int | None, cap: Decimal, m
     for name in names:
         reader = build(name, spend, set_dir / "cache", mathpix_cap, state)
 
-        def one(m):
+        def one(m, reader=reader):
             try:
                 rd = pipeline.read_pages(reader, pages[m["image"]], None, env={})[0]
                 return m["image"], {"status": rd.status, "error": rd.error, "latency_ms": rd.latency_ms, "lines": rd.lines}

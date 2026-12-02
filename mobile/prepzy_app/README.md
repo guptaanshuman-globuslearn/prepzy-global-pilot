@@ -44,18 +44,14 @@ State management: Provider (`ChangeNotifier`). No code generation.
 
 ## Set up
 
-The Flutter SDK was not available where this code was written, so the `android/` and `ios/` folders do not exist yet.
-Create them once, inside this folder:
+The `android/` and `ios/` folders were generated on 1 Dec 2026 with Flutter 3.50.1 (`flutter create
+--platforms=ios,android .`, lib/ and pubspec untouched). App id: `ai.prepzy.global` (Android applicationId and
+namespace, iOS bundle id). Android manifest: INTERNET only, `allowBackup="false"`, https VIEW query for url_launcher.
 
 ```bash
 cd mobile/prepzy_app
-flutter create --org com.globuslearn --project-name prepzy_app --platforms android,ios .
-rm -f test/widget_test.dart          # the template test refers to a counter app that is not here
 flutter pub get
 ```
-
-`flutter create` leaves the existing `lib/` and `pubspec.yaml` alone; check `git diff` afterwards. Then apply
-`android_notes/NOTES.md` and `ios_notes/NOTES.md` (minimum SDK 23 / iOS 13, INTERNET permission only).
 
 ## Run
 
@@ -92,7 +88,7 @@ flutter build appbundle --release  --dart-define=PREPZY_API_BASE=https://YOUR-AP
 flutter build ipa --release        --dart-define=PREPZY_API_BASE=https://YOUR-API-HOST
 ```
 
-App id (placeholder): `com.globuslearn.prepzy`.
+App id: `ai.prepzy.global`. Store signing and store builds are not set up yet.
 
 ## Where each API call is used
 
@@ -116,7 +112,10 @@ Based on `docs/08_API_AND_WEB.md` and the route code (`src/prepzy_check/app_rout
 | GET `/v1/cartridges/{id}/questions?q=&limit=` (text and choices only) | `bankQuestions` | Check my working, question picker | api.py:699; docs section 4 |
 | POST `/v1/check` (typed lines, `attempt_key` for safe retries) | `check` | Check my working | api.py:715, CheckBody :75; docs section 4 |
 | POST `/v1/me/erase` (password confirms; erases the account and its data) | `eraseAccount` | settings, Delete account dialog (in-app, as the stores require) | app_routes.py |
-| GET `/v1/learning/mistakes?cartridge=` | `mistakes` | My mistakes | app_routes.py:1756 |
+| GET `/v1/learning/mistakes?cartridge=` | `mistakes` | My mistakes; finds the record a check opened | app_routes.py:1756 |
+| POST `/v1/learning/mistakes/{mid}/repair` (`working`; 409 `nothing_to_repair` / `repair_unavailable`) | `repairLine` | Fix this line | api.py:1135 |
+| POST `/v1/learning/mistakes/{mid}/next` | `fixNext` | Fresh question | app_routes.py:1834 |
+| POST `/v1/learning/mistakes/{mid}/answer` (`item_id`, `response`, optional `working`) | `fixAnswer` | Fresh question | app_routes.py:1861 |
 
 Error envelope `{detail, code}` (docs section 3, `errors.py`): 401 leads to one refresh then sign-in; 403
 `legal_reaccept_required` (consent.py:196 to 269) opens the accept-updated-terms screen from any call; 402

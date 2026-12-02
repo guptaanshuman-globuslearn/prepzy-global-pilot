@@ -95,7 +95,13 @@ def twin_for(cartridge: Cartridge, question: Question, *, misconception: str | N
     candidates = [t for t in _templates(cartridge).values() if t.skill == question.skill
                   and t.name not in bad_templates]
     if misconception:
-        candidates = [t for t in candidates if misconception in t.misconceptions] or candidates
+        targeted = [t for t in candidates if misconception in t.misconceptions]
+    if not misconception or not targeted:
+        # families added only to set one trap (twin coverage, 2 Dec) never join the untargeted pool, so the twin
+        # chosen for any other mistake stays what it was
+        from prepzy_check.templates_twins import TARGETED_ONLY
+        targeted = [t for t in candidates if t.name not in TARGETED_ONLY]
+    candidates = targeted
     candidates = [t for t in candidates if not t.name.startswith("g_")] or candidates   # g_*: transfer first
     if not candidates:
         return None

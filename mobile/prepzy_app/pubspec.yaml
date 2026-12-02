@@ -1,5 +1,5 @@
 name: prepzy_app
-description: Prepzy Global mobile app (first release): a thin native client over the Prepzy API.
+description: "Prepzy Global mobile app (first release), a thin native client over the Prepzy API."
 publish_to: "none"
 version: 0.1.0+1
 

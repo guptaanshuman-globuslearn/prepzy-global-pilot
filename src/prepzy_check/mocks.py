@@ -75,6 +75,15 @@ FORMATS: dict[str, list[tuple]] = {
     "lsat": [("Logical Reasoning 1", 25, 35 * 60, "free", False, None, []),
              ("Logical Reasoning 2", 25, 35 * 60, "free", False, None, [])],
 }
+# Release checklist B7: where Prepzy's on-screen calculator differs from the real exam's, say so wherever it is
+# offered. Our calculator is basic; the digital SAT has a built-in Desmos graphing calculator. web/app.html keeps the
+# same wording in CALC_NOTE (tests/test_b7_b8_mock_tools.py checks both).
+CALCULATOR_NOTE: dict[str, str] = {
+    "sat_math": "Basic calculator and a practice graphing panel; the real test has Desmos.",
+}
+# Backlog 2.1: exams whose calculator sections also get the practice graphing panel in the exam player (SAT only:
+# the GRE's calculator is basic and GMAT Quant has none). Desmos is not embedded; that is the owner's licence call.
+GRAPHING_PANEL: frozenset[str] = frozenset({"sat_math"})
 # What a mock leaves out of the real exam, shown next to the format so no student mistakes a
 # partial simulation for the whole test.
 COVERAGE: dict[str, str] = {
@@ -1017,6 +1026,8 @@ class Mocks:
                     "name": sec["name"], "n": sec["n"], "nav": sec["nav"],
                     "phase": sec["phase"], "edits_left": sec["edits_left"],
                     "route": sec.get("route"), "tools": sec["tools"], "time_left": left,
+                    "calculator_note": CALCULATOR_NOTE.get(cart.id) if "calculator" in sec["tools"] else None,
+                    "graphing": cart.id in GRAPHING_PANEL and "calculator" in sec["tools"],
                     "answered": len(sec["answers"]),
                     "answers": sec["answers"], "flags": sec["flags"], "items": items,
                     "all_ids": sec["items"], "forward": bool(sec.get("forward")),

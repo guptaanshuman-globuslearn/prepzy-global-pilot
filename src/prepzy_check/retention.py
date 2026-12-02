@@ -34,6 +34,7 @@ GUIDED_SESSION_DAYS = 30              # Solve it step by step sessions (guided.p
 CHECK_ATTEMPT_DAYS = 1                # retry window for one logical check (check_attempts, migration 0018)
 CHECK_OUTCOME_DAYS = 180              # daily verdict counts per student (check_outcomes, migration 0031)
 VERDICT_REPORT_DAYS = 90              # "this verdict looks wrong" reports (check_verdict_reports, migration 0032)
+FEEDBACK_RATING_DAYS = 365            # in-app ratings and comments (feedback_ratings, migration 0037): a year of trend
 REQUEST_LATENCY_DAYS = 30             # route latency log (no student id is stored in it)
 NOTIFICATION_AFTER_EXPIRY_DAYS = 7    # in-app messages: grace after their own expiry time
 NOTIFICATION_MAX_AGE_DAYS = 90        # in-app messages with no expiry (e.g. payment receipts)
@@ -53,7 +54,9 @@ ANALYTICS_EVENT_DAYS = 396            # v0.18 product analytics: 13 months (year
 STAFF_SESSION_GRACE_DAYS = 1          # v0.19 CMS staff sessions, after expiry or revocation (docs/48 s.8)
 STAFF_LOGIN_FAILURE_DAYS = 1          # v0.19 CMS lockout log (hashed email / ip keys); the window is 15 min
 TRANSCRIPTION_DEFAULT_DAYS = 30       # v0.22 maths transcription: originals, views, readings, versions (docs/54)
+HANDWRITING_OPTIN_DAYS = 365          # D45: uploads of an adult who opted in to keeping their pages (handwriting_optin.py)
 SITE_CONTACT_DAYS = 180               # Session 4.4: emails and messages from the public contact form / chat (site_chat.py)
+DEMO_REQUEST_DAYS = 180              # 1 Dec: 'Request a demo' form on the home page (demo_requests.py, migration 0038)
 SITE_CHAT_USAGE_DAYS = 2              # per-day marketing-chat counters (a keyed hash of the visitor, never the address)
 OFFBANK_TEXT_DAYS = 30                # Task 6: the typed question and the first wrong line kept with an off-bank evidence record
 PHONE_OTP_DAYS = 2                    # WhatsApp verification codes sent (whatsapp_otp.py); the longest send limit is 24 hours
@@ -69,9 +72,15 @@ POLICY: dict[str, str] = {
                          f"{OFFBANK_TEXT_DAYS} days; never in the research export; removed on erasure"),
     "tx_* (maths transcription)": (f"{TRANSCRIPTION_DEFAULT_DAYS} days by default "
                                    "(PREPZY_TRANSCRIPTION_RETENTION_DAYS): the whole submission, original photos "
-                                   "and PDFs included, is deleted together"),
+                                   "and PDFs included, is deleted together; an upload made while an adult had opted "
+                                   f"in to keeping their pages (D45) is kept {HANDWRITING_OPTIN_DAYS} days from upload, "
+                                   "until they withdraw (then the next run deletes it once it is past the default)"),
+    "handwriting_image_optin": ("kept while the account lives (each opt-in choice with its time and text version, "
+                                "adults only); removed on erasure"),
     "job_runs": f"{JOB_RUN_DAYS} days (scheduler job claims; no student data)",
     "site_contacts": f"{SITE_CONTACT_DAYS} days (email and message a visitor gave the contact form; deleted on request)",
+    "demo_requests": (f"{DEMO_REQUEST_DAYS} days (name, email, exam, role and message a visitor gave the Request a demo "
+                      "form; deleted on request by email, and with an erased account's email)"),
     "site_chat_usage": f"{SITE_CHAT_USAGE_DAYS} days (marketing-chat rate-limit counters; no address, no text)",
     "assistant stuck-mode events": "kept with the learning ledger (learning_events chat:* rows); removed on erasure",
     "photo_check_previews": f"{PHOTO_PREVIEW_MINUTES} minutes after creation (OCR text of photos)",
@@ -93,6 +102,12 @@ POLICY: dict[str, str] = {
     "sso_states / sso_exchanges": f"{AUTH_SESSION_GRACE_DAYS} day after expiry",
     "guardian_requests": f"{GUARDIAN_REQUEST_DAYS} days after expiry (consent evidence is kept with the account)",
     "report_prefs": "kept while the account lives (weekly-email opt-in); removed on erasure",
+    "feedback_ratings": (f"{FEEDBACK_RATING_DAYS} days (a 1-5 rating, optional comment and the screen, exam and input mode "
+                         "it was given on; a year is enough to compare like periods); removed on erasure"),
+    "feedback_publish_consent": ("kept while the account lives (the student's own yes or no to being quoted on the "
+                                 "website); withdrawing it clears every site approval; removed on erasure"),
+    "review_reminders": ("kept while the account lives (reviews-due email on/off and the last day one was sent); "
+                         "removed on erasure"),
     "item_reports": f"closed reports {ITEM_REPORT_CLOSED_DAYS} days after resolution; open reports kept until resolved",
     "checkouts (unpaid)": f"{ABANDONED_CHECKOUT_DAYS} days",
     "llm_usage": (f"{LLM_USAGE_DAYS} days (per-call AI usage; monthly budgets need the current month, the cost "
@@ -148,6 +163,7 @@ def purge_expired(store: Store, now: datetime | None = None) -> dict[str, int]:
         ("check_outcomes", "check_outcomes", "day < ?", (cut(days=CHECK_OUTCOME_DAYS)[:10],)),
         ("check_outcomes_exam", "check_outcomes_exam", "day < ?", (cut(days=CHECK_OUTCOME_DAYS)[:10],)),
         ("check_verdict_reports", "check_verdict_reports", "created < ?", (cut(days=VERDICT_REPORT_DAYS),)),
+        ("feedback_ratings", "feedback_ratings", "created < ?", (cut(days=FEEDBACK_RATING_DAYS),)),
         ("request_latency", "request_latency", "created < ?", (cut(days=REQUEST_LATENCY_DAYS),)),
         ("assistant_messages", "assistant_messages", "created < ?", (cut(days=CHAT_RETENTION_DAYS),)),
         ("checkouts_unpaid", "checkouts",
@@ -177,6 +193,7 @@ def purge_expired(store: Store, now: datetime | None = None) -> dict[str, int]:
         ("llm_usage", "llm_usage", "created < ?", (cut(days=LLM_USAGE_DAYS),)),
         ("job_runs", "job_runs", "started < ?", (cut(days=JOB_RUN_DAYS),)),
         ("site_contacts", "site_contacts", "created < ?", (cut(days=SITE_CONTACT_DAYS),)),
+        ("demo_requests", "demo_requests", "created < ?", (cut(days=DEMO_REQUEST_DAYS),)),
         ("site_chat_usage", "site_chat_usage", "day < ?", ((now - timedelta(days=SITE_CHAT_USAGE_DAYS)).strftime("%Y-%m-%d"),)),   # scheduler claims (jobs.py)
         ("analytics_events", "analytics_events", "at < ?", (cut(days=ANALYTICS_EVENT_DAYS),)),
         ("funnel_events", "funnel_events", "at < ?", (cut(days=FUNNEL_DAYS),)),
@@ -206,13 +223,8 @@ def purge_expired(store: Store, now: datetime | None = None) -> dict[str, int]:
     except Exception:
         log.exception("retention rule failed: offbank_evidence_text")
         n = -1
-    tx_cut = cut(days=transcription_days())
-    for table in ("tx_assets", "tx_pages", "tx_runs", "tx_candidates", "tx_versions", "tx_handoffs"):
-        # children first, by their submission's age, so a submission is never half deleted
-        rules.append((table, table, "submission_id IN (SELECT id FROM tx_submissions WHERE created < ?)",
-                      (tx_cut,)))
-    rules.append(("tx_submissions", "tx_submissions", "created < ?", (tx_cut,)))
     deleted: dict[str, int] = {"offbank_evidence_text": n}
+    deleted.update(_purge_transcriptions(store, cut(days=transcription_days()), cut(days=HANDWRITING_OPTIN_DAYS)))
     for name, table, where, args in rules:
         try:
             with store.tx() as conn:
@@ -224,6 +236,40 @@ def purge_expired(store: Store, now: datetime | None = None) -> dict[str, int]:
             log.exception("retention rule failed: %s", name)
             deleted[name] = -1
     return deleted
+
+
+TX_CHILDREN = ("tx_assets", "tx_pages", "tx_runs", "tx_candidates", "tx_versions", "tx_handoffs")
+
+
+def _purge_transcriptions(store: Store, tx_cut: str, keep_cut: str) -> dict[str, int]:
+    """Delete whole transcription submissions past retention: the default period for everyone, or HANDWRITING_OPTIN_DAYS
+    for an upload marked keep_images whose student is still opted in (D45). A withdrawn student's marks are cleared at
+    withdrawal, so their uploads older than the default go on this run. Children first, in one transaction per chunk,
+    so a submission is never half deleted."""
+    out = {t: 0 for t in (*TX_CHILDREN, "tx_submissions")}
+    try:
+        with store.tx() as conn:
+            if not _table_exists(conn, "tx_submissions"):
+                return out
+        from prepzy_check import handwriting_optin
+        keepers = handwriting_optin.active_students(store)
+        expired = [r["id"] for r in store.all("SELECT id, student, keep_images, created FROM tx_submissions "
+                                                 "WHERE created < ?", (tx_cut,))
+                   if not (r["keep_images"] and r["student"] in keepers and str(r["created"]) >= keep_cut)]
+        for i in range(0, len(expired), 200):
+            chunk = expired[i:i + 200]
+            marks = ",".join("?" * len(chunk))
+            with store.tx() as conn:
+                for table in TX_CHILDREN:
+                    if _table_exists(conn, table):
+                        out[table] += conn.execute(f"DELETE FROM {table} WHERE submission_id IN ({marks})",
+                                                   chunk).rowcount
+                out["tx_submissions"] += conn.execute(f"DELETE FROM tx_submissions WHERE id IN ({marks})",
+                                                      chunk).rowcount
+    except Exception:                                       # one bad rule must not stop the rest
+        log.exception("retention rule failed: tx_*")
+        return {k: -1 for k in out}
+    return out
 
 
 async def purge_loop(store: Store, interval: float | None = None) -> None:

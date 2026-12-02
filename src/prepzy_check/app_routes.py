@@ -184,6 +184,10 @@ class UnsubscribeBody(BaseModel):
     token: str = Field(max_length=200)
 
 
+class ReviewReminderBody(BaseModel):
+    review_reminder_email: bool
+
+
 class EraseAccount(BaseModel):
     password: str = Field(max_length=200)
     confirm: str = Field(max_length=40)      # must be exactly "ERASE MY DATA"
@@ -275,6 +279,10 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     accounts = Accounts(store, secret)
     notes = Notifications(store)
     mailer = Mailer()
+    from prepzy_check.review_reminders import ReviewReminders
+    review_reminders = ReviewReminders(store, secret)   # release checklist B4: the daily "reviews due" email
+    from prepzy_check.ratings import CALLS_PER_HOUR as RATING_CALLS, RatingError, Ratings
+    ratings = Ratings(store)                            # 1 Dec owner request: in-app ratings (migration 0037)
     guardian = Guardian(store, secret)
     sso = SSO(store, accounts)
     verifier = verify_mod.Verification(store, accounts)
@@ -316,6 +324,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     practice = Practice(store, cartridges)
     from prepzy_check.learning import Learning
     learning = Learning(store, cartridges)
+    learning.flag_on = lambda name, s: feature_flags.enabled(name, s)    # backlog section 5 flags (off by default)
     mocks = Mocks(store, cartridges, practice)
     concepts = Concepts(store, cartridges)
     concept_model = intelligence.ConceptModel(store, cartridges)
@@ -1621,6 +1630,109 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
+    # ------------------------------------------------------------ "reviews due" email (review_reminders.py, B4)
+    @r.get("/v1/me/review-reminders")
+    def get_review_reminders(authorization: str | None = Header(default=None)) -> dict:
+        return review_reminders.pref(student_of(authorization))
+
+    @r.put("/v1/me/review-reminders")
+    def put_review_reminders(body: ReviewReminderBody, authorization: str | None = Header(default=None)) -> dict:
+        """Switch the daily reviews-due email on or off (default: on for adults, off for possible minors)."""
+        return review_reminders.set_pref(student_of(authorization), body.review_reminder_email)
+
+    # ------------------------------------------------------------ in-app ratings (ratings.py, migration 0037)
+    def rating_gate(student: str) -> None:
+        key = "feedback:" + student
+        if accounts.blocked(key, RATING_CALLS, 3600):
+            raise too_many("too many rating requests: try again later", 3600)
+        accounts.record_failure(key)        # every call counts towards the hourly cap
+
+    def rating_call(fn):
+        try:
+            return fn()
+        except RatingError as exc:
+            raise ApiError(exc.status, exc.code, exc.message) from None
+
+    @r.get("/v1/feedback/rating")
+    def get_rating_status(authorization: str | None = Header(default=None)) -> dict:
+        """Whether to ask today (at most once a day) and whether the quote opt-in may be offered (adults only)."""
+        return ratings.status(student_of(authorization))
+
+    @r.post("/v1/feedback/rating")
+    def post_rating(body: dict, authorization: str | None = Header(default=None)) -> dict:
+        """Store a 1-5 rating with an optional comment, or a skip; once per student per UTC day. No model."""
+        student = student_of(authorization)
+        rating_gate(student)
+        return rating_call(lambda: ratings.submit(student, body))
+
+    @r.get("/v1/feedback/publish-consent")
+    def get_publish_consent(authorization: str | None = Header(default=None)) -> dict:
+        return ratings.consent_view(student_of(authorization))
+
+    @r.put("/v1/feedback/publish-consent")
+    def put_publish_consent(body: dict, authorization: str | None = Header(default=None)) -> dict:
+        """The student's own consent to quote their comments (first name and exam); refused for possible minors."""
+        student = student_of(authorization)
+        rating_gate(student)
+        return rating_call(lambda: ratings.set_consent(student, bool((body or {}).get("publish_consent"))))
+
+    # ------------------------------------------------------------ D45: keep handwritten pages 12 months (opt-in, adults)
+    @r.get("/v1/me/handwriting-images")
+    def get_handwriting_optin(authorization: str | None = Header(default=None)) -> dict:
+        """Whether the choice is offered (adults only), the exact text and version, and the student's current answer."""
+        from prepzy_check import handwriting_optin
+        return handwriting_optin.status(store, student_of(authorization))
+
+    @r.put("/v1/me/handwriting-images")
+    def put_handwriting_optin(body: dict, authorization: str | None = Header(default=None)) -> dict:
+        """Opt in or withdraw. Refused (403) for possible minors and unknown ages. Withdrawing clears every mark, so
+        the next retention run deletes the kept uploads older than the ordinary 30 days. No model."""
+        from prepzy_check import handwriting_optin
+        student = student_of(authorization)
+        rating_gate(student)                         # the same hourly cap as the other consent toggles
+        b = body if isinstance(body, dict) else {}
+        try:
+            return handwriting_optin.set_choice(store, student, b.get("keep") is True, str(b.get("method") or ""))
+        except handwriting_optin.OptInError as exc:
+            raise ApiError(exc.status, exc.code, exc.message) from None
+
+    _UNSUB_PAGE = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>"
+                   "<title>Prepzy review emails</title><body style='font-family:sans-serif;max-width:32rem;"
+                   "margin:3rem auto;padding:0 1rem'>{body}</body>")
+
+    @r.get("/v1/reminders/review/unsubscribe")
+    def review_unsubscribe_page(token: str = "") -> Response:
+        """The stop link in the email. A GET only shows a button (mail scanners follow links); the POST stops."""
+        import html as html_mod
+        t = html_mod.escape(token[:200], quote=True)
+        body = ("<h1>Stop review reminder emails?</h1><form method=post>"
+                f"<input type=hidden name=token value='{t}'><button type=submit>Stop these emails</button></form>"
+                "<p>You can turn them back on in Settings.</p>")
+        return Response(content=_UNSUB_PAGE.format(body=body), media_type="text/html")
+
+    @r.post("/v1/reminders/review/unsubscribe")
+    async def review_unsubscribe(request: Request) -> Response:
+        """One-click stop for the review reminder email; needs no sign-in. Takes a form post or JSON {token}."""
+        key = "unsub-ip:" + client_ip(request)
+        if accounts.blocked(key, LOGIN_FAILS_PER_IP):
+            raise too_many()
+        token = request.query_params.get("token", "")
+        try:
+            if "json" in (request.headers.get("content-type") or ""):
+                token = str((await request.json() or {}).get("token") or token)
+            else:
+                token = str((await request.form()).get("token") or token)
+        except Exception:                                   # a malformed body is just an invalid link
+            pass
+        if not review_reminders.unsubscribe(token[:200]):
+            accounts.record_failure(key)
+            raise ApiError(410, "consent_link_invalid", "this link is not valid")
+        if "json" in (request.headers.get("content-type") or ""):
+            return JSONResponse({"review_reminder_email": False})
+        return Response(content=_UNSUB_PAGE.format(body="<h1>Review reminder emails are off.</h1>"
+                                                        "<p>You can turn them back on in Settings.</p>"),
+                        media_type="text/html")
+
     # ------------------------------------------------------------ retrieval-free exam tutor
     def _tutor_history(row) -> list[dict[str, str]]:
         try:
@@ -1841,8 +1953,11 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     memory = Memory(store, cartridges, secret)
     helper.memory = memory                      # grounds "ask about this question" on the student's history
     r.memory = memory
+    from prepzy_check.personal import Personal
+    personal = Personal(store, cartridges, learning.flag_on)      # backlog section 5: insights, remembered, reset
+    r.personal = personal
     r.memory_router = build_memory_router(       # mounted by api.py
-        memory, helper, notes, store, student_of, plan_of, ai_cost=ai_cost)
+        memory, helper, notes, store, student_of, plan_of, ai_cost=ai_cost, personal=personal, profiles=profiles)
     r.ai_cost = ai_cost
     from prepzy_check.analytics_routes import build_analytics_router
     r.verified_handoff = verified_handoff      # the Talk it through payload builder (contract tests)
@@ -1878,10 +1993,15 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     journey = Journey(store, cartridges, learning, drill_available)
     r.journey = journey
     r.journey_router = build_journey_router(journey, student_of, cart, planner.plan, profile_of)     # mounted by api.py (Round 5 A)
+    from prepzy_check.revision import Revision
+    from prepzy_check.revision_routes import build_revision_router
+    r.revision = Revision(store, cartridges)
+    r.revision_router = build_revision_router(r.revision, student_of, cart)     # mounted by api.py (backlog 6)
     r.billing = billing          # tests reach the configured instance
     r.feature_flags = feature_flags
     r.platform = platform        # exams on/off and admin overrides, shared with the CMS and the site
     r.mailer = mailer
+    r.review_reminders = review_reminders
     r.guardian = guardian
     r.sso = sso
     return r

@@ -178,6 +178,11 @@ class ApiClient {
     final dynamic decoded = _decode(response);
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
+      // A success status with a body that is not JSON (a captive Wi-Fi portal, a proxy page) is not the server's
+      // reply: reading it as an empty map would turn "no verdict" into "not correct".
+      if (decoded == null) {
+        throw ApiException(status: response.statusCode, code: 'bad_response');
+      }
       return ApiResult(response.statusCode, decoded);
     }
 
@@ -202,8 +207,12 @@ class ApiClient {
               afterRefresh: true);
         }
       }
+      // Several calls can fail on the same refused refresh: only the first one that still held a session ends it,
+      // so the app is told (and shows sign-in) once.
+      final hadSession = (tokens.access ?? '').isNotEmpty ||
+          (tokens.refresh ?? '').isNotEmpty;
       await tokens.clear();
-      onSessionEnded?.call();
+      if (hadSession) onSessionEnded?.call();
       throw ApiException(
         status: 401,
         code: 'session_expired',
@@ -297,7 +306,10 @@ class ApiClient {
           body: <String, dynamic>{'refresh_token': refresh}, auth: false);
       final map = result.map;
       final token = map['token'];
-      if (token is! String || token.isEmpty) return false;
+      if (token is! String || token.isEmpty) {
+        // Not the server's answer (a portal page, a proxy): no refusal was given, so the session stays.
+        throw ApiException(status: result.status, code: 'bad_response');
+      }
       final next = map['refresh_token'];
       await tokens.save(
         access: token,
@@ -305,7 +317,12 @@ class ApiClient {
       );
       return true;
     } on ApiException catch (e) {
-      if (e.status == 0 || e.status == 429 || e.status >= 500) rethrow;
+      if (e.status == 0 ||
+          e.status == 429 ||
+          e.status >= 500 ||
+          e.code == 'bad_response') {
+        rethrow;
+      }
       return false;
     }
   }

@@ -39,7 +39,7 @@ If a change does not help answer these questions or fix a bug that blocks them, 
 
 ## How to work during the freeze
 
-- `main` is frozen at tag `pilot-freeze-2026-11-30`. Only owner-approved changes go into `main`.
+- `main` is frozen at tag `pilot-release-2026-12-02`. Only owner-approved changes go into `main`.
   Everything else goes on its own branch and waits for the owner.
 - One change, one commit, with a message that says what changed for a student or for staff.
 - Run the tests for what you changed, not the whole suite. For example, site copy uses
