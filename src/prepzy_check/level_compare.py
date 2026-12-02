@@ -296,7 +296,7 @@ def _results_md(r: dict[str, Any], primary: str, second: str) -> list[str]:
          "proven wrong key unless both judges agree.", "",
          "| Bank | Reviewed | Below level (upper 95%) | Key wrong (upper 95%) | Ambiguous | Grammar not OK |",
          "|---|---|---|---|---|---|"]
-    for cid, b in r["banks"].items():
+    for _cid, b in r["banks"].items():
         p = b["primary"]
         f = lambda s: f"{s['k']}/{s['n']} = {_pct(s['share'])} (<= {_pct(s['upper95'])})"
         L.append(f"| {b['exam']} | {b['reviewed']} | {f(p['below'])} | {f(p['key_wrong'])} | "
@@ -307,7 +307,7 @@ def _results_md(r: dict[str, Any], primary: str, second: str) -> list[str]:
               f"{ag['level_kappa']}; key-right kappa {ag['key_right_kappa']}; ambiguity kappa {ag['ambiguity_kappa']}.", "",
               "| Bank | Below, both judges | Below, either judge (upper 95%) | Key wrong, both judges (upper 95%) |",
               "|---|---|---|---|"]
-        for cid, b in r["banks"].items():
+        for _cid, b in r["banks"].items():
             s = lambda x: f"{x['k']}/{x['n']} (<= {_pct(x['upper95'])})"
             L.append(f"| {b['exam']} | {s(b['both_below'])} | {s(b['either_below'])} | {s(b['key_wrong_confirmed_by_both'])} |")
     qc = r["banks"].get("gre_quant", {}).get("quantitative_comparison")
@@ -317,7 +317,7 @@ def _results_md(r: dict[str, Any], primary: str, second: str) -> list[str]:
               f"ambiguous {qc['ambiguity']['k']}."]
     for dim, title in (("origin", "origin"), ("family", "family")):
         L += ["", f"Flagged by {title} (primary reviewer; below / key wrong / ambiguous / grammar, of items sampled):", ""]
-        for cid, b in r["banks"].items():
+        for _cid, b in r["banks"].items():
             rows = {g: v for g, v in b[f"by_{dim}"].items() if v["below"] or v["key_wrong"] or v["ambiguous"] or v["grammar_not_ok"]}
             if dim == "origin":
                 rows = b["by_origin"]

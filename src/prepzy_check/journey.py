@@ -357,7 +357,7 @@ class Journey:
             cands.append((len(pats), misses, skill, a, pats))
         cands.sort(key=lambda c: (-c[0], -c[1], c[2]))
         out = []
-        for n_pat, misses, skill, a, pats in cands[:limit]:
+        for _n_pat, misses, skill, a, pats in cands[:limit]:
             name = cart.skills.get(skill, {}).get("name", skill)
             if pats:
                 top = max(pats, key=lambda m: m["occurrences"])
@@ -417,7 +417,12 @@ class Journey:
 
     def today(self, student: str, cartridge: str) -> dict:
         """The one thing to do now (what, why, how long), the evidence still pending, and three priority skills.
-        Precedence: a pattern with a step due now, then the diagnostic, then a quick adaptive set."""
+        Precedence: a pattern with a step due now, then the diagnostic, then a quick adaptive set.
+        With the today_rules flag on (off by default), `_today_rules` builds the plan instead (backlog section 5)."""
+        from prepzy_check.personal import FLAG_TODAY
+        flag_on = getattr(self.learning, "flag_on", None)
+        if flag_on is not None and flag_on(FLAG_TODAY, student):
+            return self._today_rules(student, cartridge)
         ds = self.diagnostic_state(student, cartridge)
         na = self.learning.next_action(student, cartridge)
         pending = self.pending_evidence(student, cartridge)
@@ -444,6 +449,97 @@ class Journey:
                 "recent": self.recent_progress(student, cartridge),
                 "note": ("Minutes are typical, not measured for you. Skill lines come from your answers in the last "
                          f"{self.WINDOW_DAYS} days and your mistake patterns; with few answers they are early guesses.")}
+
+    # ------------------------------------------------------------------ backlog 5: Today rules (today_rules flag)
+    SHORT_MINUTES = 10
+    AWAY_SHRINK = ((7, 1), (3, 2))         # (days away, at most this many cards); otherwise PLAN_CARDS
+    PLAN_CARDS = 3
+
+    def _last_active(self, student: str):
+        from prepzy_check.personal import _t
+        a = self.db.one("SELECT MAX(at) at FROM attempts WHERE student=?", (student,))
+        e = self.db.one("SELECT MAX(at) at FROM learning_events WHERE student=? AND kind LIKE 'attempt:%'", (student,))
+        times = [t for t in (_t(a["at"] if a else None), _t(e["at"] if e else None)) if t is not None]
+        return max(times) if times else None
+
+    def _today_rules(self, student: str, cartridge: str) -> dict:
+        """Today as a short plan, by rule: (1) fix recurring mistakes before new content, the ones that keep coming back
+        first; (2) skills the student already answers quickly and correctly are not drilled; (3) after time away the
+        plan shrinks (no blame, just a smaller start); (4) an "under 10 minutes" version is always offered. Every card
+        says why it was chosen. Nothing here promises a score or a gain."""
+        from prepzy_check.personal import TYPE_ADVICE, TYPE_LABEL, Personal
+        ds = self.diagnostic_state(student, cartridge)
+        personal = Personal(self.db, self.carts, getattr(self.learning, "flag_on", None))
+        types = {p["mistake_id"]: p["type"] for p in personal.mistake_types(student)["patterns"]}
+        fast = {s["skill"]: s["skill_name"] for s in personal.skills(student)
+                if s["cartridge"] == cartridge and s["fast_correct"]}
+        cards = []
+        for m in self.learning.mistakes(student, cartridge):
+            step = m["next_step"]
+            a = step["action"]
+            if m.get("under_review") or m["evidence"] == "unclassified" or a not in ("twin", "review", "transfer", "retention"):
+                continue
+            level = (m.get("pattern") or {}).get("level")
+            recurring = level in ("recurring", "returned") or m["reopened"] >= 1
+            why = ("It keeps coming back (" + (m.get("pattern") or {}).get("label", "seen more than once") + "), so it "
+                   "comes before anything new." if recurring else
+                   {"retention": "A check after a gap shows the fix has lasted.",
+                    "review": "Its delayed review is due: it shows whether the fix lasted.",
+                    "transfer": "A different kind of question shows real understanding.",
+                    "twin": "Fixing a pattern while it is fresh works best."}[a])
+            kind = types.get(m["id"])
+            card = {"kind": "remediate", "what": step["label"], "for": m["name"], "why": why,
+                    "minutes": self.MINUTES[a] * (step.get("remaining") or 1), "mistake_id": m["id"], "action": a,
+                    "recurring": recurring, "seen": m["occurrences"],
+                    "mistake_type": TYPE_LABEL.get(kind) if kind and kind != "unclear" else None,
+                    "advice": TYPE_ADVICE.get(kind)}
+            cards.append(card)
+        cards.sort(key=lambda c: (not c["recurring"], -c["seen"], c["for"]))
+        if ds["status"] == "in_progress":
+            left = ds["length"] - ds["answered"]
+            cards.append({"kind": "diagnostic", "what": f"Finish your baseline ({left} left)",
+                          "why": "It is the same assessment you started; it picks up where you left off.",
+                          "minutes": max(1, round(self.MINUTES["diagnostic"] * left / ds["length"])),
+                          "answered": ds["answered"], "length": ds["length"]})
+        else:
+            why = "New content comes after your mistakes. It picks questions on your weakest skills."
+            if fast:
+                why += " Skills you already answer quickly and correctly are left out."
+            cards.append({"kind": "practice", "what": "A quick adaptive set", "why": why,
+                          "minutes": self.MINUTES["practice"], "length": 10, "skip_skills": sorted(fast)})
+        last = self._last_active(student)
+        now = self.learning.clock.now()
+        away = (now - last).days if last is not None else None
+        limit = next((n for d, n in self.AWAY_SHRINK if away is not None and away >= d), self.PLAN_CARDS)
+        plan = cards[:limit]
+        short, total = [], 0
+        for c in plan:
+            if total + c["minutes"] <= self.SHORT_MINUTES:
+                short.append(c)
+                total += c["minutes"]
+        if not short:                              # the first card trimmed to fit: a shorter set of the same thing
+            first = dict(plan[0])
+            if first["kind"] == "practice":
+                first.update(what="A short adaptive set", length=5, minutes=5)
+            elif first["kind"] == "diagnostic":
+                first.update(what="Five more baseline questions", minutes=5)
+            short = [first]
+        welcome = (f"Welcome back. It has been {away} days, so today's plan is smaller: one step to start again."
+                   if away is not None and away >= self.AWAY_SHRINK[0][0] else
+                   "Welcome back. A shorter plan today." if away is not None and away >= self.AWAY_SHRINK[1][0]
+                   else None)
+        primary = dict(plan[0])
+        pending = self.pending_evidence(student, cartridge)
+        if primary["kind"] == "remediate":
+            primary["pending_for_it"] = [p["what"] for p in pending if p["mistake_id"] == primary["mistake_id"]][:1]
+        prio = [p for p in self.priority_skills(student, cartridge, limit=3 + len(fast)) if p["skill"] not in fast][:3]
+        return {"cartridge": cartridge, "primary": primary, "pending_evidence": pending,
+                "priority_skills": prio, "diagnostic": ds, "recent": self.recent_progress(student, cartridge),
+                "plan": {"rules": "today_rules", "cards": plan, "minutes": sum(c["minutes"] for c in plan),
+                         "under_10": {"cards": short, "minutes": sum(c["minutes"] for c in short)},
+                         "days_away": away, "welcome": welcome, "not_drilled": sorted(fast.values())},
+                "note": ("Minutes are typical, not measured for you. Mistakes that keep coming back come first, then "
+                         "new content. This plan does not promise a score.")}
 
     def explain(self, student: str, cartridge: str, primary: dict, profile) -> dict | None:
         """S5 (freeze brief): for Today's recommendation, the skill it works on, the current mastery (with how many

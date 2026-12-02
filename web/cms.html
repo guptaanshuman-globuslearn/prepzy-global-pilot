@@ -612,6 +612,8 @@ const NAV=[
   ["pilot","Pilot monitor","dashboard",()=>can("support.lookup")],
   ["pilotm","Pilot metrics","dashboard",()=>can("analytics.read")],
   ["consent","Pilot consent","staff",()=>can("consent.record")],
+  ["ratings","Ratings and comments","dashboard",()=>can("analytics.read")||can("support.lookup")||can("ratings.approve")],
+  ["handwriting","Handwriting images","platform",()=>can("handwriting.export")],
 ];
 const SECTION_OF={item:"items",edit:"items",new:"items","edit-item":"items",revision:"queue",batch:"batches"};
 function renderShell(){
@@ -1922,6 +1924,61 @@ PAGES.consent={perm:()=>can("consent.record"),async render(el){
   el.append(pageHead("Pilot consent"),form);
 }};
 
+/* ---------- Ratings and comments (1 Dec owner request; GET /v1/cms/ratings/*): averages (analytics.read; adults only,
+   small groups hidden), recent comments (support.lookup; audited), consented comments with Approve for site (Owner;
+   audited). Nothing here is shown on the public site. ---------- */
+PAGES.ratings={perm:()=>can("analytics.read")||can("support.lookup")||can("ratings.approve"),async render(el,args,q){
+  const days=+(q.get("days")||90);
+  const pick=selectEl([["30","Last 30 days"],["90","Last 90 days"],["365","Last 365 days"]],String(days),{"aria-label":"Window"});
+  pick.addEventListener("change",()=>go("ratings"+qs({days:pick.value})));
+  const [sm,cm,pb]=await Promise.all([can("analytics.read")?api("/v1/cms/ratings/summary"+qs({days})):null,
+    can("support.lookup")?api("/v1/cms/ratings/comments"):null,can("ratings.approve")?api("/v1/cms/ratings/publishable"):null]);
+  const SCREEN={fix_success:"After a fix",twin_success:"After a fresh question",session_end:"End of a session"};
+  const stars=(n)=>n==null?"skipped":n+" / 5";
+  el.append(pageHead("Ratings and comments",sm?pick:null));
+  if(sm)el.append(h("h2",{},"How helpful was this?"),h("p",{class:"small muted"},sm.note||""),
+    table("Average rating by exam and screen",["Exam","Screen",["Ratings","num"],["Students","num"],["Average (95% interval)","num"]],arr(sm.groups).map((g)=>h("tr",{},
+      h("td",{},g.exam),h("td",{},SCREEN[g.screen]||g.screen),
+      g.suppressed?h("td",{class:"num muted",colspan:3},`Hidden (${g.students} students)`):h("td",{class:"num"},String(g.n)),
+      g.suppressed?null:h("td",{class:"num"},String(g.students)),
+      g.suppressed?null:h("td",{class:"num"},`${Number(g.mean).toFixed(2)} (${Number(g.interval[0]).toFixed(2)}–${Number(g.interval[1]).toFixed(2)})`))),
+      {empty:"No ratings from adults in this window."}));
+  if(cm)el.append(h("h2",{},"Recent comments"),h("p",{class:"small muted"},"Each view of these comments is written to the audit log."),
+    table("Recent comments",["When","Student","Exam","Screen","Rating","Comment"],arr(cm.comments).map((x)=>h("tr",{},
+      h("td",{class:"num"},when(x.created)),h("td",{},x.email||"—"),h("td",{},x.exam||"—"),h("td",{},SCREEN[x.screen]||x.screen),
+      h("td",{class:"num"},stars(x.rating)),h("td",{class:"small"},x.comment))),{empty:"No comments yet."}));
+  if(pb){const out=h("div",{"aria-live":"polite"});
+    el.append(h("h2",{},"Comments students agreed to have quoted"),h("p",{class:"small muted"},(pb.note||"")+" Each approval is written to the audit log."),out,
+      table("Consented comments",["When","As shown","Rating","Comment","Approved for site"],arr(pb.comments).map((x)=>{
+        const c=checkbox("Approve for site",x.approved,{"data-rating":x.id});
+        c.box.addEventListener("change",async()=>{c.box.disabled=true;
+          try{await put("/v1/cms/ratings/"+encodeURIComponent(x.id)+"/approval",{approved:c.box.checked});flash(c.box.checked?"Approved for the site.":"Approval removed.")}
+          catch(e){c.box.checked=!c.box.checked;out.replaceChildren(errBox(e))}c.box.disabled=false});
+        return h("tr",{},h("td",{class:"num"},when(x.created)),h("td",{},(x.first_name||"A student")+(x.exam?", "+x.exam:"")),
+          h("td",{class:"num"},stars(x.rating)),h("td",{class:"small"},x.comment),h("td",{},c.el))}),{empty:"No student has agreed to be quoted yet."}))}
+}};
+
+/* ---------- Handwriting images (D45; Owner only, handwriting.export): ZIP of the pages adults opted in to keep, with a
+   pseudonymous manifest and no name or email. GET /v1/cms/handwriting-images, POST /v1/cms/handwriting-images/export
+   (every export is written to the audit log). ---------- */
+PAGES.handwriting={perm:()=>can("handwriting.export"),async render(el){
+  const d=await api("/v1/cms/handwriting-images");
+  const out=h("div",{"aria-live":"polite"}),btn=h("button",{type:"button"},icon("copy"),"Download ZIP");
+  btn.addEventListener("click",async()=>{btn.disabled=true;out.replaceChildren(loading("Preparing the ZIP…"));
+    try{const r=await fetch("/v1/cms/handwriting-images/export",{method:"POST",headers:{"X-CMS":"1"},credentials:"same-origin",cache:"no-store",redirect:"error"});
+      if(!r.ok){let j=null;try{j=await r.json()}catch(e){}throw new ApiErr(r.status,j)}
+      const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement("a");
+      const m=/filename="([^"]+)"/.exec(r.headers.get("Content-Disposition")||"");a.href=u;a.download=m?m[1]:"prepzy-handwriting.zip";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+      out.replaceChildren(h("p",{class:"msg ok",role:"status"},"Downloaded. The export was written to the audit log."))}
+    catch(e){out.replaceChildren(errBox(e))}btn.disabled=false});
+  el.append(pageHead("Handwriting images"),h("div",{class:"panel"},
+    h("p",{},`${d.students} adult student${d.students===1?"":"s"} opted in; ${d.uploads} upload${d.uploads===1?"":"s"} kept.`),
+    h("p",{class:"small muted"},"Students saw: \u201c"+(d.consent_text||"")+"\u201d (version "+(d.consent_text_version||"")+")."),
+    h("p",{class:"small muted"},d.note||""),
+    h("p",{class:"small muted"},"The ZIP holds the original files, page renders and pen strokes, and manifest.json (a pseudonymous learner id valid for this export only, exam, question id, confirmed lines, verdict, input mode, date). Keep it inside Prepzy; delete local copies when you are done."),
+    h("div",{class:"actions"},btn),out));
+}};
+
 /* ---------- Audit ---------- */
 PAGES.audit={perm:()=>can("audit.view"),async render(el,args,q){
   await getExams();
@@ -2415,6 +2472,60 @@ async function overridesPanel(el){
   }
   await draw("");
 }
+
+/* Backlog 3.1: question gates (read-only audit report; every view is audited; nothing here changes serving) */
+NAV.push(["gates","Question gates","queue",()=>can("content.view")]);
+PAGES.gates={perm:()=>can("content.view"),async render(el,args,q){
+  el.append(pageHead("Question gates"),h("p",{class:"hint"},"An audit of the questions served today. Flags are for review, not verdicts; nothing here changes what students are served."));
+  await getExams();
+  const list=arr(EXAMS&&EXAMS.exams).filter((x)=>["sat_math","gre_quant","gmat_quant"].includes(x.id)&&canIn("content.view",x.id));
+  if(!list.length){el.append(h("p",{class:"muted"},"No open exams in scope."));return}
+  const sel=examSelect(q.get("exam")||list[0].id,"content.view"),out=h("div",{"aria-live":"polite"});
+  el.append(field("Exam",sel),out);
+  const load=async(gate)=>{out.replaceChildren(loading());let d;
+    try{d=await api("/v1/cms/question-gates"+qs({cartridge:sel.value,gate:gate||""}))}catch(e){out.replaceChildren(errBox(e));return}
+    const s=d.summary;
+    out.replaceChildren(h("p",{class:"small muted"},s.served_items+" served items · rules "+s.rules_version+" · generated "+s.generated+" · regenerate with "),h("code",{},d.how),
+      table("Gates for "+s.cartridge,["Gate",["Pass","num"],["Flag","num"],["n/a","num"],"Flag kinds",""],Object.entries(s.gates).map(([k,g])=>h("tr",{},
+        h("th",{scope:"row"},g.name),h("td",{class:"num"},String(g.pass)),h("td",{class:"num"},String(g.flag)),h("td",{class:"num"},String(g["n/a"])),
+        h("td",{class:"small wrap"},Object.entries(g.flag_kinds||{}).map(([a,b])=>a+" "+b).join(" · ")||"—"),
+        h("td",{},g.flag?h("button",{type:"button",class:"ghost","aria-label":"Show flagged items for "+g.name,onclick:()=>load(k)},"Flagged"):null)))),
+      d.gate?table("Flagged for "+s.gates[d.gate].name+" (first "+d.max_rows+")",["Item","Skill","Difficulty","Detail"],arr(d.flagged).map((r)=>h("tr",{},
+        h("td",{},itemLink(s.cartridge,r.id)),h("td",{},r.skill||""),h("td",{},r.difficulty||""),h("td",{class:"small wrap mono"},JSON.stringify(r.detail).slice(0,300)))),{empty:"No flagged items."}):null);
+    say("Question gates loaded.")};
+  sel.addEventListener("change",()=>load(""));load(q.get("gate")||"");
+}};
+
+/* 1 Dec 2026 (owner request): "Request a demo" from the home page (demo_requests.py). Names people, so Owner and Support
+   (support.lookup) only, and every view, "contacted" and erasure is written to the audit log. */
+NAV.push(["demos","Demo requests","reports",()=>can("support.lookup")]);
+PAGES.demos={perm:()=>can("support.lookup"),async render(el,args,q){
+  const status=q.get("status")||"";
+  const pick=selectEl([["","All requests"],["new","Not contacted yet"],["contacted","Contacted"]],status,{"aria-label":"Show"});
+  pick.addEventListener("change",()=>go("demos"+qs({status:pick.value})));
+  el.append(pageHead("Demo requests",pick),h("p",{class:"small muted"},"Requests from the \"Request a demo\" form on the home page. Reply by email, then mark the request contacted. Requests are deleted after 180 days. Each view of this page is written to the audit log."));
+  const out=h("div",{"aria-live":"polite"},loading());el.append(out);
+  let d;try{d=await api("/v1/cms/demo-requests"+qs({status}))}catch(e){out.replaceChildren(errBox(e));return}
+  const ex=d.exams||{},ro=d.roles||{};
+  out.replaceChildren(table("Demo requests",["When","Name","Exam","Role","Message","Status",""],arr(d.requests).map((x)=>{
+    const btn=x.status==="contacted"?null:h("button",{type:"button",class:"ghost","aria-label":"Mark "+x.name+" contacted"},"Mark contacted");
+    if(btn)btn.addEventListener("click",async()=>{btn.disabled=true;
+      try{await post("/v1/cms/demo-requests/"+encodeURIComponent(x.id)+"/contacted");say("Marked contacted.");go("demos"+qs({status}))}
+      catch(e){btn.disabled=false;out.prepend(errBox(e))}});
+    return h("tr",{},h("td",{class:"num"},when(x.created)),h("th",{scope:"row"},x.name,h("span",{class:"sub"},x.email)),
+      h("td",{},ex[x.exam]||x.exam),h("td",{},ro[x.role]||x.role),h("td",{class:"small wrap"},x.message||"—"),
+      h("td",{},x.status==="contacted"?chip("contacted"+(x.contacted_at?" "+when(x.contacted_at):""),"ok"):chip("new","warn")),h("td",{},btn));
+  }),{empty:status?"No requests with this status.":"No demo requests yet."}));
+  const em=h("input",{type:"email",required:true,maxlength:"254",autocomplete:"off",spellcheck:"false"});
+  const res=h("div",{"aria-live":"polite"}),eb=h("button",{type:"submit",class:"ghost"},"Erase");
+  const form=h("form",{class:"panel","aria-labelledby":"dre-h"},h("h2",{id:"dre-h"},"Erase by email"),
+    h("p",{class:"small muted"},"For a deletion request: removes every demo request made with this email. It cannot be undone."),field("Email",em),h("div",{class:"actions"},eb),res);
+  form.addEventListener("submit",async(e)=>{e.preventDefault();
+    if(!confirm("Delete every demo request from "+em.value.trim()+"? This cannot be undone."))return;
+    eb.disabled=true;try{const r=await post("/v1/cms/demo-requests/erase",{email:em.value.trim()});eb.disabled=false;form.reset();
+      res.replaceChildren(h("p",{class:"msg ok",role:"status"},r.deleted+" request(s) deleted."))}catch(err){eb.disabled=false;res.replaceChildren(errBox(err))}});
+  el.append(form);
+}};
 
 boot();
 </script>

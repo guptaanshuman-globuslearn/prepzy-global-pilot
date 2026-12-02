@@ -80,8 +80,20 @@ PRIVACY: list = WHO + [
                    "smaller copy of each page, every reading "
                    "of each line, and each version you confirm or correct. They are kept so you can compare "
                    "each line with what you wrote, and deleted when you discard them, after "
-                   f"{R.TRANSCRIPTION_DEFAULT_DAYS} days, or when you delete your account, whichever comes first. They are not used to "
-                   "train models. [COUNSEL TO VERIFY: purpose limitation, minors, retention period]", "You"],
+                   f"{R.TRANSCRIPTION_DEFAULT_DAYS} days, or when you delete your account, whichever comes first, unless "
+                   "you opt in to keeping them (next row). Without that opt-in they are used for nothing else. "
+                   "[COUNSEL TO VERIFY: purpose limitation, minors, retention period]", "You"],
+        ["Handwritten pages you choose to let us keep (optional, adults only)", "Only if you are 18 or over and "
+                   "tick \"Keep my handwritten pages for 12 months to help improve Prepzy's handwriting reading\" "
+                   "(never ticked for you, never offered to anyone who may be under 18): the pages above that you "
+                   "upload or write while it is on, with the lines you confirmed and the check's result, are kept 12 months "
+                   "from upload. "
+                   "We record when you chose and which wording you saw. Prepzy staff may export them, under a code "
+                   "instead of your name or email, to test and improve how Prepzy reads handwriting; each export is "
+                   "logged. You can withdraw in Settings at any time: withdrawing deletes the kept pages (those older "
+                   f"than {R.TRANSCRIPTION_DEFAULT_DAYS} days at the next daily deletion run; newer ones follow the "
+                   f"ordinary {R.TRANSCRIPTION_DEFAULT_DAYS} days). [COUNSEL TO VERIFY: consent wording, purpose, "
+                   "retention period]", "You"],
         ["AI tutor and essay scoring", "Your messages and the replies, and counters of how often "
                                        "you use AI features", "You"],
         ["Payments", "A checkout record (plan, amount, currency, status, dates, payment provider "
@@ -189,7 +201,8 @@ PRIVACY: list = WHO + [
     ("table", ["Data", "Kept for"], [
         ["Text read from a photo", f"{R.PHOTO_PREVIEW_MINUTES} minutes after it is created"],
         ["Handwriting review pages, readings and confirmed versions",
-         f"{R.TRANSCRIPTION_DEFAULT_DAYS} days after upload (the whole upload is deleted together)"],
+         f"{R.TRANSCRIPTION_DEFAULT_DAYS} days after upload (the whole upload is deleted together); 12 months after "
+         "upload for an adult who opted in to keeping their handwritten pages, until they withdraw"],
         ["Performance log (no student identifier)", f"{R.REQUEST_LATENCY_DAYS} days"],
         ["Contact form email and message", f"{R.SITE_CONTACT_DAYS} days, or sooner if you ask us to delete it"],
         ["In-app notifications", f"{R.NOTIFICATION_AFTER_EXPIRY_DAYS} days after they expire, or "

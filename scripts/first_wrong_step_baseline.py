@@ -183,9 +183,7 @@ def build() -> tuple[str, dict]:
            f"Version `{fws.DEFINITION_VERSION}`, committed in `eval/checker/SUPPORTED_DEFINITION.md` before any figure here was "
            "computed. It reads only the corpus row (lines, label, provenance); no checker output enters it, so the subset is "
            "identical for every checker and cannot be reshaped by results.", "", "```", fws.DEFINITION_TEXT.strip(), "```", ""]
-    first = next(iter(data.values()))[1]
-    typed_ref = by_input(first, "typed")
-    share = fws.two_views(typed_ref)
+    next(iter(data.values()))      # stops here, as before, when no system's results are stored
     corpus_all = [r for p in sorted(CORPUS.glob("*.jsonl")) for r in fws.load_jsonl(p)]
     all_items = [{"corpus": c, "res": {}, "supported": fws.supported_readable(c)} for c in corpus_all]
     rep["supported_share"] = {}

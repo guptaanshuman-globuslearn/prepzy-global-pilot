@@ -85,7 +85,6 @@ def poly(terms) -> str:
     for coef, var in terms:
         if coef == 0:
             continue
-        body = var if abs(coef) != 1 or not var else var
         mag = "" if (abs(coef) == 1 and var) else str(abs(coef))
         t = mag + var
         out += (("-" if coef < 0 else "") + t) if not out else f" {'-' if coef < 0 else '+'} {t}"
@@ -463,7 +462,6 @@ def render(items, fonts, out: Path, seed: int, stress: bool = False):
             if it["blot"] == li:                 # choose a digit in a plain text segment
                 digits = [k for k, sgm in enumerate(segs) if sgm[0] == "t" and sgm[1].isdigit()]
                 blot_idx = rng.choice(digits)
-            tpos = 0
             for k, seg in enumerate(segs):
                 if seg[0] == "t":
                     x, box = draw_text(img, x, y, seg[1], font, fpath, ink, level, 0 if blot_idx == k else None)

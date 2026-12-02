@@ -365,6 +365,56 @@ class QCSpec:
         return item
 
 
+def _twin_build(spec: QCSpec):
+    """A QC family as a twin builder (twin coverage, 2 Dec): the same draw as the bank items, so the key is derived by
+    code and PROVED by qc_proof (the certificate travels with the item), the four fixed QC statements are the choices,
+    and every trap letter is what its named wrong path evaluates to. A draw the prover cannot settle is drawn again."""
+    def build(rng: random.Random):
+        last = None
+        for _ in range(8):
+            try:
+                item = spec.build_item(rng)
+                break
+            except (QCError, _x().SpecError) as exc:
+                last = exc
+        else:
+            raise QCError(f"{spec.name}: no provable draw ({last})")
+        p = spec.raw.get("provenance") or {}
+        item["provenance"] = {"source": "model_generated", "label": LABEL, "family": spec.name,
+                              **{k: v for k, v in p.items()
+                                 if k in ("drafter", "confirmer", "confirmation_independent", "spec_sha256")}}
+        cases = [("clean", [f"Answer: {item['answer']['choice']}"], None, None)]
+        cases += [("flawed", [f"Answer: {t['answer']}"], 0, t["misconception"]) for t in item["traps"]]
+        return item, cases
+    return build
+
+
+def qc_templates() -> list:
+    """Every saved, independently confirmed QC family as a twin Template (gre_quant). Their bank items are served
+    (seedgre_qc2026.jsonl), so a mistake on one now gets fresh twins that set the same trap (Beat this mistake)."""
+    import json as _json
+    import logging
+    from prepzy_check.templates import Template
+    try:
+        areas = {k: v["content_area"] for k, v in _json.loads(
+            (ROOT / "cartridges" / CID / "cartridge.json").read_text(encoding="utf-8"))["skills"].items()}
+    except (OSError, ValueError, KeyError):
+        logging.getLogger("prepzy.families").exception("gre_quant cartridge unreadable; no QC twin families")
+        return []
+    out = []
+    for raw in load_qc():
+        try:
+            spec = QCSpec(raw)
+        except QCError:
+            logging.getLogger("prepzy.families").exception("QC family %s does not parse; skipped", raw.get("name"))
+            continue
+        if spec.skill not in areas:
+            continue
+        out.append(Template(spec.name, CID, spec.skill, areas[spec.skill], "quantitative_comparison",
+                            _twin_build(spec), spec.misconceptions))
+    return out
+
+
 def qc_sha(raw: dict) -> str:
     return hashlib.sha256(json.dumps({k: v for k, v in raw.items() if k != "provenance"}, sort_keys=True).encode()).hexdigest()
 

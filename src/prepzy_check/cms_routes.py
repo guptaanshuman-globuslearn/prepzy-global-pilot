@@ -47,6 +47,14 @@ def build_cms(store: Store, cartridges: dict[str, Any]) -> tuple[CMS, APIRouter]
     r.include_router(build_cms_owner_router(ctx))                   # T1 rest: owner-only commercial and Checker V2 screens
     from prepzy_check.cms_gap_routes import build_cms_gap_router
     r.include_router(build_cms_gap_router(ctx))                     # Q2: content-gap feedback (draft requests only)
+    from prepzy_check.cms_ratings_routes import build_cms_ratings_router
+    r.include_router(build_cms_ratings_router(ctx))                 # 1 Dec owner request: in-app ratings and comments
+    from prepzy_check.cms_gate_routes import build_cms_gate_router
+    r.include_router(build_cms_gate_router(ctx))                    # backlog 3.1: question-gates audit (read-only)
+    from prepzy_check.demo_requests import build_cms_demo_router
+    r.include_router(build_cms_demo_router(ctx))                    # 1 Dec: demo requests (support.lookup, audited)
+    from prepzy_check.cms_handwriting_routes import build_cms_handwriting_router
+    r.include_router(build_cms_handwriting_router(ctx))             # D45: opted-in handwriting images export (Owner, audited)
     content = ctx.extras.get("content")
     if content is not None and "validation_failures" not in ctx.extras:
         # dashboards show the cached count of items failing validation (never runs the validator)

@@ -14,7 +14,8 @@ The front page of the repository is [../README.md](../README.md). Release histor
 
 **Hosting the in-house pilot (1 Dec 2026; open sign-up, D41):** [PILOT_PACK_2026-12-01.md](PILOT_PACK_2026-12-01.md) first, then
 [HANDOVER_DEVELOPER_PILOT_2026-11-30.md](HANDOVER_DEVELOPER_PILOT_2026-11-30.md) and
-[PILOT_PROGRESS.md](PILOT_PROGRESS.md) (what is done, known issues at freeze).
+[PILOT_PROGRESS.md](PILOT_PROGRESS.md) (what is done, known issues at freeze). Release checklist: [RELEASE_CHECKLIST_2026-12-01.md](RELEASE_CHECKLIST_2026-12-01.md); backlog:
+[PRODUCT_BACKLOG_2026-12-01.md](PRODUCT_BACKLOG_2026-12-01.md); [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md); [ROLLBACK_PLAN.md](ROLLBACK_PLAN.md).
 
 | Pilot document | What it is |
 |---|---|

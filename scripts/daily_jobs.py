@@ -19,6 +19,9 @@ Jobs:
   weekly-learning-memory-email  `python -m prepzy_check.memory`: sends the opted-in weekly email;
                                 each student gets at most one per ISO week (report_prefs.
                                 last_email_week), so running it daily is the intended use.
+  review-reminder-email         `python -m prepzy_check.review_reminders`: one "you have N reviews due"
+                                email per student per UTC day (review_reminders.last_sent_day,
+                                migration 0036); PREPZY_REVIEW_REMINDER_EMAIL=0 turns it off.
 Not here on purpose: the data-retention purge has no command-line entry point; it runs inside
 every app process (retention.purge_loop, every 10 minutes, and once at start-up). If it gets one,
 add it below as another Job.
@@ -50,6 +53,8 @@ JOBS: tuple[Job, ...] = (
     # owner decision D8: pause the transcription V2 rollout when students correct too many read lines
     Job("transcription-v2-auto-pause", ("-m", "prepzy_check.flags", "--check-transcription")),
     Job("checker-v2-kill-switch", ("-m", "prepzy_check.flags", "--check-checker-v2")),
+    # release checklist B4: one "reviews due" email per student per UTC day (off: PREPZY_REVIEW_REMINDER_EMAIL=0)
+    Job("review-reminder-email", ("-m", "prepzy_check.review_reminders")),
 )
 
 

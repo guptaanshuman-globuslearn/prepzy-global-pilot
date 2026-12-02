@@ -578,7 +578,7 @@ def test_admin_override_on_someone_elses_revision_is_one_person_approval(client,
 
 
 def test_verdicts_and_publish_are_attributed_to_the_real_people_in_the_audit_log(client, team):
-    (w, _), (rv, rh), (ap, _) = team["writer"], team["reviewer"], team["approver"]
+    (w, _), (rv, _), (ap, _) = team["writer"], team["reviewer"], team["approver"]
     item = _item(client_with_header(client))["item"]
     item["question"] = "Attributed: " + item["question"]
     _publish(client, team, item)

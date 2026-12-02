@@ -76,6 +76,9 @@ COVERAGE: dict[str, str] = {
     "essays": DELETE,                     # v0.15 writing workspace drafts
     "email_verifications": DELETE,        # v0.15 sign-up verification links
     "report_prefs": DELETE,               # v0.17 weekly-report email opt-in (memory.py)
+    "review_reminders": DELETE,           # migration 0036: reviews-due email preference and last day sent (B4)
+    "feedback_ratings": DELETE,           # migration 0037: in-app ratings, optional comments, site approvals
+    "feedback_publish_consent": DELETE,   # migration 0037: the student's consent to be quoted on the website
     "consent_log": DELETE,                # v0.16 marketing-email consent grants / withdrawals
     "item_reports": DELETE,               # v0.17 question reports (free-text note is personal data)
     # v0.22 maths transcription (migration 0014, docs/54): original photos/PDFs, page views, readings,
@@ -87,6 +90,8 @@ COVERAGE: dict[str, str] = {
     "tx_candidates": DELETE,
     "tx_versions": DELETE,
     "tx_handoffs": DELETE,
+    # D45 (migration 0039): each choice to keep handwritten pages 12 months (adults only); the marked uploads are tx_* above
+    "handwriting_image_optin": DELETE,
     # Round 5 (migration 0027, A5/A6): the demo hand-off (source 'demo', never evidence) and upgrade prompts shown
     "demo_attempts": DELETE,
     "upgrade_prompts": DELETE,
@@ -97,6 +102,9 @@ COVERAGE: dict[str, str] = {
     # WhatsApp phone verification (migration 0030): one row per code sent (salted code hash, keyed phone and address
     # hashes, masked number). The verified number itself lives on the accounts row, which is deleted whole.
     "phone_otps": DELETE,
+    # backlog section 5 (migration 0035, personal.py): the spacing ladder restart point and the student's own resets
+    "mistake_spacing": DELETE,
+    "memory_resets": DELETE,
 }
 # Tables keyed by a pseudonym of the student (analytics.subject_key), not by the raw id.
 # {table: key column}. Erased (DELETE) and exported by recomputing the key.
@@ -124,6 +132,9 @@ NOT_STUDENT_DATA = {"schema_migrations", "skill_profiles", "item_stats", "paymen
                     # Session 4.4 (migration 0025): the marketing chat has no account. Counters (keyed hash, no text) and
                     # the email a visitor chose to give; retention.py deletes both, SiteChat.delete_contacts erases by email
                     "site_chat_usage", "site_contacts",
+                    # 1 Dec 2026 (migration 0038): "Request a demo" from a visitor with no account. retention.py deletes it,
+                    # DemoRequests.erase_email erases by email, and erase_student below deletes the rows for the account email
+                    "demo_requests",
                     # v0.22.1 Round 2 (migration 0019): staff sign-off of cross-exam concept mappings
                     "concept_mapping_reviews",
                     # Round 4 session 4.6 (migration 0024): two-person change queue; item and staff ids only
@@ -137,7 +148,7 @@ EXPORT_REDACT = {("accounts", "pw_hash"), ("accounts", "phone_hash"),
 JSON_COLUMNS = {"props", "payload", "history", "state", "lines_json", "result_json", "items",
                 "distinct_items", "detail", "action", "channels",
                 "transform_json", "quality_json", "config_json", "anchor_json", "structures_json",
-                "proven_error", "diagnosis"}
+                "proven_error", "diagnosis", "counts"}
 
 
 def student_tables(store: Store) -> dict[str, str]:
@@ -216,6 +227,12 @@ def erase_student(store: Store, profiles: ProfileStore | None, student: str,
     pseud = pseudonym(pseudonym_secret, student)
     counts: dict[str, int] = {}
     with store.tx() as c:
+        # a demo request is keyed by email, not by student: delete those made with this account's email (migration 0038)
+        if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='demo_requests'").fetchone():
+            row = c.execute(f"SELECT email FROM {ACCOUNT_TABLE} WHERE id=?", (student,)).fetchone()
+            if row and row[0]:
+                counts["demo_requests"] = c.execute("DELETE FROM demo_requests WHERE email=?",
+                                                    (str(row[0]).strip().lower(),)).rowcount
         for table, key in tables.items():
             if table == "checkouts":
                 c.execute("UPDATE checkouts SET student=? WHERE student=? AND status='paid'",

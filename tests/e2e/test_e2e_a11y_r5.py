@@ -65,3 +65,65 @@ def test_baseline_keyboard_order_puts_next_before_the_side_actions(live_server, 
     order = pg.evaluate("""[...document.querySelectorAll('#fb button, #fb a, #fb summary')].map((e) => e.id || e.tagName)""")
     assert order.index("nx") < max(i for i, n in enumerate(order) if n == "SUMMARY"), order
     assert pg.locator("details.moreacts").count() == 1 and pg.locator("#stuck").count() == 0
+    # B1 (1 Dec): "Show me where I went wrong" is the one primary action, visible beside Next, never in the fold
+    cw = pg.locator("#checkwork")
+    assert cw.is_visible() and "Show me where I went wrong" in cw.inner_text()
+    assert pg.locator("details.moreacts #checkwork").count() == 0
+    assert order.index("nx") < order.index("checkwork")
+    assert pg.locator("#fb .btn.hi:visible").count() == 1
+
+
+def test_a_wrong_practice_answer_leads_to_check_my_working_for_that_question(live_server, server_app, page_for):
+    """B1 (1 Dec): after a wrong answer in practice one primary button opens Check my working with the question chosen;
+    the fix-drill actions stay, as secondary buttons."""
+    from test_e2e_acceptance_r5 import answer_with_a_known_trap
+    from conftest import call
+    pg = page_for(width=390)
+    acct = new_account(live_server)
+    call(live_server, acct["token"], "PUT", "/v1/goals", {"exam": "sat", "target": 1300, "hours_per_week": 5})
+    sess = call(live_server, acct["token"], "POST", "/v1/practice/sessions", {"cartridge": "sat_math", "mode": "adaptive",
+                                                                              "length": 5})
+    sign_in(pg, live_server, acct, route="#practice")
+    pg.wait_for_selector("#main h1")
+    pg.evaluate("(sid) => practiceLoop(sid)", sess.get("session_id") or sess.get("id"))
+    question = None
+    for _ in range(5):
+        pg.wait_for_selector("#check")
+        text = pg.inner_text(".qtext")
+        answer_with_a_known_trap(pg, server_app)
+        if "Not this time" in pg.inner_text("#fb"):
+            question = text
+            break
+        pg.click("#nx")
+    assert question, "no wrong answer was recorded"
+    cw = pg.locator("#checkwork")
+    assert cw.is_visible() and cw.inner_text().strip() == "Show me where I went wrong"
+    assert "hi" in cw.get_attribute("class")
+    assert pg.locator("#fb details #checkwork").count() == 0
+    for sid in ("#fixnow", "#beatthis"):
+        if pg.locator(sid).count():
+            assert "ghost" in pg.locator(sid).get_attribute("class")
+    assert pg.locator("#fb .btn.hi").count() == 1
+    cw.click()
+    pg.wait_for_selector("#checkform")
+    assert pg.evaluate("location.hash") == "#check"
+    assert pg.input_value("#cq").strip()                                    # the question came with the student
+    # B6 (1 Dec): the question arrives already chosen, shown above an open writing area that leads the form
+    assert pg.locator("#chosenq").is_visible() and pg.locator("#chooseq").count() == 0
+    assert pg.locator("#otherq").get_attribute("open") is None
+    first = pg.evaluate("""() => { const f = document.querySelector('#checkform');
+        const box = [...f.children].find((e) => ['inkbox', 'typedbox', 'photobox', 'cq'].includes(e.id) && !e.hidden);
+        return box && box.id }""")
+    assert first in ("inkbox", "typedbox"), first
+    assert not pg.locator("#checkform > details.worktools").evaluate("(d) => d.contains(document.querySelector('#working, #inkpad'))")
+
+
+def test_check_my_working_opens_on_the_writing_area(live_server, page_for):
+    """B6 (1 Dec): with no question chosen, the writing area still comes first; choosing a question follows it."""
+    pg = page_for(width=390)
+    sign_in(pg, live_server, new_account(live_server), route="#check")
+    pg.wait_for_selector("#checkform")
+    order = pg.evaluate("""() => [...document.querySelectorAll('#inkbox:not([hidden]), #typedbox:not([hidden]), #cq, #chooseq')]
+        .map((e) => e.id)""")
+    assert order[0] in ("inkbox", "typedbox") and order[-1] == "chooseq", order
+    assert pg.locator("#chosenq").count() == 0 and pg.locator("#bankSearch").is_visible()

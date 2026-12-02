@@ -157,6 +157,14 @@ body.leaving main { opacity: 0; transform: translateY(-6px); transition: opacity
 }
 @media (max-width: 899px) { .story-card { top: 64px; padding: 12px; gap: 8px; } .story-card .q-stem { display: none; } .c-panels { min-height: 6.2rem; } .story-card .paper.mini .ln { min-height: 40px; } }
 .no-js .story-card { position: static; }
+.hiw-video { margin: -4px 0 20px; }
+.hiw-video summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--blue); list-style: none; }
+.hiw-video summary::-webkit-details-marker { display: none; }
+.hiw-play { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--blue); color: var(--sheet); font-size: .75rem; padding-left: 2px; }
+.hiw-len { font-weight: 400; color: var(--ink-2); }
+.hiw-video figure { margin: 10px 0 0; }
+.hiw-video video { display: block; width: 100%; max-width: 300px; height: auto; max-height: 72vh; aspect-ratio: 390 / 844; object-fit: contain; border-radius: 14px; border: 1px solid var(--rule); background: var(--sheet); }
+.hiw-label { margin-top: 8px; font-size: .875rem; color: var(--ink-2); }
 
 /* differences */
 .mc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -419,3 +427,32 @@ html[data-theme="dark"] .cur-btn[aria-pressed="true"] { background-color: #B7ABF
   .incl { font-size: .875rem; } .incl th, .incl td { padding: 8px 4px; }
   #pricing .plan ul, #pricing .free-list { display: none; }   /* the table below says the same, row by row */
 }
+
+/* "Request a demo" (1 Dec 2026, owner request; site_home.demo_request_html). Colour tokens only, so dark mode follows
+   site.css; every control is at least 44 px tall; one column on phones, copy beside the form from 860 px. */
+.demo-req .dr-grid { display: grid; gap: clamp(18px, 3vw, 40px); align-items: start; }
+@media (min-width: 860px) { .demo-req .dr-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.dr-copy .lede { margin-bottom: 0; }
+.dr-form { display: grid; gap: 14px; min-width: 0; padding: clamp(16px, 3vw, 28px); background: var(--sheet); border: 1px solid var(--rule); border-radius: 20px; box-shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 30px rgb(16 24 40 / .06); }
+.dr-row { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .dr-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dr-field { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.dr-field > label, .dr-roles legend { font-weight: 700; font-size: .9375rem; color: var(--ink); padding: 0; }
+.dr-field .muted { font-weight: 400; color: var(--ink-2); }
+.dr-form input[type="text"], .dr-form input[type="email"], .dr-form select, .dr-form textarea { width: 100%; max-width: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line2, var(--rule)); border-radius: 10px; background: var(--paper, var(--sheet)); color: var(--ink); font: 500 1rem var(--sans); }
+.dr-form textarea { resize: vertical; min-height: 88px; line-height: 1.45; }
+.dr-form input:focus-visible, .dr-form select:focus-visible, .dr-form textarea:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.dr-form .fine { margin: 0; font-size: .8125rem; color: var(--ink-2); }
+.dr-role-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.dr-role { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line2, var(--rule)); border-radius: 99px; cursor: pointer; color: var(--ink); }
+.dr-role:has(input:checked) { border-color: var(--blue); background: var(--soft, var(--sheet-2)); }
+.dr-role input, .dr-consent input { width: 20px; height: 20px; margin: 0; accent-color: var(--blue); flex: none; }
+.dr-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; color: var(--ink-2); line-height: 1.5; }
+.dr-consent input { margin-top: 2px; }
+.dr-consent a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.dr-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.dr-actions .btn { min-height: 48px; }
+.dr-status { margin: 0; min-height: 1.5em; font-weight: 600; color: var(--ink-2); }
+.dr-status.ok { color: var(--tick); }
+.dr-status.err { color: var(--pen); }
+@media (max-width: 640px) { .dr-actions .btn { width: 100%; justify-content: center; } }

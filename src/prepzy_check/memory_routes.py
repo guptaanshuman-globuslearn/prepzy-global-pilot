@@ -34,12 +34,17 @@ class WeeklyEmailBody(BaseModel):
     weekly_email: bool
 
 
+class ResetBody(BaseModel):
+    confirm: str = Field(max_length=20)
+
+
 class TokenBody(BaseModel):
     token: str = Field(min_length=8, max_length=200)
 
 
 def build_memory_router(memory, helper, notes, store, student_of: Callable[[str | None], str],
-                        plan_of: Callable[[str], str], env: dict | None = None, ai_cost=None) -> APIRouter:
+                        plan_of: Callable[[str], str], env: dict | None = None, ai_cost=None,
+                        personal=None, profiles=None) -> APIRouter:
     r = APIRouter()
     environ = env if env is not None else os.environ
     if ai_cost is None:
@@ -78,6 +83,29 @@ def build_memory_router(memory, helper, notes, store, student_of: Callable[[str 
     def memory_patterns(tz_minutes: int = Query(default=0, ge=-720, le=840),
                         authorization: str | None = Header(default=None)) -> dict:
         return memory.patterns(student_of(authorization), tz_minutes)
+
+    # backlog section 5 (personal.py): the student's own data only, computed by code
+    @r.get("/v1/memory/insights")
+    def memory_insights(authorization: str | None = Header(default=None)) -> dict:
+        if personal is None:
+            raise HTTPException(status_code=404, detail="not found")
+        return personal.insights(student_of(authorization))
+
+    @r.get("/v1/memory/remembered")
+    def memory_remembered(authorization: str | None = Header(default=None)) -> dict:
+        if personal is None:
+            raise HTTPException(status_code=404, detail="not found")
+        return personal.remembered(student_of(authorization))
+
+    @r.post("/v1/memory/reset")
+    def memory_reset(body: ResetBody, authorization: str | None = Header(default=None)) -> dict:
+        from prepzy_check.personal import FLAG_RESET
+        s = student_of(authorization)
+        if personal is None or not personal.flag_on(FLAG_RESET, s):
+            raise HTTPException(status_code=403, detail="Resetting what Prepzy remembers is not switched on yet.")
+        if body.confirm != "RESET":
+            raise HTTPException(status_code=422, detail="confirm the reset first")
+        return personal.reset(s, profiles)
 
     @r.post("/v1/assistant/ask-question")
     def ask_question(body: AskBody, authorization: str | None = Header(default=None)):

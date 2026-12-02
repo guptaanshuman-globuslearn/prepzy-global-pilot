@@ -543,6 +543,7 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
     app.include_router(student_router.trust_router)       # v0.17 report a problem + admin triage
     app.include_router(student_router.memory_router)      # v0.17 learning memory + ask about a question
     app.include_router(student_router.journey_router)     # Round 5 A: diagnostic report, win, Today, My Learning
+    app.include_router(student_router.revision_router)    # backlog 6: notes, strategy, trap alerts, sheet, flashcards
     app.include_router(ai_cost_mod.build_ai_cost_router(ai_ledger))   # v0.18 /v1/admin/ai-cost
 
     def ai_scope(student_id: str, feature: str):
@@ -593,6 +594,10 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
     app.state.site_chat = SiteChat(student_db, llm=routed("site_chat"), ledger=ai_ledger)
     app.state.cms.extras["site_chat"] = app.state.site_chat              # /v1/cms/ai/site-chat (cms_ai_routes.py)
     app.include_router(build_site_chat_router(app.state.site_chat))
+    # 1 Dec 2026 (owner request): "Request a demo" on the home page; public, no model, rate-limited (demo_requests.py)
+    from prepzy_check.demo_requests import DemoRequests, build_router as build_demo_router
+    app.state.demo_requests = DemoRequests(student_db, mailer=student_router.mailer)
+    app.include_router(build_demo_router(app.state.demo_requests))
     from prepzy_check import platform as platform_mod
     platform_mod.activate(student_router.platform)                       # the marketing site reads it too
 

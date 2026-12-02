@@ -109,6 +109,30 @@ def story_html(pack: dict) -> str:
 <ol class="story-steps">{txt}</ol></div>"""
 
 
+# The recorded walk-through (scripts/record_how_it_works.py): one real bank question on a demo account. Closed by
+# default so the phone page grows by one line; nothing loads until it is opened (preload="none"), and it never plays
+# with sound or on its own when the reader asks for reduced motion (home.js starts it muted, only on open).
+HOW_VIDEO_STEPS = (
+    "A real SAT Math question from the bank: the student picks 25/3, which is wrong.",
+    "They tap \"Show me where I went wrong\" and type their working, one step per line.",
+    "Code finds the first line it can prove wrong (line 2: the 5 was added instead of subtracted).",
+    "They tap \"Beat this mistake\", rewrite their working from line 2 and check the fix.",
+    "A fresh question on the same trap, with new numbers, answered right.",
+)
+
+
+def how_video_html(ver: dict | None = None) -> str:
+    v = ver or {}
+    q = lambda n: f"/assets/{n}" + (f"?v={v[n]}" if v.get(n) else "")  # noqa: E731
+    steps = "".join(f"<li>{esc(x)}</li>" for x in HOW_VIDEO_STEPS)
+    return f"""<details class="hiw-video" id="hiw-video"><summary><span class="hiw-play" aria-hidden="true">&#9654;</span><span>Watch it on a real question <span class="hiw-len">(45 seconds, no sound)</span></span></summary>
+<figure><video controls muted playsinline preload="none" poster="{q('how-it-works.jpg')}" width="390" height="844" aria-describedby="hiw-cap">
+<source src="{q('how-it-works.webm')}" type="video/webm">
+<track kind="captions" src="{q('how-it-works.vtt')}" srclang="en" label="English" default>
+<p>Your browser can't play this video. What it shows:</p><ol>{steps}</ol></video>
+<figcaption id="hiw-cap" class="hiw-label">Recorded from the real app, demo account. Captions describe each step.</figcaption></figure></details>"""
+
+
 def differences_html() -> str:
     big = [
         ("It says when it can't be sure", "live", "Code, not a model, decides what is wrong. When it can't prove which line is wrong, it says \"I can't pin down the line\".", "see-cant"),
@@ -199,6 +223,7 @@ def home_main(ctx: dict) -> str:
 <div class="divider" aria-hidden="true"></div>
 <section class="story" id="how" aria-labelledby="story-h"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">How it works</p><h2 id="story-h">From a wrong line to a mastered skill</h2><p class="lede">Watch the same worked example at each of five stages. The first stop is the circled line.</p></div>
+{how_video_html(ctx.get("media_v"))}
 {story_html(pack)}</div></section>
 <div class="divider" aria-hidden="true"></div>
 <section id="differences" aria-labelledby="vs-h"><div class="wrap">
@@ -217,3 +242,31 @@ def home_main(ctx: dict) -> str:
 
 def sticky_cta(app: str) -> str:
     return f'<div class="sticky-cta" id="sticky-cta" hidden><a class="btn" href="{app}/">Check my own working</a></div>'
+
+
+DEMO_ROLES = (("student", "Student"), ("parent", "Parent"), ("tutor", "Tutor"), ("school", "School"))
+
+
+def demo_request_html() -> str:
+    """1 Dec 2026 (owner request): "Request a demo", above the closing call to action. A plain form that posts to
+    /v1/demo-requests (demo_requests.py) and works without JavaScript; demo-request.js posts it as JSON and answers in
+    place. Copy comes from marketing_copy blocks (claims guard); the consent line is fixed text with the privacy link.
+    `website` is a honeypot: hidden from people and assistive technology, a bot that fills it is thanked and ignored."""
+    exams = "".join(f'<option value="{k}">{esc(v)}</option>' for k, v in EXAM_LONG.items())
+    roles = "".join(f'<label class="dr-role"><input type="radio" name="role" value="{k}"{" required" if i == 0 else ""}>'
+                    f'<span>{v}</span></label>' for i, (k, v) in enumerate(DEMO_ROLES))
+    return f"""<section id="demo" class="demo-req" aria-labelledby="dr-h"><div class="wrap dr-grid">
+<div class="dr-copy"><p class="eyebrow">Request a demo</p><h2 id="dr-h">{MC.tok("demo_heading")}</h2>
+<p class="lede">{MC.tok("demo_lede")}</p></div>
+<form class="dr-form" id="demo-form" method="post" action="/v1/demo-requests" aria-labelledby="dr-h">
+<div class="dr-row"><div class="dr-field"><label for="dr-name">Your name</label><input id="dr-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
+<div class="dr-field"><label for="dr-email">Email</label><input id="dr-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false"></div></div>
+<div class="dr-field"><label for="dr-exam">Exam</label><select id="dr-exam" name="exam" required><option value="">Choose an exam</option>{exams}</select></div>
+<fieldset class="dr-field dr-roles"><legend>I am a</legend><div class="dr-role-row">{roles}</div></fieldset>
+<div class="dr-field"><label for="dr-msg">Message <span class="muted">(optional)</span></label><textarea id="dr-msg" name="message" rows="3" maxlength="500" aria-describedby="dr-msg-hint"></textarea>
+<p class="fine" id="dr-msg-hint">Up to 500 characters.</p></div>
+<div class="dr-hp" aria-hidden="true"><label for="dr-website">Leave this field empty</label><input id="dr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<label class="dr-consent"><input type="checkbox" name="consent" value="true" required><span>I agree that Prepzy may email me about this demo, and only for that. See the <a href="/legal/privacy">Privacy Notice</a>.</span></label>
+<div class="dr-actions"><button class="btn" type="submit" id="dr-send">{MC.tok("demo_button")}</button></div>
+<p class="dr-status" id="dr-status" role="status" aria-live="polite"></p>
+</form></div></section>"""

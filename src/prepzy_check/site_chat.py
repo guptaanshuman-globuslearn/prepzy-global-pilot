@@ -545,9 +545,9 @@ class SiteChat:
             if led is not None:
                 with led.attribute(None, FEATURE) as attr:
                     raw = self.llm.complete_text(system=SYSTEM, prompt=prompt, max_tokens=260).raw_text
-                refused = attr.refused
+                _refused = attr.refused
             else:
-                raw, refused = self.llm.complete_text(system=SYSTEM, prompt=prompt, max_tokens=260).raw_text, None
+                raw, _refused = self.llm.complete_text(system=SYSTEM, prompt=prompt, max_tokens=260).raw_text, None
         except ai_cost.AIRefused as exc:
             return self._verbatim(facts[:1], model_skipped=exc.reason)
         except Exception:                                    # noqa: BLE001 - provider down or timed out

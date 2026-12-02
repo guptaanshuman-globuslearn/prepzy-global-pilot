@@ -24,7 +24,7 @@ AUDIT_JS = r"""
   }
   const sel = 'button, [role=button], input:not([type=hidden]), select, textarea, summary, nav a, .btn, a.btn, [role=tab]';
   for (const el of document.querySelectorAll(sel)) {
-    if (!visible(el) || el.closest('.sr')) continue; if (el.type === 'checkbox' || el.type === 'radio') { const l = el.closest('label'); if (l) { const r = l.getBoundingClientRect(); if (r.height >= 44) continue; } }
+    if (!visible(el) || el.closest('.sr') || el.closest('[aria-hidden="true"]')) continue; if (el.type === 'checkbox' || el.type === 'radio') { const l = el.closest('label'); if (l) { const r = l.getBoundingClientRect(); if (r.height >= 44) continue; } }
     const r = el.getBoundingClientRect(); if (r.height < 43.5 || r.width < 43.5) small.push({tag: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''), text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0,30), w: Math.round(r.width), h: Math.round(r.height)});
   }
   return {low, small};

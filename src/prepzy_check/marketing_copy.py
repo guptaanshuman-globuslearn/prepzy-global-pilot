@@ -49,6 +49,12 @@ _BLOCKS = (
     Block("final_cta_heading", "Closing call to action: heading", "Check your own working today", 80, "Home page, bottom"),
     Block("final_cta_lede", "Closing call to action: sentence",
           "Free daily practice and working checks, no card needed. Upgrade only if you want more.", 200, "Home page, bottom"),
+    # 1 Dec 2026 (owner request): the "Request a demo" section above the closing call to action (site_home.demo_request_html)
+    Block("demo_heading", "Request a demo: heading", "See Prepzy on your exam", 80, "Home page, above the closing call to action"),
+    Block("demo_lede", "Request a demo: sentence",
+          "Tell us who you are and which exam you care about. We will email you to arrange a short walk-through of "
+          "the working check.", 220, "Home page, above the closing call to action"),
+    Block("demo_button", "Request a demo: button", "Request a demo", 40, "Home page, above the closing call to action"),
     Block("contact_email", "Contact and grievance email", "contact@prepzy.ai", 120, "Every page, legal pages, llms files",
           literal=True),
 )

@@ -53,7 +53,7 @@ def _acct(client, email="a@example.test", **kw):
     return r.json()["student_id"], {"Authorization": "Bearer " + r.json()["token"]}
 
 
-def _ledger(db, sid, kind, correct=1, independent=1, cart="sat_math", at=None, n=[0]):
+def _ledger(db, sid, kind, correct=1, independent=1, cart="sat_math", at=None, n=[0]):  # noqa: B006 (the shared list is a call counter on purpose)
     n[0] += 1
     with db.tx() as c:
         c.execute("INSERT INTO learning_events(id, student, cartridge, kind, correct, independent, at) VALUES (?,?,?,?,?,?,?)",
@@ -613,7 +613,7 @@ def test_baseline_done_is_written_when_the_baseline_completes_once_and_only_for_
     _, h = _acct(client)
     _run_baseline(client, h, DIAGNOSTIC_LENGTH - 1)
     assert _funnel_rows(db, "baseline_done") == [], "not done until the last answer"
-    _run_baseline  # the session continues below
+    # the session continues below
     sid = db.one("SELECT id FROM sessions WHERE mode='diagnostic'")["id"]
     nx = client.get(f"/v1/practice/sessions/{sid}/next", headers=h).json()
     client.post(f"/v1/practice/sessions/{sid}/answer", json={"item_id": nx["item"]["id"], "response": "zzz", "seconds": 5}, headers=h)

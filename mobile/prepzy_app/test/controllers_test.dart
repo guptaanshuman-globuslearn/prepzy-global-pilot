@@ -266,6 +266,7 @@ void main() {
       await h.api.tokens.load();
       await h.drafts.persist('s_test', 'check', 'q1', 'secret working');
       await h.app.signOut();
+      await Future<void>.delayed(Duration.zero); // the server is told in the background
       expect(h.tokens.hasSession, isFalse);
       expect(h.kv.data.keys.where((k) => k.startsWith('draft|')), isEmpty);
       expect(server.callsTo('POST', '/v1/auth/logout').single.json['refresh_token'], 'refresh-1');

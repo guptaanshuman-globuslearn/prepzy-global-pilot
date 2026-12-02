@@ -9,7 +9,7 @@ from test_cms_ui import check_page, ctx_for, new_staff, sign_in  # noqa: F401 (c
 pytestmark = pytest.mark.e2e
 
 
-def test_needed_generation_and_draft_request(live_server, server_app, ctx_for):
+def test_needed_generation_and_draft_request(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     store = server_app.state.cms.store
     before = store.one("SELECT COUNT(*) AS n FROM review_batches WHERE kind='write'")["n"]
     jobs = store.one("SELECT COUNT(*) AS n FROM ai_generation_jobs")["n"]

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.295 --> 00:00:02.274
+A real SAT Math question from the bank, on a demo account.
+
+2
+00:00:02.324 --> 00:00:06.500
+The student picks 25/3 and checks: not right.
+
+3
+00:00:06.550 --> 00:00:09.065
+They tap "Show me where I went wrong".
+
+4
+00:00:09.115 --> 00:00:15.985
+They type their working, one step per line.
+
+5
+00:00:16.035 --> 00:00:24.089
+Code finds the first line it can prove wrong: line 2. The 5 was added instead of subtracted when it crossed the = sign.
+
+6
+00:00:24.139 --> 00:00:27.369
+They tap "Beat this mistake".
+
+7
+00:00:27.419 --> 00:00:30.932
+They rewrite their working from line 2, then check the fix.
+
+8
+00:00:30.982 --> 00:00:34.701
+Fixed. That step is right now.
+
+9
+00:00:34.751 --> 00:00:40.054
+A fresh question on the same trap, with new numbers.
+
+10
+00:00:40.104 --> 00:00:44.557
+Right this time. It counts as beaten only after another fresh question, a review days later and a different kind of question.

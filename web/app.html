@@ -143,6 +143,7 @@ figure.fig{margin:var(--sp-3) 0}figure.fig img{max-width:100%;height:auto;border
 .cell.flag::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;background:var(--bad);clip-path:polygon(0 0,100% 0,100% 100%)}
 .legend{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:var(--fs-sm);color:var(--pencil);margin:var(--sp-2) 0}.legend i{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px;border:1px dashed var(--pencil);border-radius:4px}.legend i.a{border:1px solid var(--ink)}.legend i.f{border:1px solid var(--bad);background:linear-gradient(135deg,var(--bad) 0 35%,transparent 35%)}
 .drawer{position:fixed;right:var(--sp-4);top:64px;width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:var(--sp-4);z-index:30;box-shadow:var(--shadow);max-height:calc(100dvh - 140px);overflow:auto}
+.graph{width:min(400px,calc(100vw - 2 * var(--sp-2)))}.graph .gnote{margin:4px 0 8px}.graph .gfn{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;margin-bottom:6px}.graph .gfn label{display:flex;align-items:center;gap:6px;white-space:nowrap}.graph .gfn input{min-width:0;padding:8px 10px}.graph .gerr{grid-column:2;color:var(--bad);margin:0}.graph .gerr:empty{display:none}.graph svg{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-1);touch-action:none;cursor:grab}.graph .gfn svg{width:22px;border:0;background:none;cursor:auto}.graph svg:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.graph .gpan{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.graph .gpan .btn{min-width:44px;padding:6px 8px}.graph .gres{margin:4px 0 0;padding-left:18px}.graph .gaxis{stroke:var(--pencil);stroke-width:1}.graph .ggrid{stroke:var(--line);stroke-width:.6}.graph .glab{fill:var(--pencil);font-size:9px}.graph .g1{stroke:var(--accent)}.graph .g2{stroke:var(--ok);stroke-dasharray:7 4}.graph .g3{stroke:var(--bad);stroke-dasharray:2 3}.graph .gdot{fill:var(--ink)}
 .calc input{font-size:20px;text-align:right}.calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:var(--sp-2)}.calc .keys button{min-height:var(--tap);border:1px solid var(--edge);border-radius:var(--r-2);background:var(--paper);cursor:pointer}
 .feedback{border-left:4px solid var(--ok);padding:10px var(--sp-4);margin-top:var(--sp-4);background:var(--card);border-radius:0 var(--r-2) var(--r-2) 0;max-width:70ch}
 .feedback.no{border-color:var(--bad)}
@@ -552,6 +553,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 #wa .check input{min-width:24px;min-height:24px;flex:none}
 #wa .btn,#wa .linkbtn{min-height:44px;min-width:44px}
 /* END WHATSAPP-VERIFY CSS */
+/* backlog 6: revision sheet prints on its own (Save as PDF from the print dialog); flashcards */
+.flashcard{border:1px solid var(--line);border-radius:12px;padding:var(--sp-4);min-height:140px;margin:var(--sp-2) 0}.flashline{font-size:21px;overflow-wrap:anywhere}
+.revtabs{flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0}.sheetlist>li{margin-bottom:var(--sp-3);break-inside:avoid}.revlines li{overflow-wrap:anywhere}[data-strategy]{min-width:0;overflow-wrap:anywhere}.revwrap{width:0;min-width:100%}
+@media print{body:has(#revsheet) .rail,body:has(#revsheet) .moresheet,body:has(#revsheet) .noprint,body:has(#revsheet) .revtabs,body:has(#revsheet) #exam,body:has(#revsheet) .mtabs,body:has(#revsheet) main>.eyebrow,body:has(#revsheet) main>h1{display:none!important}
+  body:has(#revsheet) #revsheet{border:0;box-shadow:none;padding:0;margin:0}body:has(#revsheet){background:#fff;color:#000}body:has(#revsheet) #revsheet,body:has(#revsheet) #revsheet *{color:#000!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -636,7 +642,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
  "ai_paused": {"title": "AI reading is paused", "message": "Your photo was not read and no check was used. Typed working still works: choose the question from the bank, type your steps and your final answer, and Prepzy checks them by code.", "kind": "toast", "action": "typed", "label": "Type my working"},
  "attach_unconfirmed": {"title": "Confirm your photo first", "message": "Prepzy can only talk about a photo of your working after you have confirmed every highlighted line in Check my working. Nothing was sent. Confirm the lines, then add it again, or add your typed scratchpad instead.", "kind": "toast", "action": "none", "label": ""},
  "attach_off": {"title": "Photo working is not switched on yet", "message": "Your message was not sent. You can add your typed scratchpad text instead, or remove the attachment and ask without it.", "kind": "toast", "action": "none", "label": ""},
- "attach_missing": {"title": "That attached page is no longer there", "message": "Photos are deleted after 30 days or when you discard them. Your message was not sent. Remove the attachment and ask again, or add your scratchpad text.", "kind": "toast", "action": "none", "label": ""},
+ "attach_missing": {"title": "That attached page is no longer there", "message": "Photos are deleted after 30 days (12 months if you chose to keep your handwritten pages) or when you discard them. Your message was not sent. Remove the attachment and ask again, or add your scratchpad text.", "kind": "toast", "action": "none", "label": ""},
  "attach_long": {"title": "That working is too long to attach", "message": "You can attach up to 3,000 characters. Your message was not sent. Shorten the scratchpad text, or ask about one part of it.", "kind": "toast", "action": "none", "label": ""},
  "exam_running": {"title": "Ask Prepzy is off during a timed section", "message": "As on test day, there is no help while a section's clock runs. Finish or submit the section, then ask about any question in review.", "kind": "toast", "action": "mocks", "label": "Go to Mock exams"},
  "payments_unavailable": {"title": "Payments are not switched on here yet", "message": "Nothing was charged. Keep practising on the free plan; passes can be bought once payments are set up.", "kind": "modal", "action": "home", "label": "Back to today"},
@@ -973,10 +979,17 @@ const FEATURE_FAMS={"#check":["sat","act","gre","gmat"],"#writing":["act","gre",
 S.off=(()=>{try{return JSON.parse(store.get("pz_off")||"[]")}catch(e){return []}})();
 /* v0.22.1: what is open now and what is coming soon (GET /v1/platform, catalog.py). SAT, GRE and GMAT maths are open;
    other exams and the English sections wait in "Coming soon" until their own checking is proven. */
-S.cat=(()=>{try{return JSON.parse(store.get("pz_cat")||"null")}catch(e){return null}})()||{coming_soon:["sat_rw","gre_verbal","gmat_verbal","act_math","act_english","act_science","lsat","ielts_english","toefl_english"],coming_soon_exams:["act","lsat","ielts","toefl"],full_mocks:{},english_features:false};
+S.cat=(()=>{try{return JSON.parse(store.get("pz_cat")||"null")}catch(e){return null}})()||{coming_soon:["sat_rw","gre_verbal","gmat_verbal","gmat_di","act_math","act_english","act_science","lsat","ielts_english","toefl_english"],coming_soon_exams:["act","lsat","ielts","toefl"],full_mocks:{},english_features:false};
 const isSoon=(cid)=>S.cat.coming_soon.includes(cid);
 const liveSections=(F)=>F.sections.filter((k)=>!isSoon(k));
 const examOff=(x)=>{const f=familyOf(x);return !!f&&S.off.includes(f)};
+/* B2 (1 Dec): an exam is offered by what is open in it: "SAT Math", "GRE Quant", "GMAT Quant". The family's blurb (all its
+   sections) shows only once every section is open, so a coming-soon section is never advertised in a picker. */
+const SEC_SHORT={sat_math:"Math",sat_rw:"Reading and Writing",act_math:"Math",act_english:"English and Reading",act_science:"Science",gre_quant:"Quant",gre_verbal:"Verbal",gmat_quant:"Quant",gmat_verbal:"Verbal",gmat_di:"Data Insights"};
+const andList=(a)=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const famOpenName=(F)=>{const live=liveSections(F);return !live.length||live.length===F.sections.length?F.name:`${F.name} ${andList(live.map((k)=>SEC_SHORT[k]||EXAMS[k]))}`};
+const famOpenBlurb=(F)=>liveSections(F).length===F.sections.length?F.blurb:"";
+const openSectionNames=()=>andList(openFams().flatMap(([f,F])=>liveSections(F).map((k)=>`${F.name} ${SEC_SHORT[k]||EXAMS[k]}`)));
 const openFams=()=>Object.entries(FAMILIES).filter(([k,F])=>!S.off.includes(k)&&liveSections(F).length);
 function liveExam(){if(!isSoon(S.exam))return;const F=FAMILIES[familyOf(S.exam)];const alt=(F&&liveSections(F)[0])||"sat_math";S.exam=alt;save()}
 liveExam();
@@ -1266,18 +1279,19 @@ async function viewHome(){
   /* the account's exam changed (on another device, or this is a new device): the section shown here follows it once;
      picking another section by hand afterwards is respected */
   const fam=familyOf(d.me.exam);if(fam&&store.get("pz_exam_acct")!==d.me.exam){store.set("pz_exam_acct",d.me.exam);if(familyOf(S.exam)!==fam){S.exam=FAMILIES[fam].first;save();return viewHome()}}
-  const setup=goal&&!goal.goal?`<div class="panel" style="border-left:4px solid var(--hi)"><h2 style="margin-top:0">Finish setting up</h2><p>Choose your exam and goal, get a week-by-week plan, then start a short baseline. It finds where to begin; it is not an official score.</p><a class="btn hi" href="#welcome">Set up my prep</a></div>`:"";
-  const setupNote=!setup&&onb.get()==="diag"?`<div class="panel" style="border-left:4px solid var(--hi)"><b>One last setup step:</b> choose free or a pass. <a href="#welcome/pass">Finish setup</a></div>`:"";
+  const setup=goal&&!goal.goal?`<div class="panel primary-next" id="setupcard" style="border-left:4px solid var(--hi)"><h2 style="margin-top:0">Finish setting up</h2><p>Choose your exam and goal, get a week-by-week plan, then start a short baseline. It finds where to begin; it is not an official score.</p><a class="btn hi" href="#welcome">Set up my prep</a></div>`:"";
+  const setupNote=!setup&&onb.get()==="diag"?`<div class="panel primary-next" id="setupnote"><p class="eyebrow">One last setup step</p><h2 style="margin:4px 0 6px">Choose free or a pass</h2><p class="muted" style="margin:0 0 12px">Then Today shows your next step.</p><a class="btn hi" href="#welcome/pass">Finish setup</a></div>`:"";
   const days=d.me.days_to_exam;
   const offNote=examOff(d.me.exam)?`<div class="panel offnote" role="status"><b>${esc(examLabel(d.me.exam))} is not offered right now.</b><p class="small" style="margin-bottom:8px">Your history is kept. Choose another exam to keep practising.</p><a class="btn" href="#welcome">Choose an exam</a></div>`:"";
-  /* v0.22.1: Today has ONE primary action, chosen in this order: finish setup, fix the mistake you are working on,
-     build the baseline, practise. Everything else is a quiet list below; "Worth the most points" lives in My plan. */
+  /* Today has ONE top card (release checklist B5, 1 Dec), chosen in this order: finish setup (the setup card, else the
+     last setup step), resume the baseline, then the next action. Nothing else stacks above the fold; "Worth the most
+     points" lives in My plan. */
   /* Round 5 A1: ONE baseline, owned by the server (journey.diagnostic_state). Today never asks for a second one. */
   const baseline=!!(ds&&ds.status==="in_progress");
-  const primary=setup?"":jt?nextCard(jt):na&&na.type==="remediate"
+  const baseCard=()=>`<div class="panel primary-next"><p class="eyebrow">Pick up where you left off</p><h2 style="margin:4px 0 6px">Finish your baseline (${ds.length-ds.answered} left)</h2><p class="muted" style="margin:0 0 12px">You have answered ${ds.answered} of ${ds.length}. Your answers are saved. It is not an official score.</p><button class="btn hi" id="diag">Finish your baseline</button></div>`;
+  const primary=setup||setupNote||(baseline&&!(jt&&jt.primary.kind==="diagnostic")?baseCard():jt?nextCard(jt):na&&na.type==="remediate"
     ?`<div class="panel primary-next"><p class="eyebrow">Do this first</p><h2 style="margin:4px 0 6px">${esc(na.step.label)}</h2><p class="muted" style="margin:0 0 12px">For <span class="mark">${esc(na.name)}</span>. ${esc(cap(na.why))}.</p><a class="btn hi" href="#fix/${na.mistake_id}">Start</a></div>`
-    :baseline?`<div class="panel primary-next"><p class="eyebrow">Pick up where you left off</p><h2 style="margin:4px 0 6px">Finish your baseline (${ds.length-ds.answered} left)</h2><p class="muted" style="margin:0 0 12px">You have answered ${ds.answered} of ${ds.length}. Your answers are saved. It is not an official score.</p><button class="btn hi" id="diag">Finish your baseline</button></div>`
-    :`<div class="panel primary-next"><p class="eyebrow">Next</p><h2 style="margin:4px 0 6px">Quick adaptive set</h2><p class="muted" style="margin:0 0 12px">10 questions picked for your weakest skills, at the right difficulty.</p><button class="btn hi" id="q10p">Start 10 questions</button></div>`;
+    :`<div class="panel primary-next"><p class="eyebrow">Next</p><h2 style="margin:4px 0 6px">Quick adaptive set</h2><p class="muted" style="margin:0 0 12px">10 questions picked for your weakest skills, at the right difficulty.</p><button class="btn hi" id="q10p">Start 10 questions</button></div>`);
   /* the five quick actions stay (Round 5 A3): adaptive set, beat your mistakes, check my working, mock exam, my plan */
   const more=[
     `<li class="row"><div class="grow"><b>Quick adaptive set</b><div class="small muted">10 questions picked for your weakest skills.</div></div><button class="btn ghost" id="q10">Start</button></li>`,
@@ -1285,10 +1299,9 @@ async function viewHome(){
     canCheckWorking(S.exam)?`<li class="row"><div class="grow"><b>Check my working</b><div class="small muted">Type or photograph your steps. A step is called wrong only when it is proven wrong.</div></div><a class="btn ghost" href="#check">Start a check</a></li>`:"",
     `<li class="row"><div class="grow"><b>Mock exam</b><div class="small muted">Real timing and tools for ${esc(EXAMS[S.exam]||S.exam)}; answers revealed at the end.</div></div><a class="btn ghost" href="#mocks">Choose</a></li>`,
     `<li class="row"><div class="grow"><b>My plan</b><div class="small muted">${d.worth_most_points&&d.worth_most_points.length?`Worth the most points: ${esc(d.worth_most_points.slice(0,2).map((x)=>x.name).join(", "))}${d.worth_most_points.length>2?" and more":""}.`:"Your week, by day."}</div></div><a class="btn ghost" href="#plan">See my plan</a></li>`].filter(Boolean).join("");
-  shell("#home",`${consentBanner(gs)}${offNote}${setup}${setupNote}<div class="row home-head"><div class="grow"><h1>${days!=null&&days>=0?`${plural(days,"day")} to your exam`:`Hi${d.me.name?", "+esc(d.me.name):""}`}</h1>
+  shell("#home",`${consentBanner(gs)}${offNote}<div class="row home-head"><div class="grow"><h1>${days!=null&&days>=0?`${plural(days,"day")} to your exam`:`Hi${d.me.name?", "+esc(d.me.name):""}`}</h1>
   <p class="muted">${r&&r.evidence_checks<20?`Your practice estimate appears after about 20 checked answers (${r.evidence_checks} so far). It is not an official score.`:"Here is what to do next, and why."}</p></div><div class="home-exam">${examPicker()}</div></div>
   ${primary}
-  ${jt&&baseline&&jt.primary.kind!=="diagnostic"?`<div class="panel row"><div class="grow"><b>Finish your baseline (${ds.length-ds.answered} left)</b><div class="small muted">It continues the same assessment you started. Your answers are saved.</div></div><button class="btn ghost" id="diag">Finish your baseline</button></div>`:""}
   ${jt?todayEvidence(jt):""}
   ${jt&&jt.recent&&jt.recent.any?recentPanel(jt.recent):""}
   ${r&&r.evidence_checks>=20?`<div class="panel"><h2 style="margin-top:0">Where you stand</h2><div class="row"><div class="stat">${r.expected_correct} / ${r.questions_per_test}</div><div class="muted">expected right on a full test, likely between ${Math.round(r.range[0]*r.questions_per_test)} and ${Math.round(r.range[1]*r.questions_per_test)}</div></div>
@@ -1591,7 +1604,7 @@ function inkMount(host){
 /* ONE shared work-tools component, used on every screen where a student works or types: the scratchpad (private, this
    device and this tab only, never sent anywhere) and the "photo of my working" door. The photo door opens Check my
    working in photo mode, so every rule of that pipeline applies unchanged (two independent readers, the student
-   confirms the reading, nothing preselected, originals kept 30 days, consent gate, PREPZY_TRANSCRIPTION_V2). In a timed
+   confirms the reading, nothing preselected, originals kept 30 days, or 12 months for an adult who opted in (D45), consent gate, PREPZY_TRANSCRIPTION_V2). In a timed
    exam it is the scratchpad only. Surfaces: practice and baseline, mistake fix and twin, timed section, check my
    working, guided solve, Ask Prepzy. */
 const WT={reg:{}};
@@ -1894,11 +1907,12 @@ function learnQuestions(jl,compact){
    +(compact?"":learnNext(jl))+`<p class="small muted">${esc(jl.note)}</p>`;
 }
 async function viewLearning(){
-  if(!CHECKER_EXAMS.has(S.exam)&&!["gmat_di"].includes(S.exam)){
-    shell("#learning",`<h1>My learning</h1><div class="panel"><p>My learning follows the maths sections, where Prepzy checks your working: SAT Math, GRE Quant, GMAT Quant and GMAT Data Insights.</p>${examPicker()}</div>`);bindExam(viewLearning);return;
+  if(!CHECKER_EXAMS.has(S.exam)&&!(S.exam==="gmat_di"&&!isSoon("gmat_di"))){
+    shell("#learning",`<h1>My learning</h1><div class="panel"><p>My learning follows the maths sections, where Prepzy checks your working: ${esc(openSectionNames())}.</p>${examPicker()}</div>`);bindExam(viewLearning);return;
   }
   loading("#learning",3);const compact=LMOBILE();
-  const [d,jl]=await Promise.all([api(`/v1/learning/state?cartridge=${encodeURIComponent(S.exam)}`),api(`/v1/journey/my-learning?cartridge=${encodeURIComponent(S.exam)}`).catch(()=>null)]);
+  const [d,jl,ta]=await Promise.all([api(`/v1/learning/state?cartridge=${encodeURIComponent(S.exam)}`),api(`/v1/journey/my-learning?cartridge=${encodeURIComponent(S.exam)}`).catch(()=>null),
+    REV_EXAMS.has(S.exam)?api(`/v1/revision/trap-alerts?cartridge=${encodeURIComponent(S.exam)}`).catch(()=>null):null]);
   const pats=d.skills.flatMap((k)=>k.mistake_patterns.map((p)=>({...p,skill:k.name})));
   const fixing=pats.filter((p)=>!["mastered","provisionally_mastered"].includes(p.state));
   const waiting=pats.filter((p)=>p.state==="provisionally_mastered");
@@ -1909,6 +1923,8 @@ async function viewLearning(){
   const pct=(x)=>x==null?"—":Math.round(x*100)+"%";
   shell("#learning",`<h1>My learning</h1>${examPicker()}
   <p class="muted">What Prepzy has seen in your ${esc(EXAMS[S.exam]||S.exam)} work, what you are fixing, and how sure it is. </p>
+  ${trapAlertsHtml(ta&&ta.alerts)}
+  ${REV_EXAMS.has(S.exam)?`<div class="panel" id="revlinks"><h2 style="margin-top:0">Revise</h2><p class="small muted">Built from your own mistakes, plus the notes and strategy for this exam.</p><div class="row" style="flex-wrap:wrap"><a class="btn ghost" href="#revise/sheet">My revision sheet</a><a class="btn ghost" href="#revise/cards">Flashcards</a><a class="btn ghost" href="#revise/strategy">Strategy and pacing</a><a class="btn ghost" href="#revise/notes">Two-minute notes</a></div></div>`:""}
   ${jl&&compact?learnTop3(jl)+learnNext(jl)+`<div class="row" style="margin:var(--sp-3) 0"><button type="button" class="btn ghost" id="allhist" aria-expanded="false" aria-controls="history">See all history</button></div><div id="history" hidden>`:""}
   ${jl?learnQuestions(jl,compact):""}
   <div class="panel"><h2 style="margin-top:0">Skills</h2><p class="small muted">Two separate estimates: how likely you are to answer a typical question now (from practice), and evidence from checked working. They measure different things and are not combined.</p>
@@ -1918,6 +1934,17 @@ async function viewLearning(){
   bindExam(viewLearning);
   const ah=$("#allhist");if(ah)ah.onclick=()=>{const h=$("#history"),open=h.hidden;h.hidden=!open;ah.setAttribute("aria-expanded",String(open));ah.textContent=open?"Hide history":"See all history";if(open)h.scrollIntoView({block:"start"})};
 }
+/* D45: "Keep my handwritten pages for 12 months…". Shown only to adults (the server says offered); possible minors and
+   unknown ages never see it. On the handwriting screen it is shown before the first upload until the student answers;
+   in Settings always. Never pre-ticked: the box shows the stored answer, which is "no" until the student says yes. */
+function hwOptinHtml(st,always){
+  if(!st||!st.offered||(!always&&st.decided))return "";
+  return `<div class="${always?"":"feedback "}hwoptin" id="hwoptin" style="margin-top:12px"><label class="check" for="hwkeep"><input type="checkbox" id="hwkeep" ${st.opted_in?"checked":""}> <span>${esc(st.text)}</span></label><p class="small muted" style="margin:4px 0 0">Optional. If you leave it unticked, your pages are deleted after ${st.default_days||30} days as usual.</p><p class="small muted" id="hwstate" role="status" aria-live="polite"></p></div>`}
+function hwOptinMount(method){const b=$("#hwkeep");if(!b)return;
+  b.onchange=async()=>{const on=b.checked;b.disabled=true;
+    try{const r=await api("/v1/me/handwriting-images",{method:"PUT",body:JSON.stringify({keep:on,method})});C.hwo=r;b.checked=!!r.opted_in;
+      $("#hwstate").textContent=r.opted_in?"Saved: your handwritten pages from now on are kept for 12 months. You can withdraw in Settings.":"Saved: your handwritten pages are not kept beyond 30 days. Kept pages older than that are deleted at the next daily run."}
+    catch(e){b.checked=!on;showError(e,{inline:$("#hwstate")})}finally{b.disabled=false}}}
 async function viewCheck(twinId=null){
   if(twinId&&String(twinId).startsWith("twin-")){
     return startPractice({mode:"targeted",length:1,item_id:twinId});
@@ -1936,6 +1963,8 @@ async function viewCheck(twinId=null){
   const lim=me.entitlement.limits.check,used=me.entitlement.used_today.check||0,remaining=Math.max(0,lim-used);
   const photoConfigured=me.features?.photo_check_available!==false;
   const photoAllowed=me.features?.photo_check!==false;
+  /* D45: the separate opt-in to keep handwritten pages 12 months (adults only; never pre-ticked) */
+  const hwo=TX()&&photoAllowed?await api("/v1/me/handwriting-images").catch(()=>null):null;C.hwo=hwo;
   /* a bank question is checked by code alone for every student (typed_check_bank); other questions need typed_check */
   const typedAllowed=me.features?.typed_check!==false||(me.features?.typed_check_bank===true&&!!C.prefill?.questionId);
   /* writing by hand comes first for a student: open on the pen pad once per visit when it is available, else typing */
@@ -1950,22 +1979,26 @@ async function viewCheck(twinId=null){
     : "";
   const initialQuestionId=C.prefill?.questionId||null;
   const initialQuestionText=C.draftQuestion||C.prefill?.questionText||"";
+  /* B6 (1 Dec): the writing area comes first and open. A question brought from Practice, the baseline or a mock review
+     is shown already chosen above it; with no question, choosing one comes after the writing area. */
+  const bankSearch=`<div class="row"><div class="grow"><label for="bankSearch" class="small">Search the question bank</label><input id="bankSearch" type="search" maxlength="160" placeholder="Search a topic or question"></div><button class="btn ghost" id="searchBank" type="button">Search</button></div>
+    <div id="bankResults" aria-live="polite"></div>`;
   shell("#check",`<h1>Check my working</h1>
     <p class="muted">Type your steps or photograph them. Prepzy says a step is wrong only when Prepzy's checks or the verified answer prove it. If you use a question outside the bank, answer-key verification may be unavailable.</p>
     <div class="panel"><div class="row"><span class="grow"><b>Checks remaining today</b><div class="small muted">${lim>=100000?"No daily limit":`${remaining} of ${lim}`}</div></span><span class="level">${esc(label(me.entitlement.plan))}</span></div>
-    <h3>Choose the question</h3><div class="row"><div class="grow"><label for="bankSearch" class="small">Search the question bank</label><input id="bankSearch" type="search" maxlength="160" placeholder="Search a topic or question"></div><button class="btn ghost" id="searchBank" type="button">Search</button></div>
-    <div id="bankResults" aria-live="polite"></div><p class="small muted">Or paste a question below when it is not in the bank.</p>
+    ${initialQuestionId?`<div class="feedback" id="chosenq" style="margin-top:12px"><b>Your question</b><div class="qtext">${mx(C.prefill.questionText||initialQuestionText)}</div><details id="otherq"><summary class="small">Choose a different question</summary>${bankSearch}</details></div>`:""}
     <p class="small" style="margin:14px 0 6px"><b>How will you show your working?</b></p><div class="row" role="group" aria-label="How you show your working">${TX()?`<button class="btn ${C.mode==="ink"?"":"ghost"}" id="inkmode" type="button" aria-pressed="${C.mode==="ink"}" ${photoAllowed?"":"disabled"}>Write on screen</button>`:""}<button class="btn ${C.mode==="photo"?"":"ghost"}" id="photomode" type="button" aria-pressed="${C.mode==="photo"}" ${photoAllowed?"":"disabled"}>Photo${TX()?" or PDF":""}</button><button class="btn ${C.mode==="typed"?"":"ghost"}" id="typedmode" type="button" aria-pressed="${C.mode==="typed"}" ${typedAllowed?"":"disabled"}>Type</button>${TX()?`<button class="btn ${C.mode==="both"?"":"ghost"}" id="bothmode" type="button" aria-pressed="${C.mode==="both"}" ${photoAllowed&&typedAllowed?"":"disabled"}>Write and type</button>`:""}</div>
     ${!photoAllowed&&C.mode!=="photo"?`<p class="small muted" role="note"><b>Why are Photo${TX()?" and Write on screen":""} greyed out?</b> ${photoConfigured?"Reading handwriting opens once your age is verified and, for students under 18, a parent or guardian approves.":"This server has no photo reader set up yet, so photos cannot be read. Typing your working works now."}</p>`:""}
     ${checkRestriction?`<p class="small muted" role="status">${esc(checkRestriction)} ${consentLink(me.consent)}</p>`:""}
     ${!typedAllowed&&!photoAllowed?`<p class="small muted">Neither checking mode is currently available for this account. No check unit will be used.</p>`:""}
+    ${C.mode!=="typed"?hwOptinHtml(hwo):""}
     <form id="checkform" style="margin-top:16px">
       ${(()=>{
         const q=`<label for="cq">${C.mode==="typed"?"Question text":"The question (optional when picked from the bank)"}</label>
       <textarea id="cq" maxlength="2000" placeholder="Paste the full question here…">${esc(initialQuestionText)}</textarea>
       ${initialQuestionId?`<p class="small muted">Linked to a bank question from ${esc(EXAMS[S.exam]||S.exam)}. <a href="#solve/${esc(S.exam)}/${esc(initialQuestionId)}" data-solve-link>Not sure how to start? Solve it step by step</a></p>`:""}`;
         const typed=`<div id="typedbox" ${C.mode==="typed"||C.mode==="both"?"":"hidden"}><div class="row" style="align-items:center"><label for="working" class="grow">Your working, one step per line</label><button class="btn ghost sm" type="button" id="speakline" aria-pressed="false">${ic("mic",18)}Speak a line</button></div><p class="small muted" id="speakhint" aria-live="polite" hidden></p><textarea id="working" maxlength="12000" rows="9" placeholder="3x + 5 = 20&#10;3x = 15&#10;x = 5">${esc(C.draftWorking||"")}</textarea></div>`;
-        const photo=`<div id="photobox" ${C.mode==="photo"?"":"hidden"}><div class="row"><button class="btn" type="button" id="takephoto">${ic("camera",18)}Take a photo</button><span class="small muted" id="campages" aria-live="polite"></span></div><input id="camera" type="file" accept="image/*" capture="environment" hidden><label for="photos">${TX()?"Or choose photos or a PDF from your device":"Or choose photos from your device (up to 4)"}</label><input id="photos" type="file" accept="${TX()?"image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf":"image/jpeg,image/png,image/webp,image/heic,image/heif"}" multiple><p class="small muted">${TX()?"JPEG, PNG, WebP, HEIC photos or a PDF: up to 10 pages, 15 MB per file. Your pages are kept for 30 days so you can compare every line with what you wrote, and you can delete them sooner.":"Large phone photos are resized before upload (maximum 2,000 px on the long side). Each original may be up to 25 MB. HEIC/HEIF must be converted first."}</p></div>`;
+        const photo=`<div id="photobox" ${C.mode==="photo"?"":"hidden"}><div class="row"><button class="btn" type="button" id="takephoto">${ic("camera",18)}Take a photo</button><span class="small muted" id="campages" aria-live="polite"></span></div><input id="camera" type="file" accept="image/*" capture="environment" hidden><label for="photos">${TX()?"Or choose photos or a PDF from your device":"Or choose photos from your device (up to 4)"}</label><input id="photos" type="file" accept="${TX()?"image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf":"image/jpeg,image/png,image/webp,image/heic,image/heif"}" multiple><p class="small muted">${TX()?"JPEG, PNG, WebP, HEIC photos or a PDF: up to 10 pages, 15 MB per file. "+(C.hwo&&C.hwo.opted_in?"You chose to keep your handwritten pages for 12 months to help improve Prepzy's handwriting reading; you can withdraw in Settings, which deletes them.":"Your pages are kept for 30 days so you can compare every line with what you wrote, and you can delete them sooner."):"Large phone photos are resized before upload (maximum 2,000 px on the long side). Each original may be up to 25 MB. HEIC/HEIF must be converted first."}</p></div>`;
         const ink=TX()?`<div id="inkbox" ${C.mode==="ink"||C.mode==="both"?"":"hidden"}><p class="small muted" style="margin:0 0 6px">Write naturally. Prepzy keeps your original handwriting and may suggest a typed reading of your maths. Review that reading carefully before checking. Some symbols or handwriting may be unclear; you can edit the reading, rewrite the line, or type it instead. Prepzy checks only the version you confirm.</p><div id="inkpad"></div></div>`:"";
         // photo and ink: the working comes first and the question is optional; typed: the question first
         /* TS:BEGIN write-and-type. Both views at once; private thoughts never leave this device and never enter a check */
@@ -1974,15 +2007,16 @@ async function viewCheck(twinId=null){
         if(C.mode==="both")return both;
         /* TS:END */
         const pad=workTools({k:"check_"+((C.prefill&&C.prefill.questionId)||"free"),photo:false});
-        return (C.mode==="typed"?q+typed+photo+ink:(C.mode==="ink"?ink:photo)+q+typed+(C.mode==="ink"?photo:ink))+pad;
+        return (C.mode==="typed"?typed+q+photo+ink:(C.mode==="ink"?ink:photo)+q+typed+(C.mode==="ink"?photo:ink))+pad;
       })()}
       ${C.mode==="both"?`<div class="row" style="margin-top:12px"><button class="btn" id="submitCheck" type="submit" data-source="typed" ${remaining<=0||!modeAllowed?"disabled":""}>${ic("checkbadge",18)}Check my typed working</button><button class="btn" id="submitInk" type="submit" data-source="ink" ${remaining<=0||!modeAllowed?"disabled":""}>${ic("checkbadge",18)}Check my handwriting</button></div>`
       :`<button class="btn" id="submitCheck" type="submit" style="margin-top:12px" ${remaining<=0||!modeAllowed?"disabled":""}>${ic("checkbadge",18)}Check my working</button>`}
       <p class="err" id="checkerr" role="alert"></p>
       <p class="small muted" style="margin:8px 0 0">Prepzy marks a line wrong only when its code can prove it.</p>
       <details class="moreacts"><summary class="small">How checking works</summary><p class="small muted">Your lines are checked step by step against the maths and the answer key. A line is called wrong only when that is proven; otherwise Prepzy says it cannot be sure. A confirmed transcription of handwriting means the reading matches what you wrote; it does not mean the maths is correct.</p></details>
-    </form></div>
+    </form>${initialQuestionId?"":`<div id="chooseq"><h3>Choose the question</h3>${bankSearch}<p class="small muted">Or paste it in the question box above when it is not in the bank.</p></div>`}</div>
     <div id="checkresult"></div>`);
+  hwOptinMount("review_screen");
   $("#typedmode").onclick=()=>{captureCheckDraft();C.mode="typed";viewCheck()};
   $("#photomode").onclick=()=>{captureCheckDraft();C.mode="photo";viewCheck()};
   const im=$("#inkmode");if(im)im.onclick=()=>{captureCheckDraft();C.mode="ink";viewCheck()};
@@ -2850,16 +2884,17 @@ async function practiceLoop(sid){
       ${g.why?`<p><span class="mark">${esc(g.why)}</span></p>${g.corrected_step?`<p>Instead: ${mx(g.corrected_step)}</p>`:""}`:""}
       ${g.pace_note?`<p class="small">${esc(g.pace_note)}</p>`:""}
       ${g.hinted?`<p class="small muted">You used a hint on this one, so it is recorded as hinted: good practice, but it does not count as proof you have fixed a mistake.</p>`:""}
+      ${!g.correct&&canCheckWorking(g.cartridge||S.exam)?`<p class="row primact"><button class="btn" id="nx">${g.progress.finished?"See summary":"Next question"}</button><button class="btn hi" id="checkwork">${ic("checkbadge",18)}Show me where I went wrong</button></p>`:""}
       <details><summary>Full solution</summary><ol>${g.solution.map((s)=>`<li>${mx(s)}</li>`).join("")}</ol>${g.faster_method?`<p><b>Faster:</b> ${esc(g.faster_method)}</p>`:""}</details>
-      ${!g.correct&&canCheckWorking(S.exam)?`<button class="btn ghost" id="checkwork">${ic("checkbadge",18)}Check my working</button>`:""}
-      ${!g.correct&&g.learning&&g.learning.mistake_id&&g.learning.drill_available?`<a class="btn hi" id="fixnow" href="#fix/${esc(g.learning.mistake_id)}">${ic("wrench",18)}Fix this mistake now</a>`:""}
-      ${!g.correct&&g.twin_id&&g.misconception&&!(g.learning&&g.learning.mistake_id&&g.learning.drill_available)?`<button class="btn hi" id="beatthis" data-twin="${esc(g.twin_id)}" data-misconception="${esc(g.misconception)}">Try a fresh question for this mistake</button>`:""}
+      ${!g.correct&&g.learning&&g.learning.mistake_id&&g.learning.drill_available?`<a class="btn ${!g.correct&&canCheckWorking(g.cartridge||S.exam)?"ghost":"hi"}" id="fixnow" href="#fix/${esc(g.learning.mistake_id)}">${ic("wrench",18)}Fix this mistake now</a>`:""}
+      ${!g.correct&&g.twin_id&&g.misconception&&!(g.learning&&g.learning.mistake_id&&g.learning.drill_available)?`<button class="btn ${canCheckWorking(g.cartridge||S.exam)?"ghost":"hi"}" id="beatthis" data-twin="${esc(g.twin_id)}" data-misconception="${esc(g.misconception)}">Try a fresh question for this mistake</button>`:""}
       ${!g.correct&&g.attempt_id&&canTalkThrough(g.cartridge||S.exam)?`<button class="btn ghost" id="talk" data-attempt="${g.attempt_id}">Talk it through</button><p class="small muted">Talk it through is an optional AI tutor on a prep pass; it needs a parent or guardian's approval for under-18 accounts.</p>`:""}</div>
       ${qActs(g.cartridge||S.exam,it.id)}
-      <div class="row" style="margin-top:14px"><button class="btn" id="nx">${g.progress.finished?"See summary":"Next question"}</button></div>`;bindQActs($("#fb"));
+      ${!g.correct&&canCheckWorking(g.cartridge||S.exam)?"":`<div class="row" style="margin-top:14px"><button class="btn" id="nx">${g.progress.finished?"See summary":"Next question"}</button></div>`}`;bindQActs($("#fb"));
+      /* 2 Dec: after a wrong answer, Next sits beside the check-working button so it stays on screen on a 360 px phone */
       if(dg){baselineTidy();const st=$("#stuck");if(st)st.remove()}
       if(!g.correct&&g.why&&onb.get()==="diag")onbTrack(5);
-      $("#check").remove();const talk=$("#talk");if(talk)talk.onclick=()=>startTutor(+talk.dataset.attempt);const checkwork=$("#checkwork");if(checkwork)checkwork.onclick=()=>openCheckForQuestion(it.id,it.question,S.exam);
+      $("#check").remove();const talk=$("#talk");if(talk)talk.onclick=()=>startTutor(+talk.dataset.attempt);const checkwork=$("#checkwork");if(checkwork)checkwork.onclick=()=>openCheckForQuestion(it.id,it.question,g.cartridge||S.exam);
       const beat=$("#beatthis");if(beat)beat.onclick=()=>beatMistake(g.cartridge||S.exam,beat.dataset.misconception,beat.dataset.twin);
       if(dg&&it.position===DIAG_STOP&&!g.progress.finished)diagInsight(sid);
       $("#nx").focus();$("#nx").onclick=()=>practiceLoop(sid);
@@ -2870,12 +2905,14 @@ async function practiceLoop(sid){
    adaptive pick. Nothing here grades; every name and label comes from the ledger through /v1/journey/diagnostic/{sid}. */
 const DIAG_STOP=5,DIAG_TOTAL=12;
 /* Phone audit (docs/62 section 9): inside the baseline the verdict is followed straight by "Next question"; the five side
-   actions (check my working, fix now, talk it through, solve step by step, ask Prepzy) wait in one "More for this question"
+   actions (fix now, talk it through, solve step by step, ask Prepzy) wait in one "More for this question"
    fold, so Next is no longer pushed below the screen and the baseline is not interrupted. The nodes keep their handlers. */
 function baselineTidy(){
   const fb=$("#fb"),nx=$("#nx");if(!fb||!nx)return;
-  const side=[...fb.querySelectorAll("#checkwork,#fixnow,#beatthis,#talk,#talk+p,.qacts")];if(!side.length)return;
-  const row=nx.parentElement,d=document.createElement("details");d.className="moreacts";
+  const row=nx.parentElement,cw=fb.querySelector("#checkwork");
+  if(cw&&cw.parentElement!==nx.parentElement){const holder=cw.closest(".primact");nx.after(cw);if(holder)holder.remove()}  /* B1 (1 Dec): the one primary action stays visible */
+  const side=[...fb.querySelectorAll("#fixnow,#beatthis,#talk,#talk+p,.qacts")];if(!side.length)return;
+  const d=document.createElement("details");d.className="moreacts";
   d.innerHTML='<summary>More for this question</summary><div class="row moreacts-in"></div>';
   const host=d.querySelector(".moreacts-in");side.forEach((n)=>host.append(n));
   row.after(d);
@@ -2933,6 +2970,30 @@ function bindStuck(sid,it){
   };
   btn.onclick=()=>ask("hint");
 }
+/* In-app rating (1 Dec owner request; ratings.py): "How helpful was this?" after a fix or twin success and at the end of a
+   session. Skippable, asked at most once a day (the server decides), never while a timed section is open. The quote
+   opt-in is off by default and only offered to adults (the server refuses it for anyone else). */
+async function ratePrompt(host,ctx){
+  if(!host||!S.token||P.active||document.querySelector("#root > .exam"))return;
+  let st;try{st=await api("/v1/feedback/rating")}catch(e){return}
+  if(!st||!st.ask_today||!host.isConnected||P.active)return;
+  const max=st.comment_max||500,stars=[1,2,3,4,5].map((n)=>`<label class="rate-star" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;cursor:pointer"><input type="radio" name="rate" value="${n}"><span aria-hidden="true">${"★".repeat(n)}</span><span class="sr">${n} star${n>1?"s":""}</span></label>`).join("");
+  const box=document.createElement("div");box.className="panel";box.id="ratebox";box.style.marginTop="12px";
+  box.innerHTML=`<form id="rateform"><fieldset style="border:0;margin:0;padding:0"><legend><b>How helpful was this?</b> <span class="small muted">Optional</span></legend><div class="row" style="flex-wrap:wrap;gap:4px">${stars}</div></fieldset>
+    <label for="ratecm" class="small" style="display:block;margin-top:8px">Anything to add? (optional)</label><textarea id="ratecm" rows="2" maxlength="${max}" style="width:100%"></textarea><p class="small muted" id="ratecount" aria-live="polite">0 of ${max} characters</p>
+    ${st.can_offer_publish&&!st.publish_consent?`<label class="small" style="display:flex;gap:8px;align-items:flex-start;min-height:44px"><input type="checkbox" id="ratepub"> <span>You can quote my comment on the Prepzy website (first name and exam only)</span></label>`:""}
+    <div class="row" style="margin-top:8px"><button class="btn" type="submit" id="ratego">Send</button><button class="btn ghost" type="button" id="rateskip">Not now</button></div><div id="ratemsg" role="status"></div></form>`;
+  host.appendChild(box);
+  const cm=$("#ratecm"),ctxb={screen:ctx.screen,exam:ctx.exam||S.exam||null,input_mode:ctx.input_mode||null};
+  cm.oninput=()=>{$("#ratecount").textContent=`${cm.value.length} of ${max} characters`};
+  $("#rateskip").onclick=async()=>{try{await post("/v1/feedback/rating",{...ctxb,skipped:true})}catch(e){}box.remove()};
+  $("#rateform").onsubmit=async(ev)=>{ev.preventDefault();const pick=box.querySelector('input[name="rate"]:checked');
+    if(!pick){$("#ratemsg").innerHTML=`<p class="small">Choose from 1 to 5 stars, or press Not now.</p>`;return}
+    const pub=$("#ratepub");$("#ratego").disabled=true;
+    try{const r=await post("/v1/feedback/rating",{...ctxb,rating:+pick.value,comment:cm.value.trim().slice(0,max),publish_ok:!!(pub&&pub.checked)});
+      box.innerHTML=`<p role="status" style="margin:0">${esc(r.message||"Thank you.")}</p>`}
+    catch(e){$("#ratego").disabled=false;if(e&&e.status===409)box.remove();else showError(e)}};
+}
 function practiceSummary(s){
   if(s.mode==="diagnostic")return viewDiagnosticResult(s);
   const targeted=s.mode==="targeted",setup=onb.get()==="diag"&&!targeted;
@@ -2942,6 +3003,7 @@ function practiceSummary(s){
   ${s.mistakes.length?`<h2>Mistakes to beat</h2><div class="panel"><ul class="list">${s.mistakes.map((m)=>`<li><span class="mark">${esc(m.name||"A slip")}</span></li>`).join("")}</ul><button class="btn hi" id="beat">Beat these mistakes</button></div>`:`<p>No mistakes this set. A mistake-free set is the goal; try a harder adaptive set next.</p>`}
   <div class="row"><button class="btn" id="again">Another adaptive set</button>${canCheckWorking(S.exam)?`<a class="btn hi" href="#check">${ic("checkbadge",18)}Check my working</a>`:""}<a class="btn ghost" href="#home">Back to today</a></div>`);
   pendPanelFill();$("#again").onclick=()=>startPractice({mode:"adaptive",length:10});
+  if(!setup&&s.answered)ratePrompt($("#main"),{screen:"session_end",exam:S.exam,input_mode:"answer"});
   const b=$("#beat");if(b)b.onclick=()=>startPractice({mode:"mistakes",length:Math.min(10,s.mistakes.length*2)});
 }
 function viewPractice(){
@@ -2979,7 +3041,7 @@ async function viewMocks(){
   const fullOpen=(id)=>S.cat.full_mocks[famOfFull(id)]!==false;
   const fulls=Object.entries(full).filter(([id])=>fullOpen(id)&&famOfFull(id)===myFam&&!otherModule(id)),others=Object.entries(full).filter(([id])=>fullOpen(id)&&!fulls.some(([k])=>k===id));
   shell("#mocks",`<h1>Mock exams</h1><p class="muted">Timed practice simulations with navigation, review and exam tools where configured. Prepzy simulations do not represent every official exam component or an official score.</p><div style="max-width:320px">${examPicker()}</div>
-  <div class="panel"><h2 style="margin-top:0">${EXAMS[S.exam]}</h2>${fmt.length?`<ul class="list">${fmt.map((s)=>`<li><b>${esc(s.name)}</b> <span class="muted">${s.questions} questions, ${s.minutes} minutes${s.adaptive?", adaptive routing":""}${s.navigation==="sequential"?`, answered in order then review (change up to ${s.answer_changes})`: ", free navigation and mark for review"}${s.tools.length?", "+s.tools.join(" and "):", no calculator"}</span></li>`).join("")}</ul>
+  <div class="panel"><h2 style="margin-top:0">${EXAMS[S.exam]}</h2>${fmt.length?`<ul class="list">${fmt.map((s)=>`<li><b>${esc(s.name)}</b> <span class="muted">${s.questions} questions, ${s.minutes} minutes${s.adaptive?", adaptive routing":""}${s.navigation==="sequential"?`, answered in order then review (change up to ${s.answer_changes})`: ", free navigation and mark for review"}${s.tools.length?", "+s.tools.join(" and "):", no calculator"}${s.tools.includes("calculator")&&CALC_NOTE[S.exam]?`. ${esc(CALC_NOTE[S.exam])}`:""}</span></li>`).join("")}</ul>
   <button class="btn" id="go">${ic("stopwatch",18)}Start practice simulation</button> <span class="small muted">The timer starts when the first section opens.</span>`:`<p><b>A full mock simulation is not available for ${EXAMS[S.exam]} yet.</b></p><p class="muted">You can still use adaptive practice and build a custom test from the available question bank.</p><a class="btn hi" href="#practice">Go to practice</a>`}</div>
   ${S.exam==="toefl_english"&&Object.keys(tf).length?`<h2>TOEFL multistage practice</h2><p class="muted">A first module, then an easier or a harder second module depending on how the first went. Reading is answered in any order within a module; Listening plays each recording once and only moves forward. Results are raw counts per section: a band estimate is unavailable until calibrated.</p>
   <div class="grid2">${Object.entries(tf).map(([k,x])=>`<div class="panel"><h3 style="margin-top:0">${esc(x.name)}</h3><p class="small muted">${x.stages.map((g)=>`${esc(g.name)}${g.minutes?` (${g.minutes} min, to be verified)`:""}`).join(" → ")}</p><p class="small">${Object.entries(x.paths).map(([pn,pp])=>`${pn} path: ${pp.raw_total} items`).join(" · ")}</p>${x.available?`<button class="btn" data-toefl="${esc(k)}">Start</button>`:`<p class="small muted">Not available yet: the bank is too small.</p>`}</div>`).join("")}</div>
@@ -3115,6 +3177,8 @@ function examKeys(e){
 }
 function examProgress(){const sec=P.view&&P.view.section,a=$("#edone"),b=$("#eprogi");if(!sec||!a||!b)return;const n=examDone(sec);a.textContent=`${n} of ${sec.n} answered`;b.style.width=Math.round(100*n/Math.max(1,sec.n))+"%"}
 const examDone=(sec)=>Array.isArray(sec.all_ids)?sec.all_ids.filter((id)=>sec.answers[id]!=null||P.queue[id]).length:Number(sec.answered)||0;
+/* release checklist B7: same wording as mocks.CALCULATOR_NOTE (tests/test_b7_b8_mock_tools.py) */
+const CALC_NOTE={sat_math:"Basic calculator and a practice graphing panel; the real test has Desmos."};
 function renderExam(focusQuestion=false){
   const v=P.view,sec=v.section,items=sec.items;
   if(sec.forward){const k=sec.all_ids.findIndex((id)=>sec.answers[id]==null&&!P.queue[id]);if(k>P.idx)P.idx=k}      // forward-only: resume at the first unanswered question
@@ -3123,14 +3187,15 @@ function renderExam(focusQuestion=false){
   const pos=seq&&!review?sec.answered+1:P.idx+1;
   const cur=P.queue[it.id]?P.queue[it.id].response:sec.answers[it.id];
   const stim=stimulusHtml(it),quant=CHECKER_EXAMS.has(v.cartridge),flagged=sec.flags.includes(it.id);
-  const calcChip=sec.tools.includes("calculator")?`<span class="chip">Practice calculator available</span>`:quant?`<span class="chip">No calculator in this section</span>`:"";
+  const calcNote=sec.calculator_note||CALC_NOTE[v.section_cartridge]||"";P.calcNote=calcNote;
+  const calcChip=sec.tools.includes("calculator")?`<span class="chip" id="calcchip">${calcNote?esc(calcNote):"Practice calculator available"}</span>`:quant?`<span class="chip">No calculator in this section</span>`:"";
   const listenChip=sec.toefl&&sec.toefl.section==="listening"?`<span class="chip">Each recording plays once</span>`:"";
   const q=`<div class="qhead"><span class="qnum">Question ${pos}</span><span class="muted">of ${sec.n}</span>${review?`<span class="level">Review: ${sec.edits_left} answer changes left</span>`:""}<span class="savechip" id="savechip" role="status"></span>${listenChip}<span class="grow"></span>
     <button class="btn ghost sm" id="flag" aria-pressed="${flagged}" title="Alt+F">${ic("flag",16)}${flagged?"Marked for review":"Mark for review"}</button></div>
     <div class="qtext" id="qtext" tabindex="-1">${mx(it.question)}</div>${choicesHtml(it,cur)}${workTools({k:"exam_"+P.id+"_"+it.id,qid:it.id,text:(it.question||"").slice(0,2000),cart:v.cartridge,photo:true,exam:true,scope:P.id,id:"wtnote"})}`;
   $("#root").innerHTML=`<div class="exam" id="main" role="main" tabindex="-1" aria-label="Exam: ${esc(sec.name)}"><div class="etop"><div class="exam-title"><h1 class="qh">${esc(sec.name)}</h1><span class="muted small">Section ${sec.index+1} of ${sec.count} · <span id="edone">${examDone(sec)} of ${sec.n} answered</span></span>${calcChip}${(sec.withdrawn||[]).length?`<span class="chip" id="wdchip" role="note" title="${esc(sec.withdrawn_note||"")}">${sec.withdrawn.length===1?`Question ${sec.withdrawn[0].number} of the full form is`:`${sec.withdrawn.length} questions are`} withdrawn: not shown, not scored</span>`:""}</div><div class="exam-tools">
   <span class="timer" id="tm" role="timer" aria-label="Time left in this section"></span><button class="btn ghost sm" id="hide" aria-pressed="${P.hide}">${ic("clock",16)}${P.hide?"Show":"Hide"} timer</button>
-  ${sec.tools.includes("calculator")?`<button class="btn ghost sm" id="calcb" aria-haspopup="dialog">${ic("calculator",16)}Calculator</button>`:""}${sec.tools.includes("reference")?`<button class="btn ghost sm" id="refb" aria-haspopup="dialog">${ic("book",16)}Reference</button>`:""}<button class="btn ghost sm" id="leave">Leave</button></div><div class="eprog" aria-hidden="true"><i id="eprogi" style="width:${Math.round(100*examDone(sec)/Math.max(1,sec.n))}%"></i></div></div>
+  ${sec.tools.includes("calculator")?`<button class="btn ghost sm" id="calcb" aria-haspopup="dialog">${ic("calculator",16)}Calculator</button>`:""}${sec.graphing?`<button class="btn ghost sm" id="graphb" aria-haspopup="dialog">${ic("chart",16)}Graph</button>`:""}${sec.tools.includes("reference")?`<button class="btn ghost sm" id="refb" aria-haspopup="dialog">${ic("book",16)}Reference</button>`:""}<button class="btn ghost sm" id="leave">Leave</button></div><div class="eprog" aria-hidden="true"><i id="eprogi" style="width:${Math.round(100*examDone(sec)/Math.max(1,sec.n))}%"></i></div></div>
   <div class="ebody ${stim?"split":""}">${stim?`<div class="pane l" tabindex="0" role="region" aria-label="Passage and stimulus">${stim}</div><div class="pane r">${q}</div>`:q}</div>
   <div class="ebot">${(!seq||review)&&!fwd?`<button class="btn ghost" id="nav" aria-haspopup="dialog" title="Alt+G">Question ${pos} of ${sec.n} ▴</button>`:""}<span class="grow"></span>${Object.keys(it.choices||{}).length?`<span class="keyhint" aria-hidden="true"><kbd>A</kbd> to <kbd>${esc(Object.keys(it.choices).slice(-1)[0])}</kbd> choose · <kbd>Alt</kbd>+<kbd>→</kbd> next · <kbd>Alt</kbd>+<kbd>F</kbd> mark</span>`:""}
   ${(!seq||review)&&!fwd?`<button class="btn ghost" id="back" ${P.idx===0?"disabled":""} title="Alt+Left">Back</button>`:""}
@@ -3149,7 +3214,7 @@ function renderExam(focusQuestion=false){
   $("#flag").onclick=async()=>{try{const v2=await post(`/v1/mocks/${P.id}/answer`,{item_id:it.id,flag:!flagged});if(adopt(v2))renderExam()}catch(e){showError(e)}};
   const back=$("#back");if(back)back.onclick=async()=>{if(await saveAnswer(it)){P.idx--;renderExam(true)}};
   const nav=$("#nav");if(nav)nav.onclick=()=>openNavigator(false);
-  const c=$("#calcb");if(c)c.onclick=()=>toggleTool("calc");const rf=$("#refb");if(rf)rf.onclick=()=>toggleTool("ref");
+  const c=$("#calcb");if(c)c.onclick=()=>toggleTool("calc");const rf=$("#refb");if(rf)rf.onclick=()=>toggleTool("ref");const gb=$("#graphb");if(gb)gb.onclick=()=>toggleTool("graph");
   $("#leave").onclick=leavePrompt;
   $("#next").onclick=async()=>{
     if(seq&&!review){const a=readAnswer(it);if(!a||!a.length||(Array.isArray(a)&&a.some((x)=>!x)))return toast("Answer to continue; there is no going back in this section.",{kind:"error"});
@@ -3208,8 +3273,9 @@ async function leavePrompt(){
 window.addEventListener("beforeunload",(e)=>{if(P.active){e.preventDefault();e.returnValue=""}});
 function toggleTool(t,keep){
   const d=$("#drawer");if(P.tool===t&&!keep){P.tool=null;d.innerHTML="";return}P.tool=t;
+  if(t==="graph"){graphPanel(d);return}
   if(t==="ref"){d.innerHTML=`<div class="drawer" role="dialog" aria-label="Reference"><div class="row"><b class="grow">Reference</b><button class="btn ghost" id="cl">Close</button></div><ul class="small"><li>Circle: A = πr², C = 2πr</li><li>Rectangle: A = lw; triangle: A = ½bh</li><li>Pythagoras: c² = a² + b²</li><li>30-60-90 sides x, x√3, 2x; 45-45-90 sides s, s, s√2</li><li>Box: V = lwh; cylinder: V = πr²h</li><li>Sphere: V = 4/3 πr³; cone: V = 1/3 πr²h</li><li>A circle has 360° and 2π radians; a triangle's angles sum to 180°</li></ul></div>`}
-  else{d.innerHTML=`<div class="drawer calc" role="dialog" aria-label="Calculator"><div class="row"><b class="grow">Calculator</b><button class="btn ghost" id="cl">Close</button></div><input id="cx" aria-label="Expression" autocomplete="off"><div class="small muted" id="cr">&nbsp;</div><p class="small muted">A basic practice calculator. It is not the official exam calculator.</p>
+  else{d.innerHTML=`<div class="drawer calc" role="dialog" aria-label="Calculator"><div class="row"><b class="grow">Calculator</b><button class="btn ghost" id="cl">Close</button></div><input id="cx" aria-label="Expression" autocomplete="off"><div class="small muted" id="cr">&nbsp;</div><p class="small muted">${P.calcNote?esc(P.calcNote):"A basic practice calculator. It is not the official exam calculator."}</p>
   <div class="keys">${["7","8","9","/","(","4","5","6","*",")","1","2","3","-","^","0",".","π","+","√"].map((k)=>`<button data-k="${k}">${k}</button>`).join("")}</div><div class="row" style="margin-top:8px"><button class="btn ghost" id="cc">Clear</button><button class="btn" id="ce">=</button></div></div>`;
     const x=$("#cx"),show=()=>{const v=calc(x.value);$("#cr").textContent=v==null?" ":"= "+v};
     $$(".keys button").forEach((b)=>b.onclick=()=>{x.value+=b.dataset.k==="√"?"√(":b.dataset.k;show()});
@@ -3229,6 +3295,144 @@ function calc(src){
     for(const x of out){if(typeof x==="number")st.push(x);else if(x==="~")st.push(-st.pop());else if(x==="√")st.push(Math.sqrt(st.pop()));
       else{const b=st.pop(),a=st.pop();if(a===undefined)return null;st.push(x==="+"?a+b:x==="-"?a-b:x==="*"?a*b:x==="/"?a/b:Math.pow(a,b))}}
     return st.length===1&&isFinite(st[0])?+st[0].toPrecision(12):null}catch(e){return null}
+}
+/*GRAPH:BEGIN*/
+/* Backlog 2.1: a small practice graphing panel for SAT Math (the real test has Desmos, which is not embedded: its
+   licence terms are the owner's decision). graphParse is a recursive-descent parser for + - * / ^, brackets, sqrt,
+   abs, numbers, pi and x. It builds a tree that graphEval walks; nothing typed is ever run as code (no eval, no
+   Function, no property lookup by typed name). tests/test_graphing_panel.py runs this block under Node. */
+function graphTokens(s){
+  const t=[];let i=0;
+  while(i<s.length){
+    const c=s[i],rest=s.slice(i);
+    if(c===" "){i++;continue}
+    const n=/^(\d+\.?\d*|\.\d+)/.exec(rest);if(n){t.push({k:"n",v:parseFloat(n[1])});i+=n[1].length;continue}
+    const w=/^(sqrt|abs|pi|x)/.exec(rest);
+    if(w){t.push(w[1]==="x"?{k:"x"}:w[1]==="pi"?{k:"n",v:Math.PI}:{k:"f",v:w[1]});i+=w[1].length;continue}
+    if("+-*/^()".includes(c)){t.push({k:c});i++;continue}
+    return null}
+  return t}
+function graphParse(src){
+  if(typeof src!=="string"||!src.trim())return {error:"Type a function of x, like 2x + 1."};
+  if(src.length>80)return {error:"That is too long for the graphing panel (80 characters at most)."};
+  const s=src.trim().toLowerCase().replace(/[−–]/g,"-").replace(/[×·]/g,"*").replace(/÷/g,"/").replace(/π/g,"pi")
+    .replace(/√/g,"sqrt").replace(/²/g,"^2").replace(/³/g,"^3").replace(/^(y|f\s*\(\s*x\s*\))\s*=/,"");
+  const t=graphTokens(s);
+  if(!t||!t.length)return {error:"Use numbers, x, + - * / ^, brackets, sqrt and abs."};
+  let p=0,depth=0;
+  const eat=(k)=>{if(t[p]&&t[p].k===k){p++;return true}return false};
+  const fail=(m)=>{throw new Error(m)};
+  const startsAtom=(tk)=>!!tk&&(tk.k==="n"||tk.k==="x"||tk.k==="f"||tk.k==="(");
+  function expr(){if(++depth>40)fail("Too many brackets.");let a=term();
+    for(;;){if(eat("+"))a=["+",a,term()];else if(eat("-"))a=["-",a,term()];else break}depth--;return a}
+  function term(){let a=unary();
+    for(;;){if(eat("*"))a=["*",a,unary()];else if(eat("/"))a=["/",a,unary()];else if(startsAtom(t[p]))a=["*",a,power()];else break}
+    return a}
+  function unary(){if(++depth>40)fail("Too many signs in a row.");const r=eat("-")?["neg",unary()]:eat("+")?unary():power();depth--;return r}
+  function power(){const b=atom();return eat("^")?["^",b,unary()]:b}
+  function atom(){const tk=t[p++];if(!tk)fail("The function ends too early.");
+    if(tk.k==="n")return ["n",tk.v];
+    if(tk.k==="x")return ["x"];
+    if(tk.k==="("){const e=expr();if(!eat(")"))fail("A bracket is not closed.");return e}
+    if(tk.k==="f")return [tk.v==="sqrt"?"sqrt":"abs",t[p]&&t[p].k==="("?atom():power()];
+    fail(tk.k===")"?"A closing bracket has no opening bracket.":`Something is missing before "${tk.k}".`)}
+  try{const tree=expr();if(p<t.length)fail(t[p].k===")"?"A closing bracket has no opening bracket.":"Check the operators.");
+    return {tree,f:(x)=>graphEval(tree,x)}}
+  catch(e){return {error:e.message}}
+}
+function graphPow(b,e){
+  if(b<0&&e!==Math.round(e)){const k=1/e,r=Math.round(k);if(Math.abs(k-r)<1e-9&&Math.abs(r)%2===1)return -Math.pow(-b,e)}
+  return Math.pow(b,e)}
+function graphEval(n,x){
+  switch(n[0]){
+    case "n":return n[1];
+    case "x":return x;
+    case "neg":return -graphEval(n[1],x);
+    case "+":return graphEval(n[1],x)+graphEval(n[2],x);
+    case "-":return graphEval(n[1],x)-graphEval(n[2],x);
+    case "*":return graphEval(n[1],x)*graphEval(n[2],x);
+    case "/":return graphEval(n[1],x)/graphEval(n[2],x);
+    case "^":return graphPow(graphEval(n[1],x),graphEval(n[2],x));
+    case "sqrt":return Math.sqrt(graphEval(n[1],x));
+    case "abs":return Math.abs(graphEval(n[1],x));
+  }
+  return NaN}
+/* where f crosses zero on [a,b]: sample, then bisect each sign change; a sign change across an asymptote (1/x at 0)
+   is rejected because f is not near zero there. Touching zeros without a crossing (x^2 at 0) are found only when a
+   sample lands on them. Returns {roots, more} (more: true when capped at 30). */
+function graphRoots(f,a,b,n=800){
+  const roots=[],h=(b-a)/n,tol=Math.max(1e-9,h*1e-4);
+  const add=(r)=>{if(!roots.some((q)=>Math.abs(q-r)<=tol))roots.push(r);return roots.length>=30};
+  let x0=a,y0=f(a);
+  for(let i=1;i<=n;i++){
+    const x1=i===n?b:a+i*h,y1=f(x1);
+    if(y0===0){if(add(x0))return {roots,more:true}}
+    else if(isFinite(y0)&&isFinite(y1)&&y1!==0&&(y0<0)!==(y1<0)){
+      let lo=x0,hi=x1,flo=y0,r=null;
+      for(let k=0;k<100&&hi-lo>0;k++){const m=(lo+hi)/2,fm=f(m);
+        if(fm===0){r=m;break}if(!isFinite(fm))break;
+        if((fm<0)===(flo<0)){lo=m;flo=fm}else hi=m;
+        if(m===lo&&m===hi)break}
+      if(r===null){r=(lo+hi)/2;const fr=f(r);if(!(isFinite(fr)&&Math.abs(fr)<=1e-6*Math.max(1,Math.abs(y0),Math.abs(y1))))r=null}
+      if(r!==null&&add(r))return {roots,more:true}}
+    x0=x1;y0=y1}
+  if(y0===0)add(x0);
+  return {roots:roots.sort((p,q)=>p-q),more:false}}
+/* pairwise meeting points of up to three functions on [a,b] */
+function graphIntersections(fs,a,b){
+  const out=[];
+  for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++){
+    if(!fs[i]||!fs[j])continue;
+    const r=graphRoots((x)=>fs[i](x)-fs[j](x),a,b);
+    out.push({i,j,more:r.more,points:r.roots.map((x)=>({x,y:fs[i](x)}))})}
+  return out}
+function graphNum(v){const r=Math.round(v*1e4)/1e4;return Object.is(r,-0)?"0":String(r)}
+/*GRAPH:END*/
+function graphPanel(d){
+  const G=P.graph||(P.graph={fs:["","",""],cx:0,cy:0,half:10});
+  const W=320,H=240,SUB=["₁","₂","₃"];
+  d.innerHTML=`<div class="drawer graph" role="dialog" aria-label="Graphing panel"><div class="row"><b class="grow">Graphing panel</b><button class="btn ghost" id="cl">Close</button></div>
+  <p class="small muted gnote" id="gnote">Graphing panel (practice). The real test uses Desmos.</p>
+  ${G.fs.map((v,k)=>`<div class="gfn"><label for="gf${k}"><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" class="g${k+1}" stroke-width="2.5"/></svg>y${SUB[k]} =</label><input id="gf${k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="${["2x + 1","x^2 - 4","sqrt(x)"][k]}" aria-describedby="gnote gerr${k}"><p class="small gerr" id="gerr${k}"></p></div>`).join("")}
+  <svg id="gsvg" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Graph. Drag or use the arrow keys to move, plus and minus to zoom." aria-describedby="gres"></svg>
+  <div class="gpan" role="group" aria-label="Move and zoom the graph">${[["gl","←","Move left"],["gr","→","Move right"],["gu","↑","Move up"],["gd","↓","Move down"],["gi","+","Zoom in"],["gzo","−","Zoom out"]].map(([id,t,l])=>`<button class="btn ghost sm" id="${id}" aria-label="${l}" title="${l}">${t}</button>`).join("")}<button class="btn ghost sm" id="g0">Reset</button></div>
+  <div class="small" id="gres" aria-live="polite"></div>
+  <p class="small muted">Crossings are found numerically within the visible window and rounded to 4 decimal places.</p></div>`;
+  const svg=$("#gsvg");
+  const draw=()=>{
+    const s=W/(2*G.half),x0=G.cx-G.half,x1=G.cx+G.half,yh=H/(2*s),y0=G.cy-yh,y1=G.cy+yh;
+    const X=(x)=>(x-x0)*s,Y=(y)=>H-(y-y0)*s;
+    const raw=2*G.half/10,m=Math.pow(10,Math.floor(Math.log10(raw))),st=raw/m<1.5?m:raw/m<3.5?2*m:raw/m<7.5?5*m:10*m;
+    let g="";
+    for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st){const px=X(v).toFixed(1);g+=`<line class="ggrid" x1="${px}" y1="0" x2="${px}" y2="${H}"/>`;if(Math.abs(v)>st/2)g+=`<text class="glab" x="${+px+2}" y="${Math.min(H-3,Math.max(10,Y(0)+10)).toFixed(1)}">${graphNum(v)}</text>`}
+    for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st){const py=Y(v).toFixed(1);g+=`<line class="ggrid" x1="0" y1="${py}" x2="${W}" y2="${py}"/>`;if(Math.abs(v)>st/2)g+=`<text class="glab" x="${Math.min(W-24,Math.max(2,X(0)+3)).toFixed(1)}" y="${+py-2}">${graphNum(v)}</text>`}
+    g+=`<line class="gaxis" x1="0" y1="${Y(0).toFixed(1)}" x2="${W}" y2="${Y(0).toFixed(1)}"/><line class="gaxis" x1="${X(0).toFixed(1)}" y1="0" x2="${X(0).toFixed(1)}" y2="${H}"/>`;
+    const parsed=G.fs.map((v)=>v.trim()?graphParse(v):null),fs=parsed.map((r)=>r&&r.f?r.f:null),lines=[];
+    parsed.forEach((r,k)=>{const e=$("#gerr"+k),inp=$("#gf"+k);if(e)e.textContent=r&&r.error?r.error:"";if(inp)inp.setAttribute("aria-invalid",String(!!(r&&r.error)))});
+    fs.forEach((f,k)=>{if(!f)return;let dp="",pen=false,prev=null;
+      for(let i=0;i<=2*W;i++){const px=i/2,py=Y(f(x0+px/s));
+        if(!isFinite(py)||py<-4*H||py>5*H||(prev!==null&&Math.abs(py-prev)>2*H)){pen=false;prev=isFinite(py)?py:null;continue}
+        dp+=(pen?"L":"M")+px.toFixed(1)+" "+py.toFixed(1);pen=true;prev=py}
+      g+=`<path class="g${k+1}" d="${dp}" fill="none" stroke-width="2"/>`;
+      const r=graphRoots(f,x0,x1);r.roots.forEach((x)=>g+=`<circle class="gdot" cx="${X(x).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="3"/>`);
+      lines.push(`<li>y${SUB[k]} crosses the x-axis ${r.roots.length?`at x = ${r.roots.map(graphNum).join(", ")}${r.more?" and more":""}`:"nowhere in view"}</li>`)});
+    graphIntersections(fs,x0,x1).forEach((o)=>{o.points.forEach((p)=>{if(isFinite(p.y))g+=`<circle class="gdot" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3"/>`});
+      lines.push(`<li>y${SUB[o.i]} and y${SUB[o.j]} ${o.more?"overlap or meet many times in view":o.points.length?`meet at ${o.points.map((p)=>`(${graphNum(p.x)}, ${graphNum(p.y)})`).join(", ")}`:"do not meet in view"}</li>`)});
+    svg.innerHTML=g;
+    $("#gres").innerHTML=`<p class="small muted" style="margin:0">Showing x from ${graphNum(x0)} to ${graphNum(x1)}, y from ${graphNum(y0)} to ${graphNum(y1)}.</p>${lines.length?`<ul class="gres">${lines.join("")}</ul>`:""}`};
+  const pan=(dx,dy)=>{G.cx+=dx*G.half;G.cy+=dy*G.half;draw()};
+  const zoom=(f)=>{G.half=Math.min(1e4,Math.max(0.01,G.half*f));draw()};
+  G.fs.forEach((_,k)=>{$("#gf"+k).oninput=(e)=>{G.fs[k]=e.target.value;draw()}});
+  $("#gl").onclick=()=>pan(-0.25,0);$("#gr").onclick=()=>pan(0.25,0);$("#gu").onclick=()=>pan(0,0.25);$("#gd").onclick=()=>pan(0,-0.25);
+  $("#gi").onclick=()=>zoom(0.5);$("#gzo").onclick=()=>zoom(2);$("#g0").onclick=()=>{G.cx=0;G.cy=0;G.half=10;draw()};
+  svg.onkeydown=(e)=>{const k={ArrowLeft:()=>pan(-0.1,0),ArrowRight:()=>pan(0.1,0),ArrowUp:()=>pan(0,0.1),ArrowDown:()=>pan(0,-0.1),"+":()=>zoom(0.8),"=":()=>zoom(0.8),"-":()=>zoom(1.25),"0":()=>$("#g0").click()}[e.key];if(k){e.preventDefault();e.stopPropagation();k()}};
+  let drag=null;
+  svg.onpointerdown=(e)=>{drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=(e)=>{if(!drag)return;const u=2*G.half/svg.getBoundingClientRect().width;G.cx-=(e.clientX-drag.x)*u;G.cy+=(e.clientY-drag.y)*u;drag={x:e.clientX,y:e.clientY};draw()};
+  svg.onpointerup=svg.onpointercancel=()=>{drag=null};
+  svg.addEventListener("wheel",(e)=>{e.preventDefault();zoom(e.deltaY>0?1.15:1/1.15)},{passive:false});
+  $("#cl").onclick=()=>{P.tool=null;d.innerHTML=""};
+  draw();
 }
 async function viewResults(id){
   loading("#mocks",3);
@@ -3256,7 +3460,7 @@ async function viewResults(id){
   ${q.transcript?transcriptHtml(q.transcript):stimulusHtml(q,{transcript:true})}<div class="qtext" style="margin-top:10px">${mx(q.question)}</div>${Object.entries(q.choices||{}).map(([k,v])=>`<div class="small">(${k}) ${mx(v)}</div>`).join("")}
   ${q.withdrawn?`<p class="small">${q.your_answer==null||q.your_answer===""?"":`Your answer: <b>${esc(Array.isArray(q.your_answer)?q.your_answer.join(", "):q.your_answer)}</b>. `}<b>This question was withdrawn and does not count for or against you.</b> ${esc(q.why||r.withdrawn_note||"")}</p>`
    :`<p>Your answer: <b>${esc(Array.isArray(q.your_answer)?q.your_answer.join(", "):q.your_answer??"none")}</b>. Correct: <b>${esc(q.correct_answer)}</b>.</p>
-  ${q.why?`<p><span class="mark">${esc(q.why)}</span></p>`:""}`}<ol>${(q.solution||[]).map((s)=>`<li>${mx(s)}</li>`).join("")}</ol>${q.faster_method?`<p><b>Faster:</b> ${esc(q.faster_method)}</p>`:""}${!q.withdrawn&&!q.correct&&q.twin_id&&q.misconception?`<button class="btn hi" data-beat-twin="${esc(q.twin_id)}" data-misconception="${esc(q.misconception)}">Practise this exact mistake</button>`:""}${!q.withdrawn&&!q.correct&&canCheckWorking(r.cartridge||S.exam)?`<button class="btn ghost" data-check-item="${esc(q.id)}" data-check-question="${esc(q.question)}">Check my working</button>`:""}${!q.withdrawn&&!q.correct&&q.attempt_id&&canTalkThrough(q.cartridge||r.cartridge||S.exam)?`<button class="btn hi" data-tutor="${q.attempt_id}">Talk it through</button>`:""}${q.withdrawn?"":qActs(q.cartridge||r.cartridge||S.exam,q.id)}</details>`).join("")}`);
+  ${q.why?`<p><span class="mark">${esc(q.why)}</span></p>`:""}`}<ol>${(q.solution||[]).map((s)=>`<li>${mx(s)}</li>`).join("")}</ol>${q.faster_method?`<p><b>Faster:</b> ${esc(q.faster_method)}</p>`:""}${!q.withdrawn&&!q.correct&&canCheckWorking(r.cartridge||S.exam)?`<button class="btn hi" data-check-item="${esc(q.id)}" data-check-question="${esc(q.question)}">Show me where I went wrong</button>`:""}${!q.withdrawn&&!q.correct&&q.twin_id&&q.misconception?`<button class="btn ${canCheckWorking(r.cartridge||S.exam)?"ghost":"hi"}" data-beat-twin="${esc(q.twin_id)}" data-misconception="${esc(q.misconception)}">Practise this exact mistake</button>`:""}${!q.withdrawn&&!q.correct&&q.attempt_id&&canTalkThrough(q.cartridge||r.cartridge||S.exam)?`<button class="btn ghost" data-tutor="${q.attempt_id}">Talk it through</button>`:""}${q.withdrawn?"":qActs(q.cartridge||r.cartridge||S.exam,q.id)}</details>`).join("")}`);
   pendPanelFill();bindQActs($("#main"));
   $$("[data-tutor]").forEach((b)=>b.onclick=()=>startTutor(+b.dataset.tutor));
   $$("[data-check-item]").forEach((b)=>b.onclick=()=>openCheckForQuestion(b.dataset.checkItem,b.dataset.checkQuestion,r.cartridge||S.exam));
@@ -3319,7 +3523,7 @@ async function saveExam({fam,mod=null,cartridge=null,date=null,target=null,hours
   const F=FAMILIES[fam];
   await api("/v1/goals",{method:"PUT",body:JSON.stringify({exam:fam,target:F.min!=null?target:null,test_date:date||null,hours_per_week:hours})});
   S.me={...(S.me||{}),...await api("/v1/me",{method:"PATCH",body:JSON.stringify({exam:examId(fam,mod),exam_date:date||null})})};
-  S.exam=cartridge&&F.sections.includes(cartridge)?cartridge:F.sections.includes(S.exam)?S.exam:F.first;S.hasGoal=true;save();store.set("pz_exam_acct",examId(fam,mod));
+  S.exam=cartridge&&liveSections(F).includes(cartridge)?cartridge:liveSections(F).includes(S.exam)?S.exam:F.first;S.hasGoal=true;save();store.set("pz_exam_acct",examId(fam,mod));
 }
 async function viewWelcome(arg){
   loading("#home",2);
@@ -3336,7 +3540,7 @@ function welcomeExam(me){
   const c=me.consent||{},waiting=["none","pending","declined","revoked"].includes(c.state);
   shell("#home",`<div class="onb">${onbSteps(0)}<h1>Which exam are you preparing for?</h1><p class="muted">Pick one. You can change it any time in Settings; your plan and practice follow.</p>${S.demo||demoRead()?`<p class="small muted" id="demonote">You tried the site demo, so we picked that exam for you. The demo is not counted as your own work; your baseline starts from your own answers.</p>`:""}
   ${waiting?`<div class="panel" role="status"><b>Practice and mock exams work straight away.</b> <span class="small">The AI features switch on once a parent or guardian approves. ${c.state==="pending"?"We have emailed them.":'<a href="#settings/consent">Ask a parent or guardian</a>'}</span></div>`:""}
-  <form id="wf" novalidate><fieldset><legend class="sr">Exam</legend><div class="cards">${openFams().map(([k,F])=>`<label class="rcard"><input type="radio" name="fam" value="${k}" ${WZ.fam===k?"checked":""}><span><b>${esc(F.name)}</b><span class="small muted">${esc(F.blurb)}</span></span></label>`).join("")}</div></fieldset>
+  <form id="wf" novalidate><fieldset><legend class="sr">Exam</legend><div class="cards">${openFams().map(([k,F])=>`<label class="rcard"><input type="radio" name="fam" value="${k}" ${WZ.fam===k?"checked":""}><span><b>${esc(famOpenName(F))}</b>${famOpenBlurb(F)?`<span class="small muted">${esc(famOpenBlurb(F))}</span>`:""}</span></label>`).join("")}</div></fieldset>
   <fieldset id="modset" ${WZ.fam==="ielts"?"":"hidden"}><legend>Which IELTS test?</legend><div class="cards">${Object.entries(FAMILIES.ielts.modules).map(([k,t])=>`<label class="rcard"><input type="radio" name="mod" value="${k}" ${WZ.mod===k?"checked":""}><span><b>${t}</b><span class="small muted">${k==="academic"?"For university study and professional registration":"For work, migration and school"}</span></span></label>`).join("")}</div></fieldset>
   <p class="err" id="werr" role="alert"></p><div class="row"><button class="btn" id="wnext">Continue</button><a class="btn ghost" href="#home" id="wlater">Set up later</a></div></form></div>`,{title:"Choose your exam"});
   onbTrack(1);
@@ -3532,13 +3736,84 @@ async function viewMastery(){
 }
 async function viewConcept(skill){
   loading("#mastery",2);
-  const c=await api(`/v1/concepts/${skill}?cartridge=${S.exam}`);
+  const rev=REV_EXAMS.has(S.exam);
+  const [c,note,ta]=await Promise.all([api(`/v1/concepts/${skill}?cartridge=${S.exam}`),
+    rev?api(`/v1/revision/notes/${encodeURIComponent(skill)}?cartridge=${S.exam}`).catch(()=>null):null,
+    rev?api(`/v1/revision/trap-alerts?cartridge=${S.exam}&skill=${encodeURIComponent(skill)}`).catch(()=>null):null]);
   shell("#mastery",`<p><a href="#mastery">All skills</a></p><h1>${esc(c.name)}</h1><p class="muted">${esc(c.area)}${c.mastery.level?` · ${c.mastery.level}`:""}</p>
+  ${trapAlertsHtml(ta&&ta.alerts)}
+  ${note?noteHtml(note):""}
   ${c.key_idea?`<div class="panel"><h2 style="margin-top:0">The key idea</h2><p style="font-size:19px">${esc(c.key_idea)}</p></div>`:""}
   ${c.worked_example?`<div class="panel"><h2 style="margin-top:0">Worked example</h2><div class="qtext">${esc(c.worked_example.question)}</div>${Object.entries(c.worked_example.choices||{}).map(([k,v])=>`<div class="small">(${k}) ${mx(v)}</div>`).join("")}<ol>${c.worked_example.solution.map((s)=>`<li>${esc(s)}</li>`).join("")}</ol>${c.worked_example.faster_method?`<p><b>Faster:</b> ${esc(c.worked_example.faster_method)}</p>`:""}</div>`:""}
   ${c.traps.length?`<div class="panel"><h2 style="margin-top:0">Traps to watch for</h2><ul class="list">${c.traps.map((t)=>`<li><span class="mark">${esc(t.name)}</span>${t.check?`<div class="small muted">Ask yourself: ${esc(t.check)}</div>`:""}</li>`).join("")}</ul></div>`:""}
-  <button class="btn" id="go">Practise this skill</button>`);
+  <div class="row"><button class="btn" id="go">Practise this skill</button>${rev?`<a class="btn ghost" href="#revise">Revise: sheet, flashcards, strategy</a>`:""}</div>`);
   $("#go").onclick=()=>startPractice({mode:"skill",skill,length:8});
+}
+/* backlog 6: two-minute notes, trap alerts, strategy cards, my revision sheet and flashcards (SAT Math, GRE Quant,
+   GMAT Quant). Notes and strategy are the same for everyone; alerts, the sheet and the cards are the student's own. */
+const REV_EXAMS=new Set(["sat_math","gre_quant","gmat_quant"]);
+const reviewLine=(r)=>`<p class="small muted" data-review>Written by ${esc(r.by)}, ${esc(r.date_label)}${r.status==="pending review"?", pending review":""}.</p>`;
+function noteHtml(n){
+  const ex=n.example,t=n.trap;
+  return `<div class="panel" id="twominute" data-note="${esc(n.skill)}"><h2 style="margin-top:0">Two-minute note</h2>
+  <p style="font-size:19px"><b>Rule.</b> ${mx(n.rule)}</p>
+  <h3>Worked example</h3><div class="qtext">${mx(ex.question)}</div>${Object.entries(ex.choices||{}).map(([k,v])=>`<div class="small">(${k}) ${mx(v)}</div>`).join("")}
+  <ol class="revlines">${ex.solution.map((s)=>`<li>${mx(s)}</li>`).join("")}</ol><p class="small muted">Every line above is checked by Prepzy's working checker.</p>
+  <h3>Trap</h3><p><span class="mark">${mx(t.text)}</span></p>${t.wrong_line?`<p class="small">Looks like: <s>${mx(t.wrong_line)}</s></p>`:""}${t.misconception?`<p class="small muted">Named mistake: ${esc(t.misconception.name)}</p>`:""}
+  <p><b>Check.</b> ${mx(n.check)}</p>${reviewLine(n.review)}</div>`;
+}
+function trapAlertsHtml(alerts){
+  if(!alerts||!alerts.length)return"";
+  return `<div class="panel" id="trapalerts" role="region" aria-label="Trap alerts"><h2 style="margin-top:0">${ic("flag",20)} Trap alerts</h2><p class="small muted">You repaired these. A fixed mistake is the one that sneaks back, so watch for it.</p><ul class="list">${alerts.map((a)=>`<li data-alert="${esc(a.misconception.id)}"><b>${esc(a.title)}</b><span class="small muted" style="display:block">${esc(a.skill_name)}</span><div>Watch for: ${mx(a.watch_for)}</div>${a.check?`<div class="small">Ask yourself: ${mx(a.check)}</div>`:""}${a.note_available?`<a class="small" href="#concept/${esc(a.skill)}">Read the two-minute note</a>`:""}</li>`).join("")}</ul></div>`;
+}
+const REV_TABS=[["sheet","My revision sheet"],["cards","Flashcards"],["strategy","Strategy"],["notes","Two-minute notes"]];
+async function viewRevise(tab){
+  tab=REV_TABS.some(([k])=>k===tab)?tab:"sheet";
+  const head=`<h1>Revise</h1>${examPicker()}<nav class="row revtabs" aria-label="Revision">${REV_TABS.map(([k,t])=>`<a class="btn ${k===tab?"":"ghost"}" href="#revise/${k}"${k===tab?' aria-current="page"':""}>${t}</a>`).join("")}</nav>`;
+  if(!REV_EXAMS.has(S.exam)){
+    shell("#learning",head+`<div class="panel"><p>Revision notes, strategy cards and flashcards cover SAT Math, GRE Quant and GMAT Quant. Pick one of those sections.</p></div>`,{title:"Revise"});bindExam(()=>viewRevise(tab));return;
+  }
+  loading("#learning",2);
+  const q=`cartridge=${encodeURIComponent(S.exam)}`;
+  let body="";
+  if(tab==="sheet"){
+    const d=await api(`/v1/revision/sheet?${q}`);
+    body=d.items.length?`<div class="row noprint"><button type="button" class="btn" id="printsheet">${ic("book",18)}Print or save as PDF</button></div>
+    <div class="panel" id="revsheet"><h2 style="margin-top:0">My revision sheet: ${esc(EXAMS[S.exam]||S.exam)}</h2><p class="small muted">${esc(d.note)} Made ${esc(new Date().toLocaleDateString())}.</p>
+    <ol class="sheetlist">${d.items.map((it)=>`<li data-sheet="${esc(it.mistake_id)}"><h3>${esc(it.name)}</h3><p class="small muted">${esc(it.skill_name)} · ${it.times===1?"seen once":`seen ${it.times} times`}</p>${it.rule?`<p><b>Rule.</b> ${mx(it.rule)}</p>`:""}${sheetExample(it.example)}</li>`).join("")}</ol></div>`
+    :empty("Nothing to revise yet","Your revision sheet lists the five mistakes you repeat most. It fills in as you practise and check your working.",`<a class="btn" href="#practice">${ic("play",18)}Start practising</a>`,"book");
+  }else if(tab==="cards"){
+    const d=await api(`/v1/revision/flashcards?${q}`);
+    body=d.cards.length?`<div class="panel" id="flash" aria-live="polite"></div><p class="small muted">${esc(d.note)}${d.without_correction?` ${d.without_correction===1?"One wrong line has":d.without_correction+" wrong lines have"} no checked correction yet, so ${d.without_correction===1?"it is":"they are"} not a card.`:""}</p>`
+    :empty("No flashcards yet","Flashcards are made from lines in your own working that Prepzy proved wrong, with the corrected line on the back. Check some working to make your first card.",`<a class="btn" href="#check">Check my working</a>`,"book");
+    C.revCards=d.cards;C.revAt=0;C.revFlip=false;
+  }else if(tab==="strategy"){
+    const d=await api(`/v1/revision/strategy?${q}`),p=d.pacing;
+    body=`<div class="grid2">${d.cards.map((c)=>`<div class="panel" data-strategy><h2 style="margin-top:0">${esc(c.title)}</h2><p>${esc(c.body)}</p>${c.example?`<p class="small"><b>Example.</b> ${mx(c.example)}</p>`:""}</div>`).join("")}</div>
+    <div class="panel"><h2 style="margin-top:0">Pacing: ${esc(p.exam)}</h2><div class="tbl-wrap revwrap" tabindex="0" role="region" aria-label="Pacing table"><table class="ltable" id="pacing"><thead><tr><th>Section</th><th>Questions</th><th>Minutes</th><th>Average per question</th><th>Halfway check</th></tr></thead><tbody>${p.sections.map((s)=>`<tr><th scope="row">${esc(s.name)}</th><td class="num">${s.questions}</td><td class="num">${s.minutes}</td><td class="num">${Math.floor(s.seconds_per_question/60)} min ${s.seconds_per_question%60} s</td><td>Question ${s.halfway.question} with about ${s.halfway.minutes_left} minutes left</td></tr>`).join("")}</tbody></table></div><p class="small muted">${esc(p.note)}</p></div>
+    <p class="small muted">${esc(d.note)}</p>${reviewLine(d.review)}`;
+  }else{
+    const d=await api(`/v1/revision/notes?${q}`);
+    body=`<div class="panel"><p class="small muted">One note per skill: the rule, one worked example and one trap. ${reviewLine(d.review).replace(/<\/?p[^>]*>/g,"")}</p><ul class="list">${d.notes.map((n)=>`<li class="row"><span class="grow"><b>${esc(n.name)}</b><span class="small muted" style="display:block">${mx(n.rule)}</span></span><a class="btn ghost" href="#concept/${esc(n.skill)}">Open</a></li>`).join("")}</ul></div>`;
+  }
+  shell("#learning",head+body,{title:"Revise"});
+  bindExam(()=>viewRevise(tab));
+  const pb=$("#printsheet");if(pb)pb.onclick=()=>window.print();
+  if(tab==="cards"&&C.revCards.length)drawCard();
+}
+function sheetExample(e){
+  if(!e)return"";
+  if(e.source==="your_working")return `<p class="small">From your working:</p><p><s>${mx(e.wrong_line)}</s>${e.corrected?` <span aria-hidden="true">→</span><span class="sr">corrected to</span> <b>${mx(e.corrected)}</b>`:""}</p>`;
+  return `<p class="small">Example (Prepzy note, ${esc(e.review)}):</p><div class="qtext">${mx(e.question)}</div><ol class="revlines">${e.solution.map((s)=>`<li>${mx(s)}</li>`).join("")}</ol>`;
+}
+function drawCard(){
+  const cs=C.revCards,i=C.revAt,c=cs[i],box=$("#flash");if(!box||!c)return;
+  box.innerHTML=`<p class="small muted">Card ${i+1} of ${cs.length} · ${esc(c.skill_name)}</p>
+  <div class="flashcard" data-side="${C.revFlip?"back":"front"}">${C.revFlip?`<p class="small muted">Corrected${c.back.corrected_source==="your_rewrite"?" (your checked rewrite)":""}</p><p class="flashline"><b>${mx(c.back.corrected)}</b></p>${c.back.mistake?`<p class="small">Mistake: ${esc(c.back.mistake)}</p>`:""}${c.back.rule?`<p><b>Rule.</b> ${mx(c.back.rule)}</p>`:""}`:`<p class="small muted">You wrote</p><p class="flashline">${mx(c.front)}</p><p class="small">What should this line be?</p>`}</div>
+  <div class="row"><button type="button" class="btn ghost" id="fprev"${i===0?" disabled":""}>Previous</button><button type="button" class="btn" id="fflip" aria-pressed="${C.revFlip}">${C.revFlip?"Show my line":"Show the answer"}</button><button type="button" class="btn ghost" id="fnext"${i===cs.length-1?" disabled":""}>Next</button></div>`;
+  $("#fflip").onclick=()=>{C.revFlip=!C.revFlip;drawCard();$("#fflip").focus()};
+  $("#fprev").onclick=()=>{C.revAt=Math.max(0,i-1);C.revFlip=false;drawCard();$("#fflip").focus()};
+  $("#fnext").onclick=()=>{C.revAt=Math.min(cs.length-1,i+1);C.revFlip=false;drawCard();$("#fflip").focus()};
 }
 const LADDER=[["twin","2 fresh questions on your own"],["review","Delayed review (3 days later)"],["transfer","A different kind of question"],["mastered","Mastered"]];
 const STATE_LABEL={detected:"Spotted once",diagnosed:"Pattern confirmed",practising:"Practising",reopened:"Came back: practising again",review_due:"Review scheduled",provisionally_mastered:"Transfer check next",mastered:"Mastered"};
@@ -3627,11 +3902,13 @@ const northStarHtml=(n)=>`<div class="panel"><h2 style="margin-top:0">Do fixed m
 const MEM_GOOD=new Set(["twin_passed","review_passed","transfer_passed","mastered"]),MEM_BAD=new Set(["first_seen","recurrence","came_back","twin_missed","review_missed","transfer_missed"]);
 const memDay=(t)=>{const d=new Date(t);return isNaN(d)?esc(String(t).slice(0,10)):d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
 const memRate=(r)=>r&&r.n?`${r.k} of ${r.n} right (${pct(r.rate)}, range ${band(r.interval)})`:"no answers yet";
-function memTimeline(d){
+/* backlog 5: the likely type of each mistake (by rule, from stored signals) and the skills read-out */
+const memTypeOf=(ins,id)=>{const p=ins&&ins.mistake_types?ins.mistake_types.patterns.find((x)=>x.mistake_id===id):null;return p&&p.type!=="unclear"?p.label:""};
+function memTimeline(d,ins){
   if(!d.entries.length)return empty("No mistakes remembered yet","When you slip in practice or a mock, Prepzy remembers the mistake here and tracks it until it is fixed for good.",`<a class="btn" href="#practice">Start practising</a>`,"history");
   const s=d.summary;
   return `<div class="memstats"><div><b>${s.open}</b>open</div><div><b>${s.in_review}</b>in review</div><div><b>${s.mastered}</b>mastered</div><div><b>${s.cross_exam}</b>seen in more than one exam</div></div><p class="small muted">${esc(d.note)}</p>
-  ${d.entries.map((e)=>`<details class="panel"${e.state==="reopened"?" open":""}><summary><span class="row"><b class="grow">${e.misconception?`<span class="mark">${esc(e.name)}</span>`:esc(e.name)}</b><span class="level${e.state==="mastered"?" mastered":e.state==="reopened"?" learning":""}">${esc(e.state_label)}</span></span>
+  ${d.entries.map((e)=>`<details class="panel"${e.state==="reopened"?" open":""}><summary><span class="row"><b class="grow">${e.misconception?`<span class="mark">${esc(e.name)}</span>`:esc(e.name)}</b>${memTypeOf(ins,e.mistake_id)?`<span class="level" data-mtype>${esc(memTypeOf(ins,e.mistake_id))}</span>`:""}<span class="level${e.state==="mastered"?" mastered":e.state==="reopened"?" learning":""}">${esc(e.state_label)}</span></span>
     <span class="small muted">${e.exams.map((x)=>esc(x.name)).filter((v,i,a)=>a.indexOf(v)===i).join(", ")} · first seen ${memDay(e.first_seen)} · made ${e.occurrences}× · ${e.twins_solved} fresh question${e.twins_solved===1?"":"s"} solved${e.came_back?` · came back ${e.came_back}×`:""}</span></summary>
     ${e.why?`<p>${esc(e.why)}</p>`:""}${e.fix?`<p class="small"><b>Instead:</b> ${esc(e.fix)}</p>`:""}
     ${e.clean_streak>=2?`<p class="small">Your last <b>${e.clean_streak}</b> answers on this skill were right.</p>`:""}${e.reviews.next_due?`<p class="small">Next review opens ${memDay(e.reviews.next_due)}.</p>`:""}
@@ -3661,15 +3938,31 @@ function memPatterns(p){
     ${x.evidence.examples&&x.evidence.examples.careless.length?`<p class="small muted">Example of a likely careless miss: ${esc(x.evidence.examples.careless[0].exam)}, ${esc(x.evidence.examples.careless[0].skill_record)}.</p>`:""}
     <p class="small muted">${esc(x.evidence.definition||"")}</p></div>`).join("")}`;
 }
+function memSkills(d){
+  const sk=d.skills||[],mt=d.mistake_types||{},ih=d.input_habit||{};
+  const conf=(s)=>s.confidence==="early guess"?"early guess, few answers":s.confidence;
+  const skills=sk.length?`<div class="panel" id="memsk"><h2 style="margin-top:0">Skills: how sure we are</h2><ul class="list">${sk.map((s)=>`<li><div class="row"><b class="grow">${esc(s.skill_name)}</b><span class="level">${pct(s.mastery)} right</span></div>
+    <div class="small muted">${s.correct} of ${s.answers} answers · likely range ${band(s.interval)} · ${esc(conf(s))}</div>
+    <div class="small muted">Pace: ${s.pace.median_seconds!=null?`typically ${s.pace.median_seconds}s against about ${s.pace.expected_seconds}s per question on the exam, ${esc(s.pace.label)}`:esc(s.pace.label)}</div></li>`).join("")}</ul>
+    <p class="small muted">The range narrows as you answer more. An estimate from your own answers, not an official score.</p></div>`
+    :empty("No skill estimates yet","Answer a few practice questions and Prepzy shows, per skill, how often you are right and how sure that estimate is.",`<a class="btn" href="#practice">Practise</a>`,"history");
+  const T=["concept_gap","procedural_slip","careless_reading","time_pressure"];
+  const types=`<div class="panel" id="memtypes"><h2 style="margin-top:0">What kind of mistakes</h2>${mt.wrong_answers?`<ul class="list">${T.map((t)=>`<li><div class="row"><b class="grow">${esc(mt.labels[t])}</b><span class="level">${mt.counts[t]} of ${mt.wrong_answers}</span></div>${mt.advice?`<div class="small">${esc(mt.advice[t])}</div>`:""}</li>`).join("")}</ul>${mt.counts.unclear?`<p class="small muted">Not clear yet: ${mt.counts.unclear}.</p>`:""}
+    ${(mt.recent||[]).length?`<p class="small"><b>Latest:</b> ${esc(mt.recent[0].skill_name)}, likely ${esc(mt.recent[0].label.toLowerCase())}${mt.recent[0].signals.length?` (${esc(mt.recent[0].signals.join("; "))})`:""}.</p>`:""}`:`<p class="small muted">No wrong answers to sort yet.</p>`}<p class="small muted">${esc(mt.definition||"")}</p></div>`;
+  const ML={typed:"Typed",photo:"Photo",pen:"Pen"};
+  const habit=`<div class="panel" id="memhabit"><h2 style="margin-top:0">How you check your working</h2>${ih.checks?`<ul class="list">${ih.modes.map((m)=>`<li><div class="row"><b class="grow">${ML[m.mode]||esc(m.mode)}</b><span class="level">${m.checks} check${m.checks===1?"":"s"} (${pct(m.share)})</span></div><div class="small muted">Needed another step: ${m.needed_another_step} of ${m.checks} (${pct(m.friction)})</div></li>`).join("")}</ul>`:`<p class="small muted">You have not checked any working yet.</p>`}<p class="small muted">${esc(ih.definition||"")}</p></div>`;
+  return `<p class="small muted">${esc(d.note||"")}${d.since?` Counting from your reset on ${memDay(d.since)}.`:""}</p>${skills}${types}${habit}<p class="small"><a href="#settings/memory">What Prepzy remembers, and how to reset it</a></p>`;
+}
 async function viewMemory(arg){
-  const tab=["week","patterns"].includes(arg)?arg:"timeline";
+  const tab=["week","patterns","skills"].includes(arg)?arg:"timeline";
   loading("#memory",3);
   const tz=-new Date().getTimezoneOffset();
-  const d=tab==="week"?await api("/v1/memory/weekly"):tab==="patterns"?await api(`/v1/memory/patterns?tz_minutes=${tz}`):await api("/v1/memory");
-  const tabs=[["timeline","Every mistake"],["week","This week"],["patterns","Patterns"]];
+  const d=tab==="week"?await api("/v1/memory/weekly"):tab==="patterns"?await api(`/v1/memory/patterns?tz_minutes=${tz}`):tab==="skills"?await api("/v1/memory/insights"):await api("/v1/memory");
+  const ins=tab==="timeline"?await api("/v1/memory/insights").catch(()=>null):null;
+  const tabs=[["timeline","Every mistake"],["week","This week"],["patterns","Patterns"],["skills","Skills and habits"]];
   shell("#memory",`<h1>My mistakes memory</h1><p class="muted">Everything Prepzy remembers about your mistakes, across all your exams: when each one first appeared, every time it came back, what you did to fix it, and where it stands now.</p>
   <nav class="tabs" aria-label="Mistakes memory sections">${tabs.map(([k,t])=>`<a class="tabbtn" href="#memory${k==="timeline"?"":"/"+k}" aria-selected="${k===tab}"${k===tab?' aria-current="page"':""} style="text-decoration:none;display:inline-flex;align-items:center">${t}</a>`).join("")}</nav>
-  ${tab==="week"?memWeek(d):tab==="patterns"?memPatterns(d):memTimeline(d)}`);
+  ${tab==="week"?memWeek(d):tab==="patterns"?memPatterns(d):tab==="skills"?memSkills(d):memTimeline(d,ins)}`);
   if(tab==="week")track("weekly_report_seen",{has_items:["mastered","no_longer_wrong","came_back","still_working","new"].some((k)=>(d[k]||[]).length)?1:0});
   const f=$("#wkf");if(f)f.onsubmit=async(e)=>{e.preventDefault();try{const o=await api("/v1/memory/weekly/email",{method:"PUT",body:JSON.stringify({weekly_email:$("#wke").checked})});toast(o.weekly_email?"Weekly email is on.":"Weekly email is off.",{kind:"ok"})}catch(err){showError(err)}};
 }
@@ -3739,6 +4032,7 @@ async function viewFix(mid){
       if(onb.get()==="diag"){onbTrack(6,"finish");$("#fb").insertAdjacentHTML("beforeend",`<div class="panel" style="margin-top:12px"><b>That is the loop:</b> <span class="small">answer, see the exact mistake, beat it on a fresh question. One last setup step.</span><div class="row" style="margin-top:8px"><a class="btn" href="#welcome/pass">Continue setup</a></div></div>`)}
       if(S.winMid===mid&&r.correct)$("#fb").insertAdjacentHTML("beforeend",`<p><a class="btn hi" href="#win">See your before and after</a></p>`);
       const ag=$("#again");if(ag)ag.onclick=()=>viewFix(mid);
+      if(r.correct&&r.counted&&onb.get()!=="diag")ratePrompt($("#fb"),{screen:m.next_step.action==="twin"?"twin_success":"fix_success",exam:m.cartridge||S.exam,input_mode:wk?"typed":"answer"});
     }catch(e){showError(e)}};
 }
 
@@ -3974,13 +4268,25 @@ function installPanel(){
   else inner=`<p class="muted">Your browser's menu has an <b>Install</b> or <b>Add to Home screen</b> option once you have used Prepzy for a bit.</p>`;
   return `<section class="panel"><h2 style="margin-top:0">Install the app</h2>${inner}</section>`;
 }
+/* backlog 5: what Prepzy remembers about the student, and (when switched on) a confirmed reset of it */
+async function memRememberedMount(focus){
+  const box=$("#memrem");if(!box)return;
+  let r;try{r=await api("/v1/memory/remembered")}catch(x){box.innerHTML=`<h2 id="memrem-h" style="margin-top:0">What Prepzy remembers</h2><p class="small muted">This could not be loaded just now.</p>`;return}
+  box.innerHTML=`<h2 id="memrem-h" style="margin-top:0" tabindex="-1">What Prepzy remembers</h2><ul class="list small">${r.items.map((i)=>`<li><div class="row"><span class="grow">${esc(i.label)}</span><b>${i.count}</b></div><div class="muted">${i.cleared_by_reset?"Cleared by a reset":"Kept by a reset"}</div></li>`).join("")}</ul>
+    ${r.last_reset?`<p class="small muted">Last reset: ${memDay(r.last_reset)}.</p>`:""}<p class="small muted">${esc(r.what_reset_keeps)} ${esc(r.erasure)}</p>
+    ${r.can_reset?`<button type="button" class="btn danger ghost" id="memreset">Reset what Prepzy remembers…</button>`:`<p class="small muted">Resetting is not switched on for your account yet.</p>`}<p class="small"><a href="#memory/skills">See your skills and habits</a></p>`;
+  if(focus){const h=$("#memrem-h");if(h){h.scrollIntoView({block:"start"});h.focus({preventScroll:true})}}
+  const b=$("#memreset");if(b)b.onclick=async()=>{
+    if(!await confirmDialog({title:"Reset what Prepzy remembers?",message:"Your mistake patterns, their reviews, your skill estimates and the read-outs from your answers are cleared, and Prepzy starts learning about you again from your next answer. Your account and your practice and mock history stay. This cannot be undone.",confirmLabel:"Reset memory",danger:true}))return;
+    await busyButton(b,"Resetting…",async()=>{try{await post("/v1/memory/reset",{confirm:"RESET"});toast("Done. Prepzy starts again from your next answer.",{kind:"ok"});memRememberedMount(true)}catch(x){showError(x)}})};
+}
 async function viewSettings(arg){
   loading("#settings",3);
-  const [me,p,cons,ai]=await Promise.all([api("/v1/me"),api("/v1/notifications/preferences"),api("/v1/me/consents"),api("/v1/assistant/status").catch(()=>null)]);
+  const [me,p,cons,ai,hwo]=await Promise.all([api("/v1/me"),api("/v1/notifications/preferences"),api("/v1/me/consents"),api("/v1/assistant/status").catch(()=>null),api("/v1/me/handwriting-images").catch(()=>null)]);
   const c=me.consent||{state:"unknown_age"},theme=store.get("pz_theme")||"system";
   const fam0=familyOf(me.exam)||familyOf(S.exam)||"sat",mod0=moduleOf(me.exam)||"academic";
   shell("#settings",`<h1>Settings</h1>
-  <form class="panel" id="ex" novalidate><h2 style="margin-top:0">Your exam</h2><label for="exf">Exam</label><select id="exf">${openFams().map(([k,F])=>`<option value="${k}" ${k===fam0?"selected":""}>${esc(F.name)}</option>`).join("")}</select>
+  <form class="panel" id="ex" novalidate><h2 style="margin-top:0">Your exam</h2><label for="exf">Exam</label><select id="exf">${openFams().map(([k,F])=>`<option value="${k}" ${k===fam0?"selected":""}>${esc(famOpenName(F))}</option>`).join("")}</select>
   <div id="exmw" ${fam0==="ielts"?"":"hidden"}><label for="exm">IELTS test</label><select id="exm">${Object.entries(FAMILIES.ielts.modules).map(([k,t])=>`<option value="${k}" ${k===mod0?"selected":""}>${t}</option>`).join("")}</select></div>
   <label for="exs">Section to practise first</label><select id="exs"></select>
   <label for="dt">Exam date</label><input id="dt" type="date" min="${dayPlus(1)}" max="${dayPlus(730)}" value="${esc(me.exam_date||"")}" aria-describedby="exerr">
@@ -3990,6 +4296,7 @@ async function viewSettings(arg){
   ${consentPanel(c)}
   ${waPanel()}
   ${aiAllowancePanel(ai)}
+  ${hwo&&hwo.offered?`<section class="panel" aria-labelledby="hw-h"><h2 id="hw-h" style="margin-top:0">Handwritten pages</h2>${hwOptinHtml(hwo,true)}</section>`:""}
   <form class="panel" id="mf"><h2 style="margin-top:0">Email</h2><p class="small muted">Account, security and receipt emails always arrive.</p><label class="check" for="mkt"><input type="checkbox" id="mkt" ${cons.marketing_email.granted?"checked":""}> ${esc(cons.marketing_email.text)}</label><button class="btn" style="margin-top:12px">Save email choice</button></form>
   <form class="panel" id="nf"><h2 style="margin-top:0">Notifications</h2><p class="small muted">Payment and account messages always arrive. These control reminders and progress messages.</p>
   <label class="check" for="rem"><input type="checkbox" id="rem" ${p.reminders?"checked":""}> Practice reminders</label><label class="check" for="pro"><input type="checkbox" id="pro" ${p.progress?"checked":""}> Progress and results</label>
@@ -4001,9 +4308,10 @@ async function viewSettings(arg){
   ${me.has_password?`<form class="panel" id="pwf"><h2 style="margin-top:0">Password</h2><label for="pwc">Current password</label><input id="pwc" type="password" autocomplete="current-password" required><label for="pwn">New password (8+ characters)</label><input id="pwn" type="password" autocomplete="new-password" minlength="8" required><button class="btn" style="margin-top:12px">Change password</button></form>`
    :`<section class="panel"><h2 style="margin-top:0">Password</h2><p>You signed in with Google or Apple, so this account has no password yet. Some actions, such as erasing your account, ask for one. We can email you a link to set one.</p><button class="btn" id="setpw">Email me a link to set a password</button></section>`}
   <section class="panel"><h2 style="margin-top:0">Your devices</h2><p class="small muted">Signed in somewhere you no longer use? End every session, on every device, including this one.</p><button class="btn ghost" id="outall">Sign out of all devices</button></section>
+  <section class="panel" id="memrem" aria-labelledby="memrem-h"><h2 id="memrem-h" style="margin-top:0">What Prepzy remembers</h2><p class="small muted">Loading…</p></section>
   <section class="panel"><h2 style="margin-top:0">Your data</h2><p class="small muted">Download everything Prepzy stores about you, or erase your account and all of it.</p><div class="row"><button class="btn ghost" id="exp">Download my data</button><button class="btn danger ghost" id="erase">Erase my account…</button></div></section>
   <button class="btn ghost" id="out">${ic("logout",18)}Sign out</button>`);
-  const secs=()=>{const F=FAMILIES[$("#exf").value];$("#exmw").hidden=$("#exf").value!=="ielts";$("#exs").innerHTML=F.sections.map((k)=>`<option value="${k}" ${k===S.exam?"selected":""}>${esc(EXAMS[k])}</option>`).join("")};
+  const secs=()=>{const F=FAMILIES[$("#exf").value];$("#exmw").hidden=$("#exf").value!=="ielts";$("#exs").innerHTML=liveSections(F).map((k)=>`<option value="${k}" ${k===S.exam?"selected":""}>${esc(EXAMS[k])}</option>`).join("")};
   $("#exf").onchange=secs;secs();
   onSubmit("#ex",async()=>{const err=$("#exerr");err.textContent="";const fam=$("#exf").value,d=$("#dt").value,bad=dateProblem(d);if(bad){err.textContent=bad;$("#dt").focus();return}
     const g=(await api("/v1/goals")).goal,same=g&&familyOf(g.exam)===fam,t=same&&g.target!=null&&!targetProblem(fam,g.target)?g.target:null;
@@ -4025,6 +4333,8 @@ async function viewSettings(arg){
   const sp=$("#setpw");if(sp)sp.onclick=()=>busyButton(sp,"Sending…",async()=>{try{await post("/v1/auth/forgot",{email:me.email});toast("If the email is delivered, the link is on its way. It works once for 30 minutes.",{kind:"ok"})}catch(x){showError(x)}});
   $("#exp").onclick=()=>busyButton($("#exp"),"Preparing…",async()=>{try{const data=await api("/v1/me/export");const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="prepzy-export.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(x){showError(x)}});
   $("#erase").onclick=()=>eraseFlow(me);
+  hwOptinMount("settings");
+  memRememberedMount(arg==="memory");
   waMount(me);
   if(arg==="phone"){const h=$("#wa-h");if(h){h.scrollIntoView({block:"start"});h.focus({preventScroll:true})}}
   if(arg==="consent"){const h=$("#consent-h");if(h){h.scrollIntoView({block:"start"});h.focus({preventScroll:true})}}
@@ -4058,7 +4368,7 @@ async function route(){
   if(name!=="check"&&C.photoThumbs&&C.photoThumbs.length)clearPhotoThumbs();
   navFocus=!firstRoute;firstRoute=false;
   const views={auth:()=>viewAuth("signup"),signin:()=>viewAuth("signin"),forgot:viewForgot,reset:()=>viewReset(arg),guardian:()=>viewGuardian(arg),sso:()=>viewSsoExchange(arg),"sso-error":()=>viewSsoError(arg),age:viewAge,phone:viewPhone,
-    home:viewHome,win:viewWin,welcome:()=>viewWelcome(arg),check:()=>viewCheck(arg),solve:()=>viewSolve(arg),learning:viewLearning,practice:viewPractice,mocks:viewMocks,exam:()=>viewExam(arg),results:()=>viewResults(arg),mastery:viewMastery,concept:()=>viewConcept(arg),
+    home:viewHome,win:viewWin,welcome:()=>viewWelcome(arg),check:()=>viewCheck(arg),solve:()=>viewSolve(arg),learning:viewLearning,practice:viewPractice,mocks:viewMocks,exam:()=>viewExam(arg),results:()=>viewResults(arg),mastery:viewMastery,concept:()=>viewConcept(arg),revise:()=>viewRevise(arg),
     notebook:viewNotebook,mistakes:()=>{history.replaceState(null,"","#notebook");return viewNotebook()},me:viewMe,memory:()=>viewMemory(arg),fix:()=>viewFix(arg),plan:viewPlan,progress:viewProgress,writing:()=>viewWriting(arg),speaking:viewSpeaking,verify:()=>viewVerify(arg),tutor:()=>viewTutor(arg),inbox:viewInbox,plans:viewPlans,soon:viewSoon,paid:()=>{toast("Payment received. Your pass is active.",{kind:"ok"});go("#home")},settings:()=>viewSettings(arg)};
   try{
     if(!views[name]){const i=ERR.not_found;shell("#home",empty(i.title,esc(i.message),`<a class="btn" href="#home">Back to today</a>`));return}

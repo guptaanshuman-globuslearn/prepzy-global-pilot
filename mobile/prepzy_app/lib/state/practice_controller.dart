@@ -122,8 +122,10 @@ class PracticeController extends ChangeNotifier {
     typed = '';
     draftSaved = false;
     if (next.done || next.question == null) {
-      summary = await repo.summary(s.sessionId);
+      // The answered question leaves the screen before the summary is asked for: if that call fails, the retry
+      // screen must not offer the already-answered question again as if it were open.
       question = null;
+      summary = await repo.summary(s.sessionId);
       stage = PracticeStage.finished;
       return;
     }
@@ -217,6 +219,10 @@ class PracticeController extends ChangeNotifier {
   }
 
   Future<void> next() async {
+    // A second tap before the first reply would ask for (and could skip past) another question.
+    if (stage == PracticeStage.loading || stage == PracticeStage.submitting) {
+      return;
+    }
     await _run(() async {
       stage = PracticeStage.loading;
       _notify();

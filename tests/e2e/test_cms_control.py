@@ -17,7 +17,7 @@ RETIRE_A = "sat-math-fig-pyth_hyp-001"
 RETIRE_B = "sat-math-fig-pyth_hyp-002"
 
 
-def test_owner_pages_at_both_sizes_and_themes(live_server, server_app, ctx_for):
+def test_owner_pages_at_both_sizes_and_themes(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     _, email = new_staff(server_app, "owner", exams=("*",), name="Olive Owner")
     for width, dark in ((1280, False), (390, True)):
         pg = ctx_for(width=width, height=900 if width > 600 else 800, dark=dark, reduced_motion=True)
@@ -33,7 +33,7 @@ def test_owner_pages_at_both_sizes_and_themes(live_server, server_app, ctx_for):
         expect(pg.get_by_role("heading", name="Not built yet")).to_be_visible()
 
 
-def test_settings_page_saves_marketing_chat_and_refuses_bad_values(live_server, server_app, ctx_for):
+def test_settings_page_saves_marketing_chat_and_refuses_bad_values(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     _, email = new_staff(server_app, "owner", exams=("*",))
     pg = ctx_for()
     sign_in(pg, live_server, email, path="#/settings")
@@ -54,7 +54,7 @@ def test_settings_page_saves_marketing_chat_and_refuses_bad_values(live_server, 
     check_page(pg, "settings saved", allow=(401, 422))
 
 
-def test_analyst_reads_settings_but_cannot_change_and_writer_has_no_control_pages(live_server, server_app, ctx_for):
+def test_analyst_reads_settings_but_cannot_change_and_writer_has_no_control_pages(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     _, analyst = new_staff(server_app, "analyst", exams=("*",))
     pg = ctx_for(width=390, dark=True)
     sign_in(pg, live_server, analyst)
@@ -75,7 +75,7 @@ def test_analyst_reads_settings_but_cannot_change_and_writer_has_no_control_page
     assert pg2.locator('a[data-nav="control"]').count() == 0
 
 
-def test_flag_change_and_two_person_retire_through_the_ui(live_server, server_app, ctx_for):
+def test_flag_change_and_two_person_retire_through_the_ui(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     _, owner = new_staff(server_app, "owner", exams=("*",))
     pg = ctx_for()
     sign_in(pg, live_server, owner)
@@ -119,7 +119,7 @@ def test_flag_change_and_two_person_retire_through_the_ui(live_server, server_ap
     check_page(b, "changes applied 390 dark")
 
 
-def test_student_override_panel(live_server, server_app, ctx_for):
+def test_student_override_panel(live_server, server_app, ctx_for):  # noqa: F811 (pytest fixture imported by name)
     import httpx
     r = httpx.post(live_server + "/v1/auth/signup", json={"email": "ovr-e2e@b.co", "password": "longpass1",
                                                           "country": "US", "exam": "sat_math"})

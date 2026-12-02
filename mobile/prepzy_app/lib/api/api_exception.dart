@@ -46,7 +46,7 @@ class ApiException implements Exception {
       case 'wrong_password':
         return 'The password is not right.';
       case 'bad_credentials':
-        return 'The email or password is not right.';
+        return 'Email or password is not right. Check them and sign in again.';
       case 'rate_limited':
         return 'Too many tries. Please wait a little and try again.';
       case 'email_taken':
@@ -85,6 +85,10 @@ class ApiException implements Exception {
         return 'This check is still being worked on. Try again in a moment; it will not be counted twice.';
       case 'ai_paused':
         return 'Some extra help is paused right now. Your working is still checked.';
+      case 'nothing_to_repair':
+        return 'There is no step to rewrite for this mistake right now. Try a fresh question instead.';
+      case 'repair_unavailable':
+        return 'This step cannot be checked right now. Try writing the step as an equation, or skip to a fresh question.';
       case 'not_found':
         return 'We could not find that. Go back and try again.';
       case 'service_unavailable':

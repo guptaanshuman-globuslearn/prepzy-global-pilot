@@ -33,10 +33,13 @@ def create_submission(db: Store, student: str, cartridge: str, question_id: str 
     from prepzy_check.transcribe.ingest import INK_MEDIA_TYPE
     modality = ("ink" if any(a.media_type == INK_MEDIA_TYPE for a in assets) else
                 "pdf" if any(a.media_type == "application/pdf" for a in assets) else "photo")
+    # D45: an adult who opted in when this upload was made keeps its images 12 months (retention.py); nobody else does
+    from prepzy_check import handwriting_optin
+    keep = int(handwriting_optin.active(db, student))
     with db.tx() as conn:
         conn.execute("INSERT INTO tx_submissions(id, student, cartridge, question_id, question_text, modality, "
-                     "status, unit_state) VALUES (?,?,?,?,?,?,'reading','held')",
-                     (sid, student, cartridge, question_id, question_text, modality))
+                     "status, unit_state, keep_images) VALUES (?,?,?,?,?,?,'reading','held',?)",
+                     (sid, student, cartridge, question_id, question_text, modality, keep))
         asset_ids = {}
         for a in assets:
             aid = new_id()

@@ -18,19 +18,19 @@ The loader (`cartridge.load_cartridge`) reads `questions.jsonl`, then `generated
 `imported/*.jsonl`. A line that carries `review_status` is loaded only when it is `approved`.
 
 Thirteen cartridges ship, for seven exams; four sections are open today (`catalog.LIVE`) and the rest are coming soon. Item counts are what `load_all` serves from the files in this
-release (6,893 in total on 30 Nov 2026 (served: the serve gate withholds the rest), counted with `load_all`; 3,954 of them in the three open sections SAT Math, GRE Quant and GMAT Quant (GMAT Data Insights is coming soon, D15)); they move whenever content is added, so read the live number from
+release (6,787 in total on 1 Dec 2026 (served: the serve gate withholds the rest), counted with `load_all`; 3,848 of them in the three open sections SAT Math, GRE Quant and GMAT Quant (GMAT Data Insights is coming soon, D15)); they move whenever content is added, so read the live number from
 `GET /v1/cartridges` or the CMS coverage dashboard.
 
 | Cartridge | Exam | Items | Answer formats |
 |---|---|---|---|
-| `sat_math` | SAT | 2,296 | multiple_choice · student_produced_response |
+| `sat_math` | SAT | 2,079 | multiple_choice · student_produced_response |
 | `sat_rw` | SAT | 204 | multiple_choice_one |
 | `act_math` | ACT | 802 | multiple_choice |
 | `act_english` (English and Reading) | ACT | 150 | multiple_choice_one |
 | `act_science` | ACT | 165 | multiple_choice |
-| `gre_quant` | GRE | 1,832 | quantitative_comparison · multiple_choice_one · multiple_choice_multi · numeric_entry |
+| `gre_quant` | GRE | 1,221 | quantitative_comparison · multiple_choice_one · multiple_choice_multi · numeric_entry |
 | `gre_verbal` | GRE | 171 | multiple_choice_one · multiple_choice_multi · multi_blank_choice · passage_select |
-| `gmat_quant` | GMAT | 993 | multiple_choice_one |
+| `gmat_quant` | GMAT | 618 | multiple_choice_one |
 | `gmat_verbal` | GMAT | 125 | multiple_choice_one |
 | `gmat_di` (Data Insights) | GMAT | 338 | data_sufficiency · multiple_choice_one · multi_blank_choice |
 | `lsat` (Logical Reasoning and Reading Comprehension) | LSAT | 592 | multiple_choice_one |

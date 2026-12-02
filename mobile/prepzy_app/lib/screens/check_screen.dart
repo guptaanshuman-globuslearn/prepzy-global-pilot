@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/check.dart';
+import '../repository.dart';
 import '../state/app_state.dart';
 import '../state/check_controller.dart';
 import '../theme.dart';
@@ -9,6 +10,8 @@ import '../util/math_text.dart';
 import '../widgets/common.dart';
 import '../widgets/exam_picker.dart';
 import '../widgets/handwriting_placeholder.dart';
+import 'fix_line_screen.dart';
+import 'fresh_question_screen.dart';
 
 /// Check my working: typed lines only. The server decides the verdict and the line; this screen shows it.
 class CheckScreen extends StatelessWidget {
@@ -157,6 +160,39 @@ class _WorkspaceState extends State<_Workspace> {
     super.dispose();
   }
 
+  /// The fix loop is offered only for a bank question on an open exam (SAT Math, GRE Quant, GMAT Quant).
+  bool _fixLoopOpen(CheckResult r, String? cartridge) {
+    final cart = r.cartridge ?? cartridge;
+    return cart != null &&
+        context.read<AppState>().openCartridges.contains(cart) &&
+        (r.questionId ?? '').isNotEmpty;
+  }
+
+  void _openFixLine(CheckResult r, String cartridge) {
+    final api = context.read<Repository>();
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => FixLineScreen(
+        api: api,
+        openExams: context.read<AppState>().openCartridges,
+        cartridge: r.cartridge ?? cartridge,
+        questionId: r.questionId!,
+        misconception: r.misconception,
+      ),
+    ));
+  }
+
+  void _openFresh(CheckResult r, String cartridge) {
+    final api = context.read<Repository>();
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => FreshQuestionScreen(
+        api: api,
+        openExams: context.read<AppState>().openCartridges,
+        cartridge: r.cartridge ?? cartridge,
+        misconception: r.misconception,
+      ),
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
@@ -223,7 +259,16 @@ class _WorkspaceState extends State<_Workspace> {
             'The result appears here: whether your working is right and, if not, which line to look at.',
             style: theme.textTheme.bodyMedium,
           )
-        : CheckResultView(result: result, onEdit: c.editWorking);
+        : CheckResultView(
+            result: result,
+            onEdit: c.editWorking,
+            onFixLine: _fixLoopOpen(result, c.cartridge)
+                ? () => _openFixLine(result, c.cartridge!)
+                : null,
+            onFreshQuestion: _fixLoopOpen(result, c.cartridge)
+                ? () => _openFresh(result, c.cartridge!)
+                : null,
+          );
 
     return TwoPane(
       primary: primary,
@@ -235,10 +280,22 @@ class _WorkspaceState extends State<_Workspace> {
 
 /// Shows the server's verdict, the highlighted line and the explanation. Nothing here is computed on the phone.
 class CheckResultView extends StatelessWidget {
-  const CheckResultView({super.key, required this.result, this.onEdit});
+  const CheckResultView({
+    super.key,
+    required this.result,
+    this.onEdit,
+    this.onFixLine,
+    this.onFreshQuestion,
+  });
 
   final CheckResult result;
   final VoidCallback? onEdit;
+
+  /// Shown only when the server proved a line wrong (web: "Fix your step").
+  final VoidCallback? onFixLine;
+
+  /// Shown only for an incorrect check with a named mistake (web: "Beat this mistake").
+  final VoidCallback? onFreshQuestion;
 
   static String statusLabel(String status) {
     switch (status) {
@@ -392,6 +449,24 @@ class CheckResultView extends StatelessWidget {
           if (r.aiPaused != null) ...[
             const SizedBox(height: 8),
             const Text('Some extra help is paused right now. Your working was still checked.'),
+          ],
+          if (onFixLine != null && r.hasProvenWrongLine) ...[
+            const SizedBox(height: 16),
+            FilledButton(
+              key: const Key('check-fix-line'),
+              onPressed: onFixLine,
+              child: const Text('Fix this line'),
+            ),
+          ],
+          if (onFreshQuestion != null &&
+              r.verdict == 'incorrect' &&
+              (r.misconception ?? '').isNotEmpty) ...[
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('check-fresh-question'),
+              onPressed: onFreshQuestion,
+              child: const Text('Beat this mistake: a fresh question'),
+            ),
           ],
           if (onEdit != null) ...[
             const SizedBox(height: 16),

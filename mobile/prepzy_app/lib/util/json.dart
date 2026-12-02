@@ -4,7 +4,7 @@ Map<String, dynamic> asMap(Object? v) =>
 
 List<dynamic> asList(Object? v) => v is List ? v : <dynamic>[];
 
-String? strOrNull(Object? v) => v is String ? v : (v == null ? null : v.toString());
+String? strOrNull(Object? v) => v is String ? v : v?.toString();
 
 String str(Object? v, [String fallback = '']) => strOrNull(v) ?? fallback;
 

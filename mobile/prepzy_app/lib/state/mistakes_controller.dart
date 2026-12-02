@@ -23,24 +23,49 @@ class MistakesController extends ChangeNotifier {
     super.dispose();
   }
 
+  int _seq = 0;
+  String? _cartridge;
+
   Future<void> load(String cartridge) async {
+    // The newest request wins: a slow reply for the exam the student just left must not replace the list for the
+    // exam they chose.
+    final seq = ++_seq;
+    _cartridge = cartridge;
     loading = true;
     error = null;
     if (!_disposed) notifyListeners();
     try {
-      items = await repo.mistakes(cartridge);
-      loaded = true;
-      final id = selected?.id;
-      Mistake? again;
-      for (final m in items) {
-        if (m.id == id) again = m;
-      }
-      selected = again;
+      final found = await repo.mistakes(cartridge);
+      if (seq != _seq) return;
+      _take(found);
     } on ApiException catch (e) {
+      if (seq != _seq) return;
       error = e;
     }
     loading = false;
     if (!_disposed) notifyListeners();
+  }
+
+  /// A list the mistake detail has just fetched for [cartridge] after a return from the fix loop: shown without
+  /// asking the server again, and it wins over any load still on its way. Ignored when the list shows another exam.
+  void adopt(String cartridge, List<Mistake> found) {
+    if (_disposed || cartridge != _cartridge) return;
+    ++_seq;
+    _take(found);
+    loading = false;
+    error = null;
+    notifyListeners();
+  }
+
+  void _take(List<Mistake> found) {
+    items = found;
+    loaded = true;
+    final id = selected?.id;
+    Mistake? again;
+    for (final m in items) {
+      if (m.id == id) again = m;
+    }
+    selected = again;
   }
 
   void select(Mistake? m) {

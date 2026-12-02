@@ -1,6 +1,6 @@
 # Next session: start here (updated 1 Dec 2026)
 
-> **Frozen, completed build (1 Dec 2026, tag `pilot-freeze-2026-11-30`; every brief item built, D43).** Owner-approved
+> **Frozen, completed build (1 Dec 2026, tag `pilot-release-2026-12-02`; every brief item built, D43).** Owner-approved
 > changes only. Start from "Known issues at freeze" in `docs/PILOT_PROGRESS.md`. Developer document:
 > `docs/PILOT_PACK_2026-12-01.md`. No site password (D41); API keys not rotated (D42). Unreviewed question-bank work:
 > branch `wip-gre-qc-sat-skills-2026-12-01`.
@@ -43,8 +43,8 @@ branch `wip-gre-qc-sat-skills-2026-12-01`; it is not part of the build.
 You are continuing development of **Prepzy Global** (v0.22.1-dev, branch `feature/content-review-hardening` on top of
 `feature/math-transcription`), an exam-prep platform open for SAT Math, GRE Quant and GMAT Quant (`catalog.LIVE`; GMAT Data Insights (D15), ACT, LSAT, IELTS, TOEFL and the English sections are coming soon). Vision, goals and
 non-goals: `docs/VISION.md` (D17). Stack: Python 3.11+, FastAPI, SQLite/PostgreSQL, student app `web/app.html`, staff
-CMS `web/cms.html`, operator page `web/admin.html`, generated marketing site. Live bank: 6,893 items served in 13
-cartridges, 3,954 in the open sections (30 Nov 2026; count with `load_all`).
+CMS `web/cms.html`, operator page `web/admin.html`, generated marketing site. Live bank: 6,787 items served in 13
+cartridges, 3,848 in the open sections (1 Dec 2026; count with `load_all`).
 
 ## Set up (do this yourself)
 1. Code: the remote `origin` is the owner's GitHub repository (O1 in `docs/OWNER_DECISIONS.md`); it has not been pushed to. Do not push until the owner gives push access and the local branch is reconciled with it.

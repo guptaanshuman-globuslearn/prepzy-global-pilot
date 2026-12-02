@@ -2,8 +2,7 @@
 
 Generate the platform folder once (see ../README.md), then apply these settings.
 
-- **Application id:** `com.globuslearn.prepzy` (placeholder; change it in `android/app/build.gradle` before the first
-  store upload, it cannot be changed afterwards).
+- **Application id:** `ai.prepzy.global` (set in `android/app/build.gradle.kts`; fixed after the first store upload).
 - **Minimum SDK:** 23 (Android 6.0). `flutter_secure_storage` with encrypted shared preferences needs 23.
   In `android/app/build.gradle`: `minSdkVersion 23` (or `minSdk = 23` in the Kotlin DSL).
 - **Target / compile SDK:** whatever the installed Flutter stable template sets; keep it current for Play.

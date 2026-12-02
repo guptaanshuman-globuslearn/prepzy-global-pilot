@@ -75,16 +75,13 @@ def test_new_student_registers_baselines_fixes_and_chooses_free_or_paid(live_ser
     win = pg.inner_text("#main").lower()
     assert "before: your" in win and "after: you" in win and "you beat" not in win
 
-    pg.goto(live_server + "/#home")                                           # 6. a personalised next action
-    pg.wait_for_selector(".nextcard")
+    pg.goto(live_server + "/#home")                                           # 6. ONE top card (B5): setup comes first
+    pg.wait_for_selector(".primary-next")
     today = pg.inner_text("#main").lower()
-    assert "do this first" in today and "about" in today
-    assert "finish your baseline (7 left)" in today, "the unfinished baseline resumes the same assessment, with what is left"
+    assert pg.locator(".primary-next").count() == 1 and pg.locator("#setupnote").count() == 1
+    assert "one last setup step" in today and "finish your baseline" not in today and "do this first" not in today
     assert "start your adaptive baseline" not in today and "12-question" not in today and "in a row" not in today
     assert "about 20 checked answers" in today, "the student is told when the estimate appears"
-    pg.click("#diag")                                                         # resumes: question 6 of the same set
-    pg.wait_for_selector("#check")
-    assert "Question 6 of 12" in pg.inner_text("#main")
     pg.goto(live_server + "/#plan")                                           # My Plan offers the same resume, no old prompt
     pg.wait_for_selector("#planbase")
     plan_txt = pg.inner_text("#main").lower()
@@ -95,8 +92,15 @@ def test_new_student_registers_baselines_fixes_and_chooses_free_or_paid(live_ser
     plans = pg.inner_text("#main").lower()
     assert "never renews by itself" in plans and "free stays free" in plans and "$14" in plans
     pg.click("#wfree")
-    pg.wait_for_selector(".nextcard")
-    assert "start your adaptive baseline" not in pg.inner_text("#main").lower()
+    pg.wait_for_selector(".primary-next #diag")                               # setup done: resuming the baseline leads
+    today = pg.inner_text("#main").lower()
+    assert pg.locator(".primary-next").count() == 1 and pg.locator("#diag").count() == 1
+    assert "finish your baseline (7 left)" in today, "the unfinished baseline resumes the same assessment, with what is left"
+    assert "do this first" not in today and "one last setup step" not in today
+    assert "start your adaptive baseline" not in today
+    pg.click("#diag")                                                         # resumes: question 6 of the same set
+    pg.wait_for_selector("#check")
+    assert "Question 6 of 12" in pg.inner_text("#main")
 
 
 def test_demo_handoff_from_the_site_is_recorded_once_after_signup_and_preselects_the_exam(live_server, server_app, page):

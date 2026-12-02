@@ -4,6 +4,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval" / "checker"))
+for _name in ("score", "pilot"):          # never reuse another eval folder's module of the same name (review, 1 Dec)
+    _m = sys.modules.get(_name)
+    if _m is not None and "eval/checker" not in str(getattr(_m, "__file__", "")):
+        del sys.modules[_name]
 import pilot  # noqa: E402
 
 

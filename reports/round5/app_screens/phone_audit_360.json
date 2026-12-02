@@ -3,8 +3,8 @@
   "width": 360,
   "taps": 21,
   "typed_fields": 5,
-  "scrolls_to_reach": 3,
-  "seconds": 11.0
+  "scrolls_to_reach": 2,
+  "seconds": 10.9
  },
  "steps": [
   {
@@ -23,13 +23,13 @@
    "kind": "type",
    "sel": "#pw",
    "scroll_needed": false,
-   "at_s": 1.4
+   "at_s": 1.5
   },
   {
    "kind": "type",
    "sel": "#by",
    "scroll_needed": false,
-   "at_s": 1.9
+   "at_s": 2.0
   },
   {
    "kind": "tap",
@@ -47,7 +47,7 @@
    "kind": "tap",
    "sel": "exam card",
    "scroll_needed": false,
-   "at_s": 3.3
+   "at_s": 3.4
   },
   {
    "kind": "tap",
@@ -89,37 +89,37 @@
    "kind": "tap",
    "sel": "#nx",
    "scroll_needed": false,
-   "at_s": 6.4
+   "at_s": 6.5
   },
   {
    "kind": "tap",
    "sel": "answer",
    "scroll_needed": false,
-   "at_s": 7.0
+   "at_s": 6.9
   },
   {
    "kind": "tap",
    "sel": "#check",
    "scroll_needed": false,
-   "at_s": 7.0
+   "at_s": 6.9
   },
   {
    "kind": "tap",
    "sel": "#nx",
-   "scroll_needed": true,
+   "scroll_needed": false,
    "at_s": 7.4
   },
   {
    "kind": "tap",
    "sel": "answer",
    "scroll_needed": false,
-   "at_s": 8.0
+   "at_s": 7.9
   },
   {
    "kind": "tap",
    "sel": "#check",
    "scroll_needed": false,
-   "at_s": 8.0
+   "at_s": 7.9
   },
   {
    "kind": "tap",
@@ -149,19 +149,19 @@
    "kind": "tap",
    "sel": "answer",
    "scroll_needed": false,
-   "at_s": 9.9
+   "at_s": 9.8
   },
   {
    "kind": "tap",
    "sel": "#check",
    "scroll_needed": false,
-   "at_s": 9.9
+   "at_s": 9.8
   },
   {
    "kind": "tap",
    "sel": "#diagfix",
    "scroll_needed": false,
-   "at_s": 10.9
+   "at_s": 10.8
   }
  ]
 }

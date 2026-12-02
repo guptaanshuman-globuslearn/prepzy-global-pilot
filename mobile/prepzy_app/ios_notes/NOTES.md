@@ -2,7 +2,7 @@
 
 Generate the platform folder once (see ../README.md), then apply these settings.
 
-- **Bundle identifier:** `com.globuslearn.prepzy` (placeholder; set it in Xcode, Runner target, Signing).
+- **Bundle identifier:** `ai.prepzy.global` (set in `ios/Runner.xcodeproj`).
 - **Minimum iOS version:** 13.0 (`platform :ios, '13.0'` in `ios/Podfile`, and the Runner deployment target).
 - **Permissions: none.** Do not add any `NS...UsageDescription` key to `Info.plist`: the app uses no camera, photo
   library, microphone, location, contacts or tracking. Network access needs no key. Do not add

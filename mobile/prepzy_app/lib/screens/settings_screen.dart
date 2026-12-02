@@ -23,6 +23,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _busy = false;
 
   Future<void> _research(bool on) async {
+    if (_busy) return;
     final app = context.read<AppState>();
     setState(() {
       _busy = true;

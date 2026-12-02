@@ -140,3 +140,45 @@ def test_my_learning_shows_what_is_being_fixed_and_what_is_still_uncertain(page_
     assert no_horizontal_overflow(pg)
     _shot(pg, "my_learning")
     assert not [e for e in pg.errors if "Failed to load resource" not in e]
+
+
+def test_the_exam_picker_names_only_what_is_open(page, live_server, default_catalog):
+    """Release checklist B2 (1 Dec): the cards read "SAT Math", "GRE Quant", "GMAT Quant", never the full exam blurb."""
+    acct = new_account(live_server)
+    sign_in(page, live_server, acct, route="#soon")
+    page.wait_for_selector("h2:has-text('Exams on the way')")
+    page.goto(live_server + "/#welcome")
+    page.wait_for_selector("input[name=fam]")
+    cards = page.eval_on_selector_all("label.rcard:has(input[name=fam]) b", "els => els.map(e => e.textContent.trim())")
+    assert cards == ["SAT Math", "GRE Quant", "GMAT Quant"]
+    text = page.inner_text("#wf fieldset:first-of-type")
+    for word in ("Reading", "Verbal", "Data Insights", "Digital SAT", "GMAT Focus"):
+        assert word not in text
+
+
+def test_gmat_never_offers_data_insights_or_verbal_while_coming_soon(page, live_server, default_catalog):
+    """Release checklist B3 (1 Dec): the GMAT toolkit on Today, the Practice section picker and the Settings section
+    picker show only GMAT Quant; Data Insights and Verbal appear only on Coming soon, with no working link."""
+    acct = new_account(live_server)
+    call(live_server, acct["token"], "PATCH", "/v1/me", {"exam": "gmat"})
+    call(live_server, acct["token"], "PUT", "/v1/goals", {"exam": "gmat", "target": 655, "hours_per_week": 6})
+    sign_in(page, live_server, acct, exam="gmat_di", route="#soon")        # a stale section from an older build
+    page.wait_for_selector("h2:has-text('Sections on the way')")
+    assert "GMAT Data Insights" in page.inner_text("#main")
+    assert not page.locator('#main a[data-sec="gmat_di"], #main a[data-sec="gmat_verbal"]').count()
+    page.goto(live_server + "/#home")
+    page.wait_for_selector("#main h1")
+    page.wait_for_load_state("networkidle")
+    assert not page.locator('a.fcard[data-sec="gmat_di"], a.fcard[data-sec="gmat_verbal"]').count()
+    cards = page.eval_on_selector_all("a.fcard b", "els => els.map(e => e.textContent.trim())")
+    assert "Data Insights" not in cards and "Verbal" not in cards
+    assert page.evaluate("localStorage.getItem('pz_exam')") != "gmat_di"
+    page.goto(live_server + "/#practice")
+    page.wait_for_selector("#exam")
+    options = page.eval_on_selector_all("#exam option", "els => els.map(e => e.value)")
+    assert "gmat_di" not in options and "gmat_verbal" not in options and "gmat_quant" in options
+    page.goto(live_server + "/#settings")
+    page.wait_for_selector("#exs option", state="attached")
+    assert page.input_value("#exf") == "gmat"
+    assert page.eval_on_selector_all("#exs option", "els => els.map(e => e.value)") == ["gmat_quant"]
+    assert page.inner_text("#exf option[value=gmat]").strip() == "GMAT Quant"

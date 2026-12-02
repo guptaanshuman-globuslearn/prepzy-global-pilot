@@ -96,10 +96,32 @@ def _qc_key_is_proved(q: Question, kc: dict | None) -> tuple[bool, str]:
     return qc_proof.prove(kc, next(iter(q.correct_choices)))
 
 
+IMPORTED_SOURCES = frozenset({"licensed", "crowd_sourced", "public_dataset"})  # plus any row naming a dataset
+
+
+def is_imported(q: Question) -> bool:
+    """A row taken from an outside dataset (AQuA-RAT, crmq, ...): crowd-sourced keys are known to be wrong at times."""
+    prov = q.provenance if isinstance(q.provenance, dict) else {}
+    return bool(prov.get("dataset")) or str(prov.get("source", "")).lower() in IMPORTED_SOURCES \
+        or "-aqua-" in q.id or "-crmq-" in q.id
+
+
+def _human_approved(q: Question, approvals: set[str]) -> bool:
+    prov = q.provenance if isinstance(q.provenance, dict) else {}
+    ap = prov.get("approval") if isinstance(prov.get("approval"), dict) else {}
+    return q.id in approvals or (ap.get("human_verified") is True and ap.get("kind") == "human")
+
+
 def classify(q: Question, check_errors: list[str], approvals: set[str]) -> tuple[str, str]:
     if check_errors:
         return FAILED, ", ".join(check_errors)
     ok, why = key_is_proved(q)
+    if is_imported(q):
+        # release checklist B9: an imported/crowd-sourced row needs BOTH a code-proved key AND a person's approval.
+        # Neither alone, and never the two-AI-reviewer path.
+        if ok and _human_approved(q, approvals):
+            return APPROVED, "imported row: key proved by code and approved by a person on record"
+        return REVIEW, "imported row needs a code-proved key and a person's approval" + ("" if ok else f" ({why})")
     if ok:
         return KEY_PROVED, why
     prov = q.provenance if isinstance(q.provenance, dict) else {}

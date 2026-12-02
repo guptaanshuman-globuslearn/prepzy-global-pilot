@@ -83,6 +83,10 @@ TWINS_TO_REVIEW = 2
 # brief B2: after mastery, one fresh question at about 7, 21 and 60 days; a wrong answer reopens the pattern
 RETENTION_DAYS = (7, 21, 60)
 REVIEW_DELAY = timedelta(days=3)
+# backlog section 5, only with the mistake_spacing flag (off by default): retention checks after mastery at 1, 3, 7 and
+# 21 days, each counted from the last check passed; a miss reopens the pattern and its next ladder starts one step back
+FLAG_SPACING = "mistake_spacing"
+SPACING_DAYS = (1, 3, 7, 21)
 OPEN = ("detected", "diagnosed", "practising", "reopened")
 
 
@@ -121,6 +125,9 @@ class Learning:
         # (cartridge, item_id, working) -> checker verdict, set by api.py (code only). When set, the transfer
         # check asks for worked steps on questions the checker can verify (dev(6) review: constructed evidence)
         self.work_checker: Callable[[str, str, str], str | None] | None = None
+        # (flag, student) -> bool, set by app_routes from flags.py. Backlog section 5 rules (personal.py) run only when
+        # it says yes; the default serves nobody, so the ledger behaves exactly as before section 5
+        self.flag_on: Callable[[str, str], bool] = lambda name, student: False
         with self.db.tx() as c:
             for stmt in SCHEMA:
                 c.execute(stmt)
@@ -267,6 +274,8 @@ class Learning:
                 state = row["state"]
                 reopened = row["reopened"]
                 if state in ("review_due", "provisionally_mastered", "mastered"):
+                    if state == "mastered":
+                        self._spacing_failed(c, student, row)          # flag-gated: one step back on the ladder
                     state, reopened = "reopened", reopened + 1      # recurrence
                 elif state == "detected" and evidence == "confirmed":
                     state = "diagnosed"
@@ -500,6 +509,8 @@ class Learning:
             return {"action": "review", "label": "Delayed review: one fresh question"}
         if state == "provisionally_mastered":
             return {"action": "transfer", "label": "Transfer check: a different kind of question"}
+        if state == "mastered" and row["mastered_at"] and self.flag_on(FLAG_SPACING, row["student"]):
+            return self._spaced_step(row, now)
         if state == "mastered" and row["mastered_at"]:
             stage = self._retention_stage(row)
             if stage >= len(RETENTION_DAYS):
@@ -513,6 +524,50 @@ class Learning:
             return {"action": "none", "label": "Mastered", "next_check": _iso(due),
                     "retention": {"done": stage, "of": len(RETENTION_DAYS)}}
         return {"action": "none", "label": "Mastered"}
+
+    def _spaced_step(self, row, now: datetime) -> dict:
+        """The 1-3-7-21 ladder (mistake_spacing flag): where it starts (one step back per failed check, stored in
+        `mistake_spacing`), the independent checks passed since this mastery, and when the next one opens."""
+        start = self._spacing_start(self.db, row["id"])
+        passed = [r["at"] for r in self.db.all(
+            "SELECT at FROM learning_events WHERE mistake_id=? AND kind='attempt:remediation:retention' AND correct=1 "
+            "AND independent=1 AND at >= ? ORDER BY at, id", (row["id"], row["mastered_at"]))]
+        idx, n = start + len(passed), len(SPACING_DAYS)
+        ladder = {"days": list(SPACING_DAYS), "step": min(idx, n), "started_at_step": start}
+        if idx >= n:
+            return {"action": "none", "label": f"Mastered, still right after {SPACING_DAYS[-1]} days",
+                    "retention": {"done": n, "of": n}, "spacing": ladder}
+        due = datetime.fromisoformat(passed[-1] if passed else row["mastered_at"]) + timedelta(days=SPACING_DAYS[idx])
+        if now >= due:
+            return {"action": "retention", "label": f"Retention check ({idx + 1} of {n}, after {SPACING_DAYS[idx]} "
+                                                    f"day{'s' if SPACING_DAYS[idx] != 1 else ''}): one fresh question "
+                                                    "to show it stuck",
+                    "retention": {"done": idx, "of": n}, "spacing": ladder}
+        return {"action": "none", "label": "Mastered", "next_check": _iso(due), "retention": {"done": idx, "of": n},
+                "spacing": ladder}
+
+    @staticmethod
+    def _spacing_start(conn, mid: str) -> int:
+        try:
+            row = conn.execute("SELECT start_step FROM mistake_spacing WHERE mistake_id=?", (mid,)).fetchone() \
+                if hasattr(conn, "execute") else conn.one("SELECT start_step FROM mistake_spacing WHERE mistake_id=?",
+                                                          (mid,))
+        except Exception:                                   # noqa: BLE001 - before migration 0035
+            return 0
+        return int(row["start_step"]) if row else 0
+
+    def _spacing_failed(self, c, student: str, row) -> None:
+        """A fixed pattern failed (a retention check, or the mistake came back): with the mistake_spacing flag on, its
+        next ladder starts one step back from where it failed. Flag off: nothing is read or written."""
+        if not row["mastered_at"] or not self.flag_on(FLAG_SPACING, student):
+            return
+        passed = c.execute("SELECT COUNT(*) n FROM learning_events WHERE mistake_id=? AND "
+                           "kind='attempt:remediation:retention' AND correct=1 AND independent=1 AND at >= ?",
+                           (row["id"], row["mastered_at"])).fetchone()["n"]
+        idx = min(self._spacing_start(c, row["id"]) + passed, len(SPACING_DAYS) - 1)
+        c.execute("INSERT INTO mistake_spacing(mistake_id, student, start_step, updated) VALUES (?,?,?,?) "
+                  "ON CONFLICT(mistake_id) DO UPDATE SET start_step=excluded.start_step, updated=excluded.updated",
+                  (row["id"], student, max(0, idx - 1), _iso(self.clock.now())))
 
     def _retention_stage(self, row) -> int:
         """Independent correct retention checks since this mastery (a hinted answer never counts)."""
@@ -824,6 +879,7 @@ class Learning:
                 after = self.db.one("SELECT * FROM mistakes WHERE id=?", (mid,))
                 if after["state"] == "mastered":
                     with self.db.tx() as c:
+                        self._spacing_failed(c, student, after)        # flag-gated: one step back on the ladder
                         c.execute("UPDATE mistakes SET state='reopened', reopened=reopened+1, streak=0, "
                                   "review_due=NULL, mastered_at=NULL WHERE id=?", (mid,))
                         self._open_episode(c, student, mid, dict(after), "retention_failed", None)
@@ -886,6 +942,8 @@ class Learning:
             f"SELECT a.id, a.student, a.session, a.cartridge, a.item_id, a.correct, a.response, a.misconception "
             f"FROM attempts a WHERE {where} AND NOT EXISTS (SELECT 1 FROM learning_events e WHERE "
             f"e.student=a.student AND e.idem='attempt:' || a.id) "
+            # an answer from before the student reset what Prepzy remembers is never replayed (personal.py)
+            f"AND NOT EXISTS (SELECT 1 FROM memory_resets r WHERE r.student=a.student AND r.at>=a.at) "
             f"AND (EXISTS (SELECT 1 FROM sessions s WHERE s.id=a.session) OR EXISTS (SELECT 1 FROM mocks m "
             f"WHERE m.id=a.session AND m.finished IS NOT NULL)) ORDER BY a.id LIMIT ?", (*args, limit))
         out = {"checked": len(rows), "replayed": 0, "skipped": 0}

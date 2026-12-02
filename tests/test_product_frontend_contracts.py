@@ -15,9 +15,15 @@ def test_check_working_is_limited_to_supported_math_exams():
     assert 'new Set(["sat_math","act_math","gre_quant","gmat_quant"])' in HTML
     # v0.22.1: the exam toolkit already offers the check; Round 5 A3 keeps it among the five quick actions
     assert 'canCheckWorking(S.exam)?`<li class="row"><div class="grow"><b>Check my working</b>' in HTML      # Round 5 A3: the five quick actions stay
-    assert '${!g.correct&&canCheckWorking(S.exam)?' in HTML
+    assert '${!g.correct&&canCheckWorking(g.cartridge||S.exam)?' in HTML
     # v0.19: a withdrawn question (not scored) offers no working check either
     assert '${!q.withdrawn&&!q.correct&&canCheckWorking(r.cartridge||S.exam)?' in HTML
+    # B1 (1 Dec): after a wrong answer, "Show me where I went wrong" is the one primary button (practice, baseline and
+    # mock review); the fix-drill actions stay, as secondary
+    assert HTML.count('Show me where I went wrong') == 2
+    assert '<button class="btn hi" id="checkwork">' in HTML
+    assert '<button class="btn hi" data-check-item=' in HTML
+    assert 'const side=[...fb.querySelectorAll("#fixnow,#beatthis,#talk,#talk+p,.qacts")]' in HTML
 
 
 def test_mistake_actions_are_targeted_to_the_recorded_misconception():

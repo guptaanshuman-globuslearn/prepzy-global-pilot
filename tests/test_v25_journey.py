@@ -4,11 +4,14 @@ A1 diagnostic, A2 first-session win, A3 Today card, A4 My Learning, A5 conversio
 practice engine and learner-evidence ledger; no model is called."""
 from __future__ import annotations
 
+from datetime import timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 
 from prepzy_check.api import create_app
 from prepzy_check.db import Store
+from prepzy_check.learning import _resolve as resolve_item
 from prepzy_check.skill_profile import ProfileStore
 
 
@@ -195,7 +198,6 @@ def test_report_belongs_to_its_owner(world):
 
 
 # ------------------------------------------------------------------------------------------------ A2
-from prepzy_check.learning import _resolve as resolve_item
 
 
 def diag_with_mistakes(client, h, n=8):
@@ -358,7 +360,6 @@ def test_priority_skills_stay_silent_without_evidence(world):
 
 
 # ------------------------------------------------------------------------------------------------ A4
-from datetime import timedelta
 
 
 def learning_of(client, h):

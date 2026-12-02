@@ -41,6 +41,7 @@ this pilot. With fewer than about 20 testers, call results "early signal", never
 6. **Minors:** students aged 13 to 17 use AI features only with a guardian's consent recorded in CMS > Pilot
    consent (D38). Possible minors are never counted in the loop numbers.
 7. **Secrets** live only in the server's `.env` (chmod 600). Never in git, chat or email.
+8. **Handwritten pages (D45):** kept 12 months only for adults who tick the separate opt-in (never pre-ticked; possible minors never see it); everyone else's are deleted after 30 days. Withdrawing deletes the kept pages. The Owner alone exports them (CMS > Handwriting images, audited; no name or email in the ZIP).
 
 ## 3. Owner decisions in force
 
@@ -57,14 +58,29 @@ All decisions in full: `docs/OWNER_DECISIONS.md`.
 
 ## 4. What you deploy
 
-- **Build:** tag `pilot-freeze-2026-11-30` on `main`: the completed build of 1 Dec (D43). Use the single final export
-  `prepzy-global-pilot-20261201-<sha>.zip`, or the `.bundle` of the same name (`git clone <bundle> prepzy-global`;
+> **Release of 2 Dec 2026 (tag `pilot-release-2026-12-02`):** the completed freeze brief, the release checklist
+> (B1 to B9, environment list, rollback plan), the backlog work ("Release 3" in `docs/PILOT_PROGRESS.md`) and the
+> 1 to 2 Dec additions: ratings and reviews, a request-a-demo form, a how-it-works video, the handwriting-image opt-in
+> (D45), unlimited free checks for the pilot (D46), the Flutter app compiling with the core loop, twin questions for
+> every served mistake type, and three full question audits (106 items held, no wrong answer keys found).
+
+- **Build:** tag `pilot-release-2026-12-02` on `main`: the completed build of 1 Dec (D43). Use the single final export
+  `prepzy-global-PILOT-RELEASE-20261202-<sha>.zip`, or the `.bundle` of the same name (`git clone <bundle> prepzy-global`;
   it carries full history, the tag, and the preserved branch `wip-gre-qc-sat-skills-2026-12-01`, which is not part
   of the build).
-- **Checked on 1 Dec** on a clean copy of the completed build: the full fast test tier and every browser test pass
-  (section 7 has the exact numbers and what was not run).
-- **Database:** migrations 0001 to 0034 run with the normal `migrate` step. New since 30 Nov: 0031 daily check
-  counts, 0032 "this verdict looks wrong" reports, 0033 CMS override approvals, 0034 counts per exam. Nothing manual.
+- **Checked on 2 Dec** on a fresh clone of the final bundle: fast tier 2,322 passed (0 failed), browser tests 212
+  passed, Flutter tests 304 passed, and `release_record.json` verifies against the source.
+- **Database:** migrations 0001 to 0039 run with the normal `migrate` step. New since 30 Nov: 0031 daily check
+  counts, 0032 "this verdict looks wrong" reports, 0033 CMS override approvals, 0034 counts per exam, 0035 memory
+  and spacing (behind a flag that is off), 0036 the reviews-due email preference (B4), 0037 ratings and reviews,
+  0038 demo requests, 0039 the handwriting-image opt-in (D45). Nothing manual.
+- **New settings to set in `.env`:** `PREPZY_DEMO_REQUEST_EMAIL` (where demo requests are emailed; falls back to
+  `PREPZY_ALERT_EMAIL`); `PREPZY_REVIEW_REMINDER_EMAIL=0` only if you want to switch the daily reviews-due email off.
+  Full list: `docs/ENVIRONMENT_VARIABLES.md`.
+- **Mobile app (`mobile/prepzy_app`, app id `ai.prepzy.global`):** compiles (`flutter analyze` clean, 302 tests pass,
+  `flutter build web` succeeds). Android and iOS builds need the Android SDK and full Xcode, which were not on the
+  build machine; store signing and listings are not set up. See `mobile/README.md`. The web app is what the pilot
+  hosts.
 - **Freeze:** from here only changes the owner approves go into `main`. Everything else goes on a branch and waits.
 
 ## 5. What is in the build (every freeze-brief item, verified in the code)
@@ -90,6 +106,14 @@ All decisions in full: `docs/OWNER_DECISIONS.md`.
 | Q2 content gaps: skills students keep failing and thin coverage listed as "Needed generation" in the CMS; Generate only opens a review batch | Done |
 | Abstention by exam and input mode, with ranges | Done |
 | Plain explanations shown only while they fit the live item (no stale answer after a CMS edit) | Done |
+| Ratings and reviews: 1-5 rating after a fix and at the end of a set; adults may agree to be quoted; CMS > Ratings (Owner approves quotes) | Done |
+| Request a demo: form on the marketing page; requests in CMS > Demo requests and emailed | Done |
+| How-it-works video on the marketing page (recorded from the real app, demo account, captions) | Done |
+| Handwriting images kept 12 months only with an adult's separate opt-in; Owner-only audited export (D45) | Done |
+| Unlimited free working checks a day for the pilot, set by `scripts/pilot_enable.py` (D46) | Done |
+| Twin questions for every served mistake type (27 added); GRE comparison twins proved by code | Done |
+| Question audits (SAT, GRE, GMAT): every served item checked by code; 106 items held for false solution arithmetic, duplicate options, out-of-scope or impossible data; no wrong answer key found | Done |
+| Flutter app: compiles; Fix this line and Fresh question screens; 14 bugs fixed | Done (no device or store build) |
 
 ## 6. Go-live steps (developer), in order
 
@@ -102,15 +126,14 @@ All decisions in full: `docs/OWNER_DECISIONS.md`.
    step 7, checklist row 12), any key-rotation steps (D42: set provider spend limits and alerts instead) and the
    counsel sign-off in checklist row 13 (D40: the owner's risk acceptance replaces it for the pilot).
 3. In the OpenAI and Mathpix dashboards, set a monthly spend limit and usage alerts close to the app's own caps.
-4. Run `python -m prepzy_check.config check` with the real `.env` until it is clean. It exits 0 even when it prints
-   "N problem(s): not ready", so read the output: it is clean only when it reports no problems.
+4. Run `python -m prepzy_check.config check` with the real `.env` until it is clean. It is clean when it prints "ready for production" (exit code 0); while any problem remains it lists each one and exits with code 1.
 5. Run `scripts/regression.sh full` on the server with `PREPZY_TEST_POSTGRES_URL` set. Anything failing that is not
    explained in `docs/PILOT_PROGRESS.md`: stop and tell the owner.
 6. Mail end to end: sign up a test account, open the link, try "Send the link again".
 7. Turn the pilot features on (handover section 4, in its order): in `.env` set the model lines
    (`PREPZY_LLM=openai`, `PREPZY_LLM_MODEL=gpt-6-luna`, `PREPZY_UNPINNED_MODEL_ALLOW=gpt-6-luna`, the OpenAI and
    Mathpix keys). Run `scripts/pilot_enable.py` as a dry run, then with `--apply` (handwriting and pad on at 100%
-   staged, automatic pause kept, tutor try on). Then set `PREPZY_TRANSCRIPTION_V2=1` in `.env`, restart `app`, and
+   staged, automatic pause kept, tutor try on, unlimited free checks a day: D46). Then set `PREPZY_TRANSCRIPTION_V2=1` in `.env`, restart `app`, and
    run `scripts/verify_providers.py`: it must PASS for both providers. Pilot features use `gpt-6-luna` by the owner's instruction of 30 Nov; this departs
    from the dated-model rule of D5/D20, which still applies to content-generation jobs.
 8. Real-device test, about 30 minutes: iPad with Pencil, an Android phone with a stylus, an iPhone camera. On each:
@@ -128,14 +151,16 @@ any tester aged 13 to 17.
 
 None of this blocks the pilot; none of it should surprise anyone.
 
-- **Tests on 1 Dec (Arun's Mac, SQLite):** full fast tier (2,128 passed) and every browser test (193 passed) pass
-  on a clean copy of the completed build; details in `docs/PILOT_PROGRESS.md`. Older lint findings (style only) make the lint step say FAIL.
+- **Tests on 2 Dec (Arun's Mac, SQLite), fresh clone of the final bundle:** fast tier 2,322 passed, browser tests
+  212 passed, Flutter 304 passed. Older lint findings (style only) make the lint step say FAIL. In the slower
+  "standard" tier one older test (`test_committed_coverage_items_match_the_builder`) fails because the committed
+  coverage file predates the serve gate; regenerating it would change questions mid-pilot, so it is left as is.
 - **Not run on PostgreSQL or Linux** (step 5 is the first run). **Mail not proven end to end** from the server
   (step 6). **Not tested on real devices** (step 8): pen pad, stylus, camera, "Speak a line".
 - **The API keys are exposed and not rotated (D42).** Provider spend limits and alerts are the only protection.
 - **The site is open to anyone (D41).** AI spending is capped and sign-up needs a confirmed email, but unknown
   sign-ups are possible.
-- **Two handwriting decisions are assumptions (D40)**, not yet confirmed by the tester who raised them.
+- **The two handwriting decisions (D40) are confirmed** by the tester who raised them (2 Dec).
 - **Human difficulty ratings are optional (D39):** model calibration replaces the human rating step; the Q1 packet
   (`docs/CALIBRATION_PROCESS.md`) can add extra evidence if raters are available. It is not pending work.
 - **Known limits:** held-back items are read-only in the CMS (not listed, not editable until served); prices and
@@ -144,8 +169,11 @@ None of this blocks the pilot; none of it should surprise anyone.
 - **Some plain explanations show the original wording** (133 solutions, about 7% of wrong-option notes) because they
   no longer match their question exactly. Safe, less friendly.
 - **Some tests are timing-sensitive** under heavy parallel load; they pass alone. A failure that repeats alone is real.
+- **Held questions:** 106 items are held (`cartridges/*/retired/quarantine.json`, each with its reason). Most come
+  from one template bug that drops a multiplication sign in worked solutions ("2(x + 4) = 2x + 24"); fixing that
+  template and re-approving through the CMS would restore about 80 of them. Reports: `reports/question_audit/`.
 - **Not in this build:** the separate question-bank session's unreviewed work (branch
-  `wip-gre-qc-sat-skills-2026-12-01`). The build serves 6,893 questions, 3,954 in the three open exams.
+  `wip-gre-qc-sat-skills-2026-12-01`). The build serves 6,787 questions, 3,848 in the three open exams.
 
 ## 8. How the pilot runs: testers and length
 
@@ -230,6 +258,9 @@ risk acceptance and the success rules.
 
 | Need | Read |
 |---|---|
+| Release checklist (owner, developer) and post-pilot backlog | `docs/RELEASE_CHECKLIST_2026-12-01.md`, `docs/PRODUCT_BACKLOG_2026-12-01.md` |
+| Every environment variable (names, never values) | `docs/ENVIRONMENT_VARIABLES.md` |
+| Rollback | `docs/ROLLBACK_PLAN.md` |
 | Hosting and go-live detail | `docs/HANDOVER_DEVELOPER_PILOT_2026-11-30.md`, `docs/HOSTING_DIGITALOCEAN.md` |
 | Code rules (checking, chat, handwriting, consent) | `docs/DEVELOPER_RULES_AND_HOSTING.md` |
 | What is done, known issues | `docs/PILOT_PROGRESS.md` |

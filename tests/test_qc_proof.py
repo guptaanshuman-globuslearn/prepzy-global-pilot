@@ -86,7 +86,7 @@ def test_qc_items_are_served_for_gre_quant():
     from prepzy_check.cartridge import load_all
     served = load_all(ROOT / "cartridges")["gre_quant"].questions.values()
     qc = [q for q in served if q.answer_format == "quantitative_comparison"]
-    assert len(qc) >= 150
+    assert len(qc) >= 100        # 2 Dec audit held 39 QC items whose solutions printed a product as two digits
     assert all(G.key_is_proved(q)[0] for q in qc)
     assert {next(iter(q.correct_choices)) for q in qc} == set("ABCD")
 
