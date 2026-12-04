@@ -26,9 +26,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v=561b4674b5">
 <script src="/assets/site.js?v=09e1ce8524"></script>
-<link rel="stylesheet" href="/assets/home.css?v=5346e197e7">
-<script src="/assets/home.js?v=7d7c970f4f" defer></script>
-<script src="/assets/demo-request.js?v=0bc5d4d34f" defer></script>
+<link rel="stylesheet" href="/assets/home.css?v=ee38a22b44">
+<script src="/assets/home.js?v=0da9f4de18" defer></script>
+<script src="/assets/demo-request.js?v=b72bbe6230" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -362,8 +362,9 @@
 <figure><video controls muted playsinline preload="none" poster="/assets/how-it-works.jpg?v=93143c86e9" width="390" height="844" aria-describedby="hiw-cap">
 <source src="/assets/how-it-works.webm?v=73a3cbad20" type="video/webm">
 <track kind="captions" src="/assets/how-it-works.vtt?v=3e05cd7647" srclang="en" label="English" default>
-<p>Your browser can't play this video. What it shows:</p><ol><li>A real SAT Math question from the bank: the student picks 25/3, which is wrong.</li><li>They tap &quot;Show me where I went wrong&quot; and type their working, one step per line.</li><li>Code finds the first line it can prove wrong (line 2: the 5 was added instead of subtracted).</li><li>They tap &quot;Beat this mistake&quot;, rewrite their working from line 2 and check the fix.</li><li>A fresh question on the same trap, with new numbers, answered right.</li></ol></video>
-<figcaption id="hiw-cap" class="hiw-label">Recorded from the real app, demo account. Captions describe each step.</figcaption></figure></details>
+<p>Your browser can't play this video. What it shows is written out under it.</p></video>
+<figcaption id="hiw-cap" class="hiw-label">Recorded from the real app, demo account. Captions describe each step.</figcaption></figure>
+<details class="hiw-steps"><summary>Read what the video shows</summary><ol><li>A real SAT Math question from the bank: the student picks 25/3, which is wrong.</li><li>They tap &quot;Show me where I went wrong&quot; and type their working, one step per line.</li><li>Code finds the first line it can prove wrong (line 2: the 5 was added instead of subtracted).</li><li>They tap &quot;Beat this mistake&quot;, rewrite their working from line 2 and check the fix.</li><li>A fresh question on the same trap, with new numbers, answered right.</li></ol></details></details>
 <div class="story-grid">
 <div class="story-card" id="story-card" data-stage="2" aria-label="One worked example, shown at each stage">
 <ol class="progress" aria-hidden="true"><li data-d="1"></li><li data-d="2"></li><li data-d="3"></li><li data-d="4"></li><li data-d="5"></li></ol>
@@ -468,7 +469,8 @@ X-API-Key: &lt;your key&gt;
 <div class="dr-hp" aria-hidden="true"><label for="dr-website">Leave this field empty</label><input id="dr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="dr-consent"><input type="checkbox" name="consent" value="true" required><span>I agree that Prepzy may email me about this demo, and only for that. See the <a href="/legal/privacy">Privacy Notice</a>.</span></label>
 <div class="dr-actions"><button class="btn" type="submit" id="dr-send">{{COPY:demo_button}}</button></div>
-<p class="dr-status" id="dr-status" role="status" aria-live="polite"></p>
+<p class="dr-status" id="dr-status" role="status" aria-live="polite" tabindex="-1"></p>
+<p class="dr-next" id="dr-next" hidden>While you wait: <a href="{{APP_URL}}/">try it now, free</a>.</p>
 </form></div></section>
 
 <section class="final-cta" aria-labelledby="cta-h">

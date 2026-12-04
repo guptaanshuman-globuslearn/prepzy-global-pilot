@@ -27,7 +27,7 @@ def test_a_link_to_the_address_already_showing_still_works(live_server, page_for
     pg.wait_for_selector("main h1")
     pg.evaluate("startPractice({mode: 'adaptive', length: 2})")
     pg.wait_for_selector("h1.qh")
-    assert pg.evaluate("location.hash") == "#home"
+    assert pg.evaluate("location.hash").startswith("#practice/")   # phase 2 F10: the set now has its own address
     pg.locator('a[href="#home"]:visible').first.click()
     pg.wait_for_selector("h1.qh", state="detached")
 

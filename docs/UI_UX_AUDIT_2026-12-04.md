@@ -225,6 +225,19 @@ Each item ships as its own commit with an e2e test. Each needs the owner's appro
 - **Exam and focus fixes:** A8, A10, A11, A12, A13, A14, A15–A18.
 - **CMS and admin safety:** E11, E12, E13, A19.
 
+**Phase 2 status (branch `ux-phase2`, 2026-12-04):** done, with tests in `tests/e2e/test_e2e_ux_audit_phase2.py` and
+`tests/test_demo_requests.py`. Notes on what was done differently from the table:
+- F10: a practice set lives at `#practice/<id>`. Back returns to the page before it; the answers are already saved, so
+  there is no "leave?" prompt. An unknown or foreign set falls back to Practice.
+- F11: modes are still drawn by one function, but a switch redraws from the data already fetched (no loading flash,
+  no `/v1/me` call), keeps the scroll position and returns focus to the pressed button.
+- E3: shows the seconds that have passed and a Cancel button. It does not show "page 1 of 3", because the server
+  reads all pages in one call.
+- E11: "Mark contacted" is undone in place (new route `POST /v1/cms/demo-requests/{id}/not-contacted`, audited).
+- A14: the step list is a visible "Read what the video shows" disclosure. There is no MP4 copy yet: it needs an encode
+  of `how-it-works.webm`.
+- Still open: A3 and F13 need the owner's decision. A5, A6, F8 (resend link) and E8 (UTC wording) are left over from Phase 1.
+
 ### Phase 3: after the pilot (large effort)
 
 - **One design system:** a shared token file for site, app and CMS (E10, A20), plus CSS consolidation (E14).

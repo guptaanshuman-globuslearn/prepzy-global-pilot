@@ -278,9 +278,11 @@
   var sticky = $("#sticky-cta"), hero = $("#hero-cta");
   if (sticky && "IntersectionObserver" in window) {
     sticky.hidden = false; sticky.classList.add("away");
-    var vis = {}, upd = function () { sticky.classList.toggle("away", !!(vis.hero || vis.pricing || vis.try)); };
-    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.id === "hero-cta" ? "hero" : e.target.id === "try" ? "try" : "pricing"] = e.isIntersecting; }); upd(); });
-    io2.observe(hero); var pr = $("#pricing"); if (pr) io2.observe(pr); io2.observe(root);
+    /* UX audit A13: while away the bar is inert (no focus, not read out), and it also steps aside at the demo form */
+    var vis = {}, upd = function () { var away = !!(vis.hero || vis.pricing || vis.try || vis.demo); sticky.classList.toggle("away", away); sticky.inert = away; };
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.id === "hero-cta" ? "hero" : e.target.id === "try" ? "try" : e.target.id === "demo" ? "demo" : "pricing"] = e.isIntersecting; }); upd(); });
+    io2.observe(hero); var pr = $("#pricing"); if (pr) io2.observe(pr); io2.observe(root); var dm = $("#demo"); if (dm) io2.observe(dm);
+    sticky.inert = true;
   }
   }
 })();

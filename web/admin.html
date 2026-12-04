@@ -56,10 +56,12 @@ td.num{white-space:nowrap}
 details>summary{cursor:pointer;min-height:32px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hidden{display:none}
+#skip:focus{position:fixed;left:12px;top:8px;width:auto;height:auto;clip:auto;z-index:30;background:#fff;padding:8px 12px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="sr" href="#main" id="skip">Skip to content</a>
 <div class="wrap">
   <header class="top">
     <h1>Prepzy admin</h1>
@@ -67,6 +69,7 @@ details>summary{cursor:pointer;min-height:32px}
   </header>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
 
+  <main id="main" tabindex="-1">   <!-- UX audit A19: the token gate is inside the main landmark too -->
   <section id="gate" class="panel" aria-labelledby="gate-h">
     <h2 id="gate-h">Admin token</h2>
     <p class="small muted">Enter the value of PREPZY_ADMIN_TOKEN. It is kept for this browser tab only (sessionStorage) and sent as the X-Admin-Token header.</p>
@@ -77,7 +80,7 @@ details>summary{cursor:pointer;min-height:32px}
     <p id="gatemsg" class="msg err hidden" role="alert"></p>
   </section>
 
-  <main id="app" class="hidden">
+  <div id="app" class="hidden">
     <div role="tablist" aria-label="Admin sections" id="tabs">
       <button type="button" role="tab" id="t-metrics" aria-controls="p-metrics" aria-selected="true">Metrics</button>
       <button type="button" role="tab" id="t-reports" aria-controls="p-reports" aria-selected="false" tabindex="-1">Reports triage</button>
@@ -88,6 +91,7 @@ details>summary{cursor:pointer;min-height:32px}
     <section role="tabpanel" id="p-reports" aria-labelledby="t-reports" tabindex="0" hidden></section>
     <section role="tabpanel" id="p-cost" aria-labelledby="t-cost" tabindex="0" hidden></section>
     <section role="tabpanel" id="p-loop" aria-labelledby="t-loop" tabindex="0" hidden></section>
+  </div>
   </main>
 </div>
 <script>
@@ -227,8 +231,11 @@ function reportCard(it,i){
   const notes=Array.isArray(it.notes)?it.notes:[];
   const out=h("div",{class:"small",role:"status"});
   const audit=h("div",{});
-  const dec=h("select",{id:id+"-d"},DECISIONS.map(([v,t])=>h("option",{value:v},t)));
-  const actor=h("input",{id:id+"-a",value:"admin",maxlength:"32",pattern:"[A-Za-z0-9_.\\-]{1,32}",required:true,autocomplete:"off"});
+  /* UX audit E12: nothing is chosen for the admin, the label names the person (the audit trail can tell staff apart;
+     it is remembered for this tab only), and a decision that serves the question again asks once more */
+  const dec=h("select",{id:id+"-d",required:true},[h("option",{value:""},"Choose a decision"),...DECISIONS.map(([v,t])=>h("option",{value:v},t))]);
+  let armed="";dec.addEventListener("change",()=>{armed="";out.textContent=""});
+  const actor=h("input",{id:id+"-a",value:sessionStorage.getItem("pz_admin_actor")||"",placeholder:"e.g. priya",maxlength:"32",pattern:"[A-Za-z0-9_.\\-]{1,32}",required:true,autocomplete:"off"});
   const detail=h("textarea",{id:id+"-x",maxlength:"500"});
   const form=h("form",{class:"panel"},
     h("h3",{},"Resolve"),
@@ -236,7 +243,11 @@ function reportCard(it,i){
     h("label",{for:id+"-x"},"Detail for the audit trail (optional, no student data)"),detail,
     h("div",{class:"row"},h("button",{type:"submit"},"Resolve"),h("button",{type:"button",class:"ghost",onclick:()=>loadAudit(it,audit)},"Show audit trail")),out);
   form.addEventListener("submit",async(e)=>{
-    e.preventDefault();const b=form.querySelector("button[type=submit]");b.disabled=true;out.textContent="Saving…";
+    e.preventDefault();const b=form.querySelector("button[type=submit]");
+    if(dec.value!=="confirmed_error"&&armed!==dec.value){armed=dec.value;
+      out.textContent="This serves the question to students again and closes its open reports. Press Resolve again to confirm.";say(out.textContent);return}
+    armed="";try{sessionStorage.setItem("pz_admin_actor",actor.value)}catch(x){}
+    b.disabled=true;out.textContent="Saving…";
     try{const r=await call("/v1/admin/reports/resolve",{method:"POST",body:JSON.stringify({cartridge:it.cartridge,item_id:it.item_id,decision:dec.value,actor:actor.value,detail:detail.value})});
       out.textContent="Saved: "+r.decision+". State is now "+r.state+"; "+r.reports_closed+" report(s) closed.";say(out.textContent);loadAudit(it,audit)}
     catch(err){out.textContent=err instanceof HttpErr&&err.status===404?"Unknown question.":"Could not save: "+(err.message||"error")}
@@ -336,6 +347,7 @@ function enter(){
   $("#gate").classList.add("hidden");$("#app").classList.remove("hidden");$("#signout").classList.remove("hidden");
   select(0,false);
 }
+$("#skip").addEventListener("click",(e)=>{e.preventDefault();$("#main").focus()});
 $("#gateform").addEventListener("submit",(e)=>{e.preventDefault();const v=$("#tok").value.trim();if(v.length<8)return;TOKEN=v;store.set(v);$("#gatemsg").classList.add("hidden");enter()});
 $("#signout").addEventListener("click",()=>signOut(""));
 if(TOKEN)enter();else $("#tok").focus();
