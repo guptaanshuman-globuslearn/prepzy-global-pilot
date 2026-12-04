@@ -165,7 +165,7 @@ figure.fig{margin:var(--sp-3) 0}figure.fig img{max-width:100%;height:auto;border
 .ink-scroll.zoomed .ink-canvas{max-width:none;max-height:none}
 .tbl-wrap{overflow-x:auto}.ltable{width:100%;border-collapse:collapse;font-size:var(--fs-sm,14px)}.ltable th,.ltable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.ltable td.num{text-align:right}
 .ts-both{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:900px){.ts-both{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
-.ink-canvas{display:block;width:100%;max-width:680px;aspect-ratio:1000/1400;max-height:72vh;border:1px solid var(--line);border-radius:var(--r-2);background:#FFFEFA;touch-action:none;cursor:crosshair}
+.ink-canvas{display:block;width:min(100%,680px,calc(72vh * 1000 / 1400));height:auto;aspect-ratio:1000/1400;border:1px solid var(--line);border-radius:var(--r-2);background:#FFFEFA;touch-action:none;cursor:crosshair}
 @media (max-width:640px){body.typing .askfab,body:has(#inkcv) .askfab{display:none}}
 .panel.primary-next{border-left:4px solid var(--hi)}
 .primary-next .eyebrow{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil)}
@@ -1553,7 +1553,9 @@ function inkMount(host){
   const PAPERS=["lined","grid","plain"];
   const setPaper=(v)=>{INK.paper=v;const b=$("#inkpaper");b.textContent=`Paper: ${v}`;b.setAttribute("aria-label",`Paper: ${v}. Change paper`);inkView(true);paint();INK.pages.forEach((p,i)=>thumb(i))};
   $("#inkpaper").onclick=()=>setPaper(PAPERS[(PAPERS.indexOf(INK.paper)+1)%PAPERS.length]);
-  const at=(e)=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*INK.W*10)/10,Math.round((e.clientY-r.top)/r.height*INK.H*10)/10]};
+  /* one scale for both axes, the same one paint() draws with (cv.width/INK.W): if the box ever loses the 1000:1400
+     shape (a CSS max-height), ink still lands under the pen instead of drifting down the page (4 Dec) */
+  const at=(e)=>{const r=cv.getBoundingClientRect(),k=INK.W/r.width;return [Math.round((e.clientX-r.left)*k*10)/10,Math.round((e.clientY-r.top)*k*10)/10]};
   /* palm rejection (v0.22.1 Round 3): once a stylus has been used, touch never draws; a broad contact patch is a
      palm, not a finger; a pen landing while a touch stroke is live means that stroke was the palm, so it is
      removed; and only the pointer that started a stroke can extend it */

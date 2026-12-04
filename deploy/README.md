@@ -33,7 +33,7 @@ ssh root@<ip> bash bootstrap_droplet.sh
 ```bash
 ssh deploy@<ip>
 docker run --rm -it postgres:16-alpine psql "<doadmin VPC connection string, database prepzy>" \
-  -c "ALTER DATABASE prepzy OWNER TO prepzy_app;" -c "ALTER SCHEMA public OWNER TO prepzy_app;"
+  -c "GRANT ALL ON DATABASE prepzy TO prepzy_app;" -c "GRANT ALL ON SCHEMA public TO prepzy_app;"
 ```
 
 ## 4. Code
