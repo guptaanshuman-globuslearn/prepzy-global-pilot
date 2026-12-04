@@ -33,7 +33,7 @@ from prepzy_check.guardian import (REQUESTS_PER_IP_PER_HOUR, REQUESTS_PER_STUDEN
 from prepzy_check.concepts import Concepts
 from prepzy_check.impact import at_stake, readiness
 from prepzy_check import intelligence
-from prepzy_check.mocks import COVERAGE, FORMATS, FULL_EXAMS, TOEFL_MOCKS, MockError, Mocks
+from prepzy_check.mocks import COVERAGE, EXTRA_TIME, FORMATS, FULL_EXAMS, TOEFL_MOCKS, MockError, Mocks
 from prepzy_check import ielts_speaking, toefl_speaking
 from prepzy_check.toefl_ms import audio_payload
 from prepzy_check.errors import ApiError
@@ -1335,19 +1335,29 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         except MockError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
 
+    def extra_ok(extra_time: float) -> None:
+        if extra_time != 1.0 and extra_time not in EXTRA_TIME:
+            raise HTTPException(status_code=422, detail="extra_time is 1, 1.25, 1.5 or 2")
+
+    def with_extra(s: str, out: dict, extra_time: float) -> dict:
+        """UX audit A9: the mock is made as usual, then its clocks are lengthened."""
+        return mock_call(mocks.set_extra_time, s, out["id"], extra_time) if extra_time != 1.0 else out
+
     @r.post("/v1/mocks")
-    def new_mock(cartridge: str, authorization: str | None = Header(default=None)) -> dict:
+    def new_mock(cartridge: str, extra_time: float = 1.0, authorization: str | None = Header(default=None)) -> dict:
         s = student_of(authorization)
         exam_open(cartridge)
+        extra_ok(extra_time)
         try:
             billing.consume(s, "section")
         except BillingError as exc:
             raise HTTPException(status_code=402, detail=str(exc)) from exc
-        return mock_call(mocks.create_mock, s, cartridge)
+        return with_extra(s, mock_call(mocks.create_mock, s, cartridge), extra_time)
 
     @r.post("/v1/custom-tests")
-    def new_custom(body: CustomTest, authorization: str | None = Header(default=None)) -> dict:
+    def new_custom(body: CustomTest, extra_time: float = 1.0, authorization: str | None = Header(default=None)) -> dict:
         s = student_of(authorization)
+        extra_ok(extra_time)
         metered = bool(body.minutes is not None and body.minutes > 0) or body.length > 15
         if metered:
             try:
@@ -1355,9 +1365,9 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
             except BillingError as exc:
                 raise HTTPException(status_code=402, detail=str(exc)) from exc
         try:
-            return mock_call(mocks.create_custom, s, body.cartridge, skills=body.skills,
-                             length=body.length, difficulty=body.difficulty, minutes=body.minutes,
-                             include_mistakes=body.include_mistakes)
+            return with_extra(s, mock_call(mocks.create_custom, s, body.cartridge, skills=body.skills,
+                                           length=body.length, difficulty=body.difficulty, minutes=body.minutes,
+                                           include_mistakes=body.include_mistakes), extra_time)
         except HTTPException:
             if metered:
                 billing.refund(s, "section")
@@ -1383,10 +1393,11 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
 
     @r.post("/v1/mocks/full")
     def new_full(exam: str, include_optional: bool = True, order: str | None = None,
-                 break_after: str | None = None, form: str | None = None,
+                 break_after: str | None = None, form: str | None = None, extra_time: float = 1.0,
                  authorization: str | None = Header(default=None)) -> dict:
         s = student_of(authorization)
         exam_open(exam)
+        extra_ok(extra_time)
         from prepzy_check import catalog
         if not catalog.full_mock_open(exam):
             raise ApiError(403, "coming_soon", "Full-length mocks open when the English sections do. Take a maths "
@@ -1400,9 +1411,9 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         except BillingError as exc:
             raise HTTPException(status_code=402, detail=str(exc)) from exc
         try:
-            return mock_call(mocks.create_full, s, exam, include_optional=include_optional,
-                             order=[k.strip() for k in order.split(",")] if order else None,
-                             break_after=break_after, form=form)
+            return with_extra(s, mock_call(mocks.create_full, s, exam, include_optional=include_optional,
+                                           order=[k.strip() for k in order.split(",")] if order else None,
+                                           break_after=break_after, form=form), extra_time)
         except HTTPException:
             billing.refund(s, "section")
             raise
@@ -1414,9 +1425,10 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         return mocks.toefl_availability()
 
     @r.post("/v1/mocks/toefl")
-    def new_toefl(section: str, authorization: str | None = Header(default=None)) -> dict:
+    def new_toefl(section: str, extra_time: float = 1.0, authorization: str | None = Header(default=None)) -> dict:
         s = student_of(authorization)
         exam_open("toefl")
+        extra_ok(extra_time)
         if section not in TOEFL_MOCKS:
             raise HTTPException(status_code=404, detail="unknown TOEFL section")
         if not mocks.toefl_availability()[section]["available"]:
@@ -1426,7 +1438,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         except BillingError as exc:
             raise HTTPException(status_code=402, detail=str(exc)) from exc
         try:
-            return mock_call(mocks.create_toefl, s, section)
+            return with_extra(s, mock_call(mocks.create_toefl, s, section), extra_time)
         except HTTPException:
             billing.refund(s, "section")
             raise

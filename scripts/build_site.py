@@ -849,6 +849,9 @@ def exam_faq(slug: str) -> list[tuple[str, str]]:
     ]
 
 
+OPEN_CARTRIDGE = {"sat": "sat_math", "gre": "gre_quant", "gmat": "gmat_quant"}   # the maths section each open exam starts on
+
+
 def exam_page(slug: str) -> str:
     e, seo = C.EXAMS[slug], C.EXAM_SEO[slug]
     name = e["name"]
@@ -867,11 +870,13 @@ def exam_page(slug: str) -> str:
     pairs = list(seo["answers"]) + faq
     # UX audit F6 (4 Dec): a closed exam leads to a demo request and the open maths sections, not to "Open the app"
     soon_exam = slug in SOON_EXAMS
+    # UX audit F14: an open exam's page hands its exam to the app, which picks it on the first-run screen
+    app_link = f"{APP}/?exam={OPEN_CARTRIDGE[slug]}" if slug in OPEN_CARTRIDGE else f"{APP}/"
     top_cta = (f'<a class="btn" href="{C.HOME_PATH}#demo">Request a demo</a>'
                f'<a class="btn ghost" href="{APP}/">Practise SAT, GRE or GMAT maths</a>' if soon_exam else
-               f'<a class="btn" href="{APP}/">Open the app</a><a class="btn ghost" href="{C.TRUST_PATH}">How accurate is it?</a>')
+               f'<a class="btn" href="{app_link}">Open the app</a><a class="btn ghost" href="{C.TRUST_PATH}">How accurate is it?</a>')
     end_cta = (f'<a class="btn" href="{C.HOME_PATH}#demo">Request a demo</a>' if soon_exam else
-               f'<a class="btn" href="{APP}/">Open the app</a>')
+               f'<a class="btn" href="{app_link}">Open the app</a>')
     h1 = (f"{'IELTS Academic and General Training' if slug == 'ielts' else name} practice: "
           + ("coming soon to Prepzy" if slug in SOON_EXAMS else "what Prepzy covers today"))
     ld = jsonld(ORG_LD, breadcrumb_ld(crumb), faq_ld(pairs),

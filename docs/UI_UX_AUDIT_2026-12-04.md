@@ -251,6 +251,26 @@ Each item ships as its own commit with an e2e test. Each needs the owner's appro
   - Baseline screenshot comparison in CI.
   - axe-core in the e2e suite.
 
+**Phase 3 status (branch `ux-phase3`, 2026-12-04):**
+- Done:
+  - F14: the SAT, GRE and GMAT pages link to `/?exam=sat_math|gre_quant|gmat_quant`. The app picks that exam on the
+    first-run screen for a student with no goal yet, says why, and removes the parameter from the address. It never
+    changes an exam the student already chose.
+  - A9: Settings has "Extra time in mock exams" (1.25, 1.5 or 2 times). The server multiplies every section clock
+    (`extra_time` on `POST /v1/mocks`, `/v1/mocks/full`, `/v1/mocks/toefl` and `/v1/custom-tests`). The factor is
+    returned with the mock and its results, and the results say the timing was not standard.
+  - A20: the gradient's last stop is darker (#C42D6B, 5.3:1 with white) and the amber glow is gone.
+  - Dark mode (backlog): measured `--ok` and `--bad` on every base background in both themes. All are 4.5:1 or
+    more (lowest: 4.67 light, 5.67 dark). No change needed.
+  - Wording and empty states (backlog): the last student-facing "misconception" now says "mistake", and the
+    concept-mastery empty state says what will appear.
+- Not done:
+  - E10 (one design system): moving the site to the app's colours and font is a brand decision for the owner.
+  - E14 (CSS merge): needs the screenshot comparison first, so the merge can be shown to change nothing.
+  - axe-core in the e2e suite: it needs the axe-core script (MPL-2.0, about 650 KB) vendored into the tests.
+    That needs the owner's or developer's go-ahead.
+  - Shorter first run, real-device round and moderated sessions: these are product decisions and human testing.
+
 ### How to measure
 
 | Measure | Now | Target |

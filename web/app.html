@@ -3037,7 +3037,7 @@ function practiceSummary(s){
   const top=setup&&s.mistakes.length?"fix":targeted?"notebook":s.mistakes.length?"beat":"check",B=(k)=>top===k?"btn hi":"btn ghost";
   shell("#practice",`<h1>${s.correct} of ${s.answered} right</h1>${pendPanelHtml("practice_"+C.lastSid)}
   ${setup?`<div class="panel" style="border-left:4px solid var(--hi)"><b>Diagnostic done.</b> <span class="small">${s.mistakes.length?"Fix a mistake now (Fix my mistakes keeps every one), then":"Next,"} choose how to keep going.</span><div class="row" style="margin-top:8px">${s.mistakes.length?'<a class="btn hi" href="#notebook">Fix my mistakes</a>':""}<a class="btn ghost" href="#welcome/pass">Continue setup</a></div></div>`:""}<p class="muted">${s.avg_seconds?`Average ${s.avg_seconds}s a question${s.pace_seconds?`; test pace is about ${s.pace_seconds}s`:""}.`:""}</p>
-  ${targeted?`<div class="panel"><b>Targeted mistake practice</b><p class="small muted">${s.correct===s.answered?"Right on this fresh question. That is good practice; your mistake record moves only through the checks in Fix my mistakes (fresh questions on your own, a delayed review and a different kind of question).":"This misconception still needs practice. Review the explanation, then work on it in Fix my mistakes."}</p><a class="${B("notebook")}" href="#notebook">Return to mistake notebook</a></div>`:""}
+  ${targeted?`<div class="panel"><b>Targeted mistake practice</b><p class="small muted">${s.correct===s.answered?"Right on this fresh question. That is good practice; your mistake record moves only through the checks in Fix my mistakes (fresh questions on your own, a delayed review and a different kind of question).":"This mistake still needs practice. Review the explanation, then work on it in Fix my mistakes."}</p><a class="${B("notebook")}" href="#notebook">Return to mistake notebook</a></div>`:""}
   ${s.mistakes.length?`<h2>Mistakes to beat</h2><div class="panel"><ul class="list">${s.mistakes.map((m)=>`<li><span class="mark">${esc(m.name||"A slip")}</span></li>`).join("")}</ul><button class="${B("beat")}" id="beat">Beat these mistakes</button></div>`:`<p>No mistakes this set. A mistake-free set is the goal; try a harder adaptive set next.</p>`}
   <div class="row"><button class="btn ghost" id="again">Another adaptive set</button>${canCheckWorking(S.exam)?`<a class="${B("check")}" href="#check">${ic("checkbadge",18)}Check my working</a>`:""}<a class="btn ghost" href="#home">Back to today</a></div>`);
   pendPanelFill();$("#again").onclick=()=>startPractice({mode:"adaptive",length:10});
@@ -3067,7 +3067,7 @@ function viewPractice(){
     <div class="row"><div class="grow"><label for="len">Questions</label><input id="len" type="number" min="3" max="60" value="15"></div><div class="grow"><label for="dif">Difficulty</label><select id="dif"><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div><div class="grow"><label for="min">Minutes (0 = untimed)</label><input id="min" type="number" min="0" max="240" placeholder="test pace"></div></div>
     <label class="check small"><input type="checkbox" id="incm"> Include my recent mistakes</label><button class="btn ghost" id="mk" style="margin-top:12px">${ic("play",18)}Start custom test</button>`;
     $("#mk").onclick=async()=>{const skills=[...$$("#custom input[type=checkbox][value]:checked")].map((c)=>c.value);
-      try{const m=await post("/v1/custom-tests",{cartridge:S.exam,skills:skills.length?skills:null,length:+$("#len").value,difficulty:$("#dif").value,minutes:$("#min").value===""?null:+$("#min").value,include_mistakes:$("#incm").checked});go("#exam/"+m.id)}catch(e){showError(e)}};
+      try{const m=await post("/v1/custom-tests"+xtq("?"),{cartridge:S.exam,skills:skills.length?skills:null,length:+$("#len").value,difficulty:$("#dif").value,minutes:$("#min").value===""?null:+$("#min").value,include_mistakes:$("#incm").checked});go("#exam/"+m.id)}catch(e){showError(e)}};
   }).catch((e)=>{if($("#custom"))showError(e,{inline:$("#custom"),retry:viewPractice,kind:"inline"})});
 }
 
@@ -3093,11 +3093,11 @@ async function viewMocks(){
   ${others.length?`<details class="panel"><summary>Full-length tests for other exams (${others.length})</summary><div class="grid2" style="margin-top:12px">${others.map(fullCard).join("")}</div></details>`:""}
   <h2>Past exams and tests</h2>${h.length?`<div class="panel"><ul class="list">${h.map((m)=>`<li class="row"><div class="grow">${EXAMS[m.cartridge]||(full[m.cartridge]||{}).name||m.cartridge} ${m.kind==="mock"?"mock":m.kind==="full"?"":"custom test"}<div class="small muted">${esc(m.created)}</div></div>${m.finished?`<a class="btn ghost" href="#results/${m.id}">Review</a>`:`<a class="btn" href="#exam/${m.id}">Resume</a><button class="btn danger ghost" data-end="${esc(m.id)}">End exam</button>`}</li>`).join("")}</ul></div>`:empty("No exams yet","Finished mock exams and custom tests are listed here, with a review of every question. Your first one is a good way to find out where you stand.",fmt.length?`<button class="btn" id="go2">Start a practice simulation</button>`:`<a class="btn" href="#practice">Build a custom test</a>`)}`);
   bindExam(viewMocks);
-  const start=async(btn)=>busyButton(btn,"Preparing simulation…",async()=>{try{const m=await post(`/v1/mocks?cartridge=${S.exam}`);go("#exam/"+m.id)}catch(e){showError(e)}});
+  const start=async(btn)=>busyButton(btn,"Preparing simulation…",async()=>{try{const m=await post(`/v1/mocks?cartridge=${S.exam}${xtq()}`);go("#exam/"+m.id)}catch(e){showError(e)}});
   const goButton=$("#go");if(goButton)goButton.onclick=()=>start(goButton);
   const go2=$("#go2");if(go2)go2.onclick=()=>start(go2);
-  $$("[data-toefl]").forEach((b)=>b.onclick=()=>busyButton(b,"Preparing…",async()=>{try{const m=await post(`/v1/mocks/toefl?section=${b.dataset.toefl}`);go("#exam/"+m.id)}catch(e){showError(e)}}));
-  $$("[data-full]").forEach((b)=>b.onclick=()=>busyButton(b,"Preparing your full test…",async()=>{try{let q="";const fs=b.parentElement.querySelector("[data-order-for]");if(fs){const order=[...fs.querySelectorAll("[data-order-slot]")].map((s)=>s.value);if(new Set(order).size!==order.length){fs.querySelector("[data-order-error]").textContent="Pick each section once.";return}q="&order="+encodeURIComponent(order.join(","))+"&break_after="+fs.querySelector("[data-break-after]").value}const m=await post(`/v1/mocks/full?exam=${b.dataset.full}${q}`);go("#exam/"+m.id)}catch(e){showError(e)}}));
+  $$("[data-toefl]").forEach((b)=>b.onclick=()=>busyButton(b,"Preparing…",async()=>{try{const m=await post(`/v1/mocks/toefl?section=${b.dataset.toefl}${xtq()}`);go("#exam/"+m.id)}catch(e){showError(e)}}));
+  $$("[data-full]").forEach((b)=>b.onclick=()=>busyButton(b,"Preparing your full test…",async()=>{try{let q="";const fs=b.parentElement.querySelector("[data-order-for]");if(fs){const order=[...fs.querySelectorAll("[data-order-slot]")].map((s)=>s.value);if(new Set(order).size!==order.length){fs.querySelector("[data-order-error]").textContent="Pick each section once.";return}q="&order="+encodeURIComponent(order.join(","))+"&break_after="+fs.querySelector("[data-break-after]").value}const m=await post(`/v1/mocks/full?exam=${b.dataset.full}${q}${xtq()}`);go("#exam/"+m.id)}catch(e){showError(e)}}));
   $$("[data-end]").forEach((b)=>b.onclick=async()=>{if(await confirmEnd()){await busyButton(b,"Ending…",async()=>{try{P.id=b.dataset.end;await endExamNow(b.dataset.end);go("#results/"+b.dataset.end)}catch(e){showError(e)}})}});
 }
 const confirmEnd=()=>confirmDialog({title:"End this exam now?",message:"Sections you have not finished are submitted as they are. Questions you have not answered count as wrong, and this cannot be undone.",confirmLabel:"End exam and see results",cancelLabel:"Keep it",danger:true});
@@ -3488,6 +3488,7 @@ async function viewResults(id){
   const wd=(n)=>n?` <span class="level" data-wd>${n} withdrawn, not scored</span>`:"";
   const verdict=(q)=>q.withdrawn?`<span class="level" data-withdrawn>Withdrawn — not scored</span>`:q.correct?"Right":`<span class="mark">${q.your_answer==null?"Not answered":"Wrong"}</span>`;
   shell("#mocks",`<h1>${raw?`Raw score ${raw.correct} out of ${raw.of}`:sc?`Practice estimate ${sc.estimate}`:r.kind==="full"?"Full test results":"Custom test results"}</h1>
+  ${r.extra_time&&r.extra_time!==1?`<p class="panel small" id="xtnote">Taken with ${r.extra_time} times the standard time. The estimate is a guide to what you know, not to how you would score with standard timing.</p>`:""}
   ${pendPanelHtml(id)}
   ${short||gone?`<div class="panel" id="wdnote" role="note" style="border-left:4px solid var(--hi)">${short?`<p style="margin-top:0"><span class="level" id="shortened">Shortened form</span> <b>No band and no full-length comparison for this result.</b></p>`:""}<p class="small"${short?"":' style="margin-top:0"'}><b>${gone} question${gone===1?" was":"s were"} withdrawn and not scored.</b> ${esc(r.withdrawn_note||"")}</p></div>`:""}
   ${raw?`<p class="muted">${short?"":esc(r.score.band_note||"")} ${esc(r.score.note||"")}</p><div class="panel"><ul class="list">${(raw.by_part||[]).map((p)=>`<li class="row"><b class="grow">Part ${p.part}</b><span>${p.correct} / ${p.of}</span></li>`).join("")}</ul></div>`:""}
@@ -3570,7 +3571,8 @@ async function saveExam({fam,mod=null,cartridge=null,date=null,target=null,hours
 async function viewWelcome(arg){
   loading("#home",2);
   const [me,g]=await Promise.all([api("/v1/me"),api("/v1/goals")]);S.me=me;legalPrompt(me);
-  if(!WZ.fam){const dm=S.demo||demoRead();WZ.fam=familyOf((g.goal&&g.goal.exam)||(dm&&!g.goal?dm.exam:me.exam));WZ.mod=moduleOf(me.exam)||"academic"}
+  if(!WZ.fam){const dm=S.demo||demoRead(),hint=!g.goal&&!dm?examHint():null;WZ.fam=familyOf((g.goal&&g.goal.exam)||(dm&&!g.goal?dm.exam:hint||me.exam));WZ.mod=moduleOf(me.exam)||"academic";WZ.hinted=!!hint}
+  store.sdel("pz_examhint");
   if(arg==="goal"&&WZ.fam)return welcomeGoal(me,g);
   if(arg==="date"&&WZ.fam)return welcomeDate(me,g);
   if(arg==="time"&&WZ.fam)return welcomeTime(me,g);
@@ -3580,7 +3582,7 @@ async function viewWelcome(arg){
 }
 function welcomeExam(me){
   const c=me.consent||{},waiting=["none","pending","declined","revoked"].includes(c.state);
-  shell("#home",`<div class="onb">${onbSteps(0)}<h1>Which exam are you preparing for?</h1><p class="muted">Pick one. You can change it any time in Settings; your plan and practice follow.</p>${S.demo||demoRead()?`<p class="small muted" id="demonote">You tried the site demo, so we picked that exam for you. The demo is not counted as your own work; your baseline starts from your own answers.</p>`:""}
+  shell("#home",`<div class="onb">${onbSteps(0)}<h1>Which exam are you preparing for?</h1><p class="muted">Pick one. You can change it any time in Settings; your plan and practice follow.</p>${WZ.hinted&&!(S.demo||demoRead())?`<p class="small muted" id="hintnote">You came from our ${esc(famOpenName(FAMILIES[WZ.fam]))} page, so it is picked for you. Choose another if you like.</p>`:""}${S.demo||demoRead()?`<p class="small muted" id="demonote">You tried the site demo, so we picked that exam for you. The demo is not counted as your own work; your baseline starts from your own answers.</p>`:""}
   ${waiting?`<div class="panel" role="status"><b>Practice and mock exams work straight away.</b> <span class="small">The AI features switch on once a parent or guardian approves. ${c.state==="pending"?"We have emailed them.":'<a href="#settings/consent">Ask a parent or guardian</a>'}</span></div>`:""}
   <form id="wf" novalidate><fieldset><legend class="sr">Exam</legend><div class="cards">${openFams().map(([k,F])=>`<label class="rcard"><input type="radio" name="fam" value="${k}" ${WZ.fam===k?"checked":""}><span><b>${esc(famOpenName(F))}</b>${famOpenBlurb(F)?`<span class="small muted">${esc(famOpenBlurb(F))}</span>`:""}</span></label>`).join("")}</div></fieldset>
   <fieldset id="modset" ${WZ.fam==="ielts"?"":"hidden"}><legend>Which IELTS test?</legend><div class="cards">${Object.entries(FAMILIES.ielts.modules).map(([k,t])=>`<label class="rcard"><input type="radio" name="mod" value="${k}" ${WZ.mod===k?"checked":""}><span><b>${t}</b><span class="small muted">${k==="academic"?"For university study and professional registration":"For work, migration and school"}</span></span></label>`).join("")}</div></fieldset>
@@ -3731,7 +3733,7 @@ async function viewProgress(){
   <h2>Week by week</h2><div class="panel">${weeklyBars(r.weekly)}</div>
   ${r.mocks.length?`<h2>Practice test estimates</h2><div class="panel"><ul class="list">${r.mocks.map((m)=>`<li class="row"><span class="grow">${esc(m.date)} · ${esc(EXAMS[m.exam]||m.exam)}</span><b>${m.estimate}</b><span class="small muted">range ${m.range?m.range.join("–"):""}</span></li>`).join("")}</ul></div>`:""}
   ${r.pace.length?`<h2>Pace</h2><div class="panel"><ul class="list">${r.pace.map((p)=>`<li class="row"><span class="grow">${esc(EXAMS[p.cartridge]||p.cartridge)}</span><span>${p.median_seconds}s per question vs ${p.exam_pace_seconds}s on test day</span><span class="level">${esc(p.verdict)}</span></li>`).join("")}</ul></div>`:""}
-  <h2>Across every exam</h2><p class="muted small">${esc(c.note)}</p>${c.concepts.length?`<div class="panel"><ul class="list">${c.concepts.map((x)=>`<li class="row"><div class="grow"><b>${esc(x.name)}</b><div class="small muted">${x.exams.map(esc).join(", ")} · ${plural(x.answers,"answer")}</div></div><span>${pct(x.mastery)}</span><span class="small muted">${band(x.interval)}</span></li>`).join("")}</ul></div>`:empty("Nothing yet","Concept mastery appears after you practise.",`<a class="btn" href="#practice">Practise</a>`)}`);
+  <h2>Across every exam</h2><p class="muted small">${esc(c.note)}</p>${c.concepts.length?`<div class="panel"><ul class="list">${c.concepts.map((x)=>`<li class="row"><div class="grow"><b>${esc(x.name)}</b><div class="small muted">${x.exams.map(esc).join(", ")} · ${plural(x.answers,"answer")}</div></div><span>${pct(x.mastery)}</span><span class="small muted">${band(x.interval)}</span></li>`).join("")}</ul></div>`:empty("No concepts measured yet","Each concept appears here once you have answered a few questions on it, with how sure Prepzy is about your level.",`<a class="btn" href="#practice">Practise</a>`)}`);
 }
 const W={id:null,t0:0,base:0,timer:null,dirty:false};
 async function viewWriting(arg){
@@ -3743,7 +3745,7 @@ async function viewWriting(arg){
   <div class="panel"><h3 style="margin-top:0">TOEFL · Build a Sentence</h3><p class="small muted">A set of 10: put the word groups in order. The order is checked by code. No score.</p><button class="btn" id="tbs">Start the set</button></div>
   <div class="grid2">${ps.map((p)=>`<div class="panel"><h3 style="margin-top:0">${esc(p.exam)} · ${esc(p.task)}</h3><p class="small muted">${p.minutes} minutes${p.min_words?`, at least ${p.min_words} words`:`, about ${p.guide_words[0]}–${p.guide_words[1]} words`}</p><p>${esc(p.prompt)}</p><button class="btn" data-prompt="${esc(p.id)}">Start writing</button></div>`).join("")}</div>
   ${mine.length?`<h2>Your essays</h2><div class="panel"><ul class="list">${mine.map((e)=>`<li class="row"><span class="grow">${esc(e.exam)} · ${esc(e.task)} <span class="small muted">${e.words} words · ${esc(e.updated)}</span></span><a class="btn ghost" href="#writing/${esc(e.id)}">${e.submitted?"Review":"Continue"}</a></li>`).join("")}</ul></div>`:""}`);
-  $("#tbs").onclick=()=>busyButton($("#tbs"),"Preparing…",async()=>{try{const m=await post("/v1/mocks/toefl?section=writing");go("#exam/"+m.id)}catch(e){showError(e)}});
+  $("#tbs").onclick=()=>busyButton($("#tbs"),"Preparing…",async()=>{try{const m=await post("/v1/mocks/toefl?section=writing"+xtq());go("#exam/"+m.id)}catch(e){showError(e)}});
   $$("[data-prompt]").forEach((b)=>b.onclick=()=>busyButton(b,"Opening…",async()=>{try{const e=await api(`/v1/writing/essays?prompt_id=${b.dataset.prompt}`,{method:"POST"});go("#writing/"+e.id)}catch(err){showError(err)}}));
 }
 async function viewEssay(id){
@@ -4345,7 +4347,10 @@ async function viewSettings(arg){
   <div class="row"><div class="grow"><label for="qs">Quiet from (hour, 0 to 23)</label><input id="qs" type="number" min="0" max="23" value="${p.quiet_start}"></div><div class="grow"><label for="qe">Quiet until (hour)</label><input id="qe" type="number" min="0" max="23" value="${p.quiet_end}"></div><div class="grow"><label for="cap">At most per day</label><input id="cap" type="number" min="0" max="5" value="${p.daily_cap}"></div></div>
   <button class="btn" style="margin-top:12px">Save notifications</button></form>
   <section class="panel" aria-labelledby="look-h"><h2 id="look-h" style="margin-top:0">Appearance</h2><div class="themes" role="group" aria-label="Theme">${[["system","Match my device"],["light","Light"],["dark","Dark"]].map(([k,t])=>`<button type="button" class="btn ghost" data-theme="${k}" aria-pressed="${theme===k}">${t}</button>`).join("")}</div>
-    <label class="check" style="margin-top:12px"><input type="checkbox" id="examkeys" ${store.get("pz_examkeys")==="off"?"":"checked"}> In mock exams, pressing a letter or number key picks that answer</label></section>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="examkeys" ${store.get("pz_examkeys")==="off"?"":"checked"}> In mock exams, pressing a letter or number key picks that answer</label>
+    <label for="extratime" style="margin-top:12px">Extra time in mock exams</label>
+    <select id="extratime" aria-describedby="extratimehint">${[["","Standard time"],["1.25","1.25 times"],["1.5","1.5 times"],["2","2 times"]].map(([v,t])=>`<option value="${v}" ${(store.get("pz_extratime")||"")===v?"selected":""}>${t}</option>`).join("")}</select>
+    <p class="hint" id="extratimehint">For students with an extra-time accommodation. Each mock you start gets longer clocks, and its results say it was not standard timing.</p></section>
   <section class="panel" aria-labelledby="tour-h"><h2 id="tour-h" style="margin-top:0">Product tour</h2><p class="small muted">A short look at where everything lives.</p><button type="button" class="btn ghost" data-tour>${ic("compass",18)}Take the tour</button></section>
   ${installPanel()}
   ${me.has_password?`<form class="panel" id="pwf"><h2 style="margin-top:0">Password</h2><label for="pwc">Current password</label><input id="pwc" type="password" autocomplete="current-password" required><label for="pwn">New password (8+ characters)</label><input id="pwn" type="password" autocomplete="new-password" minlength="8" required><button class="btn" style="margin-top:12px">Change password</button></form>`
@@ -4363,6 +4368,7 @@ async function viewSettings(arg){
   onSubmit("#pf",async()=>{const r=await api("/v1/me",{method:"PATCH",body:JSON.stringify({name:$("#pfn").value,country:$("#pfc").value})});S.me=r;toast("Details saved.",{kind:"ok"})});
   onSubmit("#mf",async()=>{await api("/v1/me/consents",{method:"PUT",body:JSON.stringify({marketing_email:$("#mkt").checked})});toast("Email choice saved.",{kind:"ok"})});
   onSubmit("#nf",async()=>{await api("/v1/notifications/preferences",{method:"PUT",body:JSON.stringify({reminders:$("#rem").checked,progress:$("#pro").checked,quiet_start:+$("#qs").value,quiet_end:+$("#qe").value,daily_cap:+$("#cap").value,tz_minutes:-new Date().getTimezoneOffset()})});toast("Notifications saved.",{kind:"ok"})});
+  const xt=$("#extratime");if(xt)xt.onchange=()=>{if(xt.value)store.set("pz_extratime",xt.value);else store.del("pz_extratime");toast(xt.value?`New mocks get ${xt.value} times the time.`:"New mocks use standard time.",{kind:"ok"})};   /* UX audit A9 */
   const ek=$("#examkeys");if(ek)ek.onchange=()=>{if(ek.checked)store.del("pz_examkeys");else store.set("pz_examkeys","off");toast(ek.checked?"Letter and number keys pick answers in mocks.":"Letter and number keys no longer pick answers.",{kind:"ok"})};   /* UX audit A8 */
   $$("[data-theme]").forEach((b)=>b.onclick=()=>{store.set("pz_theme",b.dataset.theme);applyTheme(b.dataset.theme);$$("[data-theme]").forEach((x)=>x.setAttribute("aria-pressed",String(x===b)))});
   const ins=$("#install");if(ins)ins.onclick=async()=>{const e=installEvt;installEvt=null;if(e){e.prompt();await e.userChoice.catch(()=>{})}viewSettings()};
@@ -4395,6 +4401,15 @@ async function eraseFlow(me){
   catch(e){showError(e)}
 }
 
+/* UX audit F14: an exam page on the site links here with ?exam=<id>. The hint is kept for this tab only, taken out of the
+   address, and used once: to pick the exam on the first-run screen for a student who has no goal yet. It never changes
+   the exam of a student who already chose one. */
+(function(){const m=/[?&]exam=([a-z_]{2,30})(?:&|$)/.exec(location.search);if(!m)return;store.sset("pz_examhint",m[1]);
+  const q=location.search.replace(/([?&])exam=[a-z_]+&?/,"$1").replace(/[?&]$/,"");
+  try{history.replaceState(null,"",location.pathname+q+location.hash)}catch(e){}})();
+/* UX audit A9: the extra-time setting, sent when a mock is made (the server lengthens its clocks) */
+const xtq=(sep="&")=>{const v=store.get("pz_extratime");return ["1.25","1.5","2"].includes(v)?`${sep}extra_time=${v}`:""};
+const examHint=()=>{const h=store.sget("pz_examhint");return h&&openFams().some(([k])=>k===familyOf(h))?h:null};
 /* ---------------- router and boot ---------------- */
 const PUBLIC=new Set(["auth","signin","forgot","reset","guardian","sso","sso-error","verify"]);
 let firstRoute=true;

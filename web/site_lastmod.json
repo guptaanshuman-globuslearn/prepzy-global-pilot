@@ -9,11 +9,11 @@
   },
   "/exams/gmat": {
     "date": "2026-12-04",
-    "sha": "a50b46cca41f8488"
+    "sha": "b8e72088a9e572ff"
   },
   "/exams/gre": {
     "date": "2026-12-04",
-    "sha": "1b1b934d2b616c04"
+    "sha": "9afdf74ed0bc29fd"
   },
   "/exams/ielts": {
     "date": "2026-12-04",
@@ -25,7 +25,7 @@
   },
   "/exams/sat": {
     "date": "2026-12-04",
-    "sha": "18170ac991ec06f8"
+    "sha": "0b2f07d2c5450b39"
   },
   "/exams/toefl": {
     "date": "2026-12-04",
@@ -49,7 +49,7 @@
   },
   "/home": {
     "date": "2026-12-04",
-    "sha": "ebdada2061c42a5c"
+    "sha": "80da99705eccb586"
   },
   "/how-we-verify": {
     "date": "2026-12-04",

@@ -268,8 +268,8 @@ def test_internal_links_and_anchors_resolve(client, path):
         if h.startswith(("mailto:", "http://", "https://")):
             continue
         base, _, frag = h.partition("#")
-        target = base or path
-        if target == "/":                       # the student app, served by api.py
+        target = (base or path).split("?", 1)[0]
+        if target == "/":                       # the student app, served by api.py (UX audit F14: may carry ?exam=)
             continue
         r = client.get(target)
         assert r.status_code == 200, f"{path} -> {h}"
