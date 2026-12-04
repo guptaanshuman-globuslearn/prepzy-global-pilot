@@ -400,15 +400,17 @@ nav.rail{background:var(--wash);border-right:1px solid var(--line);padding:var(-
 .btn{min-height:42px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);border-radius:999px;padding:var(--sp-2) 20px;font-weight:600;font-size:15px;letter-spacing:0;transition:transform .08s,box-shadow .12s,background .12s,border-color .12s}
 .btn:hover:not(:disabled){box-shadow:0 2px 10px color-mix(in srgb,var(--accent) 28%,transparent)}
 .btn:active:not(:disabled){transform:translateY(1px)}
-.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(31,30,27,.04)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--edge);box-shadow:0 1px 2px rgba(31,30,27,.04)}
 .btn.ghost:hover:not(:disabled){border-color:var(--edge);box-shadow:0 1px 2px rgba(31,30,27,.06)}
-.btn.hi{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* UX audit E1 (4 Dec): the one primary action stands out again (B1); it had become the same navy as every filled button */
+.btn.hi{background:var(--hi);border-color:var(--hi);color:#1C2541}
+.btn.hi:hover:not(:disabled){box-shadow:0 2px 10px color-mix(in srgb,var(--hi) 45%,transparent)}
 .btn.danger{background:var(--bad);border-color:var(--bad);color:var(--paper)}.btn.danger.ghost{background:var(--card);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 .btn.sm{min-height:34px;padding:var(--sp-1) 14px;font-size:var(--fs-sm)}
 .linkbtn{text-decoration-color:var(--edge);text-underline-offset:3px}
 a:not(.btn):not(.rail a){text-underline-offset:3px;text-decoration-thickness:1px}
 label{font-size:14px;margin:var(--sp-3) 0 6px}
-input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);box-shadow:inset 0 1px 1px rgba(31,30,27,.03);transition:border-color .12s,box-shadow .12s}
+input,select,textarea{border:1px solid var(--edge);border-radius:10px;padding:10px 14px;background:var(--card);box-shadow:inset 0 1px 1px rgba(31,30,27,.03);transition:border-color .12s,box-shadow .12s}
 input:hover,select:hover,textarea:hover{border-color:var(--edge)}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A8578' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
@@ -433,7 +435,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);box-shadow:non
 .notice.bad{border-left-color:var(--bad)}
 .banner{border-radius:var(--r-2)}
 .feedback{border-left-width:3px;border-radius:0 var(--r-2) var(--r-2) 0}
-.choice{border:1px solid var(--line);border-radius:var(--r-2);background:var(--card);transition:border-color .12s,box-shadow .12s,background .12s}
+.choice{border:1px solid var(--edge);border-radius:var(--r-2);background:var(--card);transition:border-color .12s,box-shadow .12s,background .12s}
 .choice:hover{border-color:var(--edge)}
 .choice b{border:1px solid var(--edge);font-weight:600;font-size:14px;color:var(--pencil)}
 .choice[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--card))}
@@ -535,7 +537,8 @@ details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .lnno{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;font-size:.85rem;color:var(--pencil)}.lnno .ic{color:var(--ok)}
 .penc{border:2px solid var(--bad);border-radius:50%;color:var(--bad);font-weight:700}
 :focus-visible{outline:3px solid var(--bad);outline-offset:2px}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--bad);border-color:var(--bad);box-shadow:none}
+/* UX audit A1: a focused field used the error red and looked invalid; fields use the focus blue, buttons keep the red-pen ring */
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);border-color:var(--focus);box-shadow:none}
 /* phone audit: the sign-up button stays reachable without scrolling; the baseline's side actions sit in one fold */
 @media (max-width:640px){#f #go{position:sticky;bottom:12px;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.18),0 12px 0 12px var(--card)}#f input,#f select,#f .check{scroll-margin-bottom:96px}#f .check{margin-bottom:8px}}
 .moreacts{margin-top:var(--sp-3)}.moreacts summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.moreacts-in{flex-direction:column;align-items:stretch;gap:var(--sp-2)}
@@ -796,7 +799,8 @@ function toast(msg,o={}){
   if(kind!=="error")[...host.children].forEach((c)=>{if(!c.classList.contains("error"))c.remove()});
   while(host.children.length>=3)host.firstChild.remove();
   host.append(el);
-  const arm=()=>{timer=setTimeout(close,o.timeout??(kind==="error"?9000:o.action?10000:5000))};
+  const sticky=o.timeout==null&&(kind==="error"||!!o.action);   /* UX audit A7: errors and toasts with an action stay until dismissed */
+  const arm=()=>{if(!sticky)timer=setTimeout(close,o.timeout??5000)};
   arm();el.addEventListener("mouseenter",()=>clearTimeout(timer));el.addEventListener("mouseleave",arm);
   el.addEventListener("focusin",()=>clearTimeout(timer));el.addEventListener("focusout",arm);
   return close;
@@ -1319,18 +1323,21 @@ async function viewHome(){
 
 /* ---------------- working checker ---------------- */
 /* ---------------- working checker ---------------- */
+/* UX audit F3/F4: the chosen bank question survives a re-check and a reload (sessionStorage, cleared with the session) */
+function setPrefill(p){C.prefill=p||null;if(p)store.sset("pz_prefill",JSON.stringify(p));else store.sdel("pz_prefill")}
 const C={question:null,result:null,mode:"typed",previewId:null,prefill:null,latencyMs:null,
   draftQuestion:"",draftWorking:"",photoThumbs:[],bankResults:[],checkPending:false};
+try{const p=JSON.parse(store.sget("pz_prefill")||"null");if(p&&p.questionId)C.prefill=p}catch(e){}
 function clearPhotoThumbs(){for(const p of C.photoThumbs||[]){try{URL.revokeObjectURL(p.url)}catch(e){}}C.photoThumbs=[];}
 function captureCheckDraft(){
   const q=$("#cq"),w=$("#working");
   if(q)C.draftQuestion=q.value;
   if(w)C.draftWorking=w.value;
 }
-function openCheckForQuestion(questionId,questionText=null,cartridge=S.exam){
+function openCheckForQuestion(questionId,questionText=null,cartridge=S.exam,returnSid=null){
   try{sessionStorage.removeItem("pz_photo_preview");sessionStorage.removeItem("pz_photo_review")}catch(e){}
   clearPhotoThumbs();C.previewId=null;C.draftQuestion=questionText||"";C.draftWorking="";
-  C.prefill={questionId:questionId||null,questionText:questionText||null,cartridge:cartridge||S.exam};
+  setPrefill({questionId:questionId||null,questionText:questionText||null,cartridge:cartridge||S.exam});C.returnSid=returnSid;
   if(C.prefill.cartridge!==S.exam){S.exam=C.prefill.cartridge;save()}
   C.result=null;C.previewId=null;go("#check");
 }
@@ -1433,13 +1440,12 @@ function renderCheckResult(r){
     ${noLine(r)?noLinePanel(r):""}
     ${proven?`<div class="feedback"><b>First proven wrong step: line ${w.line_number}</b><p>${esc(w.reason)}</p>${w.evidence?`<p class="small">Evidence: ${esc(w.evidence)}</p>`:""}${r.explanation?.corrected_step?`<p><b>Corrected step:</b> ${mx(r.explanation.corrected_step)}</p>`:""}</div>`:""}
     ${!proven&&w?`<div class="panel" style="margin-top:12px"><b>Take another look at line ${w.line_number}</b><p>${esc(w.reason||"The evidence is not strong enough to call this step wrong.")}</p></div>`:""}
-    <div class="row" style="margin-top:12px" data-next-step>${twinButton}${tutorButton}<button class="btn ghost" id="newcheck">New check</button></div>
+    <div class="row" style="margin-top:12px" data-next-step>${twinButton}${tutorButton}${C.returnSid?`<button class="btn ghost" id="backset">Back to my practice set</button>`:""}<button class="btn ghost" id="newcheck">New check</button></div>
     ${r.check_id&&S.token?`<div id="vrbox" class="small" style="margin-top:8px"><button type="button" class="btn ghost sm" id="reportverdict">This verdict looks wrong</button></div>`:""}
     ${lines?`<h3 id="wpc">What Prepzy checked</h3><ol class="list" aria-labelledby="wpc" style="list-style:none;padding:0">${lines}</ol>`:""}
     <p class="small muted" data-check-basis>${esc(checkBasisText(r))}</p>
     ${r.explanation?.full_solution?.length?`<details class="panel" id="vsol"><summary><b>${noLine(r)?"Worked steps: compare them with your lines":"Verified solution"}</b></summary><ol>${r.explanation.full_solution.map(s=>`<li>${mx(s)}</li>`).join("")}</ol></details>`:""}
     ${(r.remediation||[]).length?`<h3>How to fix this</h3>${r.remediation.map((m,i)=>`<section class="remediation"><b>${i+1}. ${esc(m.title)}</b><p>${esc(m.diagnosis)}</p><p><b>Repair:</b> ${esc(m.repair)}</p>${m.guided_practice?.length?`<p><b>Try this next:</b></p><ul>${m.guided_practice.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p class="small muted"><b>Mastery check:</b> ${esc(m.mastery_check)}</p></section>`).join("")}`:""}
-    ${C.latencyLabel?`<p class="small muted" role="status">${esc(C.latencyLabel)}</p>`:C.latencyMs!=null?`<p class="small muted" role="status">This check took ${Math.max(.1,C.latencyMs/1000).toFixed(1)} seconds end to end.</p>`:""}
   </div>`;
   /* pilot (M4): the student says the verdict looks wrong; the server stores its own record of this check */
   const rv=$("#reportverdict");if(rv)rv.onclick=()=>{const box=$("#vrbox");
@@ -1457,6 +1463,9 @@ function renderCheckResult(r){
   bindAbstain(r);bindNoLine(r);
   if(noLine(r))track("no_line_found",{action:"shown"});
   $("#newcheck").onclick=()=>{C.result=null;viewCheck()};
+  const bs=$("#backset");if(bs)bs.onclick=()=>{const sid=C.returnSid;C.returnSid=null;C.result=null;practiceLoop(sid).catch(showError)};
+  /* UX audit F5: the result renders below a long form and a tall pad; bring it into view and move focus to it */
+  const rh=$("#checkresult h2");if(rh){rh.tabIndex=-1;rh.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});rh.focus({preventScroll:true})}
 }
 function renderPhotoPreview(data, restoredWorking=null, photoThumbs=C.photoThumbs){
   const lines=data.lines||[];
@@ -1483,7 +1492,7 @@ function renderPhotoPreview(data, restoredWorking=null, photoThumbs=C.photoThumb
     const started=performance.now();
     try{
       const r=await post("/v1/check/photo/confirm",{preview_id:C.previewId,working});
-      C.checkMs=performance.now()-started;C.previewId=null;C.prefill=null;C.result=r;
+      C.checkMs=performance.now()-started;C.previewId=null;C.result=r;
       C.latencyLabel=C.photoReadMs!=null
         ?`Photo read and upload: ${(C.photoReadMs/1000).toFixed(1)}s · Verification: ${(C.checkMs/1000).toFixed(1)}s`
         :`Verification after photo review: ${(C.checkMs/1000).toFixed(1)}s`;
@@ -1641,7 +1650,7 @@ async function pendPanelFill(){
     const r=rows.find((x)=>x.id===+b.dataset.pendread);if(!r)return;
     try{const f=new File([r.blob],r.name||"page",{type:r.type});
       if(r.cart&&r.cart!==S.exam&&EXAMS[r.cart]){S.exam=r.cart;save()}
-      C.draftQuestion=r.q||"";C.draftWorking="";C.prefill={questionId:r.item||null,questionText:r.q||null,cartridge:r.cart||S.exam};C.mode="photo";C.result=null;C.previewId=null;
+      C.draftQuestion=r.q||"";C.draftWorking="";setPrefill({questionId:r.item||null,questionText:r.q||null,cartridge:r.cart||S.exam});C.mode="photo";C.result=null;C.previewId=null;
       if(TX()){const form=new FormData();form.append("cartridge",r.cart||S.exam);if(r.item)form.append("question_id",r.item);if(r.q)form.append("question_text",r.q);form.append("files",f,f.name);
         let t;try{t=await upload("/v1/transcriptions",form)}catch(e){if(!r.item)throw e;form.delete("question_id");t=await upload("/v1/transcriptions",form)}
         try{sessionStorage.setItem("pz_tx",t.id)}catch(e){}}
@@ -1754,7 +1763,7 @@ async function renderTranscription(t){
       if(actions.length)cur=await post(`/v1/transcriptions/${encodeURIComponent(t.id)}/confirm`,{version:t.version,actions});
       if(!cur.ready_to_check){await renderTranscription(cur);return}
       const r=await post(`/v1/transcriptions/${encodeURIComponent(t.id)}/check`,{version:cur.version});
-      C.checkMs=performance.now()-started;C.result=r;C.prefill=null;
+      C.checkMs=performance.now()-started;C.result=r;
       C.latencyLabel=C.photoReadMs!=null?`Reading: ${(C.photoReadMs/1000).toFixed(1)}s · Verification: ${(C.checkMs/1000).toFixed(1)}s`:`Verification: ${(C.checkMs/1000).toFixed(1)}s`;
       C.photoReadMs=null;C.tx=null;txClear();try{sessionStorage.removeItem("pz_tx")}catch(e){}
       renderCheckResult(r);toast("Check complete.");
@@ -1795,7 +1804,7 @@ function renderPageReview(t,urls){
     try{
       const cur=await post(`/v1/transcriptions/${encodeURIComponent(t.id)}/confirm`,{version:t.version,actions:[{key:"page",action:"replace_text",text:v}]});
       const r=await post(`/v1/transcriptions/${encodeURIComponent(t.id)}/check`,{version:cur.version});
-      C.checkMs=performance.now()-started;C.result=r;C.prefill=null;C.latencyLabel=null;C.photoReadMs=null;C.tx=null;C.txMode=null;txClear();try{sessionStorage.removeItem("pz_tx")}catch(e){}
+      C.checkMs=performance.now()-started;C.result=r;C.latencyLabel=null;C.photoReadMs=null;C.tx=null;C.txMode=null;txClear();try{sessionStorage.removeItem("pz_tx")}catch(e){}
       renderCheckResult(r);toast("Check complete.");
     }catch(e){showError(e,{inline:err});b.disabled=false;b.textContent="This matches my page: check it"}
   };
@@ -1957,7 +1966,7 @@ async function viewCheck(twinId=null){
     const quant=(FAMILIES[familyOf(S.exam)]||{sections:[]}).sections.find((k)=>CHECKER_EXAMS.has(k));
     shell("#check",`<h1>Check my working</h1><div class="panel"><h2>Quantitative working checks only</h2><p>Step-by-step mathematical verification is available for SAT Math, ACT Math, GRE Quant and GMAT Quant. ${esc(EXAMS[S.exam]||S.exam)} has no maths working to check, so use the question review, Ask about this question and Talk it through in Practice instead. We do not label verbal reasoning as a mathematical error.</p>
     <div class="row">${quant?`<button class="btn" id="toquant">${ic("checkbadge",18)}Check ${esc(EXAMS[quant])} working</button>`:""}<a class="btn ${quant?"ghost":"hi"}" href="#practice">Go to practice</a></div></div>`);
-    const tq=$("#toquant");if(tq)tq.onclick=()=>{S.exam=quant;save();C.prefill=null;viewCheck()};
+    const tq=$("#toquant");if(tq)tq.onclick=()=>{S.exam=quant;save();setPrefill(null);viewCheck()};
     return;
   }
   loading("#check",2);
@@ -2060,7 +2069,7 @@ async function viewCheck(twinId=null){
       box.innerHTML=C.bankResults.length?`<ul class="list">${C.bankResults.map((q,i)=>`<li><button type="button" class="btn ghost" data-bank-q="${i}" style="width:100%;text-align:left"><b>${esc(q.question)}</b><span class="small muted" style="display:block">${esc(q.content_area)} · ${esc(q.answer_format)}</span></button></li>`).join("")}</ul>`:'<p class="small muted">No matching questions found. You can paste the question instead.</p>';
       $$("[data-bank-q]").forEach((b)=>b.onclick=()=>{
         const q=C.bankResults[Number(b.dataset.bankQ)];if(!q)return;
-        C.prefill={questionId:q.id,questionText:q.question,cartridge:S.exam};C.draftQuestion=q.question;C.draftWorking="";
+        setPrefill({questionId:q.id,questionText:q.question,cartridge:S.exam});C.draftQuestion=q.question;C.draftWorking="";
         C.bankResults=[];viewCheck();
       });
     }catch(e){showError(e,{inline:box,retry:()=>$("#searchBank").click()})}
@@ -2084,7 +2093,7 @@ async function viewCheck(twinId=null){
         if(C.attemptFor!==sig){C.attemptFor=sig;C.attemptKey=newAttemptKey()}
         const r=await post("/v1/check",{cartridge:S.exam,question_id:initialQuestionId,question_text:q||null,working,attempt_key:C.attemptKey});store.sdel("pz_draft_w");
         C.attemptFor=null;
-        C.latencyMs=performance.now()-started;C.latencyLabel=null;C.prefill=null;C.result=r;renderCheckResult(r);toast("Check complete.");return;
+        C.latencyMs=performance.now()-started;C.latencyLabel=null;C.result=r;renderCheckResult(r);toast("Check complete.");return;
       }
       const photoStarted=performance.now();
       if(TX()&&mode==="ink"){
@@ -2896,7 +2905,7 @@ async function practiceLoop(sid){
       /* 2 Dec: after a wrong answer, Next sits beside the check-working button so it stays on screen on a 360 px phone */
       if(dg){baselineTidy();const st=$("#stuck");if(st)st.remove()}
       if(!g.correct&&g.why&&onb.get()==="diag")onbTrack(5);
-      $("#check").remove();const talk=$("#talk");if(talk)talk.onclick=()=>startTutor(+talk.dataset.attempt);const checkwork=$("#checkwork");if(checkwork)checkwork.onclick=()=>openCheckForQuestion(it.id,it.question,g.cartridge||S.exam);
+      $("#check").remove();const talk=$("#talk");if(talk)talk.onclick=()=>startTutor(+talk.dataset.attempt);const checkwork=$("#checkwork");if(checkwork)checkwork.onclick=()=>openCheckForQuestion(it.id,it.question,g.cartridge||S.exam,C.lastSid);
       const beat=$("#beatthis");if(beat)beat.onclick=()=>beatMistake(g.cartridge||S.exam,beat.dataset.misconception,beat.dataset.twin);
       if(dg&&it.position===DIAG_STOP&&!g.progress.finished)diagInsight(sid);
       $("#nx").focus();$("#nx").onclick=()=>practiceLoop(sid);
@@ -3003,7 +3012,7 @@ function practiceSummary(s){
   ${setup?`<div class="panel" style="border-left:4px solid var(--hi)"><b>Diagnostic done.</b> <span class="small">${s.mistakes.length?"Fix a mistake now (Fix my mistakes keeps every one), then":"Next,"} choose how to keep going.</span><div class="row" style="margin-top:8px">${s.mistakes.length?'<a class="btn hi" href="#notebook">Fix my mistakes</a>':""}<a class="btn" href="#welcome/pass">Continue setup</a></div></div>`:""}<p class="muted">${s.avg_seconds?`Average ${s.avg_seconds}s a question${s.pace_seconds?`; test pace is about ${s.pace_seconds}s`:""}.`:""}</p>
   ${targeted?`<div class="panel"><b>Targeted mistake practice</b><p class="small muted">${s.correct===s.answered?"Right on this fresh question. That is good practice; your mistake record moves only through the checks in Fix my mistakes (fresh questions on your own, a delayed review and a different kind of question).":"This misconception still needs practice. Review the explanation, then work on it in Fix my mistakes."}</p><a class="btn hi" href="#notebook">Return to mistake notebook</a></div>`:""}
   ${s.mistakes.length?`<h2>Mistakes to beat</h2><div class="panel"><ul class="list">${s.mistakes.map((m)=>`<li><span class="mark">${esc(m.name||"A slip")}</span></li>`).join("")}</ul><button class="btn hi" id="beat">Beat these mistakes</button></div>`:`<p>No mistakes this set. A mistake-free set is the goal; try a harder adaptive set next.</p>`}
-  <div class="row"><button class="btn" id="again">Another adaptive set</button>${canCheckWorking(S.exam)?`<a class="btn hi" href="#check">${ic("checkbadge",18)}Check my working</a>`:""}<a class="btn ghost" href="#home">Back to today</a></div>`);
+  <div class="row"><button class="btn ghost" id="again">Another adaptive set</button>${canCheckWorking(S.exam)?`<a class="btn hi" href="#check">${ic("checkbadge",18)}Check my working</a>`:""}<a class="btn ghost" href="#home">Back to today</a></div>`);
   pendPanelFill();$("#again").onclick=()=>startPractice({mode:"adaptive",length:10});
   if(!setup&&s.answered)ratePrompt($("#main"),{screen:"session_end",exam:S.exam,input_mode:"answer"});
   const b=$("#beat");if(b)b.onclick=()=>startPractice({mode:"mistakes",length:Math.min(10,s.mistakes.length*2)});
@@ -4371,7 +4380,7 @@ async function route(){
   navFocus=!firstRoute;firstRoute=false;
   const views={auth:()=>viewAuth("signup"),signin:()=>viewAuth("signin"),forgot:viewForgot,reset:()=>viewReset(arg),guardian:()=>viewGuardian(arg),sso:()=>viewSsoExchange(arg),"sso-error":()=>viewSsoError(arg),age:viewAge,phone:viewPhone,
     home:viewHome,win:viewWin,welcome:()=>viewWelcome(arg),check:()=>viewCheck(arg),solve:()=>viewSolve(arg),learning:viewLearning,practice:viewPractice,mocks:viewMocks,exam:()=>viewExam(arg),results:()=>viewResults(arg),mastery:viewMastery,concept:()=>viewConcept(arg),revise:()=>viewRevise(arg),
-    notebook:viewNotebook,mistakes:()=>{history.replaceState(null,"","#notebook");return viewNotebook()},me:viewMe,memory:()=>viewMemory(arg),fix:()=>viewFix(arg),plan:viewPlan,progress:viewProgress,writing:()=>viewWriting(arg),speaking:viewSpeaking,verify:()=>viewVerify(arg),tutor:()=>viewTutor(arg),inbox:viewInbox,plans:viewPlans,soon:viewSoon,paid:()=>{toast("Payment received. Your pass is active.",{kind:"ok"});go("#home")},settings:()=>viewSettings(arg)};
+    notebook:viewNotebook,mistakes:()=>{history.replaceState(null,"","#notebook");return viewNotebook()},today:()=>{history.replaceState(null,"","#home");return viewHome()},mock:()=>{history.replaceState(null,"","#mocks");return viewMocks()},me:viewMe,memory:()=>viewMemory(arg),fix:()=>viewFix(arg),plan:viewPlan,progress:viewProgress,writing:()=>viewWriting(arg),speaking:viewSpeaking,verify:()=>viewVerify(arg),tutor:()=>viewTutor(arg),inbox:viewInbox,plans:viewPlans,soon:viewSoon,paid:()=>{toast("Payment received. Your pass is active.",{kind:"ok"});go("#home")},settings:()=>viewSettings(arg)};
   try{
     if(!views[name]){const i=ERR.not_found;shell("#home",empty(i.title,esc(i.message),`<a class="btn" href="#home">Back to today</a>`));return}
     askSync(name);
@@ -4671,7 +4680,7 @@ function askAttachUi(){const h=$("#askattach");if(!h)return;
     try{if(f.size>15_000_000)throw new FormErr("Each file must be under 15 MB.");
       const form=new FormData();form.append("cartridge",S.exam);form.append("files",f,f.name||"page");
       const t=await upload("/v1/transcriptions",form);try{sessionStorage.setItem("pz_tx",t.id)}catch(e){}
-      askToggle(false);C.mode="photo";C.prefill=null;C.draftQuestion="";go("#check");
+      askToggle(false);C.mode="photo";setPrefill(null);C.draftQuestion="";go("#check");
       toast("Confirm each line of your photo here. Then open Ask Prepzy and tap Add my working.")}
     catch(e){m.textContent=e instanceof FormErr?e.message:errInfo(e).message}finally{ph.value=""}};
   const ab=$("#askattachbtn");if(ab&&!why)ab.onclick=async()=>{
@@ -4828,6 +4837,11 @@ document.addEventListener("click",(e)=>{
     [...body.rows].sort((a,b)=>{const x=val(a),y=val(b);return (x>y?1:x<y?-1:0)*(dir==="ascending"?1:-1)}).forEach((r)=>body.appendChild(r))}
 });
 addEventListener("hashchange",route);
+/* UX audit F1/F8 (4 Dec): a link to the address already showing fires no hashchange, so "Back to today" during a practice
+   set (which keeps #home) and "Use a different email" (on #auth) did nothing. Re-route instead. */
+document.addEventListener("click",(e)=>{if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.classList.contains("skip"))return;
+  const h=a.getAttribute("href");if(h&&h.length>1&&/^#[a-z]/.test(h)&&h===location.hash){e.preventDefault();route()}});
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))
   addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 netState();

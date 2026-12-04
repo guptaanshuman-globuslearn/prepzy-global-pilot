@@ -179,7 +179,7 @@ THEME_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ci
               'stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>')
 NAV = [("How it works", f"{C.HOME_PATH}#how"), ("Exams", C.EXAMS_PATH),
        ("How we verify", C.VERIFY_PATH), ("Pricing", f"{C.HOME_PATH}#pricing"),
-       ("Guides", "/guides"), ("FAQ", f"{C.HOME_PATH}#faq")]
+       ("Guides", "/guides"), ("FAQ", f"{C.HOME_PATH}#faq"), ("Request a demo", f"{C.HOME_PATH}#demo")]
 OG_ALT = {"home": "Prepzy: a line of maths working with the first line it can prove false circled in red",
           "trust": "Prepzy: published error rates from the release benchmark",
           "exams": "Prepzy: the exams it covers", "facts": "Prepzy fact sheet",
@@ -281,7 +281,7 @@ def footer() -> str:
 <li><a href="{C.HOME_PATH}#how">How it works</a></li><li><a href="{C.VERIFY_PATH}">How we verify</a></li><li><a href="{C.TRUST_PATH}">Why trust us</a></li>
 <li><a href="{C.FACTS_PATH}">Fact sheet</a></li>{gd}
 <li><a href="{C.HOME_PATH}#pricing">Pricing</a></li><li><a href="{C.HOME_PATH}#institutes">For institutes</a></li>
-<li><a href="{C.HOME_PATH}#faq">FAQ</a></li><li><a href="{APP}/">Open the app</a></li></ul></div>
+<li><a href="{C.HOME_PATH}#faq">FAQ</a></li><li><a href="{C.HOME_PATH}#demo">Request a demo</a></li><li><a href="{APP}/">Open the app</a></li></ul></div>
 <div><h2>Legal</h2><ul>
 <li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/terms">Terms of use</a></li>
 <li><a href="/legal/refund">Refund policy</a></li><li><a href="/legal/guardian-consent">Guardian consent</a></li>
@@ -865,6 +865,13 @@ def exam_page(slug: str) -> str:
                                                           "meets the same standard as SAT, GRE and GMAT maths.")
     faq = exam_faq(slug)
     pairs = list(seo["answers"]) + faq
+    # UX audit F6 (4 Dec): a closed exam leads to a demo request and the open maths sections, not to "Open the app"
+    soon_exam = slug in SOON_EXAMS
+    top_cta = (f'<a class="btn" href="{C.HOME_PATH}#demo">Request a demo</a>'
+               f'<a class="btn ghost" href="{APP}/">Practise SAT, GRE or GMAT maths</a>' if soon_exam else
+               f'<a class="btn" href="{APP}/">Open the app</a><a class="btn ghost" href="{C.TRUST_PATH}">How accurate is it?</a>')
+    end_cta = (f'<a class="btn" href="{C.HOME_PATH}#demo">Request a demo</a>' if soon_exam else
+               f'<a class="btn" href="{APP}/">Open the app</a>')
     h1 = (f"{'IELTS Academic and General Training' if slug == 'ielts' else name} practice: "
           + ("coming soon to Prepzy" if slug in SOON_EXAMS else "what Prepzy covers today"))
     ld = jsonld(ORG_LD, breadcrumb_ld(crumb), faq_ld(pairs),
@@ -906,7 +913,7 @@ def exam_page(slug: str) -> str:
 <p class="entity">{esc(C.ENTITY)}</p>
 <p class="lede">{esc(e['lead'])}</p>
 {soon_banner}
-<div class="cta-row"><a class="btn" href="{APP}/">Open the app</a><a class="btn ghost" href="{C.TRUST_PATH}">How accurate is it?</a></div>
+<div class="cta-row">{top_cta}</div>
 {updated_line()}
 </div></section>
 
@@ -961,7 +968,7 @@ def exam_page(slug: str) -> str:
 <ul>{guides}</ul>
 <h2>Other exams</h2>
 <div class="related">{related}</div>
-<div class="cta-row"><a class="btn" href="{APP}/">Open the app</a></div>
+<div class="cta-row">{end_cta}</div>
 </div></section>
 </main>
 """ + footer()

@@ -130,7 +130,7 @@
   "publisher": {
     "@id": "{{BASE_URL}}/#org"
   },
-  "dateModified": "2026-11-20",
+  "dateModified": "2026-12-04",
   "headline": "How Prepzy checks your working, step by step",
   "author": {
     "@id": "{{BASE_URL}}/#org"
@@ -147,10 +147,10 @@
 <div class="wrap">
 <a class="brand" href="/home" aria-label="Prepzy Global home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><path d="M9 11h14M9 17h8" stroke="var(--rule)" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="17.5" rx="5.5" ry="3.6" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M9 23l3 3 6-7" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prepzy</span></a>
 <nav class="nav" aria-label="Main">
-<span class="nav-links"><a class="l" href="/home#how">How it works</a><a class="l" href="/exams">Exams</a><a class="l" href="/how-we-verify">How we verify</a><a class="l" href="/home#pricing">Pricing</a><a class="l" href="/guides">Guides</a><a class="l" href="/home#faq">FAQ</a></span>
+<span class="nav-links"><a class="l" href="/home#how">How it works</a><a class="l" href="/exams">Exams</a><a class="l" href="/how-we-verify">How we verify</a><a class="l" href="/home#pricing">Pricing</a><a class="l" href="/guides">Guides</a><a class="l" href="/home#faq">FAQ</a><a class="l" href="/home#demo">Request a demo</a></span>
 <a class="btn sm" href="{{APP_URL}}/">Open the app</a>
 <button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
-<details class="menu"><summary aria-label="Menu">Menu</summary><div><a href="/home#how">How it works</a><a href="/exams">Exams</a><a href="/how-we-verify">How we verify</a><a href="/home#pricing">Pricing</a><a href="/guides">Guides</a><a href="/home#faq">FAQ</a></div></details>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div><a href="/home#how">How it works</a><a href="/exams">Exams</a><a href="/how-we-verify">How we verify</a><a href="/home#pricing">Pricing</a><a href="/guides">Guides</a><a href="/home#faq">FAQ</a><a href="/home#demo">Request a demo</a></div></details>
 </nav>
 </div>
 </header>
@@ -158,7 +158,7 @@
 <article class="wrap doc">
 <p class="eyebrow">Guide</p>
 <h1>How Prepzy checks your working, step by step</h1>
-<p class="updated small muted">Last updated <time datetime="2026-11-20">20 November 2026</time> &middot; Published by GlobusLearn Services India Private Limited</p>
+<p class="updated small muted">Last updated <time datetime="2026-12-04">4 December 2026</time> &middot; Published by GlobusLearn Services India Private Limited</p>
 <p class="answer lede">Prepzy reads your working line by line and uses code to test whether each line follows from the one before it, from the question&#x27;s givens and from a stored answer key. It marks the earliest line it can prove wrong and leaves the lines after it unmarked. If it cannot prove a line right or wrong, it says &quot;take another look&quot; and gives no verdict. An AI model may explain a mistake in words, but it never decides a verdict or an answer key.</p>
 <p class="entity">Prepzy (Prepzy Global) is an exam-practice web app from GlobusLearn Services India Private Limited that checks a student&#x27;s written maths working with code, marks the first step it can prove wrong, and then drills that exact mistake with fresh questions with a code-checked answer key until it is mastered.</p>
 <h2>What counts as proof</h2><p>A line is proved wrong in one of a few ways: it does not follow from the previous line (code finds a value that makes one line true and the other false); a plain calculation is false, such as 7 × 8 = 54; the first line contradicts the question&#x27;s givens; a line that uses the unknowns is false at the known answer; or a claimed identity fails for some value.</p><p>Lines can also be proved true, by the same checks. Proven-true lines are what let Prepzy say that a later wrong line is the first mistake rather than a consequence of an earlier one.</p><p>A line that holds at the answer key&#x27;s values is never called wrong, because the key encodes the question&#x27;s conventions (lengths are positive, angles are in degrees).</p><h2>Why only the first wrong step</h2><p>Once a line is wrong, everything after it is built on a false statement, so marking later lines would mostly repeat the same mistake. Prepzy points at the first line it can prove wrong, names the likely misconception when it can, and gives you a fresh question that targets it.</p><h2>When the answer is wrong but no line is proved wrong</h2><p>The verdict is still &quot;incorrect&quot; because the final answer is compared with the key. Prepzy then says plainly &quot;I can&#x27;t pin down the line&quot; and does not circle one. You are offered three next steps: compare your lines with the worked steps, try a similar question, or ask Prepzy about it. A line may be offered as &quot;take another look&quot;, never as a proof. Shortcuts such as plugging in numbers, backsolving and estimation count as valid working when the arithmetic is true or the answer is right.</p><h2>Photos and handwriting</h2><p>Typed working is the supported way to use the working check today. Photo and handwriting input is limited: it is not open to every account yet, and handwriting accuracy has not been measured. Where it is switched on for you, you see the text it read and correct it before anything is checked, and the photo is not kept.</p><h2>How well it works, and the limits</h2><p>Finding the exact line is the hard part, and Prepzy does it less often than it can tell that an answer is wrong: see How we verify for the measured rates. On Prepzy&#x27;s synthetic release benchmark (template-generated questions with typed working and seeded errors), no wrong verdicts and no correct steps marked wrong were observed in any slice; the trust page lists every slice with its sample size and 95% bound. That benchmark does not measure real photos, handwriting or real exam wording, where Prepzy will decline to judge more often.</p><p>The working check runs today on SAT Math, GRE Quant and GMAT Quant. ACT Math is coming soon.</p>
@@ -185,7 +185,7 @@
 <li><a href="/home#how">How it works</a></li><li><a href="/how-we-verify">How we verify</a></li><li><a href="/trust">Why trust us</a></li>
 <li><a href="/facts">Fact sheet</a></li><li><a href="/guides/how-step-checking-works">How Prepzy checks your working</a></li><li><a href="/guides/fix-repeated-math-mistakes">How to fix repeated maths mistakes on the SAT</a></li>
 <li><a href="/home#pricing">Pricing</a></li><li><a href="/home#institutes">For institutes</a></li>
-<li><a href="/home#faq">FAQ</a></li><li><a href="{{APP_URL}}/">Open the app</a></li></ul></div>
+<li><a href="/home#faq">FAQ</a></li><li><a href="/home#demo">Request a demo</a></li><li><a href="{{APP_URL}}/">Open the app</a></li></ul></div>
 <div><h2>Legal</h2><ul>
 <li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/terms">Terms of use</a></li>
 <li><a href="/legal/refund">Refund policy</a></li><li><a href="/legal/guardian-consent">Guardian consent</a></li>
