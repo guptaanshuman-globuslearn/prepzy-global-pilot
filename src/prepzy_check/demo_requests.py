@@ -47,9 +47,9 @@ _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 
 class DemoRequestError(ValueError):
-    def __init__(self, message: str, status: int = 422, code: str = "invalid_input") -> None:
+    def __init__(self, message: str, status: int = 422, code: str = "invalid_input", field: str | None = None) -> None:
         super().__init__(message)
-        self.status, self.code = status, code
+        self.status, self.code, self.field = status, code, field     # field: the form field to mark (UX audit E9)
 
 
 def _fmt(t: datetime) -> str:
@@ -57,19 +57,20 @@ def _fmt(t: datetime) -> str:
 
 
 def _clean(s: Any, limit: int, what: str, *, required: bool = True, multiline: bool = False) -> str | None:
+    field = what.lower()
     if s is None or (isinstance(s, str) and not s.strip()):
         if required:
-            raise DemoRequestError(f"{what} is required")
+            raise DemoRequestError(f"{what} is required", field=field)
         return None
     if not isinstance(s, str):
-        raise DemoRequestError(f"{what} must be text")
+        raise DemoRequestError(f"{what} must be text", field=field)
     s = _CTRL.sub("", s.replace("\r\n", "\n"))
     s = re.sub(r"<[^>]*>", "", s).strip()
     s = s if multiline else " ".join(s.split())
     if len(s) > limit:
-        raise DemoRequestError(f"{what}: at most {limit} characters")
+        raise DemoRequestError(f"{what}: at most {limit} characters", field=field)
     if not s and required:
-        raise DemoRequestError(f"{what} is required")
+        raise DemoRequestError(f"{what} is required", field=field)
     return s or None
 
 
@@ -96,16 +97,16 @@ class DemoRequests:
         name = _clean(body.get("name"), NAME_MAX, "Name")
         email = (_clean(body.get("email"), EMAIL_MAX, "Email") or "").lower()
         if not _EMAIL.fullmatch(email):
-            raise DemoRequestError("enter a valid email address")
+            raise DemoRequestError("enter a valid email address", field="email")
         exam, role = body.get("exam"), body.get("role")
         if exam not in EXAMS:
-            raise DemoRequestError("choose SAT Math, GRE Quant or GMAT Quant")
+            raise DemoRequestError("choose SAT Math, GRE Quant or GMAT Quant", field="exam")
         if role not in ROLES:
-            raise DemoRequestError("choose student, parent, tutor or school")
+            raise DemoRequestError("choose student, parent, tutor or school", field="role")
         message = _clean(body.get("message"), MESSAGE_MAX, "Message", required=False, multiline=True)
         consent = body.get("consent")
         if consent not in (True, "true", "on", "1", "yes"):
-            raise DemoRequestError("tick the box to agree that we may email you about the demo")
+            raise DemoRequestError("tick the box to agree that we may email you about the demo", field="consent")
         now = self.clock()
         ip_key = self.ip_key(ip)
         rid = "dr_" + secrets.token_hex(8)
@@ -153,6 +154,12 @@ class DemoRequests:
             return c.execute("UPDATE demo_requests SET status='contacted', contacted_at=?, contacted_by=? WHERE id=? "
                              "AND status<>'contacted'", (_fmt(self.clock()), staff_id, rid)).rowcount == 1
 
+    def mark_new(self, rid: str) -> bool:
+        """Undo "contacted" (UX audit E11): a slip of the hand is put right; the audit log keeps both actions."""
+        with self.db.tx() as c:
+            return c.execute("UPDATE demo_requests SET status='new', contacted_at=NULL, contacted_by=NULL WHERE id=? "
+                             "AND status='contacted'", (rid,)).rowcount == 1
+
     def exists(self, rid: str) -> bool:
         return self.db.one("SELECT 1 AS x FROM demo_requests WHERE id=?", (rid,)) is not None
 
@@ -198,7 +205,8 @@ def build_router(demo: DemoRequests) -> APIRouter:
             if as_form:
                 return _page("Your request was not sent", f"{str(exc).capitalize()}.", exc.status)
             headers = {"Retry-After": "3600"} if exc.status == 429 else None
-            raise ApiError(exc.status, exc.code, str(exc), headers=headers) from None
+            extra = {"field": exc.field} if exc.field else {}
+            raise ApiError(exc.status, exc.code, str(exc), headers=headers, **extra) from None
         if as_form:
             return _page("Request sent", out["message"], 200)
         return JSONResponse({"ok": True, "message": out["message"]})
@@ -228,6 +236,15 @@ def build_cms_demo_router(ctx) -> APIRouter:
         changed = demo.mark_contacted(rid, staff.id)
         ctx.auth.audit(staff.id, "demo_request_contacted", item_id=rid, detail="marked contacted" if changed else "already")
         return {"id": rid, "status": "contacted", "changed": changed}
+
+    @r.post("/demo-requests/{rid}/not-contacted")
+    def not_contacted(rid: str, request: Request) -> dict:
+        staff = ctx.auth.require(request, "support.lookup")
+        if not demo.exists(rid):
+            raise ApiError(404, "not_found", "no such demo request")
+        changed = demo.mark_new(rid)
+        ctx.auth.audit(staff.id, "demo_request_contacted", item_id=rid, detail="undone: not contacted" if changed else "already new")
+        return {"id": rid, "status": "new", "changed": changed}
 
     @r.post("/demo-requests/erase")
     async def erase(request: Request) -> dict:

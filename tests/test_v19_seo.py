@@ -249,8 +249,9 @@ def test_ctas_go_to_the_app_subdomain_and_canonicals_stay_on_the_site(monkeypatc
         p, html = page(client, path)
         assert [l["href"] for l in p.links if l.get("rel") == "canonical"] == [f"https://prepzy.example{path}"]
         app_links = [h for h in p.hrefs if h.startswith("https://app.prepzy.example")]
-        assert app_links and all(h in ("https://app.prepzy.example/", "https://app.prepzy.example/#plans")
-                                 for h in app_links), app_links
+        ok = ("https://app.prepzy.example/", "https://app.prepzy.example/#plans",
+              "https://app.prepzy.example/?exam=sat_math")   # UX audit F14: an open exam's page hands its exam over
+        assert app_links and all(h in ok for h in app_links), app_links
         assert "utm_" not in html and "{{" not in html
         assert not any(h == "/" for h in p.hrefs), "no CTA falls back to the marketing origin's root"
 

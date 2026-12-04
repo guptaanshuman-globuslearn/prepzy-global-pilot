@@ -209,7 +209,10 @@ ul.cant b { display: block; color: var(--ink); margin-bottom: 4px; }
 /* sticky bottom CTA, phones only */
 .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--rule); transform: translateY(0); transition: transform 200ms var(--ease); }
 .sticky-cta .btn { width: 100%; }
-.sticky-cta.away { transform: translateY(110%); }
+.sticky-cta.away { transform: translateY(110%); visibility: hidden; transition: transform 200ms var(--ease), visibility 0s linear 200ms; }
+/* UX audit A13: a field focused near the bottom of a phone screen is never hidden under the bar */
+@media (max-width: 759px) { html { scroll-padding-bottom: 88px; } }
+.hiw-steps { margin-top: 8px; } .hiw-steps summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 @media (min-width: 760px) { .sticky-cta { display: none !important; } }
 @media (max-width: 759px) { .site-foot { padding-bottom: 80px; } }
 .prose { max-width: 44rem; } .prose h2 { font-size: 1.35rem; margin-top: 1.6em; }
@@ -312,8 +315,8 @@ html.rm .hp * { transition-duration: .01ms !important; }
 .price { border-top: 4px solid var(--v-amber); }
 
 /* the closing call to action is a bold block, not a line of text */
-.final-cta { position: relative; isolation: isolate; text-align: center; color: #fff; background: linear-gradient(135deg, #3D348B 0%, #5B3FE0 45%, #E5367C 120%); border-radius: clamp(18px, 3vw, 32px); margin: clamp(24px, 5vw, 56px) var(--gut); padding: clamp(40px, 7vw, 80px) 0; overflow: clip; background-color: #3D348B; }
-.final-cta::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 170 62 / .55), transparent 65%); filter: blur(40px); z-index: -1; }
+.final-cta { position: relative; isolation: isolate; text-align: center; color: #fff; background: linear-gradient(135deg, #3D348B 0%, #5B3FE0 45%, #C42D6B 120%);   /* UX audit A20: every stop keeps white text at 4.5:1 or more */ border-radius: clamp(18px, 3vw, 32px); margin: clamp(24px, 5vw, 56px) var(--gut); padding: clamp(40px, 7vw, 80px) 0; overflow: clip; background-color: #3D348B; }
+.final-cta::before { content: none; }   /* UX audit A20: the amber glow sat behind the white text */
 .final-cta h2, .final-cta .lede, .final-cta .small, .final-cta .muted { color: #fff; -webkit-text-fill-color: #fff; background: none; }
 .final-cta .btn:not(.ghost) { background: #fff; color: #2A1F8F; box-shadow: 0 10px 26px -10px rgb(0 0 0 / .45); }
 .final-cta .btn.ghost { color: #fff; border-color: rgb(255 255 255 / .6); background: rgb(255 255 255 / .1); }

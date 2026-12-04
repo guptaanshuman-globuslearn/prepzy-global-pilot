@@ -129,8 +129,9 @@ def how_video_html(ver: dict | None = None) -> str:
 <figure><video controls muted playsinline preload="none" poster="{q('how-it-works.jpg')}" width="390" height="844" aria-describedby="hiw-cap">
 <source src="{q('how-it-works.webm')}" type="video/webm">
 <track kind="captions" src="{q('how-it-works.vtt')}" srclang="en" label="English" default>
-<p>Your browser can't play this video. What it shows:</p><ol>{steps}</ol></video>
-<figcaption id="hiw-cap" class="hiw-label">Recorded from the real app, demo account. Captions describe each step.</figcaption></figure></details>"""
+<p>Your browser can't play this video. What it shows is written out under it.</p></video>
+<figcaption id="hiw-cap" class="hiw-label">Recorded from the real app, demo account. Captions describe each step.</figcaption></figure>
+<details class="hiw-steps"><summary>Read what the video shows</summary><ol>{steps}</ol></details></details>"""
 
 
 def differences_html() -> str:
@@ -268,5 +269,6 @@ def demo_request_html() -> str:
 <div class="dr-hp" aria-hidden="true"><label for="dr-website">Leave this field empty</label><input id="dr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="dr-consent"><input type="checkbox" name="consent" value="true" required><span>I agree that Prepzy may email me about this demo, and only for that. See the <a href="/legal/privacy">Privacy Notice</a>.</span></label>
 <div class="dr-actions"><button class="btn" type="submit" id="dr-send">{MC.tok("demo_button")}</button></div>
-<p class="dr-status" id="dr-status" role="status" aria-live="polite"></p>
+<p class="dr-status" id="dr-status" role="status" aria-live="polite" tabindex="-1"></p>
+<p class="dr-next" id="dr-next" hidden>While you wait: <a href="{{{{APP_URL}}}}/">try it now, free</a>.</p>
 </form></div></section>"""

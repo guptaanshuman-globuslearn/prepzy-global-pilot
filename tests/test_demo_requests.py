@@ -201,3 +201,30 @@ def test_erasing_an_account_deletes_demo_requests_made_with_its_email(tmp_path, 
     out = erasure.erase_student(db, None, sid, b"k" * 32)
     assert out["rows_deleted"]["demo_requests"] == 1
     assert [x["email"] for x in db.all("SELECT email FROM demo_requests")] == ["someone@example.test"]
+
+
+@pytest.mark.parametrize("change,field", [({"name": ""}, "name"), ({"email": "not-an-email"}, "email"), ({"exam": "lsat"}, "exam"),
+                                          ({"role": "x"}, "role"), ({"consent": False}, "consent")])
+def test_a_refusal_names_the_field_so_the_form_can_mark_it(tmp_path, monkeypatch, change, field):
+    """UX audit E9: the home form marks and focuses the field the server could not accept."""
+    c = _app(tmp_path, monkeypatch)
+    r = c.post("/v1/demo-requests", json={**OK, **change})
+    assert r.status_code == 422 and r.json()["field"] == field
+
+
+def test_marking_contacted_can_be_undone_and_both_are_audited(tmp_path, monkeypatch):
+    """UX audit E11: a slip of the hand on "Mark contacted" is put right."""
+    c = _app(tmp_path, monkeypatch)
+    c.post("/v1/demo-requests", json=OK)
+    _, support = make_staff(c, "support", ["*"])
+    _, writer = make_staff(c, "writer", ["sat_math"])
+    [row] = c.get("/v1/cms/demo-requests", headers=support).json()["requests"]
+    c.post(f"/v1/cms/demo-requests/{row['id']}/contacted", headers=support)
+    assert c.post(f"/v1/cms/demo-requests/{row['id']}/not-contacted", headers=writer).status_code == 403
+    undo = c.post(f"/v1/cms/demo-requests/{row['id']}/not-contacted", headers=support)
+    assert undo.status_code == 200 and undo.json()["changed"] is True
+    [again] = c.get("/v1/cms/demo-requests", headers=support, params={"status": "new"}).json()["requests"]
+    assert again["contacted_at"] is None and again["contacted_by"] is None
+    assert c.post("/v1/cms/demo-requests/dr_nope/not-contacted", headers=support).status_code == 404
+    details = [r["detail"] for r in c.app.state.student_db.all("SELECT detail FROM cms_audit WHERE action='demo_request_contacted'")]
+    assert details == ["marked contacted", "undone: not contacted"]

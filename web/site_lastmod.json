@@ -1,78 +1,78 @@
 {
   "/exams": {
-    "date": "2026-11-20",
-    "sha": "42ac604016989592"
+    "date": "2026-12-04",
+    "sha": "c12413380c8db05e"
   },
   "/exams/act": {
-    "date": "2026-11-20",
-    "sha": "a84393e332d10073"
+    "date": "2026-12-04",
+    "sha": "dba9918860b6542f"
   },
   "/exams/gmat": {
-    "date": "2026-12-01",
-    "sha": "14d74752d1b15484"
+    "date": "2026-12-04",
+    "sha": "b8e72088a9e572ff"
   },
   "/exams/gre": {
-    "date": "2026-12-02",
-    "sha": "9fb442ad9fdda777"
+    "date": "2026-12-04",
+    "sha": "9afdf74ed0bc29fd"
   },
   "/exams/ielts": {
-    "date": "2026-11-20",
-    "sha": "291165f65681b47f"
+    "date": "2026-12-04",
+    "sha": "b1a82474d8bc292d"
   },
   "/exams/lsat": {
-    "date": "2026-11-20",
-    "sha": "47a588e1970f0072"
+    "date": "2026-12-04",
+    "sha": "5af594fafc7609f6"
   },
   "/exams/sat": {
-    "date": "2026-12-02",
-    "sha": "06250e6dd701e713"
+    "date": "2026-12-04",
+    "sha": "0b2f07d2c5450b39"
   },
   "/exams/toefl": {
-    "date": "2026-11-20",
-    "sha": "dbd75e9b8e9d0631"
+    "date": "2026-12-04",
+    "sha": "72264fb3749beaf6"
   },
   "/facts": {
-    "date": "2026-11-20",
-    "sha": "337c94487c0cd1a7"
+    "date": "2026-12-04",
+    "sha": "a7c3b583809df53c"
   },
   "/guides": {
-    "date": "2026-11-20",
-    "sha": "e4c0d30ca7600e73"
+    "date": "2026-12-04",
+    "sha": "0bc047e2da2d7c55"
   },
   "/guides/fix-repeated-math-mistakes": {
-    "date": "2026-11-20",
-    "sha": "93ec9bed50592e05"
+    "date": "2026-12-04",
+    "sha": "5a8d76be311e1fab"
   },
   "/guides/how-step-checking-works": {
-    "date": "2026-11-20",
-    "sha": "6120d9585da79833"
+    "date": "2026-12-04",
+    "sha": "890b253128766a0e"
   },
   "/home": {
-    "date": "2026-12-01",
-    "sha": "328cd0c15321166e"
+    "date": "2026-12-04",
+    "sha": "80da99705eccb586"
   },
   "/how-we-verify": {
-    "date": "2026-11-20",
-    "sha": "d148f0baa567f117"
+    "date": "2026-12-04",
+    "sha": "0de17d8ee658c9a4"
   },
   "/legal/guardian-consent": {
-    "date": "2026-11-20",
-    "sha": "2c76ab78446a91d2"
+    "date": "2026-12-04",
+    "sha": "ffa569c3bc891564"
   },
   "/legal/privacy": {
-    "date": "2026-12-02",
-    "sha": "41a995d5272167f9"
+    "date": "2026-12-04",
+    "sha": "442aa59fc299f5a4"
   },
   "/legal/refund": {
-    "date": "2026-11-20",
-    "sha": "2ac2c31d28e69dbf"
+    "date": "2026-12-04",
+    "sha": "881ddd308e2ad659"
   },
   "/legal/terms": {
-    "date": "2026-11-20",
-    "sha": "5bbad6f167225ddf"
+    "date": "2026-12-04",
+    "sha": "65f37c3dad0a1950"
   },
   "/trust": {
-    "date": "2026-11-20",
-    "sha": "24b5182203d6d340"
+    "date": "2026-12-04",
+    "sha": "23829d50542d3477"
   }
 }

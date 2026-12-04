@@ -41,7 +41,9 @@ def test_home_embeds_the_video_in_how_it_works_only():
     assert re.search(r'<source src="/assets/how-it-works\.webm\?v=[0-9a-f]{10}" type="video/webm">', how)
     assert re.search(r'<track kind="captions" src="/assets/how-it-works\.vtt\?v=[0-9a-f]{10}" srclang="en"', how)
     assert "Recorded from the real app, demo account" in how
-    assert "can't play this video" in how and "<ol>" in how.split("<video", 1)[1].split("</video>", 1)[0]
+    assert "can't play this video" in how
+    after = how.split("</video>", 1)[1]                                     # UX audit A14: the steps are readable by everyone,
+    assert '<details class="hiw-steps"><summary>Read what the video shows</summary><ol>' in after   # not only without video
     assert '<details class="hiw-video"' in how and "<details class=\"hiw-video\" open" not in how   # one line on a phone until opened
 
 

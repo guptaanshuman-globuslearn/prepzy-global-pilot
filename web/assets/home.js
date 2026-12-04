@@ -73,7 +73,12 @@
   function reset() {
     S.running = false; S.picked = null;
     var s = S.sample, ol = $("#lines"); ol.textContent = "";
-    s.working.forEach(function (w) { var li = lineNode(w); li.addEventListener("click", function () { pick(li, w.n); }); ol.appendChild(li); });
+    s.working.forEach(function (w) {
+      var li = lineNode(w); li.addEventListener("click", function () { pick(li, w.n); });
+      /* UX audit A4 (4 Dec): in guess mode each line is a keyboard button too (Enter or Space picks it) */
+      li.addEventListener("keydown", function (e) { if (S.guess && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(li, w.n); } });
+      ol.appendChild(li);
+    });
     markTap();
     /* the "Here it goes wrong." note keeps its space (invisible) on a sample that will show it, so the card does not grow mid-animation */
     var note = $("#note"); note.classList.remove("show"); note.hidden = s.outcome !== "found_error"; note.classList.toggle("reserve", s.outcome === "found_error"); note.textContent = s.outcome === "found_error" ? "Here it goes wrong." : "";
@@ -96,10 +101,16 @@
     inExam(e).forEach(function (s, i) { sel.appendChild(el("option", { value: s.sample_id, text: (i + 1) + ". " + s.skill })); });
     load(inExam(e)[0].sample_id);
   }
-  function markTap() { Array.prototype.forEach.call($("#lines").children, function (li) { li.classList.toggle("tap", S.guess); li.classList.remove("picked"); }); }
+  function markTap() {
+    Array.prototype.forEach.call($("#lines").children, function (li) {
+      li.classList.toggle("tap", S.guess); li.classList.remove("picked");
+      if (S.guess) { li.setAttribute("role", "button"); li.tabIndex = 0; li.setAttribute("aria-pressed", "false"); }
+      else { li.removeAttribute("role"); li.removeAttribute("tabindex"); li.removeAttribute("aria-pressed"); }
+    });
+  }
   function pick(li, n) {
     if (!S.guess || S.running) return;
-    S.picked = n; markTap(); li.classList.add("picked"); say("You picked line " + n + ". Now check.");
+    S.picked = n; markTap(); li.classList.add("picked"); li.setAttribute("aria-pressed", "true"); say("You picked line " + n + ". Now check.");
   }
 
   async function run() {
@@ -267,9 +278,11 @@
   var sticky = $("#sticky-cta"), hero = $("#hero-cta");
   if (sticky && "IntersectionObserver" in window) {
     sticky.hidden = false; sticky.classList.add("away");
-    var vis = {}, upd = function () { sticky.classList.toggle("away", !!(vis.hero || vis.pricing || vis.try)); };
-    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.id === "hero-cta" ? "hero" : e.target.id === "try" ? "try" : "pricing"] = e.isIntersecting; }); upd(); });
-    io2.observe(hero); var pr = $("#pricing"); if (pr) io2.observe(pr); io2.observe(root);
+    /* UX audit A13: while away the bar is inert (no focus, not read out), and it also steps aside at the demo form */
+    var vis = {}, upd = function () { var away = !!(vis.hero || vis.pricing || vis.try || vis.demo); sticky.classList.toggle("away", away); sticky.inert = away; };
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.id === "hero-cta" ? "hero" : e.target.id === "try" ? "try" : e.target.id === "demo" ? "demo" : "pricing"] = e.isIntersecting; }); upd(); });
+    io2.observe(hero); var pr = $("#pricing"); if (pr) io2.observe(pr); io2.observe(root); var dm = $("#demo"); if (dm) io2.observe(dm);
+    sticky.inert = true;
   }
   }
 })();

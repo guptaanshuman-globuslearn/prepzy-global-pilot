@@ -78,6 +78,7 @@ FORMATS: dict[str, list[tuple]] = {
 # Release checklist B7: where Prepzy's on-screen calculator differs from the real exam's, say so wherever it is
 # offered. Our calculator is basic; the digital SAT has a built-in Desmos graphing calculator. web/app.html keeps the
 # same wording in CALC_NOTE (tests/test_b7_b8_mock_tools.py checks both).
+EXTRA_TIME = (1.25, 1.5, 2.0)                  # UX audit A9: allowed extra-time factors for mocks
 CALCULATOR_NOTE: dict[str, str] = {
     "sat_math": "Basic calculator and a practice graphing panel; the real test has Desmos.",
 }
@@ -989,6 +990,21 @@ class Mocks:
                                                   and q.id != pick), key=lambda q: q.set_pos)]
         return pick
 
+    def set_extra_time(self, student: str, mid: str, factor: float) -> dict:
+        """UX audit A9 (WCAG 2.2.1): extra time for a student with an accommodation. Every timed section's limit is
+        multiplied; the factor is kept on the mock and shown with its results, which are then not standard timing."""
+        if factor not in EXTRA_TIME:
+            raise MockError("extra time is 1.25, 1.5 or 2 times")
+        state = self._load(student, mid)
+        if state.get("extra_time", 1.0) != 1.0 or any(s["submitted"] for s in state["sections"]):
+            raise MockError("extra time is set when the test starts")
+        for sec in state["sections"]:
+            if sec["time_limit"]:
+                sec["time_limit"] = round(sec["time_limit"] * factor)
+        state["extra_time"] = factor
+        self._save(mid, state)
+        return self.view(student, mid)
+
     def _pause_view(self, mid: str, state: dict) -> dict:
         p = state["pause"]
         nxt = state["sections"][state["current"]]
@@ -996,6 +1012,7 @@ class Mocks:
         if p.get("break_seconds"):
             left = max(0, round(p["break_seconds"] - _secs_since(p["since"])))
         return {"id": mid, "kind": state["kind"], "cartridge": state["cartridge"],
+                "extra_time": state.get("extra_time", 1.0),
                 "finished": False, "on_break": True, "section": None,
                 "break": {"after": p["after"], "next": nxt["name"], "timed_out": p.get("timed_out", False),
                           "index": state["current"], "count": len(state["sections"]),
@@ -1021,6 +1038,7 @@ class Mocks:
         if sec["nav"] == "sequential" and sec["phase"] == "answer":
             items = items[-1:]                              # only the current question
         return {"id": mid, "kind": state["kind"], "exam": cart.exam, "cartridge": state["cartridge"],
+                "extra_time": state.get("extra_time", 1.0),
                 "section_cartridge": cart.id, "finished": False, "on_break": False, "section": {
                     "index": state["current"], "count": len(state["sections"]),
                     "name": sec["name"], "n": sec["n"], "nav": sec["nav"],
@@ -1431,6 +1449,7 @@ class Mocks:
         return {"id": mid, "kind": state["kind"], "exam": first.exam if state["kind"] != "full"
                 else state["spec"].get("exam"), "cartridge": state["cartridge"],
                 "score": score, "toefl": toefl, "sections": sections, "skills": skills,
+                "extra_time": state.get("extra_time", 1.0),
                 "mistake_patterns": sorted(mistakes.items(), key=lambda kv: -kv[1]["count"]),
                 "habits": habits, "review": review, "withdrawn": self._withdrawn_count(state),
                 "withdrawn_note": WITHDRAWN_NOTE if self._withdrawn_count(state) else None}

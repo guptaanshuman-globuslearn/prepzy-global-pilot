@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Prepzy Global",
   "short_name": "Prepzy",
-  "description": "Adaptive practice, timed mock exams and a mistake-fixing loop for the SAT, ACT, GRE, GMAT, LSAT, IELTS and TOEFL.",
+  "description": "Adaptive practice, timed mock exams and a mistake-fixing loop for SAT Math, GRE Quant and GMAT Quant, with more exams coming.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

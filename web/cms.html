@@ -2412,7 +2412,7 @@ PAGES.copy={perm:()=>can("marketing.edit")||can("settings.view"),async render(el
         ,can("changes.decide")?h("p",{},h("a",{href:"#/changes"},"Open Change requests to approve")):h("p",{class:"small muted"},"The Owner approves these.")):null,
       mayEdit?null:h("p",{class:"msg"},"Your role can read the site copy but not change it."),
       ...rows,
-      mayEdit?h("div",{class:"actions"},h("button",{type:"button",class:"ghost",onclick:async()=>{try{await post("/v1/cms/marketing-copy/rollback",{reason:"Return to the previous published copy"});flash("Rollback requested.");draw()}catch(e){flash(e.message,"err")}}},"Request a return to the previous copy")):null);
+      mayEdit?h("div",{class:"actions"},h("button",{type:"button",class:"ghost",onclick:()=>confirmDialog("Return to the previous copy?",h("p",{},"This asks for the site copy to go back to the version published before this one. Another person approves it before anything changes."),"Request the return",async()=>{await post("/v1/cms/marketing-copy/rollback",{reason:"Return to the previous published copy"});flash("Rollback requested.");draw()})},"Request a return to the previous copy")):null);
   }
   await draw();
 }};
@@ -2451,7 +2451,7 @@ PAGES.changes={perm:()=>can("changes.request")||can("changes.decide")||can("audi
     h("td",{},h("span",{class:"chip s-"+(r.status==="applied"?"done":r.status==="pending"?"open":r.status==="partial"?"warnings":"rejected")},r.status)),
     h("td",{},mineOrCan(r)?h("div",{class:"actions"},
       can("changes.decide")&&r.requested_by!==ME.staff.id?[h("button",{type:"button","aria-label":"Approve request "+r.id,onclick:()=>act(r,"approve")},"Approve"),h("button",{type:"button",class:"ghost","aria-label":"Reject request "+r.id,onclick:()=>act(r,"reject")},"Reject")]:null,
-      r.requested_by===ME.staff.id?[h("span",{class:"small muted"},"Waiting for someone else"),h("button",{type:"button",class:"ghost","aria-label":"Withdraw request "+r.id,onclick:async()=>{try{await post("/v1/cms/changes/"+r.id+"/withdraw");route()}catch(e){flash(e.message,"err")}}},"Withdraw")]:null):null))),
+      r.requested_by===ME.staff.id?[h("span",{class:"small muted"},"Waiting for someone else"),h("button",{type:"button",class:"ghost","aria-label":"Withdraw request "+r.id,onclick:()=>confirmDialog("Withdraw request #"+r.id+"?",h("p",{},"The request is closed and nobody can approve it. Nothing it asked for changes."),"Withdraw request",async()=>{await post("/v1/cms/changes/"+r.id+"/withdraw");route()},{danger:true})},"Withdraw")]:null):null))),
     {empty:"No "+status+" requests."}));
 }};
 /* per-student overrides (brief 4.6d), shown under Usage limits */
@@ -2507,23 +2507,38 @@ PAGES.demos={perm:()=>can("support.lookup"),async render(el,args,q){
   const out=h("div",{"aria-live":"polite"},loading());el.append(out);
   let d;try{d=await api("/v1/cms/demo-requests"+qs({status}))}catch(e){out.replaceChildren(errBox(e));return}
   const ex=d.exams||{},ro=d.roles||{};
-  out.replaceChildren(table("Demo requests",["When","Name","Exam","Role","Message","Status",""],arr(d.requests).map((x)=>{
-    const btn=x.status==="contacted"?null:h("button",{type:"button",class:"ghost","aria-label":"Mark "+x.name+" contacted"},"Mark contacted");
-    if(btn)btn.addEventListener("click",async()=>{btn.disabled=true;
-      try{await post("/v1/cms/demo-requests/"+encodeURIComponent(x.id)+"/contacted");say("Marked contacted.");go("demos"+qs({status}))}
-      catch(e){btn.disabled=false;out.prepend(errBox(e))}});
-    return h("tr",{},h("td",{class:"num"},when(x.created)),h("th",{scope:"row"},x.name,h("span",{class:"sub"},x.email)),
-      h("td",{},ex[x.exam]||x.exam),h("td",{},ro[x.role]||x.role),h("td",{class:"small wrap"},x.message||"—"),
-      h("td",{},x.status==="contacted"?chip("contacted"+(x.contacted_at?" "+when(x.contacted_at):""),"ok"):chip("new","warn")),h("td",{},btn));
-  }),{empty:status?"No requests with this status.":"No demo requests yet."}));
+  /* UX audit E11: the email opens a reply, rows can be searched and filtered by exam, times say UTC, and
+     "Mark contacted" can be undone in place */
+  const find=h("input",{type:"search",placeholder:"Name, email or message","aria-label":"Search demo requests"});
+  const exPick=selectEl([["","All exams"],...Object.entries(ex)],"",{"aria-label":"Exam"});
+  const count=h("p",{class:"small muted",role:"status"});
+  const statusCell=(x,td)=>{
+    const c=x.status==="contacted";
+    const b=h("button",{type:"button",class:"ghost","aria-label":(c?"Undo contacted for ":"Mark contacted: ")+x.name},c?"Undo":"Mark contacted");
+    b.addEventListener("click",async()=>{b.disabled=true;
+      try{await post("/v1/cms/demo-requests/"+encodeURIComponent(x.id)+(c?"/not-contacted":"/contacted"));
+        x.status=c?"new":"contacted";x.contacted_at=c?null:"";say(c?"Marked not contacted.":"Marked contacted.");statusCell(x,td);td.querySelector("button")?.focus()}
+      catch(e){b.disabled=false;out.prepend(errBox(e))}});
+    td.replaceChildren(c?chip("contacted"+(x.contacted_at?" "+when(x.contacted_at)+" UTC":""),"ok"):chip("new","warn")," ",b);
+  };
+  const rows=arr(d.requests).map((x)=>{const st=h("td",{});statusCell(x,st);
+    const tr=h("tr",{},h("td",{class:"num"},when(x.created)),h("th",{scope:"row"},x.name,h("span",{class:"sub"},h("a",{href:"mailto:"+x.email},x.email))),
+      h("td",{},ex[x.exam]||x.exam),h("td",{},ro[x.role]||x.role),h("td",{class:"small wrap"},x.message||"—"),st);
+    tr.dataset.exam=x.exam;tr.dataset.text=[x.name,x.email,x.message||""].join(" ").toLowerCase();return tr});
+  const filter=()=>{const t=find.value.trim().toLowerCase(),e=exPick.value;let n=0;
+    rows.forEach((r)=>{const show=(!e||r.dataset.exam===e)&&(!t||r.dataset.text.includes(t));r.hidden=!show;if(show)n++});
+    count.textContent=(t||e)?plural(n,"request")+" shown of "+rows.length+".":""};
+  find.addEventListener("input",filter);exPick.addEventListener("change",filter);
+  out.replaceChildren(h("div",{class:"actions"},find,exPick),count,
+    table("Demo requests",["When (UTC)","Name","Exam","Role","Message","Status"],rows,{empty:status?"No requests with this status.":"No demo requests yet."}));
   const em=h("input",{type:"email",required:true,maxlength:"254",autocomplete:"off",spellcheck:"false"});
   const res=h("div",{"aria-live":"polite"}),eb=h("button",{type:"submit",class:"ghost"},"Erase");
   const form=h("form",{class:"panel","aria-labelledby":"dre-h"},h("h2",{id:"dre-h"},"Erase by email"),
     h("p",{class:"small muted"},"For a deletion request: removes every demo request made with this email. It cannot be undone."),field("Email",em),h("div",{class:"actions"},eb),res);
-  form.addEventListener("submit",async(e)=>{e.preventDefault();
-    if(!confirm("Delete every demo request from "+em.value.trim()+"? This cannot be undone."))return;
-    eb.disabled=true;try{const r=await post("/v1/cms/demo-requests/erase",{email:em.value.trim()});eb.disabled=false;form.reset();
-      res.replaceChildren(h("p",{class:"msg ok",role:"status"},r.deleted+" request(s) deleted."))}catch(err){eb.disabled=false;res.replaceChildren(errBox(err))}});
+  form.addEventListener("submit",(e)=>{e.preventDefault();const addr=em.value.trim();   /* UX audit E13: the CMS's own dialog, marked dangerous */
+    confirmDialog("Erase demo requests",h("p",{},"Delete every demo request from "+addr+"? This cannot be undone."),"Erase for good",async()=>{
+      const r=await post("/v1/cms/demo-requests/erase",{email:addr});form.reset();
+      res.replaceChildren(h("p",{class:"msg ok",role:"status"},r.deleted+" request(s) deleted."))},{danger:true})});
   el.append(form);
 }};
 
