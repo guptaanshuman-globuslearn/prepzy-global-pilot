@@ -1,7 +1,6 @@
-"""v0.12: public-data imports, licence gate, approved-only serving, LSAT logic, safe regeneration."""
+"""v0.12: public-data imports, licence gate, approved-only serving, safe regeneration."""
 
 import json
-import random
 import shutil
 import subprocess
 import sys
@@ -11,8 +10,6 @@ import pytest
 
 from prepzy_check import datasets as ds
 from prepzy_check.cartridge import load_all
-from prepzy_check.logic import build_item, entails
-from prepzy_check.practice import grade
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,30 +54,14 @@ def test_review_queue_is_never_served(tmp_path):
     assert (ROOT / "cartridges/gre_quant/review/aqua_rat.jsonl").exists()
 
 
-def test_every_logic_item_has_exactly_one_entailed_answer_and_true_traps():
-    lsat = load_all(ROOT / "cartridges", include_unserved=True)["lsat"]
-    for i in range(300):
-        item, _ = build_item(random.Random(i))
-        q = lsat.item_to_question({**item, "id": f"t{i}", "content_area": "Logical Reasoning",
-                                    "skill": "conditional_reasoning",
-                                    "answer_format": "multiple_choice_one"})
-        assert grade(q, item["answer"]["choice"]).correct
-        for t in q.traps:
-            assert grade(q, t.answer).misconception == t.misconception
-    A = lambda e: e["A"]  # noqa: E731
-    assert entails([lambda e: (not e["A"]) or e["B"], lambda e: not e["B"]],
-                   lambda e: not e["A"], ["A", "B"])
-    assert not entails([lambda e: (not e["A"]) or e["B"], lambda e: e["B"]], A, ["A", "B"])
-
-
 def test_regenerating_a_seed_never_loses_items(tmp_path):
     work = tmp_path / "cartridges"
     shutil.copytree(ROOT / "cartridges", work)
-    before = len(load_all(work, include_unserved=True)["gmat_di"].questions)
+    before = len(load_all(work, include_unserved=True)["gmat_quant"].questions)
     cmd = [sys.executable, "-m", "prepzy_check.tools", "generate", "--per-template", "20",
            "--seed", "7", "--cartridges", str(work)]
     env = {"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"}
     for _ in range(2):
         subprocess.run(cmd, check=True, capture_output=True, env=env, cwd=ROOT)
-        after = len(load_all(work, include_unserved=True)["gmat_di"].questions)
+        after = len(load_all(work, include_unserved=True)["gmat_quant"].questions)
         assert after >= before        # a re-run may add items, never delete them

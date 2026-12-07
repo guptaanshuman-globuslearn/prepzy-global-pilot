@@ -78,11 +78,8 @@ VARS: tuple[Var, ...] = (
         default="release_record.json"),
     Var("PREPZY_CMS_TOTP_ISSUER", "Core", "Issuer name staff authenticator apps show for the CMS "
         "second factor (docs/48).", default="Prepzy CMS"),
-    Var("PREPZY_ENGLISH_CALIBRATION_FILE", "Core", "Calibration registry JSON that unlocks AI English scoring. "
-        "Without it the scorer abstains."),
     Var("PREPZY_REVIEWER", "Core", "Reviewer name recorded by the content-review command line tool only."),
     Var("ISOLATION_IDLE_WORKERS", "Core", "Idle sandbox workers kept for the maths engine (0-16).", default="4"),
-    Var("DOUBT_SOLVER_URL", "Core", "Optional external tutor URL placed in handoff payloads."),
     # ------------------------------------------------------------------ addresses
     Var("PREPZY_PUBLIC_URL", "Addresses", "Origin of the app (https://app.example.com). Used in e-mailed links, "
         "payment redirects and SSO callbacks. https and not localhost in production.",
@@ -129,28 +126,10 @@ VARS: tuple[Var, ...] = (
         default="3"),
     Var("PREPZY_MAIL_FROM", "Mail", "From header; must be a verified sender/domain at your mail provider.",
         REQUIRED_PROD, default="Prepzy <no-reply@localhost>", example="Prepzy <no-reply@prepzy.ai>"),
-    Var("PREPZY_DEMO_REQUEST_EMAIL", "Mail", "Owner address that receives each \"Request a demo\" form from the "
-        "home page (demo_requests.py; sent with the app's mail settings). Unset: PREPZY_ALERT_EMAIL; neither set: the "
-        "request is stored for the CMS and only logged.", example="owner@prepzy.ai"),
     Var("PREPZY_REVIEW_REMINDER_EMAIL", "Mail", "The daily reviews-due email (review_reminders.py, release B4): "
         "on unless set to `0`. One email per student per UTC day, default on for adults only.", default="1"),
     Var("PREPZY_SES_CONFIGURATION_SET", "Mail", "Optional Amazon SES configuration set name (bounce and "
         "complaint tracking); sent as X-SES-CONFIGURATION-SET."),
-    # ------------------------------------------------------------------ WhatsApp phone verification
-    Var("AISENSY_API_KEY", "WhatsApp verification", "AiSensy API Campaign key (AiSensy dashboard, Manage, API "
-        "Key). Sends the one-time WhatsApp verification code (docs/WHATSAPP_VERIFICATION.md). Never log or "
-        "commit it; regenerate it in AiSensy if it leaks. Unset = the verify step answers 'could not send' "
-        "(fails closed). Example shape only; there is no default: a real key is a long random string.", secret=True),
-    Var("AISENSY_CAMPAIGN_NAME", "WhatsApp verification", "Name of the Live AiSensy API campaign that is linked "
-        "to your APPROVED authentication template (it must match exactly), for example `prepzy_phone_otp`."),
-    Var("AISENSY_URL", "WhatsApp verification", "AiSensy campaign API endpoint; https only.",
-        default="https://backend.aisensy.com/campaign/t1/api/v2"),
-    Var("AISENSY_COPY_CODE_BUTTON", "WhatsApp verification", "`1` also sends the code in the template's Copy "
-        "code button parameter (WhatsApp authentication templates need it); `0` sends the body parameter only. "
-        "Match the 'Test Campaign' script in your AiSensy dashboard.", default="1"),
-    Var("PREPZY_REQUIRE_PHONE_VERIFY", "WhatsApp verification", "`1` makes a verified WhatsApp number a condition of "
-        "the AI features (photo checking, the tutor, Ask Prepzy AI replies); practice and mocks stay open. "
-        "Needs the AiSensy settings above. Default off: verification is optional.", default="0"),
     # ------------------------------------------------------------------ edge and observability
     Var("PREPZY_TRUSTED_PROXIES", "Edge", "Comma-separated IPs/CIDRs of the load balancer(s) allowed to set "
         "X-Forwarded-For (e.g. 10.0.0.0/16). `none` = trust nobody. Must be set in production, otherwise every "
@@ -177,8 +156,6 @@ VARS: tuple[Var, ...] = (
     Var("PREPZY_ANALYTICS_SECRET", "Observability", "Key for the pseudonymous product-analytics ids (HMAC of the "
         "student id). Unset = derived from PREPZY_AUTH_SECRET. 16+ characters. Changing it unlinks older events, "
         "including from erasure (they then expire after 13 months).", secret=True),
-    Var("PREPZY_SITE_CHAT_SALT", "Observability", "Key for the pseudonymous marketing-chat rate-limit ids. Unset = "
-        "derived from PREPZY_AUTH_SECRET. 16+ characters. Holds no student data.", secret=True),
     # ------------------------------------------------------------------ payments
     Var("RAZORPAY_KEY_ID", "Payments", "Razorpay key id (INR payments). With the secrets below, or none."),
     Var("RAZORPAY_KEY_SECRET", "Payments", "Razorpay key secret.", secret=True),
@@ -193,8 +170,8 @@ VARS: tuple[Var, ...] = (
     Var("PREPZY_APPLE_KEY_ID", "Sign-in", "Apple Sign in key id."),
     Var("PREPZY_APPLE_PRIVATE_KEY", "Sign-in", "Apple Sign in private key (PEM).", secret=True),
     # ------------------------------------------------------------------ models
-    Var("PREPZY_LLM", "Models", "`anthropic` or `openai` turns on photo reading, LLM extraction, the tutor and "
-        "AI English scoring. Unset: the app runs keyless.", example="openai"),
+    Var("PREPZY_LLM", "Models", "`anthropic` or `openai` turns on photo reading, LLM extraction and "
+        "the CMS content tools. Unset: the app runs keyless.", example="openai"),
     Var("PREPZY_LLM_MODEL", "Models", "Exact, dated model id for PREPZY_LLM, e.g. claude-sonnet-4-5-20250929 or "
         "gpt-4o-2024-08-06. Production refuses a floating alias: the id must end in a release date (-YYYYMMDD or "
         "-YYYY-MM-DD), must not contain `latest`, and must have a price (built-in table or PREPZY_LLM_PRICES).",
@@ -205,8 +182,8 @@ VARS: tuple[Var, ...] = (
     Var("ANTHROPIC_API_KEY", "Models", "API key when PREPZY_LLM=anthropic, or when the CMS routes any AI feature "
         "to anthropic (v0.19, docs/48 section 9). Keys stay here; the CMS only shows whether one is set.",
         secret=True),
-    Var("OPENAI_API_KEY", "Models", "API key when PREPZY_LLM=openai, or when the CMS routes any AI feature to openai "
-        "(also read by the legacy tutor service).", secret=True, example="CHANGE_ME_set_in_the_secret_store"),
+    Var("OPENAI_API_KEY", "Models", "API key when PREPZY_LLM=openai, or when the CMS routes any AI feature to openai.",
+        secret=True, example="CHANGE_ME_set_in_the_secret_store"),
     Var("PREPZY_AI_CATALOG", "Models", "JSON that adds to or overrides the model catalog the CMS may choose from "
         "(ai_routing.py), e.g. {\"gpt-4.1-nano-2025-04-14\": {\"provider\": \"openai\", \"capabilities\": "
         "[\"chat\"]}}. Capabilities: chat, vision, tts, stt. A chosen model must also be pinned and priced. "
@@ -260,8 +237,6 @@ VARS: tuple[Var, ...] = (
         "drafts question families in `python -m prepzy_check.family_gen`. Default gpt-6-luna.", default="gpt-6-luna"),
     Var("PREPZY_CONFIRMER_MODEL", "Models", "Content generation only: the model that independently confirms each "
         "drafted family before code admits it (family_gen).", default=""),
-    Var("PREPZY_SITE_CHAT_ENABLED", "Models", "`1` shows the website chat as live at start (the CMS Site chat setting "
-        "overrides it later). Its own daily message and spend caps apply.", default="0", example="0"),
     Var("PREPZY_TRANSCRIPTION_V2", "Transcription", "Set to `1` to turn on /v1/transcriptions (photos and PDFs "
         "read line by line, originals kept, every uncertain line confirmed by the student before checking). "
         "Off by default. In production set the transcription_v2 flag in the CMS FIRST (5% stage), then this "
@@ -284,19 +259,6 @@ VARS: tuple[Var, ...] = (
     Var("PREPZY_ANDROID_SHA256", "App stores", "Comma-separated signing-certificate SHA-256 fingerprints "
         "(Play app-signing key, not the upload key)."),
     Var("PREPZY_IOS_APP_ID", "App stores", "TEAMID.bundle.id for apple-app-site-association."),
-    # ------------------------------------------------------------------ white-label API (whitelabel/)
-    Var("TENANTS_FILE", "White-label", "JSON file of white-label tenants and API keys (whitelabel/ service). "
-        "Contains secrets: mount it from the secret store."),
-    Var("DOUBT_SOLVER_CHECKPOINT_DB", "Legacy tutor", "SQLite path for the legacy doubt_solver_app "
-        "checkpoint store (not started by the container)."),
-    Var("GROQ_API_KEY", "Legacy tutor", "Legacy doubt_solver_app only (not started by the container).",
-        secret=True),
-    Var("PINECONE_API_KEY", "Legacy tutor", "Legacy doubt_solver_app only.", secret=True),
-    Var("PINECONE_INDEX", "Legacy tutor", "Legacy doubt_solver_app only."),
-    Var("PINECONE_CACHE_INDEX", "Legacy tutor", "Legacy doubt_solver_app only."),
-    Var("PINECONE_NEET", "Legacy tutor", "Legacy doubt_solver_app only."),
-    Var("TYPESAFE_API_KEY", "Legacy tutor", "Legacy doubt_solver_app only (optional).", secret=True),
-    Var("TYPESAFE_JEV_MODEL", "Legacy tutor", "Legacy doubt_solver_app only.", default="jev-latest"),
 )
 
 BY_NAME = {v.name: v for v in VARS}
@@ -443,14 +405,6 @@ def check(env=None) -> tuple[list[str], list[str]]:
     apple = ("PREPZY_APPLE_CLIENT_ID", "PREPZY_APPLE_TEAM_ID", "PREPZY_APPLE_KEY_ID", "PREPZY_APPLE_PRIVATE_KEY")
     group(apple, "Apple sign-in")
     group(("PREPZY_MATHPIX_APP_ID", "PREPZY_MATHPIX_APP_KEY"), "Mathpix")
-    group(("AISENSY_API_KEY", "AISENSY_CAMPAIGN_NAME"), "AiSensy WhatsApp verification")
-    if get("AISENSY_API_KEY") and PLACEHOLDER.search(get("AISENSY_API_KEY")):
-        need("AISENSY_API_KEY", "looks like a placeholder; paste the key from the AiSensy dashboard")
-    if get("AISENSY_URL") and not get("AISENSY_URL").lower().startswith("https://"):
-        need("AISENSY_URL", "must start with https:// (the API key is sent in the request)")
-    if _truthy(get("PREPZY_REQUIRE_PHONE_VERIFY")) and not (get("AISENSY_API_KEY") and get("AISENSY_CAMPAIGN_NAME")):
-        need("PREPZY_REQUIRE_PHONE_VERIFY", "set AISENSY_API_KEY and AISENSY_CAMPAIGN_NAME too, or no student "
-             "could ever verify and the AI features would stay off for everyone")
     llm = get("PREPZY_LLM").lower()
     if llm:
         if llm not in {"anthropic", "openai"}:

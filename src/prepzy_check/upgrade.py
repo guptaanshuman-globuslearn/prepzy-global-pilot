@@ -11,8 +11,7 @@ Principles, all enforced here in code and never in the client:
   * The decision screen says what is free, what is paid and what is NOT available yet, from the live limits and the
     live flags. It never advertises Checker V2, Transcription V2 (handwriting reading and repair), a photo-check
     allowance or full mock exams: where one of them is off or not generally available it is listed under "not
-    available yet", where it is on it is simply not mentioned. The tutor is listed as a paid feature only when it is
-    configured; the one-time tutor try is mentioned only when its CMS switch is on and the student is eligible.
+    available yet", where it is on it is simply not mentioned.
 """
 from __future__ import annotations
 
@@ -58,14 +57,12 @@ def advertised_features(features, tutor_ready: bool) -> list[str]:
 
 
 class Upgrade:
-    def __init__(self, store, billing, funnel: Funnel, settings: CmsSettings, flags, *, tutor_ready=lambda: False,
-                 clock=None) -> None:
+    def __init__(self, store, billing, funnel: Funnel, settings: CmsSettings, flags, *, clock=None) -> None:
         self.db, self.billing, self.funnel, self.settings, self.flags = store, billing, funnel, settings, flags
-        self.tutor_ready = tutor_ready
         self._clock = clock or (lambda: datetime.now(timezone.utc))
 
     # ------------------------------------------------------------------ the decision screen
-    def decision(self, student: str, *, plan: str, country: str | None, exam: str | None, trial: dict | None) -> dict:
+    def decision(self, student: str, *, plan: str, country: str | None, exam: str | None) -> dict:
         free = self.billing.plan_limits(False)
         paid = self.billing.plan_limits(True)
         cur = currency_for(country)
@@ -77,22 +74,12 @@ class Upgrade:
             {"key": "section", "text": _n(free["section"], "timed section a day", "timed sections a day")},
             {"key": "plan", "text": "A list of your mistakes, a plan and what to do next"},
         ]
-        if self.flags.enabled("assistant", student, exam=exam, plan=plan):
-            free_lines.append({"key": "assistant", "text": f"Ask Prepzy: {free['assistant']} messages a day"})
         paid_lines = [
             {"key": "practice", "text": _n(paid["practice"], "practice question a day", "practice questions a day")},
             {"key": "check", "text": _n(paid["check"], "working check a day", "working checks a day")},
             {"key": "section", "text": _n(paid["section"], "timed section a day", "timed sections a day")},
         ]
-        if self.flags.enabled("assistant", student, exam=exam, plan="paid"):
-            paid_lines.append({"key": "assistant", "text": f"Ask Prepzy: {paid['assistant']} messages a day"})
         not_yet: list[dict] = []
-        if self.tutor_ready():
-            paid_lines.append({"key": "tutor", "text": f"Talk it through, the step-by-step tutor: {paid['tutor']} "
-                                                       "messages a day (adults, or with a parent or guardian's approval)"})
-        else:
-            not_yet.append({"key": "tutor", "text": "Talk it through, the step-by-step tutor",
-                            "reason": "not switched on for this service yet"})
         # features that are behind flags or account eligibility: never advertised, only named as not generally available
         if not self.flags.enabled("transcription_v2", student, exam=exam, plan=plan):
             not_yet.append({"key": "handwriting", "text": "Reading handwritten working from a photo",
@@ -110,9 +97,6 @@ class Upgrade:
                "note": "Free stays free. A pass is one payment for its days and does not renew by itself. Nothing on "
                        "this list is a promise about your exam score." +
                        ("" if ready else " Payment is not open for your region yet, so nothing can be bought now.")}
-        if trial and trial.get("show"):
-            out["trial"] = {"available": True, "text": "After you fix your first mistake you get one free tutor "
-                                                       "reply to try the tutor. It is a single reply, not a plan."}
         return out
 
     # ------------------------------------------------------------------ prompts

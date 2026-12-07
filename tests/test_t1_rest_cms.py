@@ -127,9 +127,9 @@ def test_owner_reads_prices_and_changes_free_allowances_with_an_audit_entry(clie
 
 def test_two_person_commercial_settings_still_need_the_change_queue(client):
     _, hd = make_staff(client, "owner", exams=("*",))
-    r = client.put("/v1/cms/settings", json={"tutor_trial.enabled": True}, headers=hd)
+    r = client.put("/v1/cms/settings", json={"upgrade.prompts_enabled": False}, headers=hd)
     assert r.status_code in (403, 422) and "two-person" in r.text
-    assert client.put("/v1/cms/owner/commercial/free-limits", json={"free": {"tutor_trial.enabled": True}, "reason": "x"},
+    assert client.put("/v1/cms/owner/commercial/free-limits", json={"free": {"upgrade.prompts_enabled": False}, "reason": "x"},
                       headers=hd).status_code == 422
 
 

@@ -31,13 +31,12 @@ def _attempts(db, student, cid, skill, results, days_ago=0, seconds=None):
 
 def test_every_quant_and_verbal_skill_is_on_the_graph_and_concepts_are_shared(carts):
     g = I.graph(carts)
-    for cid in ("sat_math", "act_math", "gre_quant", "gmat_quant", "gmat_di", "gmat_verbal", "lsat",
-                "sat_rw", "act_english", "act_science", "gre_verbal"):
+    for cid in ("sat_math", "gre_quant", "gmat_quant"):
         for skill in carts[cid].skills:
             assert I.concept_of(cid, skill) in I.CONCEPTS, (cid, skill)
-    assert g["shared_across_exams"] >= 12
+    assert g["shared_across_exams"] >= 10
     percent = next(n for n in g["concepts"] if n["id"] == "quant.percent")
-    assert {s["exam"] for s in percent["skills"]} >= {"SAT", "ACT", "GRE", "GMAT"}
+    assert {s["exam"] for s in percent["skills"]} >= {"SAT", "GRE", "GMAT"}
     for c, meta in I.CONCEPTS.items():                        # prerequisite edges point at real nodes
         assert all(p in I.CONCEPTS for p in meta["prereq"]), c
 
@@ -76,15 +75,15 @@ def test_goal_validation():
     g = I.Goals(Store(":memory:"))
     today = date(2026, 11, 9)
     with pytest.raises(I.GoalError):
-        g.set("s", "sat", 1700, "2027-03-01", 6, today=today)          # off the scale
+        g.set("s", "sat", 900, "2027-03-01", 6, today=today)           # off the SAT Math scale
     with pytest.raises(I.GoalError):
-        g.set("s", "sat", 1400, "2026-11-01", 6, today=today)          # in the past
+        g.set("s", "sat", 700, "2026-11-01", 6, today=today)           # in the past
     with pytest.raises(I.GoalError):
-        g.set("s", "ielts", 7, None, 6, today=today)                   # no band until calibrated
+        g.set("s", "ielts", 7, None, 6, today=today)                   # not an exam the product offers
     with pytest.raises(I.GoalError):
         g.set("s", "mcat", None, None, 6, today=today)
-    assert g.set("s", "gmat", 685, "2027-02-01", 8, today=today)["exam"] == "gmat"
-    assert g.set("s", "ielts", None, "2027-02-01", 8, today=today)["target"] is None
+    assert g.set("s", "gmat", 80, "2027-02-01", 8, today=today)["exam"] == "gmat"
+    assert g.set("s", "gre", None, "2027-02-01", 8, today=today)["target"] is None
 
 
 def test_plan_runs_to_the_test_date_with_phases_mocks_and_three_actions(carts):
@@ -94,13 +93,13 @@ def test_plan_runs_to_the_test_date_with_phases_mocks_and_three_actions(carts):
     p = I.StudyPlanner(db, carts, I.ConceptModel(db, carts), goals)
     assert p.plan("s")["needs_goal"] is True
     today = date(2026, 11, 9)
-    goals.set("s", "sat", 1400, (today + timedelta(weeks=10)).isoformat(), 7, today=today)
+    goals.set("s", "sat", 700, (today + timedelta(weeks=10)).isoformat(), 7, today=today)
     _attempts(db, "s", "sat_math", "quadratics", [0, 0, 1, 0, 0, 0, 1, 0])
     plan = p.plan("s", today=today)
     assert len(plan["weeks"]) == 10
     phases = [w["phase"] for w in plan["weeks"]]
     assert phases[-1] == "taper" and "simulate" in phases and phases.index("simulate") > phases.index("build")
-    assert any(w["full_mock"] for w in plan["weeks"])
+    assert not any(w["full_mock"] for w in plan["weeks"])          # full-length mocks are not offered
     assert all(sum(w["minutes"].values()) == pytest.approx(420, abs=3) for w in plan["weeks"])
     assert 1 <= len(plan["today"]) <= 3 and all(a["link"].startswith("#") for a in plan["today"])
     assert plan["pace"]["label"] in {"already there", "comfortable", "stretch", "ambitious"}
@@ -115,7 +114,7 @@ def test_weak_foundation_is_recommended_first(carts):
     Learning(db, carts)
     goals = I.Goals(db)
     p = I.StudyPlanner(db, carts, I.ConceptModel(db, carts), goals)
-    goals.set("s", "gre", 320, (date.today() + timedelta(weeks=8)).isoformat(), 6)
+    goals.set("s", "gre", 160, (date.today() + timedelta(weeks=8)).isoformat(), 6)
     _attempts(db, "s", "gre_quant", "fractions_percents", [0] * 12)      # quant.percent is weak
     _approve(db, "gre_quant:fractions_percents", "gre_quant:data_interpretation")
     plan = p.plan("s")
@@ -152,16 +151,16 @@ def test_api_goal_plan_progress_and_graph(monkeypatch):
     h = {"Authorization": f"Bearer {tok}"}
     assert c.get("/v1/study-plan").status_code == 401
     assert c.get("/v1/study-plan", headers=h).json()["needs_goal"] is True
-    bad = c.put("/v1/goals", headers=h, json={"exam": "gmat", "target": 900, "hours_per_week": 6})
+    bad = c.put("/v1/goals", headers=h, json={"exam": "gmat", "target": 95, "hours_per_week": 6})
     assert bad.status_code == 422
     when = (date.today() + timedelta(weeks=6)).isoformat()
-    ok = c.put("/v1/goals", headers=h, json={"exam": "gmat", "target": 655, "test_date": when, "hours_per_week": 9})
-    assert ok.status_code == 200 and ok.json()["goal"]["target"] == 655
+    ok = c.put("/v1/goals", headers=h, json={"exam": "gmat", "target": 82, "test_date": when, "hours_per_week": 9})
+    assert ok.status_code == 200 and ok.json()["goal"]["target"] == 82
     plan = c.get("/v1/study-plan", headers=h).json()
     assert plan["exam"] == "GMAT" and len(plan["weeks"]) == 6
     assert c.get("/v1/progress?exam=gmat", headers=h).status_code == 200
     assert c.get("/v1/progress?exam=nope", headers=h).status_code == 404
-    assert c.get("/v1/skill-graph").json()["shared_across_exams"] >= 12
+    assert c.get("/v1/skill-graph").json()["shared_across_exams"] >= 10
     assert c.get("/v1/intelligence/concepts", headers=h).json()["concepts"] == []
     export = c.get("/v1/me/export", headers=h)
     assert export.status_code == 200 and "goals" in export.text

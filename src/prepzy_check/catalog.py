@@ -1,34 +1,22 @@
-"""What students can use now, and what is coming soon (v0.22.1, the Final brief s18).
+"""What students can use: SAT Math, GRE Quant and GMAT Quant.
 
-SAT, GRE and GMAT maths are the proven core: they have step checking, the mistake loop with twins, delayed review
-and transfer on every skill, and tests behind each. Everything else stays in the bank and the CMS but is shown as
-"coming soon" and refused by the server until its own diagnostic depth is validated:
+Prepzy is a maths-only web product. Each of the three exams has exactly one section here, with step checking, the
+mistake loop with twins, delayed review and transfer on every skill, and tests behind each. The English sections,
+the other exams (ACT, LSAT, IELTS, TOEFL) and GMAT Data Insights were removed from the code and the bank.
 
-  * whole exams: ACT, LSAT, IELTS, TOEFL;
-  * the English (verbal) sections of the live exams: SAT Reading and Writing, GRE Verbal, GMAT Verbal, and the
-    English writing and speaking features (essays, speaking scoring);
-  * full-length SAT, GRE and GMAT mocks, because each includes an English section; section mocks of the maths
-    sections stay open.
-
-GMAT Data Insights is coming soon (owner decision D15, 17 Nov 2026) until it passes its own level gate and the
-independent audit: only data sufficiency is deep today and 39% of its items are below exam level.
-
-`PREPZY_COMING_SOON` overrides the list: a comma list of cartridge ids, or `none` to open everything (staging,
-and the test suite, which exercises every exam's content).
+`PREPZY_COMING_SOON` can still mark one of the three sections as coming soon (a comma list of cartridge ids, or
+`none`); by default nothing is coming soon. Full-length mocks are never open: every real exam also has an English
+section, which is not offered.
 """
 
 from __future__ import annotations
 
 import os
 
-SECTIONS = {
-    "sat": ("sat_math", "sat_rw"), "act": ("act_math", "act_english", "act_science"),
-    "gre": ("gre_quant", "gre_verbal"), "gmat": ("gmat_quant", "gmat_verbal", "gmat_di"),
-    "lsat": ("lsat",), "ielts": ("ielts_english",), "toefl": ("toefl_english",),
-}
+SECTIONS = {"sat": ("sat_math",), "gre": ("gre_quant",), "gmat": ("gmat_quant",)}
 LIVE = ("sat_math", "gre_quant", "gmat_quant")
-ENGLISH = ("sat_rw", "gre_verbal", "gmat_verbal", "act_english", "lsat", "ielts_english", "toefl_english")
-COMING_SOON = tuple(c for secs in SECTIONS.values() for c in secs if c not in LIVE)
+ENGLISH: tuple[str, ...] = ()
+COMING_SOON: tuple[str, ...] = tuple(c for secs in SECTIONS.values() for c in secs if c not in LIVE)
 
 
 def coming_soon(env: dict | None = None) -> frozenset[str]:
@@ -47,28 +35,26 @@ def _family(x: str) -> str | None:
 
 
 def is_coming_soon(x: str | None, env: dict | None = None) -> bool:
-    """A cartridge id is coming soon when listed; an exam family (or 'sat_full', 'ielts_academic') when every one
-    of its sections is."""
+    """A cartridge id is coming soon when listed; an exam family (or 'sat_full') when every one of its sections is."""
     if not x:
         return False
     soon = coming_soon(env)
     if x in soon:
         return True
     fam = _family(x)
-    if x in (fam, f"{fam}_full") or (fam in ("ielts", "toefl") and x.startswith(fam)):
+    if x in (fam, f"{fam}_full"):
         return all(c in soon for c in SECTIONS[fam])
     return False
 
 
 def full_mock_open(exam: str, env: dict | None = None) -> bool:
-    """A full-length mock needs every section of its exam."""
-    fam = _family(exam)
-    return fam is None or not any(c in coming_soon(env) for c in SECTIONS[fam])
+    """A full-length mock needs every section of its exam, including the English one: never open (maths only)."""
+    return False
 
 
 def english_open(env: dict | None = None) -> bool:
-    """Writing and speaking (essays, speaking scoring) open only when an English section is open."""
-    return not all(c in coming_soon(env) for c in ENGLISH)
+    """Writing and speaking were removed with the English sections."""
+    return False
 
 
 def view(env: dict | None = None) -> dict:

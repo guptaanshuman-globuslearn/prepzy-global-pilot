@@ -299,7 +299,6 @@ class ControlPlane:
         section("content", lambda: self._content(staff))
         section("people", self._people)
         section("latency", self._latency)
-        section("chat", self._chat)
         section("audit", lambda: self.alloc.audit_rows(staff, None, None, 1, 8)["rows"] if staff.can("audit.view") else [])
         return out
 
@@ -369,14 +368,3 @@ class ControlPlane:
         return {"requests_24h": len(d), "p50_ms": round(pick(0.50)), "p95_ms": round(pick(0.95)),
                 "server_errors": sum(1 for r in rows if int(r["status"]) >= 500),
                 "note": "Only the feature routes that record latency; not every request."}
-
-    def _chat(self) -> dict:
-        from prepzy_check.cms_settings import CmsSettings
-        s = self.extras.get("cms_settings") or CmsSettings(self.db)
-        from prepzy_check.flags import Flags
-        f = self.extras.get("feature_flags") or Flags(self.db)
-        return {"marketing_chat_on": s.get("marketing_chat.enabled"),
-                "marketing_daily_message_limit": s.get("marketing_chat.daily_message_limit"),
-                "marketing_daily_spend_cap_usd": s.get("marketing_chat.daily_spend_cap_usd"),
-                "assistant_flag_on": f.get("assistant")["on"] and not f.get("assistant")["paused"],
-                "note": "Chat usage and latency are reported by the chat module once it records them."}

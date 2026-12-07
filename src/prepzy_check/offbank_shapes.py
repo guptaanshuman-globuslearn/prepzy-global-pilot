@@ -15,7 +15,7 @@ Shapes: ratio split, reverse percent after an increase, remainders, Quantitative
 median, successive percent change, circle area/circumference, right-triangle trig ratios,
 function evaluation/composition, slope through two points, smallest/greatest integer
 satisfying a linear inequality, probability of (not) a colour, factor/multiple multi-select,
-conditional-logic "must be true" (LSAT), and sum/product of a quadratic's solutions (on by
+and sum/product of a quadratic's solutions (on by
 default, see RuleExtractor).
 """
 
@@ -731,63 +731,6 @@ def factors_multi(stem: str, choices: dict, cart: Cartridge, **_: Any) -> Any:
                            for k in sorted(vals))], "factors_multi", traps)
 
 
-# ---------------------------------------------------------------------- conditional logic
-
-_LR_BAD = re.compile(r"\b(?:no|never|none|neither|nor|some|all|most|every|any|only|unless|"
-                     r"both|probably|might|could|may|usually|or|either|possible|if|then|"
-                     r"because|so|therefore|but|not)\b")
-
-
-def _clause(text: str) -> tuple[str, bool] | None:
-    """'the guards are not on duty' -> ('the guards are on duty', False). Negation forms are
-    undone one at a time; anything else unusual makes the clause unreadable (None)."""
-    s = " " + re.sub(r"\s+", " ", text.strip().rstrip(".").lower()) + " "
-    positive = True
-    for _ in range(4):
-        m = re.match(r" it is not the case that (.+)", s)
-        if m:
-            s, positive = " " + m[1], not positive
-            continue
-        for neg, pos in ((" is not ", " is "), (" are not ", " are "), (" was not ", " was "),
-                         (" were not ", " were "), (" does not have ", " has "),
-                         (" do not have ", " have "), (" cannot ", " can "),
-                         (" will not ", " will ")):
-            if neg in s:
-                s, positive = s.replace(neg, pos, 1), not positive
-                break
-        else:
-            m = re.search(r" does not ([a-z]+) ", s)
-            if m:
-                verb = m[1]
-                third = verb + ("es" if re.search(r"(?:s|sh|ch|x|z|o)$", verb) else "s")
-                s, positive = s.replace(m[0], f" {third} ", 1), not positive
-                continue
-            m = re.search(r" do not ([a-z]+) ", s)
-            if m:
-                s, positive = s.replace(m[0], f" {m[1]} ", 1), not positive
-                continue
-            break
-    s = s.strip()
-    if not s or _LR_BAD.search(s) or not re.fullmatch(r"[a-z' -]+", s):
-        return None
-    return s, positive
-
-
-def conditional_logic(stem: str, choices: dict, cart: Cartridge, **_: Any) -> Any:
-    """Propositional logic questions (must / could be true, translation, equivalence,
-    necessary / sufficient, flaw, parallel reasoning): offbank_logic decides by truth table."""
-    from prepzy_check import offbank_logic
-    out = offbank_logic.read(_norm(stem), choices, cart)
-    if out is None:
-        return None
-    if out is offbank_logic.REFUSE:
-        return REFUSE
-    key, skill, traps, steps = out
-    return _ex_letters([key], "multiple_choice_one", skill, choices, [], steps,
-                       "conditional_logic", traps)
-
-
-
 # ---------------------------------------------------------------------- sum/product of roots
 
 _ROOTS = re.compile(r"what is the (?P<op>sum|product) of the (?:solutions|roots) (?:of|to) "
@@ -832,7 +775,7 @@ def root_sum(stem: str, choices: dict, cart: Cartridge, *, root_sums: bool = Fal
 
 
 SHAPES: list[Callable[..., Any]] = [
-    quantitative_comparison, conditional_logic, factors_multi, function_value, ratio_split,
+    quantitative_comparison, factors_multi, function_value, ratio_split,
     markup, remainder, median, successive_percent, circle, trig_ratio, slope,
     integer_inequality, probability, root_sum,
 ]

@@ -10,7 +10,6 @@ from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
 
-from doubt_solver_app.exam_tutor import ExamTutor
 from engine.providers.base import ModelResponse, ModelUsage
 from prepzy_check import ai_cost as AC
 from prepzy_check import config, erasure, retention
@@ -46,19 +45,6 @@ class SilentLLM(PricedLLM):
         return ModelResponse({}, ModelUsage(provider="anthropic"), self.reply)
 
 
-class TutorLLM:
-    name = "anthropic"
-    model = MODEL
-
-    def __init__(self):
-        self.calls = 0
-
-    def complete_json(self, *, system, prompt, images=None, max_tokens=2000):
-        self.calls += 1
-        return ModelResponse({"message": "Look at the first step again. What is subtracted?", "final_answer": None},
-                             ModelUsage(input_tokens=900, output_tokens=60, provider="anthropic", model=MODEL))
-
-
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
     for k in ENV_KEYS:
@@ -67,9 +53,9 @@ def clean_env(monkeypatch):
     monkeypatch.setenv("PREPZY_SIGNUP_MODE", "instant")
 
 
-def _app(tmp_path, llm=None, tutor=None):
+def _app(tmp_path, llm=None):
     store = Store(":memory:")
-    app = create_app(serve_web=False, db=store, llm=llm, tutor_service=tutor,
+    app = create_app(serve_web=False, db=store, llm=llm,
                      store=ProfileStore(tmp_path / "p", b"profile-secret-for-ai-cost-tests"))
     return TestClient(app), store
 
@@ -84,16 +70,18 @@ def _signup(c, birth_year=1990, **kw):
     return r["student_id"], {"Authorization": "Bearer " + r["token"]}
 
 
-def _chat(c, h, message="How should I think about percent change?"):
-    r = c.post("/v1/assistant/chat", headers=h, json={"message": message})
-    assert r.status_code == 200, r.text
-    meta, text = {}, ""
-    for block in r.text.strip().split("\n\n"):
-        lines = dict(line.split(": ", 1) for line in block.splitlines())
-        data = json.loads(lines["data"])
-        meta = data if lines["event"] == "meta" else meta
-        text += data.get("text", "")
-    return meta, text
+def _call(c, sid, llm, message="How should I think about percent change?"):
+    """One metered model call for a student, as any student-facing AI feature makes it: 'ai' when the model
+    ran, 'guide' (with the refusal reason) when the ledger refused it, 'error' when the provider failed."""
+    ledger = c.app.state.ai_cost
+    try:
+        with ledger.attribute(sid, "assistant", "free"):
+            AC.metered(llm, ledger).complete_text(system="You are a maths coach.", prompt=message, max_tokens=800)
+    except AC.AIRefused as exc:
+        return "guide", exc.reason
+    except Exception as exc:                                             # noqa: BLE001 - provider failure
+        return "error", str(exc)
+    return "ai", None
 
 
 def _today():
@@ -157,12 +145,11 @@ def test_cost_is_computed_by_code_from_the_price_table_and_rounded_up_per_call()
             AC.parse_prices(bad)
 
 
-def test_every_assistant_call_records_provider_model_tokens_and_cost(tmp_path):
+def test_every_metered_call_records_provider_model_tokens_and_cost(tmp_path):
     llm = PricedLLM()
     c, store = _app(tmp_path, llm)
     sid, h = _signup(c)
-    meta, _ = _chat(c, h)
-    assert meta["source"] == "ai" and llm.calls == 1
+    assert _call(c, sid, llm)[0] == "ai" and llm.calls == 1
     row = store.one("SELECT * FROM llm_usage WHERE student=?", (sid,))
     assert (row["feature"], row["provider"], row["model"]) == ("assistant", "anthropic", MODEL)
     assert (row["input_tokens"], row["output_tokens"], row["total_tokens"]) == (1000, 200, 1200)
@@ -175,7 +162,7 @@ def test_a_provider_without_usage_is_recorded_as_a_labelled_estimate(tmp_path):
     llm = SilentLLM()
     c, store = _app(tmp_path, llm)
     sid, h = _signup(c)
-    _chat(c, h)
+    _call(c, sid, llm)
     row = store.one("SELECT * FROM llm_usage WHERE student=?", (sid,))
     assert row["status"] == "estimated" and row["estimated"] == 1 and row["input_tokens"] > 0
     assert row["cost_micro_usd"] == AC.cost_micro_usd(AC.parse_prices(None)[MODEL], row["input_tokens"],
@@ -188,7 +175,7 @@ def test_an_unpriced_model_is_refused_in_production_and_marked_unpriced_elsewher
     llm.model = "claude-unknown-20250101"
     c, store = _app(tmp_path, llm)
     sid, h = _signup(c)
-    _chat(c, h)                                                    # development: allowed, cost unknown (NULL)
+    _call(c, sid, llm)                                             # development: allowed, cost unknown (NULL)
     assert store.one("SELECT cost_micro_usd FROM llm_usage")["cost_micro_usd"] is None
     assert store.one("SELECT unpriced_calls FROM ai_spend")["unpriced_calls"] == 1
     monkeypatch.setenv("PREPZY_ENV", "production")
@@ -214,21 +201,18 @@ def test_over_budget_student_gets_the_code_built_answer_not_an_error(tmp_path, m
     llm = PricedLLM(tin=1500, tout=300)
     c, store = _app(tmp_path, llm)
     sid, h = _signup(c)
-    status = c.get("/v1/assistant/status", headers=h).json()["budget"]
+    status = c.app.state.ai_cost.budget_status(sid, "free")
     assert status["plan"] == "free" and status["daily_remaining"] == status["daily_tokens"] == 40000
     monkeypatch.setenv("PREPZY_AI_TOKENS_DAILY_FREE", "2500")
-    meta, _ = _chat(c, h)
-    assert meta["source"] == "ai"
-    status = c.get("/v1/assistant/status", headers=h).json()["budget"]
+    assert _call(c, sid, llm)[0] == "ai"
+    status = c.app.state.ai_cost.budget_status(sid, "free")
     assert status["daily_used"] == 1800 and status["daily_remaining"] == 700 and status["paused"] is False
-    meta, text = _chat(c, h, "Tell me something about ratios")          # prompt estimate + 700 reserved > 700 left
-    assert meta["source"] == "guide" and "allowance" in text and llm.calls == 1
+    source, reason = _call(c, sid, llm, "Tell me something about ratios")   # prompt estimate + 800 reserved > 700 left
+    assert source == "guide" and reason.startswith("budget") and llm.calls == 1
     assert store.one("SELECT COUNT(*) n FROM llm_usage WHERE status='reserved'")["n"] == 0
-    # the refused call did not use the message allowance either
-    assert c.get("/v1/assistant/status", headers=h).json()["used_today"] == 1
     monkeypatch.setenv("PREPZY_AI_TOKENS_DAILY_FREE", "40000")
     monkeypatch.setenv("PREPZY_AI_TOKENS_MONTHLY_FREE", "2000")
-    assert _chat(c, h)[0]["source"] == "guide" and llm.calls == 1      # the monthly budget binds as well
+    assert _call(c, sid, llm)[0] == "guide" and llm.calls == 1         # the monthly budget binds as well
 
 
 def test_reservations_in_flight_count_against_the_budget(tmp_path, monkeypatch):
@@ -269,27 +253,6 @@ def test_a_failed_call_releases_its_reservation(tmp_path):
     assert ledger.budget_status(sid, "free")["daily_used"] == 0
 
 
-def test_tutor_over_budget_gives_the_verified_fallback_and_returns_the_paid_unit(tmp_path, monkeypatch):
-    from tests.test_exam_tutor import _activate_paid, _wrong_attempt
-    model = TutorLLM()
-    c, store = _app(tmp_path, tutor=ExamTutor(model))
-    sid, h = _signup(c)
-    _activate_paid(store, sid)
-    attempt = _wrong_attempt(c, h, store)
-    started = c.post("/v1/tutor/start", headers=h, json={"attempt_id": attempt}).json()
-    assert model.calls == 1 and not started["guarded"]
-    row = store.one("SELECT feature, thread_id, cost_micro_usd, status FROM llm_usage WHERE student=?", (sid,))
-    assert (row["feature"], row["thread_id"], row["status"]) == ("talk_it_through", started["thread_id"], "metered")
-    assert row["cost_micro_usd"] == 900 * 3 + 60 * 15
-    used = store.one("SELECT COALESCE(SUM(n),0) n FROM usage WHERE student=? AND kind='tutor'", (sid,))["n"]
-    monkeypatch.setenv("PREPZY_AI_TOKENS_DAILY_PAID", "1500")
-    r = c.post(f"/v1/tutor/{started['thread_id']}/message", headers=h, json={"message": "why?"})
-    assert r.status_code == 200 and model.calls == 1
-    assert r.json()["guarded"] and r.json()["guard_reason"] == "ai_paused:budget_daily"
-    assert r.json()["messages"][-1]["content"]                          # the verified fallback text
-    assert store.one("SELECT COALESCE(SUM(n),0) n FROM usage WHERE student=? AND kind='tutor'", (sid,))["n"] == used
-
-
 # ------------------------------------------------------------------ global cap and alerts
 def _seed_spend(store, micro, day=None, feature="assistant"):
     with store.tx() as c:
@@ -307,19 +270,19 @@ def test_global_cap_falls_back_for_everyone_and_alerts_once(tmp_path, monkeypatc
     b, hb = _signup(c)
     outbox = c.app.state.mailer.outbox
     assert len([m for m in outbox if m["kind"] == "ops_alert"]) == 0
-    meta, text = _chat(c, ha)
-    assert meta["source"] == "guide" and "paused" in text and llm.calls == 0
-    assert _chat(c, hb)[0]["source"] == "guide" and llm.calls == 0
-    assert c.get("/v1/assistant/status", headers=ha).json()["budget"]["paused"] is False   # 99.5%, not reached
+    source, reason = _call(c, a, llm)
+    assert source == "guide" and reason.startswith("spend_cap") and llm.calls == 0
+    assert _call(c, b, llm)[0] == "guide" and llm.calls == 0
+    assert c.app.state.ai_cost.budget_status(a, "free")["paused"] is False   # 99.5%, not reached
     alerts = [m for m in outbox if m["kind"] == "ops_alert"]
     assert len(alerts) == 1 and alerts[0]["to"] == "ops@b.co" and "cap reached" in alerts[0]["subject"]
     assert a not in alerts[0]["body"] and "@" not in alerts[0]["body"]
     _seed_spend(store, 10_000, feature="check")                          # now over 100%
-    assert c.get("/v1/assistant/status", headers=ha).json()["budget"]["paused"] is True
-    assert _chat(c, ha)[0]["source"] == "guide"
+    assert c.app.state.ai_cost.budget_status(a, "free")["paused"] is True
+    assert _call(c, a, llm)[0] == "guide"
     assert len([m for m in outbox if m["kind"] == "ops_alert"]) == 1     # de-duplicated
     monkeypatch.setenv("PREPZY_AI_DAILY_CAP_USD", "100")
-    assert _chat(c, ha)[0]["source"] == "ai" and llm.calls == 1          # raising the cap resumes AI
+    assert _call(c, a, llm)[0] == "ai" and llm.calls == 1          # raising the cap resumes AI
 
 
 def test_monthly_cap_binds_across_days(tmp_path, monkeypatch):
@@ -331,8 +294,8 @@ def test_monthly_cap_binds_across_days(tmp_path, monkeypatch):
         _seed_spend(store, 2_000_000, day=now.strftime("%Y-%m-01"))
     else:
         _seed_spend(store, 2_000_000)
-    _, h = _signup(c)
-    assert _chat(c, h)[0]["source"] == "guide" and llm.calls == 0
+    sid, _ = _signup(c)
+    assert _call(c, sid, llm)[0] == "guide" and llm.calls == 0
 
 
 class Clock:
@@ -406,7 +369,7 @@ def test_admin_report_shape_per_feature_and_model_without_student_ids(tmp_path, 
     monkeypatch.setenv("PREPZY_LLM_MODEL", MODEL)
     ledger = c.app.state.ai_cost
     sid, h = _signup(c)
-    _chat(c, h)                                                         # 6000 micro-USD, feature assistant
+    _call(c, sid, llm)                                                  # 6000 micro-USD, feature assistant
     ids = [f"stu_hidden_{i}" for i in range(4)]
     for i, s in enumerate(ids):                                         # 4 more students via other features
         with ledger.attribute(s, "talk_it_through", "paid") as attr:
@@ -432,19 +395,21 @@ def test_admin_report_shape_per_feature_and_model_without_student_ids(tmp_path, 
 
 
 def test_percentiles_are_suppressed_for_small_cohorts(tmp_path, monkeypatch):
-    c, _ = _app(tmp_path, PricedLLM())
+    llm = PricedLLM()
+    c, _ = _app(tmp_path, llm)
     monkeypatch.setenv("PREPZY_ADMIN_TOKEN", TOKEN)
-    _, h = _signup(c)
-    _chat(c, h)
+    sid, _ = _signup(c)
+    _call(c, sid, llm)
     pcs = c.get("/v1/admin/ai-cost", headers={"X-Admin-Token": TOKEN}).json()["per_student_cost"]
     assert pcs["active_students"] == 1 and pcs["p50_usd"] is None and "fewer than" in pcs["suppressed"]
 
 
 # ------------------------------------------------------------------ data protection
 def test_erasure_removes_the_students_usage_but_keeps_the_spend_totals(tmp_path):
-    c, store = _app(tmp_path, PricedLLM())
+    llm = PricedLLM()
+    c, store = _app(tmp_path, llm)
     sid, h = _signup(c)
-    _chat(c, h)
+    _call(c, sid, llm)
     export = c.get("/v1/me/export", headers=h).json()
     assert export["tables"]["llm_usage"][0]["cost_micro_usd"] == 6000
     r = c.post("/v1/me/erase", headers=h, json={"password": "longpass1", "confirm": "ERASE MY DATA"})
@@ -539,6 +504,6 @@ def test_a_billed_but_unparseable_reply_is_still_recorded(tmp_path):
     llm = UnparseableLLM()
     c, store = _app(tmp_path, llm)
     sid, h = _signup(c)
-    _chat(c, h)
+    _call(c, sid, llm)
     row = store.one("SELECT * FROM llm_usage WHERE student=?", (sid,))
     assert llm.calls >= 1 and row is not None and row["estimated"] == 1 and (row["cost_micro_usd"] or 0) > 0

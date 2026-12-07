@@ -2,7 +2,6 @@
 data to an external model refuses unknown-age, under-13 and un-consented minors before the model
 (or any paid unit) is touched."""
 
-import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -24,7 +23,7 @@ CLASSIFICATION = {
     "/": PUBLIC, "/check": PUBLIC, "/health": PUBLIC, "/v1/release": PUBLIC,
     "/v1/cartridges": PUBLIC, "/v1/cartridges/{cartridge_id}/questions": PUBLIC,
     "/v1/misconceptions/{misconception_id}": PUBLIC, "/v1/plans": PUBLIC,
-    "/v1/mocks/formats": PUBLIC, "/v1/toefl/speaking": PUBLIC, "/v1/ielts/speaking": PUBLIC, "/v1/skill-graph": PUBLIC, "/v1/writing/prompts": PUBLIC, "/v1/twin": PUBLIC, "/v1/notebook": PUBLIC,
+    "/v1/mocks/formats": PUBLIC, "/v1/skill-graph": PUBLIC, "/v1/twin": PUBLIC, "/v1/notebook": PUBLIC,
     "/v1/auth/signup": PUBLIC, "/v1/auth/signin": PUBLIC, "/v1/auth/refresh": PUBLIC,
     "/v1/auth/logout": PUBLIC, "/v1/auth/forgot": PUBLIC, "/v1/auth/reset": PUBLIC,
     "/v1/auth/verify-email": PUBLIC, "/v1/auth/verify-email/resend": ACCOUNT,
@@ -45,7 +44,6 @@ CLASSIFICATION = {
     "/v1/billing/entitlement": ACCOUNT, "/v1/billing/razorpay/verify": ACCOUNT,
     "/v1/check/photo/preview/{preview_id}": ACCOUNT,       # reads the student's own stored OCR text
     "/v1/concepts/{skill}": ACCOUNT, "/v1/custom-tests": ACCOUNT, "/v1/dashboard": ACCOUNT,
-    "/v1/english/objective-score": ACCOUNT, "/v1/english/speaking/validate": ACCOUNT,
     "/v1/global/next-skill": ACCOUNT, "/v1/global/observe": ACCOUNT, "/v1/history": ACCOUNT,
     "/v1/learning/mistakes": ACCOUNT, "/v1/learning/state": ACCOUNT, "/v1/learning/mistakes/{mid}/repair": ACCOUNT, "/v1/learning/mistakes/{mid}": ACCOUNT,
     "/v1/guided": ACCOUNT, "/v1/guided/{sid}": ACCOUNT, "/v1/guided/{sid}/step": ACCOUNT,
@@ -54,12 +52,9 @@ CLASSIFICATION = {
     "/v1/learning/mistakes/{mid}/next": ACCOUNT, "/v1/mastery": ACCOUNT, "/v1/mocks": ACCOUNT,
     "/v1/mocks/{mid}": ACCOUNT, "/v1/mocks/{mid}/answer": ACCOUNT,
     "/v1/mocks/{mid}/results": ACCOUNT, "/v1/mocks/{mid}/submit-section": ACCOUNT,
-    "/v1/mocks/{mid}/play": ACCOUNT,
     "/v1/mocks/{mid}/start-next": ACCOUNT, "/v1/mocks/full": ACCOUNT,
-    "/v1/mocks/toefl": ACCOUNT, "/v1/mocks/{mid}/play": ACCOUNT, "/v1/toefl/audio/{audio_id}": ACCOUNT,
     "/v1/intelligence/concepts": ACCOUNT, "/v1/goals": ACCOUNT, "/v1/study-plan": ACCOUNT,
-    "/v1/progress": ACCOUNT, "/v1/assistant/status": ACCOUNT, "/v1/assistant/chat": ACCOUNT,
-    "/v1/assistant/stuck": ACCOUNT, "/v1/assistant/threads/{thread}": ACCOUNT, "/v1/assistant/threads/{thread}/interrupt": ACCOUNT, "/v1/writing/essays": ACCOUNT, "/v1/writing/essays/{eid}": ACCOUNT,
+    "/v1/progress": ACCOUNT,
     "/v1/next-question": ACCOUNT, "/v1/notifications": ACCOUNT,
     "/v1/notifications/preferences": ACCOUNT, "/v1/notifications/read": ACCOUNT,
     "/v1/plan": ACCOUNT, "/v1/practice/sessions": ACCOUNT,
@@ -69,12 +64,8 @@ CLASSIFICATION = {
     "/v1/check/report": ACCOUNT,      # pilot M4: stores the student's own recorded check; no model is called
     # --- external model: consent-gated
     "/v1/check": MODEL, "/v1/check/photo": MODEL, "/v1/check/photo/preview": MODEL,
-    "/v1/check/photo/confirm": MODEL, "/v1/english/score": MODEL, "/v1/tutor/start": MODEL,
-    "/v1/tutor/{thread_id}/message": MODEL, "/v1/tutor/{thread_id}": MODEL,
+    "/v1/check/photo/confirm": MODEL,
 }
-# --- WhatsApp phone verification (whatsapp_routes.py, docs/WHATSAPP_VERIFICATION.md): signed-in; stores the student's own
-# phone pseudonym; the number (not working, photos or essays) goes to the WhatsApp messaging provider, never to an AI model.
-CLASSIFICATION.update({p: ACCOUNT for p in ("/v1/auth/phone/send", "/v1/auth/phone/verify", "/v1/auth/phone")})
 # --- public marketing site (site_routes.py): static pages, SEO and llms files. No student data
 # in or out, no model. Added for the v0.14 web track (intended change: new routes to classify).
 CLASSIFICATION.update({p: PUBLIC for p in (
@@ -89,10 +80,9 @@ CLASSIFICATION.update({p: PUBLIC for p in (
 # student data and call no model (intended change: new routes to classify).
 CLASSIFICATION.update({p: PUBLIC for p in ("/healthz", "/readyz", "/metrics", "/canary")})   # /canary: metrics token, no student data
 # --- v0.17 learning memory (memory_routes.py). The memory views are computed by code from the student's
-# own rows. ask-question follows /v1/assistant/chat: the route decides `use_ai` from consent.py, so a
-# minor without consent gets the code-checked text and no model call (tests/test_v17_memory.py).
+# own rows; no model.
 CLASSIFICATION.update({"/v1/memory": ACCOUNT, "/v1/memory/weekly": ACCOUNT, "/v1/memory/weekly/email": ACCOUNT,
-                       "/v1/memory/patterns": ACCOUNT, "/v1/assistant/ask-question": ACCOUNT,
+                       "/v1/memory/patterns": ACCOUNT,
                        "/v1/memory/weekly/unsubscribe": PUBLIC, "/v1/admin/north-star": ADMIN})
 # backlog section 5 (personal.py): the student's own read-outs and reset, computed by code
 CLASSIFICATION.update({"/v1/memory/insights": ACCOUNT, "/v1/memory/remembered": ACCOUNT, "/v1/memory/reset": ACCOUNT})
@@ -102,9 +92,6 @@ CLASSIFICATION.update({"/v1/me/review-reminders": ACCOUNT, "/v1/reminders/review
 CLASSIFICATION.update({"/v1/feedback/rating": ACCOUNT, "/v1/feedback/publish-consent": ACCOUNT})
 # D45 (handwriting_optin.py, migration 0039): the student's own choice to keep handwritten pages 12 months; adults only, no model
 CLASSIFICATION.update({"/v1/me/handwriting-images": ACCOUNT})
-# backlog section 6 (revision_routes.py): signed-in, own data only, no external model
-CLASSIFICATION.update({p: ACCOUNT for p in ("/v1/revision/notes", "/v1/revision/notes/{skill}", "/v1/revision/strategy",
-                                             "/v1/revision/trap-alerts", "/v1/revision/sheet", "/v1/revision/flashcards")})
 
 
 # --- v0.17 "Report a problem" (trust_routes.py): student reports (no model), public reasons list, and
@@ -123,17 +110,11 @@ CLASSIFICATION.update({"/v1/events": ACCOUNT, "/v1/admin/metrics": ADMIN, "/admi
 CLASSIFICATION.update({"/v1/journey/diagnostic": ACCOUNT, "/v1/journey/diagnostic/{sid}": ACCOUNT,
                        "/v1/journey/first-win": ACCOUNT, "/v1/journey/today": ACCOUNT,
                        "/v1/journey/my-learning": ACCOUNT, "/v1/journey/onboarding": ACCOUNT})
-# Session 4.4 marketing chat (site_chat_routes.py): public, no account, no student data, facts only; the model (if any)
-# sees only the visitor's one question and the site's own facts (tests/test_v24_site_chat.py)
-CLASSIFICATION.update({"/v1/site/chat/config": PUBLIC, "/v1/site/chat": PUBLIC, "/v1/site/contact": PUBLIC})
-# 1 Dec 2026 "Request a demo" (demo_requests.py): public, no account, no model; rate-limited per network and per email,
-# honeypot. The CMS list (/v1/cms/demo-requests*) is STAFF by the rule below (tests/test_demo_requests.py)
-CLASSIFICATION.update({"/v1/demo-requests": PUBLIC})
-# Round 5 (A5, A6): the funnel, the upgrade decision and prompts (no model), the demo hand-off, the one-time tutor trial
-# (a model route: consent gate first, then eligibility; docs/64_TUTOR_TRIAL.md) and the aggregate admin funnel.
+# Round 5 (A5, A6): the funnel, the upgrade decision and prompts (no model), the demo hand-off and the aggregate
+# admin funnel.
 CLASSIFICATION.update({"/v1/onboarding/demo-attempt": ACCOUNT, "/v1/upgrade/decision": ACCOUNT,
                        "/v1/upgrade/prompt": ACCOUNT, "/v1/upgrade/prompt/dismiss": ACCOUNT,
-                       "/v1/funnel/event": ACCOUNT, "/v1/tutor-trial/status": ACCOUNT, "/v1/tutor-trial": MODEL,
+                       "/v1/funnel/event": ACCOUNT,
                        "/v1/admin/funnel": ADMIN})
 # v0.21 platform switches: which exams are off, needed before sign-in; no student data in or out.
 CLASSIFICATION.update({"/v1/platform": PUBLIC})
@@ -173,37 +154,15 @@ def api_routes(app):
     return [r for r in out if hasattr(r, "methods")]
 
 
-class CountingTutor:
-    available = True
-
-    def __init__(self):
-        self.calls = 0
-
-    def respond(self, *a, **k):
-        self.calls += 1
-        raise AssertionError("tutor reached a model for a non-consented account")
-
-
 @pytest.fixture()
 def world(tmp_path, monkeypatch):
     monkeypatch.setenv("PREPZY_AUTH_SECRET", "x" * 32)
     monkeypatch.setenv("PREPZY_TRANSCRIPTION_V2", "1")       # v0.22 routes answer (they 404 when off)
-    cal = tmp_path / "cal.json"
-    from prepzy_english.models import EnglishTask
-    from prepzy_english.rubrics import RUBRICS
-    names = [str(n) for n in RUBRICS[EnglishTask.IELTS_WRITING_TASK2]]
-    cal.write_text(json.dumps([{
-        "task": "ielts_writing_task2", "model_version": "scripted", "calibration_version": "c1",
-        "n": 60000, "mae": 0.0, "exact_error": 0.0,
-        "criteria": {n: {"n": 60000, "mae": 0.0, "exact_error": 0.0} for n in names}}]))
-    monkeypatch.setenv("PREPZY_ENGLISH_CALIBRATION_FILE", str(cal))
-    llm = ScriptedLLM(lambda s, p: {"criteria": {n: 6 for n in names}})
+    llm = ScriptedLLM(lambda s, p: {})
     db = Store(":memory:")
-    tutor = CountingTutor()
     app = create_app(llm=llm, reader=TranscriptReader(), db=db, serve_web=True,
-                     tutor_service=tutor,
                      store=ProfileStore(tmp_path / "p", b"profile-secret-for-guardian-gates"))
-    return TestClient(app, raise_server_exceptions=False), db, llm, tutor
+    return TestClient(app, raise_server_exceptions=False), db, llm
 
 
 def _account(client, email, **kw):
@@ -213,10 +172,6 @@ def _account(client, email, **kw):
 
 
 def _calls(client, headers, db, sid):
-    with db.tx() as c:
-        c.execute("INSERT OR REPLACE INTO tutor_threads(id, student, attempt_id, payload, history) "
-                  "VALUES ('tt_gate', ?, 1, '{}', '[]')", (sid,))
-    essay = "A sufficiently long response. " * 60
     jpg = ("photos", ("w.jpg", b"not-an-image", "image/jpeg"))
     return {
         # an off-bank question: the model has to read it, so the consent gate applies (a bank question is checked by
@@ -230,15 +185,6 @@ def _calls(client, headers, db, sid):
             data={"cartridge": "sat_math"}, files=[jpg]),
         "/v1/check/photo/confirm": lambda: client.post("/v1/check/photo/confirm", headers=headers,
             json={"preview_id": "p" * 30, "working": "x=5"}),
-        "/v1/english/score": lambda: client.post("/v1/english/score", headers=headers, json={
-            "task": "ielts_writing_task2", "response": essay}),
-        "/v1/tutor/start": lambda: client.post("/v1/tutor/start", headers=headers,
-            json={"attempt_id": 1}),
-        "/v1/tutor/{thread_id}/message": lambda: client.post("/v1/tutor/tt_gate/message",
-            headers=headers, json={"message": "help"}),
-        "/v1/tutor/{thread_id}": lambda: client.get("/v1/tutor/tt_gate", headers=headers),
-        "/v1/tutor-trial": lambda: client.post("/v1/tutor-trial", headers=headers,
-            json={"attempt_id": 1, "idempotency_key": "gate-key-0001"}),
         "/v1/transcriptions": lambda: client.post("/v1/transcriptions", headers=headers,
             data={"cartridge": "sat_math"}, files=[("files", ("w.jpg", b"not-an-image", "image/jpeg"))]),
         "/v1/transcriptions/{sid}/check": lambda: client.post("/v1/transcriptions/tx_none/check",
@@ -256,8 +202,7 @@ def test_every_route_is_classified_so_new_routes_cannot_skip_the_consent_review(
     assert not sorted(set(CLASSIFICATION) - paths), "classification names routes that no longer exist"
     assert {p for p, c in CLASSIFICATION.items() if c == MODEL} == {
         "/v1/check", "/v1/check/photo", "/v1/check/photo/preview", "/v1/check/photo/confirm",
-        "/v1/english/score", "/v1/tutor/start", "/v1/tutor/{thread_id}/message",
-        "/v1/tutor/{thread_id}", "/v1/tutor-trial", "/v1/transcriptions", "/v1/transcriptions/{sid}/check"}
+        "/v1/transcriptions", "/v1/transcriptions/{sid}/check"}
 
 
 def test_every_non_public_route_refuses_requests_without_a_valid_session(world):
@@ -266,7 +211,7 @@ def test_every_non_public_route_refuses_requests_without_a_valid_session(world):
     for r in api_routes(client.app):
         if CLASSIFICATION.get(r.path) not in (ACCOUNT, MODEL):
             continue
-        path = r.path.replace("{thread_id}", "tt_x").replace("{", "x").replace("}", "")
+        path = r.path.replace("{", "x").replace("}", "")
         for method in r.methods - {"HEAD", "OPTIONS"}:
             for headers in ({}, forged):
                 resp = client.request(method, path, headers=headers, json={})
@@ -298,7 +243,7 @@ NOT_ALLOWED = ["unknown_age", "under_13_with_guardian", "under_13_even_with_cons
 
 @pytest.mark.parametrize("who", NOT_ALLOWED)
 def test_model_routes_fail_closed_before_any_model_or_paid_unit(world, who):
-    client, db, llm, tutor = world
+    client, db, llm = world
     kw = {"unknown_age": {}, "under_13_with_guardian": {"birth_year": 2018,
           "guardian_email": "g@example.test"}, "under_13_even_with_consent": {"birth_year": 2018,
           "guardian_email": "g@example.test"}, "minor_16_no_consent": {"birth_year": 2010,
@@ -312,13 +257,13 @@ def test_model_routes_fail_closed_before_any_model_or_paid_unit(world, who):
     for route, call in _calls(client, headers, db, sid).items():
         resp = call()
         assert resp.status_code == 403, (route, resp.status_code, resp.text)
-    assert llm.calls == [] and tutor.calls == 0
+    assert llm.calls == []
     assert db.one("SELECT COALESCE(SUM(n),0) n FROM usage WHERE student=?", (sid,))["n"] == 0
     assert db.one("SELECT COUNT(*) n FROM llm_usage WHERE student=?", (sid,))["n"] == 0
 
 
 def test_consented_minor_and_adult_pass_the_gate_on_every_model_route(world):
-    client, db, llm, tutor = world
+    client, db, llm = world
     sid_m, hm = _account(client, "m@example.test", birth_year=2010, guardian_email="g@example.test")
     with db.tx() as c:
         c.execute("UPDATE accounts SET guardian_consent_at='2026-01-01T00:00:00Z' WHERE id=?", (sid_m,))
@@ -330,7 +275,6 @@ def test_consented_minor_and_adult_pass_the_gate_on_every_model_route(world):
     for sid, h in ((sid_m, hm), (sid_a, ha)):
         for route, call in _calls(client, h, db, sid).items():
             assert call().status_code != 403, (sid, route)       # may fail later (402, 404...) but not on consent
-    assert llm.calls                                             # the English model path was reached
 
 
 def test_shared_rule_matches_each_age_band():
@@ -371,7 +315,7 @@ def _student_headers(client):
 # ---- Task 6 (migration 0026): off-bank learning evidence is student data written only behind the consent gate
 @pytest.mark.parametrize("who", NOT_ALLOWED)
 def test_off_bank_evidence_is_never_written_for_an_account_the_consent_gate_refuses(world, who):
-    client, db, llm, tutor = world
+    client, db, llm = world
     kw = {"unknown_age": {}, "under_13_with_guardian": {"birth_year": 2018, "guardian_email": "g@example.test"},
           "under_13_even_with_consent": {"birth_year": 2018, "guardian_email": "g@example.test"},
           "minor_16_no_consent": {"birth_year": 2010, "guardian_email": "g@example.test"}}[who]
@@ -396,7 +340,7 @@ def test_bank_questions_are_checked_by_code_alone_for_every_uncleared_student(wo
     """Pilot plan, Phase 2: a student whose consent for outside AI is not in place (a minor waiting for a guardian,
     an under-13, an unknown age) can still check typed working on a BANK question. Proofs and the answer key decide;
     no model is called and nothing is sent outside Prepzy."""
-    client, db, llm, tutor = world
+    client, db, llm = world
     kw = {"unknown_age": {}, "under_13_with_guardian": {"birth_year": 2018, "guardian_email": "g@example.test"},
           "under_13_even_with_consent": {"birth_year": 2018, "guardian_email": "g@example.test"},
           "minor_16_no_consent": {"birth_year": 2010, "guardian_email": "g@example.test"}}[who]
@@ -406,6 +350,6 @@ def test_bank_questions_are_checked_by_code_alone_for_every_uncleared_student(wo
                                                        "working": "3x = 15\nx = 5"})
     assert r.status_code == 200, r.text
     assert r.json()["checked_by"] == "code_only"
-    assert llm.calls == [] and tutor.calls == 0
+    assert llm.calls == []
     assert db.one("SELECT COUNT(*) n FROM llm_usage WHERE student=?", (sid,))["n"] == 0
     assert client.get("/v1/me", headers=headers).json()["features"]["typed_check_bank"] is True

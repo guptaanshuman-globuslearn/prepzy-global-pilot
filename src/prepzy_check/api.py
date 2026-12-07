@@ -58,11 +58,6 @@ from prepzy_check.billing import BillingError
 from prepzy_check.result import CheckResult
 from prepzy_check.skill_profile import AccessDenied, ProfileStore, observe, observe_skill
 from engine.pipeline.reader import prepare_image
-from prepzy_english.models import EnglishTask
-from prepzy_english.provider import LLMEnglishScorer, RUBRICS
-from prepzy_english.registry import CalibrationRegistry
-from prepzy_english.calibration import CalibrationGate
-from prepzy_english.scoring import score_submission, validate_audio_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
 CARTRIDGES = Path(os.environ.get("CARTRIDGES_DIR", ROOT / "cartridges"))
@@ -107,33 +102,6 @@ class ObserveBody(BaseModel):
     response: str | list[str] = Field(max_length=40)
 
 
-class EnglishObjectiveAttempt(BaseModel):
-    id: str = Field(min_length=1, max_length=100)
-    response: str | list[str] = Field(max_length=40)
-
-
-class EnglishObjectiveBody(BaseModel):
-    cartridge: str = Field(min_length=1, max_length=80)
-    items: list[EnglishObjectiveAttempt] = Field(min_length=1, max_length=60)
-
-
-class EnglishScoreBody(BaseModel):
-    task: EnglishTask
-    response: str = Field(min_length=1, max_length=12000)
-
-
-class EnglishAudioBody(BaseModel):
-    task: EnglishTask
-    media_type: str
-    duration_seconds: float = Field(gt=0, le=900)
-    sample_rate_hz: int = Field(ge=8000, le=192000)
-    channels: int = Field(ge=1, le=2)
-    transcript: str = Field(min_length=1, max_length=20000)
-    transcript_confidence: float = Field(ge=0, le=1)
-    speech_quality: float = Field(ge=0, le=1)
-    silence_ratio: float = Field(ge=0, le=1)
-
-
 def _default_store(db: "Store | None" = None) -> ProfileStore | None:
     """The skill-profile store for this deployment. PREPZY_PROFILE_STORE=db|file|auto (default auto):
     auto uses the database when it is Postgres (containers, shared by every instance, backed up with
@@ -168,8 +136,7 @@ def _needs_visual(question) -> bool:
 def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None = None,
                cartridges_dir: Path = CARTRIDGES, store: ProfileStore | None = None,
                offbank: bool = True, title: str = "Prepzy Check v2: SAT, GRE, GMAT",
-               serve_web: bool = True, db: "Store | None" = None,
-               tutor_service=None) -> FastAPI:
+               serve_web: bool = True, db: "Store | None" = None) -> FastAPI:
     cartridges = load_all(cartridges_dir)
     from prepzy_check.db import Store
     student_db = db or Store()
@@ -237,13 +204,6 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
             return False
         return bool(a and b and a != b)
     store = store if store is not None else _default_store(student_db)
-    calibration_registry = None
-    calibration_path = os.environ.get("PREPZY_ENGLISH_CALIBRATION_FILE")
-    if calibration_path:
-        try:
-            calibration_registry = CalibrationRegistry.from_json(calibration_path)
-        except (OSError, ValueError, TypeError) as exc:
-            raise RuntimeError(f"invalid English calibration registry: {exc}") from exc
     skill_names = {k: v["name"] for c in cartridges.values() for k, v in c.skills.items()}
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -506,44 +466,33 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
 
     # the student app: accounts, on-screen practice, dashboard, notebook, payments (v0.9)
     from prepzy_check.app_routes import build_router
-    if tutor_service is None and llm is not None:
-        tutor_service = _exam_tutor(routed("talk_it_through"))
-    elif getattr(tutor_service, "provider", None) is not None:
-        tutor_service.provider = routed("talk_it_through",
-                                        ai_cost_mod.metered(tutor_service.provider, ai_ledger))
     if store is None:
         # practice needs a profile store for readiness and plans; a dev store uses a random
         # secret (profiles reset on restart) unless PROFILE_SECRET is set
         store = ProfileStore(os.environ.get("PROFILE_DIR", ROOT / ".data" / "profiles"),
                              os.urandom(32))
     app.state.profiles = store
-    student_router = build_router(cartridges, student_db, store, skill_names, tutor=tutor_service,
-                                  llm=routed("assistant_chat"), question_llm=routed("ask_question"),
+    student_router = build_router(cartridges, student_db, store, skill_names,
                                   external_checks_require_consent=llm is not None,
                                   photo_check_available=photo_ready, ai_cost=ai_ledger)
     ai_ledger.mailer = student_router.mailer          # spend alerts use the app's mail settings
     app.state.ai_cost = ai_ledger
     app.state.ai_routing = routing
-    app.state.verified_handoff = student_router.verified_handoff
     app.state.student_db = student_db
     # OCR text from student photos is readable for 15 minutes; rows are deleted after 20.
     # Purge once now; the lifespan task repeats it on an interval (retention.py).
     from prepzy_check.retention import purge_expired
     purge_expired(student_db)
     app.state.billing = student_router.billing
-    app.state.tutor = tutor_service
     accounts = student_router.accounts
     app.state.accounts = accounts
     app.state.mailer = student_router.mailer
     app.state.guardian = student_router.guardian
     app.state.sso = student_router.sso
     app.include_router(student_router)
-    app.include_router(student_router.phone_router)       # WhatsApp phone verification (whatsapp_otp.py)
-    app.state.phone_verifier = student_router.phone_verifier
     app.include_router(student_router.trust_router)       # v0.17 report a problem + admin triage
-    app.include_router(student_router.memory_router)      # v0.17 learning memory + ask about a question
+    app.include_router(student_router.memory_router)      # v0.17 learning memory
     app.include_router(student_router.journey_router)     # Round 5 A: diagnostic report, win, Today, My Learning
-    app.include_router(student_router.revision_router)    # backlog 6: notes, strategy, trap alerts, sheet, flashcards
     app.include_router(ai_cost_mod.build_ai_cost_router(ai_ledger))   # v0.18 /v1/admin/ai-cost
 
     def ai_scope(student_id: str, feature: str):
@@ -578,7 +527,7 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
             "Type your working for a question from the bank to have it checked by code.",
             reason=reason, resets_at=resets, check_refunded=True)
     app.include_router(student_router.analytics_router)   # v0.18 product analytics + admin metrics
-    app.include_router(student_router.commercial_router)  # Round 5: funnel, upgrade decision and prompts, tutor trial, demo hand-off
+    app.include_router(student_router.commercial_router)  # Round 5: funnel, upgrade decision and prompts, demo hand-off
     from prepzy_check.cms_routes import build_cms                   # v0.19 content management (docs/48)
     app.state.cms, cms_router = build_cms(student_db, app.state.cartridges)
     app.state.cms.extras["ai_routing"] = routing                    # /v1/cms/ai/* (cms_ai_routes.py)
@@ -588,16 +537,6 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
     app.state.cms.extras["ai_cost"] = ai_ledger                          # control room: spend against caps
     app.state.cms.extras["feature_flags"] = student_router.feature_flags   # one flag cache for the app and the CMS
     app.state.cms.extras["platform"] = student_router.platform           # exams on/off, admin overrides (v0.21)
-    # Session 4.4: the marketing chat (site facts only, no account, its own CMS limits, switch and spend cap; D16)
-    from prepzy_check.site_chat import SiteChat
-    from prepzy_check.site_chat_routes import build_router as build_site_chat_router
-    app.state.site_chat = SiteChat(student_db, llm=routed("site_chat"), ledger=ai_ledger)
-    app.state.cms.extras["site_chat"] = app.state.site_chat              # /v1/cms/ai/site-chat (cms_ai_routes.py)
-    app.include_router(build_site_chat_router(app.state.site_chat))
-    # 1 Dec 2026 (owner request): "Request a demo" on the home page; public, no model, rate-limited (demo_requests.py)
-    from prepzy_check.demo_requests import DemoRequests, build_router as build_demo_router
-    app.state.demo_requests = DemoRequests(student_db, mailer=student_router.mailer)
-    app.include_router(build_demo_router(app.state.demo_requests))
     from prepzy_check import platform as platform_mod
     platform_mod.activate(student_router.platform)                       # the marketing site reads it too
 
@@ -1291,108 +1230,6 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
                                               else -1.0, k))
         return {"skill_id": pick, "profile": profile.summary(skill_names)}
 
-    @app.post("/v1/english/score")
-    def english_score(body: EnglishScoreBody,
-                      authorization: str | None = Header(default=None)) -> dict[str, object]:
-        """Score a text response. The release gate remains closed until calibrated.
-
-        This endpoint intentionally does not accept a client-supplied score. The server obtains
-        criterion scores from the configured model and applies the autonomous release policy.
-        """
-        student_id = bearer_student(authorization)
-        from prepzy_check import catalog as _catalog
-        if not _catalog.english_open():
-            raise api_errors.ApiError(403, "coming_soon", "Writing and speaking practice are coming soon, with the "
-                                                          "English sections.")
-        if llm is None:
-            raise HTTPException(status_code=503, detail="English scoring model is not configured")
-        task = body.task
-        response = body.response
-        if task in {EnglishTask.IELTS_SPEAKING, EnglishTask.TOEFL_TAKE_INTERVIEW}:
-            raise HTTPException(status_code=422, detail="speaking tasks require the audio scoring endpoint")
-        scorer_llm = routed("english_scoring")          # provider and model chosen per call (ai_routing.py)
-        model_version = getattr(scorer_llm, "name", None)
-        evidence = (calibration_registry.get(task.value, model_version, criteria=RUBRICS[task])
-                    if calibration_registry else None)
-        # Never spend a model call when the server has no eligible calibration evidence.
-        # The client cannot supply calibration_ok, model_version or calibration_version.
-        if evidence is None:
-            result = score_submission(task, response, model_scores=None, calibration_ok=False,
-                                      model_version=model_version)
-            return result.model_dump()
-        # The essay is about to go to an external model: same age/guardian gate as the checker.
-        # (The abstain path above sends nothing anywhere, so it needs no consent.)
-        require_external_check_consent(student_id, "AI English scoring")
-        try:
-            with ai_scope(student_id, "english_score"):
-                scored = LLMEnglishScorer(scorer_llm).score(task, response)
-        except ai_cost_mod.AIRefused:
-            # over the student's token budget or a global spend cap: the scorer abstains, as without a model
-            return score_submission(task, response, model_scores=None, calibration_ok=False,
-                                    model_version=model_version).model_dump()
-        result = score_submission(
-            task, response,
-            model_scores=scored,
-            calibration_ok=True,
-            calibration_version=evidence.calibration_version,
-            model_version=model_version,
-            gate=CalibrationGate(),
-        )
-        return result.model_dump()
-
-    @app.post("/v1/english/objective-score")
-    def english_objective_score(body: EnglishObjectiveBody,
-                                authorization: str | None = Header(default=None)) -> dict[str, object]:
-        """Grade only server-bank item ids. Client-supplied expected answers are never accepted."""
-        student_id = bearer_student(authorization)
-        try:
-            app.state.billing.consume(student_id, "check")
-        except BillingError as exc:
-            raise HTTPException(status_code=402, detail=str(exc)) from exc
-        cartridge = cartridges.get(body.cartridge)
-        if cartridge is None or cartridge.id not in {"sat_rw", "act_english", "gre_verbal", "gmat_verbal", "ielts_english", "toefl_english"}:
-            raise HTTPException(status_code=422, detail="unknown English cartridge")
-        results = []
-        pulled = _pulled(cartridge.id)
-        for attempt in body.items:
-            question = cartridge.questions.get(attempt.id)
-            if question is None:
-                raise HTTPException(status_code=404, detail=f"unknown item: {attempt.id}")
-            if attempt.id in pulled:
-                # its key is under review: listed, never scored (reports.py)
-                results.append({"id": attempt.id, "correct": None, "correct_answer": None,
-                                "misconception": None, "withdrawn": True})
-                continue
-            verdict = grade_practice(question, attempt.response)
-            results.append({"id": attempt.id, "correct": verdict.correct,
-                            "correct_answer": verdict.correct_answer,
-                            "misconception": verdict.misconception})
-        scored = [x for x in results if not x.get("withdrawn")]
-        total = len(scored)
-        raw = sum(int(x["correct"]) for x in scored)
-        return {"cartridge": cartridge.id, "raw_score": raw, "max_score": total,
-                "proportion": raw / total if total else None, "reported_score": None,
-                "withdrawn": len(results) - total,
-                "score_scale": "raw_items_only_not_an_exam_score", "items": results}
-
-    @app.post("/v1/english/speaking/validate")
-    def english_speaking_validate(body: EnglishAudioBody,
-                                  authorization: str | None = Header(default=None)) -> dict[str, object]:
-        bearer_student(authorization)
-        from prepzy_check import catalog as _catalog
-        if not _catalog.english_open():
-            raise api_errors.ApiError(403, "coming_soon", "Writing and speaking practice are coming soon, with the "
-                                                          "English sections.")
-        if body.task not in {EnglishTask.IELTS_SPEAKING, EnglishTask.TOEFL_LISTEN_AND_REPEAT, EnglishTask.TOEFL_TAKE_INTERVIEW}:
-            raise HTTPException(status_code=422, detail="task is not a speaking task")
-        from prepzy_english.models import AudioEvidence
-        audio = AudioEvidence(media_type=body.media_type, duration_seconds=body.duration_seconds,
-                               sample_rate_hz=body.sample_rate_hz, channels=body.channels,
-                               transcript=body.transcript, transcript_confidence=body.transcript_confidence,
-                               speech_quality=body.speech_quality, silence_ratio=body.silence_ratio)
-        ok, reasons = validate_audio_evidence(audio)
-        return {"status": "ready" if ok else "abstain", "input_quality": round((body.transcript_confidence + body.speech_quality + (1-body.silence_ratio))/3, 4), "reasons": reasons}
-
     @app.get("/v1/misconceptions/{misconception_id}")
     def misconception(misconception_id: str) -> dict[str, object]:
         m = misconceptions.get(misconception_id)
@@ -1461,35 +1298,9 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
 
 
 
-def _exam_tutor(llm):
-    """The in-process "Talk it through" tutor (doubt_solver_app/exam_tutor.py). That folder sits beside src/ and
-    is not part of the wheel: the image puts it on PYTHONPATH (Dockerfile), a checkout started from elsewhere
-    gets the repository root added here. Where it is truly absent the app still starts and Talk it through
-    answers "unavailable" (tutor_access, 501) instead of the whole service failing at import (v0.19)."""
-    import importlib
-    import logging
-    import sys
-    try:
-        return importlib.import_module("doubt_solver_app.exam_tutor").ExamTutor(llm)
-    except ModuleNotFoundError as exc:
-        if exc.name not in ("doubt_solver_app", "doubt_solver_app.exam_tutor"):
-            raise                                    # a real missing dependency inside the tutor: do not hide it
-    if (ROOT / "doubt_solver_app" / "exam_tutor.py").is_file() and str(ROOT) not in sys.path:
-        sys.path.append(str(ROOT))
-        importlib.invalidate_caches()
-        try:
-            return importlib.import_module("doubt_solver_app.exam_tutor").ExamTutor(llm)
-        except ModuleNotFoundError as exc:
-            if exc.name not in ("doubt_solver_app", "doubt_solver_app.exam_tutor"):
-                raise
-    logging.getLogger("prepzy.api").warning(
-        "doubt_solver_app is not importable: Talk it through is off (put the repository root on PYTHONPATH)")
-    return None
-
-
 def _app_from_env() -> FastAPI:
-    """PREPZY_LLM=anthropic|openai + PREPZY_LLM_MODEL turn on photo reading, LLM extraction and
-    English scoring (engine/providers/http.py); PREPZY_MATHPIX_APP_ID/KEY make Mathpix the photo
+    """PREPZY_LLM=anthropic|openai + PREPZY_LLM_MODEL turn on photo reading and LLM extraction
+    (engine/providers/http.py); PREPZY_MATHPIX_APP_ID/KEY make Mathpix the photo
     reader. Without them the app runs keyless."""
     from prepzy_check import ai_cost, config, observability
     from prepzy_check.plugins import MathpixReader, VisionLLMReader

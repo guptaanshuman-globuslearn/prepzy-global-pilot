@@ -21,7 +21,7 @@ give. The rest of the student journey (onboarding, practice, mocks, plan, chat, 
    daily allowance.
 5. **If incorrect**, the mistake enters the learning loop (a fresh question for that mistake, then spaced
    review) and, for a bank question, **"Talk it through"** opens the guided tutor
-   ([07](07_DOUBT_SOLVER_HANDOFF.md)).
+   (07).
 
 A bank question that has been pulled from serving is refused, not graded. When AI is paused (budget or spend
 cap), a typed check still runs on proofs and the key; a photo cannot be read and the unit is returned.

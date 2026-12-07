@@ -1,22 +1,15 @@
 """Full mock exams and custom tests that behave like the real computer-based tests.
 
-Formats follow content/exam_specs.json (official sources, checked 2026-11-09; see
-docs/35_EXAM_FORMATS_V014.md). tests/test_exam_specs.py keeps FORMATS, CHOICES and SCALES in
-step with that file.
+Formats follow content/exam_specs.json (official sources, checked 2026-11-09).
+tests/test_exam_specs.py keeps FORMATS, CHOICES and SCALES in step with that file. Only the three
+maths sections are offered:
   SAT Math    two modules, 22 questions in 35 minutes each (20 scored + 2 unscored pretest);
               module 2 is routed easier or harder from module 1; free navigation, mark for
               review, built-in graphing calculator, reference sheet; four answer options
-  SAT R&W     two modules, 27 questions in 32 minutes each (25 + 2 pretest), module-adaptive
-  ACT Math    enhanced ACT: one section, 45 questions (41 scored) in 50 minutes, linear, four
-              options, calculator allowed
   GRE Quant   12 questions in 21 minutes, then 15 in 26; section 2 routed from section 1;
               free navigation, mark and review, basic on-screen calculator
-  GRE Verbal  12 questions in 18 minutes, then 15 in 23; section-adaptive
-  GMAT        Quant 21 / Verbal 23 / Data Insights 20 questions, 45 minutes each, adaptive
-              question by question, answered in order with bookmarks, then review where up to
-              3 answers may be changed; calculator in Data Insights only
-  LSAT        Logical Reasoning sections of about 25 questions (5 options) in 35 minutes;
-              linear, free navigation within a section
+  GMAT Quant  21 questions in 45 minutes, adaptive question by question, answered in order with
+              bookmarks, then review where up to 3 answers may be changed
 
 Answers are revealed only when the whole mock is finished, as on test day. The score is a
 practice estimate from item response theory with its error band, never an official score.
@@ -25,12 +18,10 @@ Embedded unscored (pretest/field-test) questions are not simulated: every mock i
 Custom tests use the same player: the student chooses skills, length, difficulty, timing and
 whether to include their own mistakes.
 
-v0.15 adds full-length practice simulations (FULL_EXAMS) whose sections draw on different
-cartridges (a full SAT is two Reading and Writing modules from sat_rw, a 10-minute break, then
-two Math modules from sat_math), question sets that are always served together (a reading
-passage, a Multi-Source Reasoning set, a data-interpretation set), and a server-side pause
-between sections: the next section's clock starts only when the student presses Start, so
-reloading the break screen can no longer start it.
+Full-length simulations (FULL_EXAMS) combined a maths section with an English one; the product is
+maths-only now, so FULL_EXAMS is empty and /v1/mocks/full lists nothing. The machinery stays for
+question sets that are always served together and the server-side pause between sections: the next
+section's clock starts only when the student presses Start.
 """
 
 from __future__ import annotations
@@ -53,27 +44,16 @@ from prepzy_check.db import Store
 from prepzy_check.impact import BLUEPRINTS
 from prepzy_check.practice import PACE, Observer, Practice, grade, public
 from prepzy_check.reports import WITHDRAWN_NOTE, withheld
-from prepzy_check.scoring import half_up, snap_gmat_total
-from prepzy_check.toefl_ms import FORM as TOEFL_FORM, LISTENING_RANGES, READING_RANGES, audio_payload
+from prepzy_check.scoring import snap_gmat_total
 from prepzy_check.twins import resolve as resolve_twin, twin_for
 
 # (name, questions, seconds, navigation, routed, review_edits, tools)
 FORMATS: dict[str, list[tuple]] = {
     "sat_math": [("Module 1", 22, 35 * 60, "free", False, None, ["calculator", "reference"]),
                  ("Module 2", 22, 35 * 60, "free", True, None, ["calculator", "reference"])],
-    "act_math": [("Mathematics", 45, 50 * 60, "free", False, None, ["calculator"])],
     "gre_quant": [("Section 1", 12, 21 * 60, "free", False, None, ["calculator"]),
                   ("Section 2", 15, 26 * 60, "free", True, None, ["calculator"])],
     "gmat_quant": [("Quantitative Reasoning", 21, 45 * 60, "sequential", False, 3, [])],
-    "gmat_di": [("Data Insights", 20, 45 * 60, "sequential", False, 3, ["calculator"])],
-    # Verbal-only section mocks: score is deliberately not converted to an exam scale.
-    "sat_rw": [("Module 1", 27, 32 * 60, "free", False, None, []),
-               ("Module 2", 27, 32 * 60, "free", True, None, [])],
-    "gre_verbal": [("Section 1", 12, 18 * 60, "free", False, None, []),
-                   ("Section 2", 15, 23 * 60, "free", True, None, [])],
-    "gmat_verbal": [("Verbal Reasoning", 23, 45 * 60, "sequential", False, 3, [])],
-    "lsat": [("Logical Reasoning 1", 25, 35 * 60, "free", False, None, []),
-             ("Logical Reasoning 2", 25, 35 * 60, "free", False, None, [])],
 }
 # Release checklist B7: where Prepzy's on-screen calculator differs from the real exam's, say so wherever it is
 # offered. Our calculator is basic; the digital SAT has a built-in Desmos graphing calculator. web/app.html keeps the
@@ -89,200 +69,37 @@ GRAPHING_PANEL: frozenset[str] = frozenset({"sat_math"})
 # partial simulation for the whole test.
 COVERAGE: dict[str, str] = {
     "sat_math": "Math section only. Real modules include 2 unscored pretest questions each.",
-    "sat_rw": "Reading and Writing section only; no scaled score. Real modules include 2 "
-              "unscored pretest questions each.",
-    "act_math": "Math only. The real section has 4 unscored field-test questions.",
     "gre_quant": "Quantitative Reasoning only; no Analytical Writing or unscored section.",
-    "gre_verbal": "Verbal Reasoning only; no scaled score.",
     "gmat_quant": "Quantitative Reasoning only.",
-    "gmat_verbal": "Verbal Reasoning only; no scaled score. Passages may be split across "
-                   "non-adjacent questions.",
-    "gmat_di": "All five Data Insights question types: Data Sufficiency, Table Analysis, Graphics "
-               "Interpretation, Two-Part Analysis and Multi-Source Reasoning (sets served whole).",
-    "lsat": "Two Logical Reasoning sections only; no scaled score. Reading Comprehension and the "
-            "intermission are in the full LSAT simulation.",
 }
 # Answer options per real-exam question; a mock never serves an item with a different count.
 CHOICES: dict[str, dict[str, int]] = {
     "sat_math": {"multiple_choice": 4},
-    "sat_rw": {"multiple_choice_one": 4},
-    "act_math": {"multiple_choice": 4},
     "gre_quant": {"quantitative_comparison": 4, "multiple_choice_one": 5},
-    "gre_verbal": {"multiple_choice_one": 5},
     "gmat_quant": {"multiple_choice_one": 5},
-    "gmat_verbal": {"multiple_choice_one": 5},
-    "gmat_di": {"data_sufficiency": 5},
-    "lsat": {"multiple_choice_one": 5},
 }
 SCALES = {  # (low, high, centre, per-logit, rounding) for the practice estimate
-    "sat_math": (200, 800, 500, 100, 10), "act_math": (1, 36, 20, 5, 1),
-    "gre_quant": (130, 170, 150, 6, 1), "gmat_quant": (60, 90, 75, 5, 1),
-    "gmat_di": (60, 90, 75, 5, 1)}
-# Full-length practice simulations. Each section names its cartridge and, where one cartridge
-# holds two exam sections (ACT English and ACT Reading live in act_english), the content areas
-# that belong to it. `stream` ties routed modules to the module that routes them; `break_after`
-# is the scheduled break that follows the section on test day, in seconds.
+    "sat_math": (200, 800, 500, 100, 10),
+    "gre_quant": (130, 170, 150, 6, 1), "gmat_quant": (60, 90, 75, 5, 1)}
+# Full-length practice simulations: none in the maths-only product (each real exam also has an English
+# section). Format of an entry, if one is added again: each section names its cartridge and content areas;
+# `stream` ties routed modules to the module that routes them; `break_after` is the scheduled break that
+# follows the section on test day, in seconds.
 # (name, cartridge, areas, stream, questions, seconds, navigation, routed, review_edits, tools,
 #  break_after)
-_ACT_ENGLISH = ["Production of Writing", "Knowledge of Language", "Conventions of Standard English"]
-_ACT_READING = ["Reading: Key Ideas and Details", "Reading: Craft and Structure",
-                "Reading: Integration of Knowledge and Ideas"]
-FULL_EXAMS: dict[str, dict] = {
-    "sat_full": {"exam": "SAT", "name": "Full SAT practice test", "spec": ["sat.rw", "sat.math"],
-                 "total": "sum", "sections": [
-        ("Reading and Writing: Module 1", "sat_rw", None, "rw", 27, 32 * 60, "free", False, None, [], 0),
-        ("Reading and Writing: Module 2", "sat_rw", None, "rw", 27, 32 * 60, "free", True, None, [], 10 * 60),
-        ("Math: Module 1", "sat_math", None, "math", 22, 35 * 60, "free", False, None, ["calculator", "reference"], 0),
-        ("Math: Module 2", "sat_math", None, "math", 22, 35 * 60, "free", True, None, ["calculator", "reference"], 0)],
-                 "coverage": "Practice simulation of the digital SAT: both sections, routed modules and "
-                             "the 10-minute break. Real modules include 2 unscored pretest questions each; "
-                             "every question here counts."},
-    "act_full": {"exam": "ACT", "name": "Full ACT practice test", "spec": ["act.english", "act.math", "act.reading", "act.science"],
-                 "total": "mean_core", "sections": [
-        ("English", "act_english", _ACT_ENGLISH, "english", 50, 35 * 60, "free", False, None, [], 0),
-        ("Mathematics", "act_math", None, "math", 45, 50 * 60, "free", False, None, ["calculator"], 10 * 60),
-        ("Reading", "act_english", _ACT_READING, "reading", 36, 40 * 60, "free", False, None, [], 0),
-        ("Science (optional)", "act_science", None, "science", 40, 40 * 60, "free", False, None, [], 0)],
-                 "optional": ["Science (optional)"],
-                 "coverage": "Practice simulation of the enhanced ACT: English, Mathematics, Reading and the "
-                             "optional Science section. The composite is the mean of English, Math and Reading, "
-                             "as on the real test; Writing is practised in the writing workspace. Real sections "
-                             "include unscored field-test questions; every question here counts."},
-    "gre_full": {"exam": "GRE", "name": "Full GRE practice test (Verbal and Quant)", "spec": ["gre.verbal", "gre.quant"],
-                 "total": "sum", "sections": [
-        ("Verbal Reasoning: Section 1", "gre_verbal", None, "verbal", 12, 18 * 60, "free", False, None, [], 0),
-        ("Quantitative Reasoning: Section 1", "gre_quant", None, "quant", 12, 21 * 60, "free", False, None, ["calculator"], 0),
-        ("Verbal Reasoning: Section 2", "gre_verbal", None, "verbal", 15, 23 * 60, "free", True, None, [], 0),
-        ("Quantitative Reasoning: Section 2", "gre_quant", None, "quant", 15, 26 * 60, "free", True, None, ["calculator"], 0)],
-                 "coverage": "Practice simulation of the shorter GRE's scored Verbal and Quant sections. The "
-                             "Analyze an Issue task is practised in the writing workspace; section order on test "
-                             "day varies."},
-    "gmat_full": {"exam": "GMAT", "name": "Full GMAT practice test", "spec": ["gmat.quant", "gmat.verbal", "gmat.di"],
-                  "total": "gmat", "choose_order": True, "sections": [
-        ("Quantitative Reasoning", "gmat_quant", None, "quant", 21, 45 * 60, "sequential", False, 3, [], 0),
-        ("Verbal Reasoning", "gmat_verbal", None, "verbal", 23, 45 * 60, "sequential", False, 3, [], 10 * 60),
-        ("Data Insights", "gmat_di", None, "di", 20, 45 * 60, "sequential", False, 3, ["calculator"], 0)],
-                  "coverage": "Practice simulation of the GMAT exam: three sections answered in order with "
-                              "bookmarks and up to 3 answer changes each, and the optional 10-minute break. As on "
-                              "test day you choose the section order, and take the break after the first or "
-                              "second section (mba.com/exams/gmat-exam/about/exam-structure, checked 2026-11-09)."},
-    "lsat_full": {"exam": "LSAT", "name": "Full LSAT practice test", "spec": ["lsat.lr", "lsat.rc"],
-                  "total": "lsat", "sections": [
-        ("Logical Reasoning 1", "lsat", ["Logical Reasoning"], "lr", 25, 35 * 60, "free", False, None, [], 0),
-        ("Reading Comprehension", "lsat", ["Reading Comprehension"], "rc", 27, 35 * 60, "free", False, None, [], 10 * 60),
-        ("Logical Reasoning 2", "lsat", ["Logical Reasoning"], "lr", 25, 35 * 60, "free", False, None, [], 0)],
-                  "coverage": "Practice simulation of the LSAT's scored sections with the 10-minute "
-                              "intermission. The unscored variable section is not simulated; Argumentative "
-                              "Writing is practised in the writing workspace."},
-}
-# IELTS full tests are fixed forms: one authored test (all four Listening parts, or all three
-# Reading passages) served whole and in order, never a random mix. `forms` names the cartridge and
-# content area the test ids come from; the score is raw out of 40, because no official raw-to-band
-# table could be verified from ielts.org (see docs/40_IELTS_V016.md).
-IELTS_BAND_NOTE = ("Indicative band unavailable: ielts.org publishes only approximate benchmark marks and says "
-                   "exact cut-offs vary between test versions, so Prepzy shows the raw score out of 40.")
-FULL_EXAMS["ielts_listening_full"] = {
-    "exam": "IELTS", "name": "Full IELTS Listening practice test", "spec": ["ielts.listening"],
-    "total": "raw", "forms": {"cartridge": "ielts_english", "area": "Listening"}, "plays": 1,
-    "sections": [("Listening", "ielts_english", ["Listening"], "listening", 40, 30 * 60, "free", False,
-                  None, [], 0)],
-    "coverage": "Practice simulation of IELTS Listening: four parts, 40 questions, 30 minutes, each part "
-                "played once in exam mode with a short pause between parts. The voices are your browser's "
-                "built-in speech voices reading original scripts, so it is practice audio, not a studio "
-                "recording. Result is a raw score out of 40; no band is claimed."}
-FULL_EXAMS["ielts_reading_full"] = {
-    "exam": "IELTS", "name": "Full IELTS Academic Reading practice test", "spec": ["ielts.reading.academic"],
-    "total": "raw", "forms": {"cartridge": "ielts_english", "area": "Reading"},
-    "sections": [("Reading", "ielts_english", ["Reading"], "reading", 40, 60 * 60, "free", False,
-                  None, [], 0)],
-    "coverage": "Practice simulation of IELTS Academic Reading: three passages, 40 questions, 60 minutes, "
-                "no extra transfer time. Result is a raw score out of 40; no band is claimed."}
-# General Training Reading: same cartridge and content area, told apart by evidence.variant
-# ("general_training"; the Academic rows carry no variant). Three sections of 14, 13 and 13 questions.
-FULL_EXAMS["ielts_gt_reading_full"] = {
-    "exam": "IELTS", "name": "Full IELTS General Training Reading practice test", "spec": ["ielts.reading.general"],
-    "total": "raw", "forms": {"cartridge": "ielts_english", "area": "Reading", "variant": "general_training"},
-    "sections": [("Reading", "ielts_english", ["Reading"], "reading", 40, 60 * 60, "free", False,
-                  None, [], 0)],
-    "coverage": "Practice simulation of IELTS General Training Reading: three sections (everyday texts, "
-                "work-related texts, one longer text), 40 questions, 60 minutes, no extra transfer time. "
-                "Result is a raw score out of 40; no band is claimed."}
+FULL_EXAMS: dict[str, dict] = {}
 # Practice-estimate scales for the sections of a full simulation (low, high, centre, per-logit,
 # rounding). Verbal pools are not calibrated against official forms, so a full simulation shows
 # its band next to the estimate and the same "not an official score" note as every mock.
 FULL_SCALES = {
-    "sat_rw": (200, 800, 500, 100, 10), "sat_math": (200, 800, 500, 100, 10),
-    "act_english": (1, 36, 20, 5, 1), "act_math": (1, 36, 20, 5, 1),
-    "act_reading": (1, 36, 20, 5, 1), "act_science": (1, 36, 20, 5, 1),
-    "gre_verbal": (130, 170, 150, 6, 1), "gre_quant": (130, 170, 150, 6, 1),
-    "gmat_quant": (60, 90, 75, 5, 1), "gmat_verbal": (60, 90, 75, 5, 1), "gmat_di": (60, 90, 75, 5, 1),
-    "lsat": (120, 180, 150, 10, 1),
+    "sat_math": (200, 800, 500, 100, 10), "gre_quant": (130, 170, 150, 6, 1), "gmat_quant": (60, 90, 75, 5, 1),
 }
-# How one section of a full simulation is composed beyond "n items by blueprint and difficulty".
-#   sets/pairs  Reading Comprehension: this many passage sets (a set is served whole), exactly `pairs`
-#               of them a comparative-reading pair ("Passage A ... Passage B"), summing to the
-#               section's question count
-#   prose       Logical Reasoning: this many items are prose arguments, the rest truth-table-proven
-#               formal-logic items (real LSAT items are prose; the formal items are extra practice)
-# Choosing the composition, not just a count, is what lets three full tests be assembled without
-# a repeated passage or argument (docs/43_CONTENT_DEPTH_V016.md).
-SECTION_PLANS = {
-    ("lsat_full", "rc"): {"sets": 4, "pairs": 1},
-    ("lsat_full", "lr"): {"prose": 15},
-}
+# How one section of a full simulation is composed beyond "n items by blueprint and difficulty"
+# ({"sets": n, "pairs": n} or {"prose": n}, keyed by (exam id, stream)). None in the maths-only product.
+SECTION_PLANS: dict[tuple[str, str], dict] = {}
 # A single-section mock of a cartridge that also holds another section's items
-MOCK_AREAS = {"lsat": ["Logical Reasoning"]}
+MOCK_AREAS: dict[str, list[str]] = {}
 ROUTE_UP = 0.60          # module/section 1 accuracy at or above this routes to the harder form
-# TOEFL iBT (January 2026) multistage practice: a router module, then an easier or a harder second
-# module chosen from the router's raw accuracy. Item counts per task type follow
-# content/exam_specs.json; module minutes are placeholders ("to be verified": the 2026 blueprint
-# and the test overview disagree, see docs/35 and docs/41). The routing threshold is this product's
-# own assumption (ETS does not publish one). No band is estimated: the item pool is not calibrated.
-TOEFL_MOCKS: dict[str, dict] = {
-    "reading": {
-        "name": "TOEFL Reading (multistage)", "area": "Reading",
-        "tasks": ["complete_the_words", "read_in_daily_life", "read_an_academic_passage"],
-        "ranges": READING_RANGES, "forward": False,
-        "stages": [("Reading: router module", 9 * 60), ("Reading: second module", 21 * 60)]},
-    "listening": {
-        "name": "TOEFL Listening (multistage)", "area": "Listening",
-        "tasks": ["listen_and_choose_a_response", "listen_to_a_conversation", "listen_to_an_announcement",
-                  "listen_to_an_academic_talk"],
-        "ranges": LISTENING_RANGES, "forward": True,
-        "stages": [("Listening: router module", 10 * 60), ("Listening: second module", 19 * 60)]},
-    "writing": {
-        "name": "TOEFL Build a Sentence (set of 10)", "area": "Writing", "tasks": ["build_sentence"],
-        "ranges": {"build_sentence": (10, 10)}, "forward": False, "stages": [("Writing: Build a Sentence", None)]},
-}
-TOEFL_COVERAGE = ("Practice simulation of the TOEFL iBT (from January 2026) multistage sections: a router "
-                  "module, then an easier or a harder second module. Raw counts only: the band estimate is "
-                  "unavailable until calibrated. Module minutes are placeholders (to be verified); unscored "
-                  "field-test items are not simulated; Speaking is practised on the Speaking page and the "
-                  "Email and Academic Discussion tasks in the writing workspace.")
-TOEFL_NO_BAND = ("Band estimate unavailable until calibrated. These are raw counts from original practice "
-                 "items, not a TOEFL score; the 1-6 band scale needs a calibrated item pool.")
-
-
-def toefl_raw(q: Question, response) -> tuple[int, int]:
-    """(raw points earned, raw points available): a Complete the Words paragraph is ten items."""
-    if q.answer_format == "word_completion":
-        expected = [str(x).strip().casefold() for x in q.answer.get("parts", [])]
-        got = ([str(x).strip().casefold() for x in response] if isinstance(response, list)
-               else [x.strip().casefold() for x in re.split(r"[|;,\n]", str(response or ""))])
-        return sum(1 for i, e in enumerate(expected) if i < len(got) and got[i] == e), len(expected)
-    ok = response not in (None, "", []) and grade(q, response).correct
-    return int(bool(ok)), 1
-
-
-def toefl_module_ids(cart: Cartridge, section: str, module: str | None) -> list[str]:
-    """Ids of one module of Form A in test order: task type, then whole sets, then position in set."""
-    spec = TOEFL_MOCKS[section]
-    order = {t: i for i, t in enumerate(spec["tasks"])}
-    qs = [q for q in cart.questions.values()
-          if (q.provenance or {}).get("form") == TOEFL_FORM and q.task_type in order
-          and q.content_area == spec["area"] and (module is None or (q.provenance or {}).get("module") == module)]
-    qs.sort(key=lambda q: (order[q.task_type], q.set_id or q.id, q.set_pos, q.id))
-    return [q.id for q in qs]
 LEVEL = {"easy": 0, "medium": 1, "hard": 2}
 
 
@@ -665,7 +482,7 @@ class Mocks:
         return self._create(student, cart.id, "mock", sections, {"seed": rng.random()})
 
     def forms(self, exam_id: str) -> list[str]:
-        """Complete fixed forms (authored test ids with all their questions) for an IELTS full test."""
+        """Complete fixed forms (authored test ids with all their questions) for a fixed-form full test."""
         f = FULL_EXAMS[exam_id].get("forms")
         cart = self.carts.get(f["cartridge"]) if f else None
         if cart is None:
@@ -788,82 +605,6 @@ class Mocks:
             meta["plays"] = spec.get("plays")
         return self._create(student, exam_id, "full", sections, meta)
 
-    # ------------------------------------------------------------------ TOEFL multistage
-    def toefl_availability(self) -> dict:
-        """Per section and per path (easier / harder): raw items by task type against the verified range."""
-        cart = self.carts.get("toefl_english")
-        out: dict[str, dict] = {}
-        for key, spec in TOEFL_MOCKS.items():
-            paths = {}
-            for path, second in (("easier", "lower"), ("harder", "upper")):
-                mods = [None] if key == "writing" else ["router", second]
-                by_task: Counter = Counter()
-                for m in mods:
-                    for qid in ([] if cart is None else toefl_module_ids(cart, key, m)):
-                        q = cart.questions[qid]
-                        by_task[q.task_type] += toefl_raw(q, None)[1]
-                ok = all(spec["ranges"][t][0] <= by_task.get(t, 0) <= spec["ranges"][t][1] for t in spec["tasks"])
-                paths[path] = {"raw_by_task": dict(by_task), "raw_total": sum(by_task.values()), "in_range": ok}
-            out[key] = {"name": spec["name"], "available": all(p["in_range"] for p in paths.values()),
-                        "paths": paths, "stages": [{"name": n, "minutes": None if t is None else t // 60}
-                                                   for n, t in spec["stages"]],
-                        "timing": "to be verified", "coverage": TOEFL_COVERAGE}
-        return out
-
-    def create_toefl(self, student: str, section: str, rng: random.Random | None = None) -> dict:
-        spec = TOEFL_MOCKS.get(section)
-        cart = self.carts.get("toefl_english")
-        if spec is None or cart is None:
-            raise MockError("unknown TOEFL section")
-        if not self.toefl_availability()[section]["available"]:
-            raise MockError("this TOEFL practice section is not available yet: the bank is too small")
-        sections = []
-        raw = lambda ids: sum(toefl_raw(self._q(cart, i), None)[1] for i in ids)  # noqa: E731
-        if section == "writing":
-            full_ids = toefl_module_ids(cart, section, None)
-            ids, gone = self._drop_pulled(cart, full_ids)
-            sec = self._section("Writing: Build a Sentence", len(ids), None, "free", False, None, [],
-                                cartridge=cart.id, stream=section, items=ids)
-            sec.update(toefl=section, raw_total=raw(ids), withdrawn=gone, full_raw_total=raw(full_ids))
-            sections.append(sec)
-        else:
-            (n1, t1), (n2, t2) = spec["stages"]
-            full_router = toefl_module_ids(cart, section, "router")
-            router, gone = self._drop_pulled(cart, full_router)
-            s1 = self._section(n1, len(router), t1, "free", False, None, [], cartridge=cart.id,
-                               stream=section, items=router)
-            s1.update(toefl=section, forward=spec["forward"], raw_total=raw(router), withdrawn=gone,
-                      full_raw_total=raw(full_router))
-            s2 = self._section(n2, 0, t2, "free", True, None, [], cartridge=cart.id, stream=section,
-                               break_after=0)
-            s2.update(toefl=section, forward=spec["forward"],
-                      modules={"easier": toefl_module_ids(cart, section, "lower"),
-                               "harder": toefl_module_ids(cart, section, "upper")})
-            sections += [s1, s2]
-        return self._create(student, "toefl_english", "toefl", sections,
-                            {"section": section, "form": TOEFL_FORM, "route_up": ROUTE_UP})
-
-    def play(self, student: str, mid: str, audio_id: str) -> dict:
-        """Release one recording's script for browser speech synthesis, once. Reloading the page or
-        asking again does not replay it: that is what test conditions mean."""
-        state = self._load(student, mid)
-        if state["finished"] or state.get("pause"):
-            raise MockError("there is no open section")
-        sec = self._ensure_started(state, student, mid)
-        if not sec.get("toefl") or sec["toefl"] == "reading":
-            raise MockError("this section has no recordings")
-        cart = self.cart_of(state, sec)
-        for qid in sec["items"]:
-            q = self._q(cart, qid)
-            stim = q.stimulus or {}
-            if stim.get("audio_id") == audio_id:
-                if audio_id in sec.setdefault("played", []):
-                    raise MockError("this recording has already been played; it plays once")
-                sec["played"].append(audio_id)
-                self._save(mid, state)
-                return audio_payload(q)
-        raise MockError("that recording is not in the current section")
-
     def create_custom(self, student: str, cartridge_id: str, *, skills: list[str] | None = None,
                       length: int = 15, difficulty: str = "mixed", minutes: int | None = None,
                       include_mistakes: bool = False, rng: random.Random | None = None) -> dict:
@@ -925,8 +666,6 @@ class Mocks:
                 # the second module is new to the student when it starts: leave out what is pulled now
                 sec["items"], sec["withdrawn"] = self._drop_pulled(cart, full_ids)
                 sec["n"] = len(sec["items"])
-                sec["raw_total"] = sum(toefl_raw(self._q(cart, i), None)[1] for i in sec["items"])
-                sec["full_raw_total"] = sum(toefl_raw(self._q(cart, i), None)[1] for i in full_ids)
             elif sec["routed"] and not sec["items"]:
                 stream = sec.get("stream")
                 prev = next((s for s in reversed(state["sections"][:state["current"]])
@@ -1052,28 +791,7 @@ class Mocks:
                     "withdrawn": [{"number": w["number"]} for w in sec.get("withdrawn") or ()],
                     "withdrawn_note": WITHDRAWN_NOTE if sec.get("withdrawn") else None,
                     "plays": {"limit": state["spec"].get("plays"), "used": sec.get("plays", {})},
-                    "toefl": ({"section": sec["toefl"], "raw_total": sec.get("raw_total"),
-                               "played": sec.get("played", []), "play_once": True,
-                               "note": TOEFL_NO_BAND} if sec.get("toefl") else None)}}
-
-    def play_part(self, student: str, mid: str, part: int) -> dict:
-        """Count one playback of a Listening part. Exam mode (a full simulation) allows exactly one
-        play per part, enforced here so reloading the page cannot replay a recording; custom and
-        practice sessions are not counted."""
-        state = self._load(student, mid)
-        if state["finished"]:
-            raise MockError("this exam is finished")
-        limit = state["spec"].get("plays")
-        sec = state["sections"][state["current"]]
-        if not limit or state.get("pause") or sec["submitted"]:
-            return {"allowed": True, "limit": limit, "plays": 0}
-        plays = sec.setdefault("plays", {})
-        key = str(int(part))
-        if plays.get(key, 0) >= limit:
-            raise MockError("this recording has already been played: in the exam each part is heard once")
-        plays[key] = plays.get(key, 0) + 1
-        self._save(mid, state)
-        return {"allowed": True, "limit": limit, "plays": plays[key]}
+                    "toefl": None}}            # kept for the response shape (TOEFL is gone)
 
     @_exclusive
     def start_next(self, student: str, mid: str, *, skip: bool = False) -> dict:
@@ -1171,13 +889,8 @@ class Mocks:
         pulled = self.practice._pulled(cart.id)
         sec["void"] = sorted(i for i in sec["items"] if withheld(pulled, i))
         void = set(sec["void"])
-        if sec.get("toefl"):
-            right = sum(toefl_raw(self._q(cart, q), a)[0] for q, a in sec["answers"].items() if q not in void)
-            lost = sum(toefl_raw(self._q(cart, q), None)[1] for q in void)
-            sec["accuracy"] = right / max(1, (sec.get("raw_total") or sec["n"]) - lost)
-        else:
-            right = sum(grade(self._q(cart, q), a).correct for q, a in sec["answers"].items() if q not in void)
-            sec["accuracy"] = right / max(1, sec["n"] - len(void & set(sec["items"])))
+        right = sum(grade(self._q(cart, q), a).correct for q, a in sec["answers"].items() if q not in void)
+        sec["accuracy"] = right / max(1, sec["n"] - len(void & set(sec["items"])))
         last = state["current"] == len(state["sections"]) - 1
         if last:
             state["finished"] = True
@@ -1238,10 +951,7 @@ class Mocks:
 
     @staticmethod
     def _score_key(sec: dict) -> str:
-        cid = sec.get("cartridge") or ""
-        if cid == "act_english":
-            return "act_reading" if (sec.get("areas") or [""])[0].startswith("Reading") else "act_english"
-        return cid
+        return sec.get("cartridge") or ""
 
     def _full_score(self, state: dict, by_key: dict[str, tuple[Cartridge, list]]) -> dict:
         """Section estimates and the exam total, combined the way the real exam combines them."""
@@ -1252,29 +962,6 @@ class Mocks:
                 parts[key] = est
         rule = state["spec"].get("total")
         total = None
-        if rule == "raw":
-            responses = [r for _k, (_c, rs) in by_key.items() for r in rs]
-            by_part: dict[int, list[int]] = {}
-            for q, ok in responses:
-                by_part.setdefault((q.stimulus or {}).get("part", 0), []).append(int(ok))
-            out = {"sections": {}, "total": None,
-                   "raw": {"correct": sum(int(ok) for _q, ok in responses), "of": len(responses),
-                           "by_part": [{"part": k, "correct": sum(v), "of": len(v)}
-                                       for k, v in sorted(by_part.items())]},
-                   "band": None, "band_note": IELTS_BAND_NOTE, "form": state["spec"].get("form"),
-                   "note": "Raw score out of 40 from answer keys checked by code. Not an official IELTS result.",
-                   "shortened": False}
-            gone = self._withdrawn_count(state)
-            if gone:
-                full = sum(sec.get("full_n") or sec["n"] for sec in state["sections"])
-                # a shortened raw score is never put on the full form's scale (no band, no x/40)
-                out.update(shortened=True, withdrawn=gone, full_length=full,
-                           note=f"Shortened form: raw score out of {len(responses)}, not {full}. {gone} "
-                                f"question{'s were' if gone != 1 else ' was'} withdrawn for checking after "
-                                "students reported a problem and not scored. This raw score is not comparable "
-                                f"with a full {full}-question score and no band is given. Answer keys checked "
-                                "by code. Not an official IELTS result.")
-            return out
         if rule == "sum" and parts:
             lo = sum(p["scale"][0] for p in parts.values())
             hi = sum(p["scale"][1] for p in parts.values())
@@ -1282,13 +969,6 @@ class Mocks:
             est = sum(p["estimate"] for p in parts.values())
             total = {"estimate": est, "range": [max(lo, round(est - 1.96 * se)), min(hi, round(est + 1.96 * se))],
                      "scale": [lo, hi]}
-        elif rule == "mean_core":
-            core = [parts[k] for k in ("act_english", "act_math", "act_reading") if k in parts]
-            if len(core) == 3:
-                est = half_up(sum(p["estimate"] for p in core) / 3)
-                se = math.sqrt(sum(((p["range"][1] - p["range"][0]) / 3.92) ** 2 for p in core)) / 3
-                total = {"estimate": est, "range": [max(1, round(est - 1.96 * se)), min(36, round(est + 1.96 * se))],
-                         "scale": [1, 36]}
         elif rule == "gmat" and len(parts) == 3:
             # GMAT totals run 205-805 in steps of 10 from the three section scores; GMAC does not
             # publish the conversion, so the practice total is a linear map of the mean section.
@@ -1297,47 +977,9 @@ class Mocks:
             to = lambda m: snap_gmat_total(205 + (m - 60) * 20)  # noqa: E731
             total = {"estimate": to(mean), "range": [to(mean - 1.96 * se), to(mean + 1.96 * se)],
                      "scale": [205, 805]}
-        elif rule == "lsat":
-            responses = [r for k, (c, rs) in by_key.items() for r in rs]
-            cart = next(iter(by_key.values()))[0] if by_key else None
-            if cart and responses:
-                total = self._estimate(cart, responses, FULL_SCALES["lsat"])
-                parts = {}
         out = {"sections": parts, "total": total,
                "note": "Practice estimate from your answers so far, not an official score. "
                        "Item difficulties are estimated from Prepzy practice data, not official forms."}
-        return out
-
-    def _toefl_results(self, state: dict, sections: list[dict]) -> dict:
-        """Raw counts per section and per task type. Never a band: the pool is uncalibrated."""
-        out: dict = {"band_estimate": None, "note": TOEFL_NO_BAND, "form": state["spec"].get("form"),
-                     "section": state["spec"].get("section"), "stages": [], "shortened": False}
-        gone = self._withdrawn_count(state)
-        if gone:
-            out.update(shortened=True, withdrawn=gone,
-                       note=f"Shortened form: {gone} item{'s were' if gone != 1 else ' was'} withdrawn for "
-                            "checking after students reported a problem and not scored, so these raw counts "
-                            "are out of fewer points than Form A and are not comparable with a full form. "
-                            + TOEFL_NO_BAND)
-        for sec, row in zip(state["sections"], sections):
-            cart = self.cart_of(state, sec)
-            by_task: dict[str, list[int]] = {}
-            void = self._void(sec)
-            for qid in sec["items"]:
-                if qid in void:
-                    continue
-                q = self._q(cart, qid)
-                got, of = toefl_raw(q, sec["answers"].get(qid))
-                tally = by_task.setdefault(q.task_type, [0, 0])
-                tally[0] += got
-                tally[1] += of
-            right = sum(v[0] for v in by_task.values())
-            total = sum(v[1] for v in by_task.values())
-            row["correct"], row["of"] = right, total          # raw items, not screens
-            out["stages"].append({"name": sec["name"], "route": sec.get("route"), "correct": right,
-                                  "of": total, "full_of": sec.get("full_raw_total"),
-                                  "withdrawn": len(sec.get("withdrawn") or ()) + len(void), "by_task": {k: {"correct": v[0], "of": v[1]}
-                                                           for k, v in by_task.items()}})
         return out
 
     @_exclusive
@@ -1433,9 +1075,6 @@ class Mocks:
         if slow >= 3:
             habits.append(f"{slow} questions took over twice the test pace: guess, mark and "
                           "come back rather than sink time.")
-        toefl = None
-        if state["kind"] == "toefl":
-            toefl = self._toefl_results(state, sections)
         score = None
         if state["kind"] == "mock":
             score = self._estimate(first, responses)
@@ -1448,7 +1087,7 @@ class Mocks:
             self._save(mid, state)              # keeps the original finish time
         return {"id": mid, "kind": state["kind"], "exam": first.exam if state["kind"] != "full"
                 else state["spec"].get("exam"), "cartridge": state["cartridge"],
-                "score": score, "toefl": toefl, "sections": sections, "skills": skills,
+                "score": score, "toefl": None, "sections": sections, "skills": skills,
                 "extra_time": state.get("extra_time", 1.0),
                 "mistake_patterns": sorted(mistakes.items(), key=lambda kv: -kv[1]["count"]),
                 "habits": habits, "review": review, "withdrawn": self._withdrawn_count(state),
@@ -1456,11 +1095,27 @@ class Mocks:
 
 
 def _review_stimulus(q: Question) -> dict | None:
-    """After the exam the full Listening script is shown as the transcript, even when a hosted
-    recording kept the script out of the item the student saw during the test."""
-    if (q.stimulus or {}).get("type") == "ielts_listening":
-        return q.stimulus
     return public(q).get("stimulus")
+
+
+def exam_running(db: Store, student: str) -> bool:
+    """True while one of the student's timed exam sections has its clock running (server state, never the client's
+    word). A section whose time has run out no longer counts, nor does a break between sections."""
+    if db.one("SELECT name FROM sqlite_master WHERE type='table' AND name='mocks'") is None:
+        return False
+    now = datetime.now(timezone.utc)
+    for row in db.all("SELECT state FROM mocks WHERE student=? AND finished IS NULL", (student,)):
+        try:
+            state = json.loads(row["state"])
+            if state.get("finished") or state.get("pause"):
+                continue
+            sec = state["sections"][state["current"]]
+            if sec.get("started") and not sec.get("submitted") and sec.get("time_limit"):
+                if (now - datetime.fromisoformat(sec["started"])).total_seconds() < sec["time_limit"]:
+                    return True
+        except (ValueError, KeyError, IndexError, TypeError):
+            continue
+    return False
 
 
 # ---------------------------------------------------------------------- question sets

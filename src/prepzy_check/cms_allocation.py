@@ -57,16 +57,9 @@ REASON_MAX = 500
 FILTER_KEYS = {"skill", "content_area", "author_kind", "only_unreviewed", "sample_pct", "seed", "max_items",
                "item_ids", "count"}
 
-# docs/46 section 4: helper-written items a person should read first (real ids in the bank).
-NAMED_SAMPLE: tuple[tuple[str, str], ...] = (
-    ("ielts_english", "ielts-rdg-gt-t01-q06"),
-    ("ielts_english", "ielts-rdg-gt-t01-q28"),
-    ("ielts_english", "ielts-rdg-gt-t01-q36"),
-    ("ielts_english", "ielts-rdg-gt-t01-q37"),
-    ("lsat", "lsat-lr-17-p03"),
-    ("lsat", "lsat-lr-17-p12"),
-    *(("lsat", f"lsat-lr-17-e0{i}") for i in range(1, 8)),
-)
+# Helper-written items a person should read first (cartridge, item id). The named sample was all IELTS and LSAT
+# items, which left with those exams; add maths items here when there are some to name.
+NAMED_SAMPLE: tuple[tuple[str, str], ...] = ()
 DEFAULT_SAMPLE_SEED = 46
 
 

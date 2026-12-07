@@ -28,7 +28,7 @@ EXTERNAL = {"HOME", "PATH", "PORT", "TMPDIR", "PYTHONPATH", "PLAYWRIGHT_BROWSERS
 def test_every_env_var_the_code_reads_is_registered():
     known = {v.name for v in config.VARS}
     found = {}
-    for base in ("src", "whitelabel", "doubt_solver_app", "engine"):
+    for base in ("src", "engine"):
         for f in (ROOT / base).rglob("*.py"):
             for m in NAME.finditer(f.read_text(encoding="utf-8", errors="ignore")):
                 found.setdefault(m.group(1), f.relative_to(ROOT))

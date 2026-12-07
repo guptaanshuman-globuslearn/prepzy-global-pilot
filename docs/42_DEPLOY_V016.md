@@ -431,10 +431,8 @@ Manager or SSM, never in the image, git or a plain `environment` block.
 | `CARTRIDGES_DIR` |  |  | <repo>/cartridges | Folder of exam cartridges (question banks). |
 | `PREPZY_RELEASE_RECORD` |  |  | release_record.json | Path of release_record.json served at /v1/release. |
 | `PREPZY_CMS_TOTP_ISSUER` |  |  | Prepzy CMS | Issuer name staff authenticator apps show for the CMS second factor (docs/48). |
-| `PREPZY_ENGLISH_CALIBRATION_FILE` |  |  | (unset) | Calibration registry JSON that unlocks AI English scoring. Without it the scorer abstains. |
 | `PREPZY_REVIEWER` |  |  | (unset) | Reviewer name recorded by the content-review command line tool only. |
 | `ISOLATION_IDLE_WORKERS` |  |  | 4 | Idle sandbox workers kept for the maths engine (0-16). |
-| `DOUBT_SOLVER_URL` |  |  | (unset) | Optional external tutor URL placed in handoff payloads. |
 | `PREPZY_LOCAL_STACK` |  |  | 0 | Local docker compose only: `1` relaxes the production checks that cannot hold on a laptop (http://localhost public URL, Postgres without TLS, plaintext SMTP to the mail catcher). Secrets are still enforced. Never set in a deployment. |
 
 ### Addresses and sign-up
@@ -552,17 +550,8 @@ Manager or SSM, never in the image, git or a plain `environment` block.
 
 | Variable | Required | Secret | Default | Purpose |
 |---|---|---|---|---|
-| `TENANTS_FILE` |  |  | (unset) | JSON file of white-label tenants and API keys (whitelabel/ service). Contains secrets: mount it from the secret store. |
 
 ### Legacy tutor service (not started by the image)
 
 | Variable | Required | Secret | Default | Purpose |
 |---|---|---|---|---|
-| `DOUBT_SOLVER_CHECKPOINT_DB` |  |  | (unset) | SQLite path for the legacy doubt_solver_app checkpoint store (not started by the container). |
-| `GROQ_API_KEY` |  | yes | (unset) | Legacy doubt_solver_app only (not started by the container). |
-| `PINECONE_API_KEY` |  | yes | (unset) | Legacy doubt_solver_app only. |
-| `PINECONE_INDEX` |  |  | (unset) | Legacy doubt_solver_app only. |
-| `PINECONE_CACHE_INDEX` |  |  | (unset) | Legacy doubt_solver_app only. |
-| `PINECONE_NEET` |  |  | (unset) | Legacy doubt_solver_app only. |
-| `TYPESAFE_API_KEY` |  | yes | (unset) | Legacy doubt_solver_app only (optional). |
-| `TYPESAFE_JEV_MODEL` |  |  | jev-latest | Legacy doubt_solver_app only. |
