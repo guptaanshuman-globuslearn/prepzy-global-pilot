@@ -46,15 +46,16 @@ class _HTTPProvider:
     def _headers(self) -> dict[str, str]:
         raise NotImplementedError
 
-    def _body(self, system: str, prompt: str, images: list[ImageInput], max_tokens: int) -> dict:
+    def _body(self, system: str, prompt: str, images: list[ImageInput], max_tokens: int,
+              want_json: bool = True) -> dict:
         raise NotImplementedError
 
     def _parse(self, data: dict[str, Any]) -> tuple[str, int, int]:
         raise NotImplementedError
 
     def _call(self, system: str, prompt: str, images: list[ImageInput] | None,
-              max_tokens: int) -> tuple[str, ModelUsage]:
-        body = self._body(system, prompt, images or [], max_tokens)
+              max_tokens: int, want_json: bool = True) -> tuple[str, ModelUsage]:
+        body = self._body(system, prompt, images or [], max_tokens, want_json)
         if self.temperature is not None:
             body["temperature"] = self.temperature
         started = time.monotonic()
@@ -89,7 +90,7 @@ class _HTTPProvider:
 
     def complete_text(self, *, system: str, prompt: str, max_tokens: int = 800) -> ModelResponse:
         """Plain-text completion (the study assistant): no JSON is expected or extracted."""
-        text, usage = self._call(system, prompt, None, max_tokens)
+        text, usage = self._call(system, prompt, None, max_tokens, want_json=False)
         return ModelResponse({}, usage, text)
 
 
@@ -101,11 +102,11 @@ class AnthropicProvider(_HTTPProvider):
         return {"x-api-key": self._key, "anthropic-version": "2023-06-01",
                 "content-type": "application/json"}
 
-    def _body(self, system, prompt, images, max_tokens):
+    def _body(self, system, prompt, images, max_tokens, want_json=True):
         content: list[dict] = [{"type": "image", "source": {
             "type": "base64", "media_type": i.media_type,
             "data": base64.b64encode(i.data).decode()}} for i in images]
-        content.append({"type": "text", "text": prompt + "\n\nReturn one JSON object only."})
+        content.append({"type": "text", "text": prompt + ("\n\nReturn one JSON object only." if want_json else "")})
         return {"model": self.model, "max_tokens": max_tokens, "system": system,
                 "messages": [{"role": "user", "content": content}]}
 
@@ -130,15 +131,16 @@ class OpenAIProvider(_HTTPProvider):
     def _headers(self) -> dict[str, str]:
         return {"authorization": f"Bearer {self._key}", "content-type": "application/json"}
 
-    def _body(self, system, prompt, images, max_tokens):
+    def _body(self, system, prompt, images, max_tokens, want_json=True):
         content: list[dict] = [{"type": "text", "text": prompt}]
         content += [{"type": "image_url", "image_url": {
             "url": f"data:{i.media_type};base64,{base64.b64encode(i.data).decode()}"}}
             for i in images]
         body = {"model": self.model, "max_completion_tokens": max_tokens,
-                "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": system},
                              {"role": "user", "content": content}]}
+        if want_json:                         # plain-text calls (the study assistant) must not force JSON mode
+            body["response_format"] = {"type": "json_object"}
         if self.reasoning_effort:
             body["reasoning_effort"] = self.reasoning_effort
         return body

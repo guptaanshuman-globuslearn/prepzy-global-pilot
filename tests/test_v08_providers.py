@@ -70,3 +70,17 @@ def test_openai_reasoning_effort_is_sent_only_when_set():
     p = _from_env({"PREPZY_LLM": "openai", "PREPZY_LLM_MODEL": "gpt-6-luna", "OPENAI_API_KEY": "k",
                    "PREPZY_LLM_REASONING_EFFORT": "low"})
     assert p.reasoning_effort == "low" and p.model == "gpt-6-luna"
+
+
+def test_plain_text_calls_never_ask_for_json():
+    """The study assistant asks for prose: OpenAI refuses JSON mode unless the prompt says "json", and a
+    "Return one JSON object" suffix would make Anthropic answer in JSON. Text calls send neither."""
+    ok_openai = (200, {"choices": [{"message": {"content": "3 + 4 = 7."}}],
+                       "usage": {"prompt_tokens": 3, "completion_tokens": 4}})
+    t, calls = _transport([ok_openai])
+    r = OpenAIProvider("m", "k", transport=t).complete_text(system="s", prompt="What is 3 + 4?")
+    assert r.raw_text == "3 + 4 = 7." and "response_format" not in calls[0]
+    t, calls = _transport([(200, {"content": [{"type": "text", "text": "7"}],
+                                  "usage": {"input_tokens": 1, "output_tokens": 1}})])
+    AnthropicProvider("m", "k", transport=t).complete_text(system="s", prompt="What is 3 + 4?")
+    assert "JSON" not in calls[0]["messages"][0]["content"][-1]["text"]
