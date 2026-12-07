@@ -68,12 +68,12 @@ export function icon(name, cls = "") {
 export function logoMark(cls = "logo-mark") {
   const s = el("svg", { viewBox: "0 0 512 512", class: cls, "aria-hidden": "true" });
   s.append(
-    el("rect", { width: "512", height: "512", rx: "113", fill: "#1C2541" }),
-    el("rect", { x: "157.7", y: "127", width: "61.4", height: "258", fill: "#FFE66D" }),
-    el("rect", { x: "157.7", y: "127", width: "113.7", height: "153.6", fill: "#FFE66D" }),
-    el("path", { d: "M271.4 127A76.8 76.8 0 0 1 271.4 280.6Z", fill: "#FFE66D" }),
-    el("rect", { x: "219.1", y: "170", width: "46.1", height: "67.6", fill: "#1C2541" }),
-    el("path", { d: "M265.2 170A33.8 33.8 0 0 1 265.2 237.6Z", fill: "#1C2541" }));
+    el("rect", { width: "512", height: "512", rx: "113", fill: "#1D1D1F" }),
+    el("rect", { x: "157.7", y: "127", width: "61.4", height: "258", fill: "#FFFFFF" }),
+    el("rect", { x: "157.7", y: "127", width: "113.7", height: "153.6", fill: "#FFFFFF" }),
+    el("path", { d: "M271.4 127A76.8 76.8 0 0 1 271.4 280.6Z", fill: "#FFFFFF" }),
+    el("rect", { x: "219.1", y: "170", width: "46.1", height: "67.6", fill: "#1D1D1F" }),
+    el("path", { d: "M265.2 170A33.8 33.8 0 0 1 265.2 237.6Z", fill: "#1D1D1F" }));
   return s;
 }
 export const logo = (href = "/") => el("a", { class: "logo", href, "data-link": true }, logoMark(), el("span", {}, "Prepzy"));

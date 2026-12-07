@@ -76,9 +76,9 @@ PAGES: list[tuple[str, str, str]] = (
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Content-Security-Policy": ("default-src 'self'; img-src 'self' data:; style-src 'self'; "
-                                "script-src 'self'; base-uri 'none'; form-action 'self'; "
-                                "frame-ancestors 'none'"),
+    "Content-Security-Policy": ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
+                                "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; "
+                                "form-action 'self'; frame-ancestors 'none'"),
 }
 HTML_HEADERS = {**SECURITY_HEADERS, "Cache-Control": "public, max-age=300, stale-while-revalidate=3600", "Content-Language": "en"}
 TEXT_HEADERS = {"X-Content-Type-Options": "nosniff", "Cache-Control": "public, max-age=300"}

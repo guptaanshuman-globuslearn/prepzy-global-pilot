@@ -1,4 +1,4 @@
-// Landing page behaviour: sticky nav state, mobile menu, the hero check animation, the
+// Landing page behaviour: translucent nav state, mobile menu, the hero check animation, the
 // "spot the wrong line" demo, scroll reveals and the price currency toggle.
 // No network calls: the demo examples below were recorded from the real checker
 // (POST /v1/check on the same questions and working; verdict, line and evidence copied verbatim).
@@ -84,7 +84,8 @@ function hero() {
     status.lastChild.textContent = "First wrong step found";
   };
   if (reduced) return finish();
-  let t = 350;
+  sheet.classList.add("anim");
+  let t = 500;
   lines.forEach((l) => { setTimeout(() => l.classList.add("in"), t); t += 420; });
   t += 250;
   lines.forEach((l) => { setTimeout(() => $(".tick", l).classList.add("show"), t); t += 330; });
@@ -155,7 +156,7 @@ function demo() {
 /* ---------------------------------------------------------------- reveal + currency */
 function reveals() {
   // only what starts below the fold fades in; anything already on screen is never hidden
-  const targets = $$(".step, .j-card, .exam, .plan, .pillar, .problem, .compare")
+  const targets = $$(".sec-head, .tile, .j-card, .exam, .plan, .pillar, .compare, .big-copy, .demo, .final-in")
     .filter((t) => t.getBoundingClientRect().top > window.innerHeight);
   if (reduced || !("IntersectionObserver" in window)) return;
   targets.forEach((t) => t.classList.add("reveal"));

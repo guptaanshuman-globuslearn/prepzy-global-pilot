@@ -3,7 +3,7 @@
     python scripts/build_pwa_icons.py          # writes web/icons/*.png (needs Pillow)
     python scripts/build_pwa_icons.py --check  # fails if a committed PNG differs from the output
 
-The mark is a rounded square (ink on paper) with a pencil-yellow "P" built from a stem and a bowl:
+The mark is a rounded square (near-black) with a white "P" built from a stem and a bowl:
 no font is needed, so the output is identical on every machine. The maskable icon keeps the mark
 inside the central 80% safe zone and fills the whole canvas, as Android adaptive icons require.
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[1] / "web" / "icons"
-INK, PAPER, HI = (28, 37, 65, 255), (246, 248, 251, 255), (255, 230, 109, 255)
+INK, PAPER, HI = (29, 29, 31, 255), (255, 255, 255, 255), (255, 255, 255, 255)
 SCALE = 4                                     # draw large, then downsample for smooth edges
 
 

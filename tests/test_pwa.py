@@ -51,8 +51,8 @@ def test_manifest_is_installable_and_every_icon_exists_at_its_declared_size():
 def test_maskable_icon_is_full_bleed_with_the_mark_inside_the_safe_zone():
     img = Image.open(WEB / "icons" / "icon-maskable-512.png").convert("RGBA")
     assert img.getpixel((0, 0))[3] == 255 and img.getpixel((511, 511))[3] == 255      # no transparent corners
-    ys = [y for y in range(512) for x in range(0, 512, 4) if img.getpixel((x, y))[:3] == (255, 230, 109)]
-    xs = [x for x in range(512) for y in range(0, 512, 4) if img.getpixel((x, y))[:3] == (255, 230, 109)]
+    ys = [y for y in range(512) for x in range(0, 512, 4) if img.getpixel((x, y))[:3] == (255, 255, 255)]
+    xs = [x for x in range(512) for y in range(0, 512, 4) if img.getpixel((x, y))[:3] == (255, 255, 255)]
     lo, hi = 512 * 0.1, 512 * 0.9                                                     # the 80% safe zone
     assert min(xs) >= lo and max(xs) <= hi and min(ys) >= lo and max(ys) <= hi
 
@@ -142,7 +142,7 @@ def test_service_worker_source_has_no_api_cache_path():
 
 
 # ------------------------------------------------------------------ self-hosted web font (v0.19)
-FONT_FILES = ["inter-var.woff2", "instrument-serif.woff2", "instrument-serif-italic.woff2"]
+FONT_FILES = ["inter-var.woff2"]
 
 
 def test_web_font_is_self_hosted_and_no_third_party_font_is_requested(client):
