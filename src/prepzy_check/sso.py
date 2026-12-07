@@ -24,8 +24,9 @@ Accounts (`resolve`)
   * a (provider, subject) already linked signs that student in;
   * otherwise a verified provider email that matches an existing account LINKS to it (never on an
     unverified email), and every session on that account is ended, so anyone who pre-registered the
-    address before its owner arrived is signed out. Their password still works until reset: Prepzy
-    does not verify email ownership at password sign-up, which is an open item (docs/34);
+    address before its owner arrived is signed out. If that address was never confirmed, the password set
+    at sign-up is also disabled (the owner can choose their own with "Forgot password"), so a
+    pre-registration cannot be used to keep a way into the owner's account;
   * otherwise a new account is created with no password and NO birth year, so it is "age unknown":
     the same age / guardian gate as any sign-up applies (consent.py), the app asks for the age
     first (POST /v1/me/age) and for a guardian's approval if the student is under 18.
@@ -339,14 +340,23 @@ class SSO:
                 name = f"{n.get('firstName', '')} {n.get('lastName', '')}".strip()
             except (ValueError, AttributeError):
                 name = ""
-        existing = self.db.one("SELECT id, pw_hash FROM accounts WHERE email=?", (email,))
+        existing = self.db.one("SELECT id, pw_hash, email_verified_at FROM accounts WHERE email=?", (email,))
         if existing:
             first_link = (existing["pw_hash"] != UNUSABLE_HASH and not self.db.one(
                 "SELECT 1 FROM sso_identities WHERE student=?", (existing["id"],)))
+            unproven = not existing["email_verified_at"]
             with self.db.tx() as c:
                 c.execute("INSERT INTO sso_identities(provider, sub, student, email) VALUES (?,?,?,?) "
                           "ON CONFLICT(provider, sub) DO UPDATE SET student=excluded.student, "
                           "email=excluded.email", (provider, sub, existing["id"], email))
+                # the provider has just proved who owns this address
+                c.execute("UPDATE accounts SET email_verified_at=COALESCE(email_verified_at, datetime('now')) "
+                          "WHERE id=?", (existing["id"],))
+                if first_link and unproven:
+                    # Pre-registration takeover guard: the password was set by someone who never proved they own
+                    # this address. Now that its owner has, that password stops working (they can set their own
+                    # later with "Forgot password"), so the earlier registrant cannot sign back in.
+                    c.execute("UPDATE accounts SET pw_hash=? WHERE id=?", (UNUSABLE_HASH, existing["id"]))
             if first_link:
                 # a password account met its provider for the first time: whoever held a session on
                 # this address before its owner proved it (a pre-registration) is signed out

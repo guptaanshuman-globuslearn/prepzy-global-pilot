@@ -80,11 +80,13 @@ def test_instant_mode_can_verify_from_inside_the_app(monkeypatch):
     assert c.post("/v1/auth/verify-email/resend", headers=h).json() == {"sent": False, "email_verified": True}
 
 
-def test_production_defaults_to_verify_mode():
+def test_signup_is_instant_unless_verify_mode_is_switched_on():
+    """Dec 2026 product decision: sign-up is instant everywhere and the confirmation link is emailed in the
+    background; PREPZY_SIGNUP_MODE=verify brings back the email-first sign-up."""
     from prepzy_check.verification import mode
-    assert mode({"PREPZY_ENV": "production"}) == "verify"
+    assert mode({"PREPZY_ENV": "production"}) == "instant"
     assert mode({}) == "instant"
-    assert mode({"PREPZY_ENV": "production", "PREPZY_SIGNUP_MODE": "instant"}) == "instant"
+    assert mode({"PREPZY_ENV": "production", "PREPZY_SIGNUP_MODE": "verify"}) == "verify"
 
 
 def _jpeg() -> bytes:

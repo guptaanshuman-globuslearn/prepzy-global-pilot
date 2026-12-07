@@ -158,8 +158,8 @@ def app_csp(html: str, report_uri: str | None = None) -> str:
 
 
 API_CSP = "default-src 'none'; frame-ancestors 'none'"
-SITE_CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; "
-            "form-action 'self'; frame-ancestors 'none'")
+SITE_CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; "
+            "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 WORKER_CSP = "script-src 'self'; connect-src 'self'"
 SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
 PERMISSIONS_POLICY = ("microphone=(self), camera=(self), geolocation=(), usb=(), serial=(), "
@@ -230,7 +230,7 @@ class SecurityHeadersMiddleware:
 def install_headers(app, env=None, web_dir: Path | None = None) -> None:
     import os
     env = env if env is not None else os.environ
-    shell = {"/": web_dir / "app.html", "/offline.html": web_dir / "offline.html"} if web_dir else {}
+    shell = {"/offline.html": web_dir / "offline.html"} if web_dir else {}      # the app shell sets its own CSP (web_routes.APP_CSP)
     app.add_middleware(
         SecurityHeadersMiddleware, production=env.get("PREPZY_ENV") == "production", shell_pages=shell,
         hsts_max_age=int(env.get("PREPZY_HSTS_MAX_AGE") or 31_536_000),

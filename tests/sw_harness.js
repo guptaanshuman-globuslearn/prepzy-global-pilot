@@ -72,12 +72,13 @@ const cacheKeys = () => [...stores.values()].flatMap((m) => [...m.keys()]);
   // 7: offline navigation falls back to the cached shell, then to the offline page, then to a plain 503
   stores.clear();
   network = () => Promise.resolve(mkResponse(200, "shell-html"));
-  await fire(req("/", {mode: "navigate"})); await new Promise((r) => setTimeout(r, 5));
+  await fire(req("/app", {mode: "navigate"})); await new Promise((r) => setTimeout(r, 5));
   out.shell_cached = cacheKeys();
   network = () => Promise.reject(new Error("offline"));
-  out.offline_nav = (await fire(req("/?source=pwa", {mode: "navigate"}))).body;
+  out.offline_nav = (await fire(req("/app?source=pwa", {mode: "navigate"}))).body;
+  out.offline_nav_deep = (await fire(req("/app/practice", {mode: "navigate"}))).body;
   stores.clear();
-  const c = await caches.open("prepzy-shell-v1"); await c.put("/offline.html", mkResponse(200, "offline-page"));
+  const c = await caches.open(sandbox.module.exports.SW_VERSION); await c.put("/offline.html", mkResponse(200, "offline-page"));
   out.offline_fallback = (await fire(req("/anything", {mode: "navigate"}))).body;
   stores.clear();
   out.offline_last_resort = (await fire(req("/anything", {mode: "navigate"}))).status;

@@ -125,7 +125,7 @@ def _login(c, fake, **claims):
 
 
 def _exchange(c, location):
-    code = location.split("/#sso/")[1] if "/#sso/" in location else location
+    code = location.split("/signin#sso/")[1] if "/signin#sso/" in location else location
     return c.post("/v1/auth/sso/exchange", json={"code": code})
 
 
@@ -138,10 +138,10 @@ def test_everything_is_off_and_hidden_until_configured(tmp_path, monkeypatch):
                               store=ProfileStore(tmp_path / "p", b"profile-secret-for-sso-tests")))
     assert c.get("/v1/auth/sso/providers").json() == {"google": False, "apple": False}
     r = c.get("/v1/auth/sso/google/start", follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"] == "/#sso-error/unavailable"
+    assert r.status_code == 303 and r.headers["location"] == "/signin#sso-error/unavailable"
     r = c.get("/v1/auth/sso/google/callback", params={"code": "x", "state": "y"}, follow_redirects=False)
-    assert r.headers["location"] == "/#sso-error/unavailable"
-    assert c.get("/v1/auth/sso/github/start", follow_redirects=False).headers["location"] == "/#sso-error/unavailable"
+    assert r.headers["location"] == "/signin#sso-error/unavailable"
+    assert c.get("/v1/auth/sso/github/start", follow_redirects=False).headers["location"] == "/signin#sso-error/unavailable"
 
 
 def test_google_needs_both_id_and_secret_and_apple_needs_all_four(monkeypatch):
@@ -172,7 +172,7 @@ def test_new_account_flow_end_to_end_then_the_age_gate_applies(world):
     assert "openid" in q["scope"][0] and q["response_type"] == ["code"]
     assert "pz_sso" in r.headers["set-cookie"] and "HttpOnly" in r.headers["set-cookie"]
     cb = _callback(c, q["state"][0])
-    assert cb.status_code == 303 and re.fullmatch(r"/#sso/[\w\-]{20,}", cb.headers["location"])
+    assert cb.status_code == 303 and re.fullmatch(r"/signin#sso/[\w\-]{20,}", cb.headers["location"])
     posted = fake.posts[0][1]
     assert posted["client_secret"] == "google-secret" and posted["redirect_uri"] == q["redirect_uri"][0]
     ex = _exchange(c, cb.headers["location"])
@@ -200,7 +200,7 @@ def test_a_new_sso_minor_needs_the_guardian_before_ai_features(world):
     assert c.get("/v1/me", headers=h).json()["features"]["typed_check"] is False
     assert c.post("/v1/guardian/request", headers=h, json={}).status_code == 200
     mail = c.app.state.mailer.last(to="parent@example.test", kind="guardian_request")
-    token = re.search(r"/#guardian/(gc1\.[\w.\-]+)", mail["body"]).group(1)
+    token = re.search(r"/guardian#(gc1\.[\w.\-]+)", mail["body"]).group(1)
     assert c.post("/v1/guardian/confirm", json={"token": token, "agree": True,
                                                 "guardian_name": "A Parent"}).status_code == 200
     assert c.get("/v1/me", headers=h).json()["features"]["typed_check"] is True
@@ -228,6 +228,28 @@ def test_verified_email_links_to_the_existing_account_and_ends_its_old_sessions(
     assert j["age_required"] is False                    # the account already had its birth year
 
 
+def test_a_pre_registration_on_an_unconfirmed_address_loses_its_password_when_the_owner_arrives(world):
+    """Someone signs up with another person's address (never confirmed). When the real owner signs in with
+    Google, the squatter's password must stop working; the address is now confirmed."""
+    c, db, fake = world
+    c.post("/v1/auth/signup", json={"email": "new.student@example.test", "password": PW, "birth_year": 1995})
+    assert db.one("SELECT email_verified_at FROM accounts")["email_verified_at"] is None
+    _exchange(c, _login(c, fake))
+    assert c.post("/v1/auth/signin", json={"email": "new.student@example.test",
+                                           "password": PW}).status_code == 401
+    assert db.one("SELECT email_verified_at FROM accounts")["email_verified_at"]
+
+
+def test_a_confirmed_password_account_keeps_its_password_after_linking_google(world):
+    c, db, fake = world
+    c.post("/v1/auth/signup", json={"email": "new.student@example.test", "password": PW, "birth_year": 1995})
+    with db.tx() as cur:
+        cur.execute("UPDATE accounts SET email_verified_at=datetime('now')")
+    _exchange(c, _login(c, fake))
+    assert c.post("/v1/auth/signin", json={"email": "new.student@example.test",
+                                           "password": PW}).status_code == 200
+
+
 def test_a_later_provider_on_an_already_linked_account_does_not_sign_other_devices_out(world):
     c, db, fake = world
     first = _exchange(c, _login(c, fake)).json()
@@ -243,7 +265,7 @@ def test_unverified_email_never_links_or_creates(world, claim):
     fake.next_claims = {"email_verified": claim}
     _, q = _start(c, fake)
     cb = _callback(c, q["state"][0])
-    assert cb.headers["location"] == "/#sso-error/email_unverified"
+    assert cb.headers["location"] == "/signin#sso-error/email_unverified"
     assert db.one("SELECT COUNT(*) n FROM sso_identities")["n"] == 0
     assert db.one("SELECT COUNT(*) n FROM accounts")["n"] == 1
     assert c.post("/v1/auth/signin", json={"email": "new.student@example.test", "password": PW}).status_code == 200
@@ -253,7 +275,7 @@ def test_missing_email_is_refused_even_when_verified(world):
     c, db, fake = world
     fake.next_claims = {"email": None}
     _, q = _start(c, fake)
-    assert _callback(c, q["state"][0]).headers["location"] == "/#sso-error/email_unverified"
+    assert _callback(c, q["state"][0]).headers["location"] == "/signin#sso-error/email_unverified"
     assert db.one("SELECT COUNT(*) n FROM accounts")["n"] == 0
 
 
@@ -264,7 +286,7 @@ def test_sso_only_account_cannot_sign_in_with_a_password_but_can_set_one_by_rese
     assert r.status_code == 401 and r.json()["code"] == "bad_credentials"
     assert c.post("/v1/auth/signin", json={"email": "new.student@example.test", "password": "!sso"}).status_code == 401
     assert c.post("/v1/auth/forgot", json={"email": "new.student@example.test"}).status_code == 200
-    token = re.search(r"/#reset/(pr1\.[\w.\-]+)",
+    token = re.search(r"/reset#(pr1\.[\w.\-]+)",
                       c.app.state.mailer.last(kind="password_reset")["body"]).group(1)
     assert c.post("/v1/auth/reset", json={"token": token, "new_password": "NowIHaveOne123"}).status_code == 200
     assert c.post("/v1/auth/signin", json={"email": "new.student@example.test",
@@ -349,7 +371,7 @@ def test_a_bad_id_token_in_the_flow_creates_nothing(world, how):
         "wrong_nonce": lambda cl: GOOD_KEY.sign({**cl, "nonce": "replayed"}),
     }[how]
     _, q = _start(c, fake)
-    assert _callback(c, q["state"][0]).headers["location"] == "/#sso-error/token"
+    assert _callback(c, q["state"][0]).headers["location"] == "/signin#sso-error/token"
     assert db.one("SELECT COUNT(*) n FROM accounts")["n"] == 0
     assert db.one("SELECT COUNT(*) n FROM sso_exchanges")["n"] == 0
 
@@ -359,7 +381,7 @@ def test_key_rotation_refetches_the_keys_once(world):
     old = Key("k-old")
     fake.jwks = {"keys": [old.jwk]}
     _, q0 = _start(c, fake)                                                    # primes the cache with k-old
-    assert _callback(c, q0["state"][0]).headers["location"] == "/#sso-error/token"
+    assert _callback(c, q0["state"][0]).headers["location"] == "/signin#sso-error/token"
     fake.fetches = 0
     fake.key = GOOD_KEY                                                         # provider now signs with k1
     fake.jwks = {"keys": [GOOD_KEY.jwk]}
@@ -371,22 +393,22 @@ def test_key_rotation_refetches_the_keys_once(world):
 def test_state_is_single_use(world):
     c, _, fake = world
     _, q = _start(c, fake)
-    assert _callback(c, q["state"][0]).headers["location"].startswith("/#sso/")
-    assert _callback(c, q["state"][0]).headers["location"] == "/#sso-error/state"
+    assert _callback(c, q["state"][0]).headers["location"].startswith("/signin#sso/")
+    assert _callback(c, q["state"][0]).headers["location"] == "/signin#sso-error/state"
 
 
 def test_unknown_expired_foreign_or_unbound_state_is_refused(world):
     c, db, fake = world
     _, q = _start(c, fake)
-    assert _callback(c, "made-up-state").headers["location"] == "/#sso-error/state"
+    assert _callback(c, "made-up-state").headers["location"] == "/signin#sso-error/state"
     c.cookies.clear()                                                          # a different browser
-    assert _callback(c, q["state"][0]).headers["location"] == "/#sso-error/state"
+    assert _callback(c, q["state"][0]).headers["location"] == "/signin#sso-error/state"
     _, q2 = _start(c, fake)
     with db.tx() as conn:
         conn.execute("UPDATE sso_states SET expires=?", (int(time.time()) - 5,))
-    assert _callback(c, q2["state"][0]).headers["location"] == "/#sso-error/state"
+    assert _callback(c, q2["state"][0]).headers["location"] == "/signin#sso-error/state"
     r = c.get("/v1/auth/sso/google/callback", params={"code": "x"}, follow_redirects=False)
-    assert r.headers["location"] == "/#sso-error/state"
+    assert r.headers["location"] == "/signin#sso-error/state"
     assert db.one("SELECT COUNT(*) n FROM accounts")["n"] == 0
 
 
@@ -398,7 +420,7 @@ def test_a_victims_browser_cannot_be_fed_an_attackers_callback(world):
     victim = TestClient(c.app, raise_server_exceptions=False)
     r = victim.get("/v1/auth/sso/google/callback", params={"code": "good-code", "state": q["state"][0]},
                    follow_redirects=False)
-    assert r.headers["location"] == "/#sso-error/state"
+    assert r.headers["location"] == "/signin#sso-error/state"
     assert db.one("SELECT COUNT(*) n FROM sso_exchanges")["n"] == 0
 
 
@@ -406,15 +428,15 @@ def test_state_from_one_provider_is_not_valid_for_another(world, monkeypatch):
     c, _, fake = world
     _, q = _start(c, fake)
     r = c.get("/v1/auth/sso/apple/callback", params={"code": "x", "state": q["state"][0]}, follow_redirects=False)
-    assert r.headers["location"] == "/#sso-error/unavailable"
+    assert r.headers["location"] == "/signin#sso-error/unavailable"
 
 
 def test_provider_error_and_cancel_are_reported_kindly(world):
     c, _, fake = world
     r = c.get("/v1/auth/sso/google/callback", params={"error": "access_denied"}, follow_redirects=False)
-    assert r.headers["location"] == "/#sso-error/cancelled"
+    assert r.headers["location"] == "/signin#sso-error/cancelled"
     r = c.get("/v1/auth/sso/google/callback", params={"error": "server_error"}, follow_redirects=False)
-    assert r.headers["location"] == "/#sso-error/provider"
+    assert r.headers["location"] == "/signin#sso-error/provider"
 
 
 def test_token_endpoint_failure_is_a_provider_error_and_creates_nothing(world):
@@ -424,14 +446,14 @@ def test_token_endpoint_failure_is_a_provider_error_and_creates_nothing(world):
         raise sso_mod.SSOError("provider", "token endpoint answered 400")
     fake.post_form = boom
     _, q = _start(c, fake)
-    assert _callback(c, q["state"][0]).headers["location"] == "/#sso-error/provider"
+    assert _callback(c, q["state"][0]).headers["location"] == "/signin#sso-error/provider"
     assert db.one("SELECT COUNT(*) n FROM accounts")["n"] == 0
 
 
 def test_exchange_code_is_single_use_expires_and_is_not_a_token(world):
     c, db, fake = world
     loc = _login(c, fake)
-    code = loc.split("/#sso/")[1]
+    code = loc.split("/signin#sso/")[1]
     assert "." not in code                                                  # it is not a bearer token
     assert _exchange(c, loc).status_code == 200
     r = _exchange(c, loc)
@@ -482,7 +504,7 @@ def test_apple_flow_uses_form_post_secure_cookie_and_a_signed_client_secret(appl
     cb = c.post("/v1/auth/sso/apple/callback", follow_redirects=False,
                 data={"code": "good-code", "state": q["state"][0],
                       "user": json.dumps({"name": {"firstName": "Asha", "lastName": "Rao"}})})
-    assert cb.status_code == 303 and cb.headers["location"].startswith("/#sso/")
+    assert cb.status_code == 303 and cb.headers["location"].startswith("/signin#sso/")
     j = _exchange(c, cb.headers["location"]).json()
     assert c.get("/v1/me", headers={"Authorization": "Bearer " + j["token"]}).json()["name"] == "Asha Rao"
     # the client_secret sent to Apple is an ES256 JWT with the documented claims, verifiable with the key
@@ -531,7 +553,7 @@ def test_erasure_removes_identities_and_exchanges_and_retention_purges_handshake
 def test_start_is_rate_limited_per_ip(world):
     c, _, fake = world
     seen = [c.get("/v1/auth/sso/google/start", follow_redirects=False) for _ in range(32)]
-    assert seen[0].status_code == 302 and seen[-1].headers["location"] == "/#sso-error/busy"
+    assert seen[0].status_code == 302 and seen[-1].headers["location"] == "/signin#sso-error/busy"
 
 
 # ---------------------------------------------------------------- Terms / Privacy acceptance for SSO sign-ups

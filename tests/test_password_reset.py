@@ -35,7 +35,7 @@ def _signup(client, email="stu@example.test"):
 def _token_from_mail(client, email="stu@example.test"):
     mail = client.app.state.mailer.last(to=email, kind="password_reset")
     assert mail, "no reset mail was sent"
-    return re.search(r"/#reset/(pr1\.[\w.\-]+)", mail["body"]).group(1)
+    return re.search(r"/reset#(pr1\.[\w.\-]+)", mail["body"]).group(1)
 
 
 def test_reset_flow_changes_password_and_ends_every_session(env):

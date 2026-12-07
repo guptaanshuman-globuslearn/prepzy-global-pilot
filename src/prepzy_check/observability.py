@@ -47,11 +47,14 @@ _BEARER = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=\-]{8,}")
 _QUERY_SECRET = re.compile(r"(?i)\b(token|code|key|secret|password|signature|sig|state|preview_id)=([^&\s\"']+)")
 _JWT = re.compile(r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}(?:\.[A-Za-z0-9_\-]*)?")
 _LONG_TOKEN = re.compile(r"\b[A-Za-z0-9_\-]{32,}\b")
+# the one-time links in emails: /reset#tok, /verify#tok, /guardian#tok, /signin#sso/code (and the old /#reset/tok)
+_LINK_TOKEN = re.compile(r"(/(?:reset|verify|guardian|signin)#|/#(?:reset|verify|guardian|sso)/)[^\s\"'<>]+")
 _STUDENT_TOKEN = re.compile(r"\bs_[0-9a-f]{16}\.\d+\.\d+\.[0-9a-f]+\.[0-9a-f]+\b")
 
 
 def scrub(text: str) -> str:
     """Remove anything that could identify a student or authenticate a request from a log line."""
+    text = _LINK_TOKEN.sub(lambda m: m.group(1) + "[token]", text)
     text = _STUDENT_TOKEN.sub("[token]", text)
     text = _BEARER.sub("Bearer [token]", text)
     text = _JWT.sub("[token]", text)

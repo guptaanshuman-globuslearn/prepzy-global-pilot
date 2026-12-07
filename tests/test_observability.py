@@ -222,6 +222,9 @@ def test_unhandled_errors_log_the_stack_but_not_the_exception_message(app, monke
     ("jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.sig_value_here", "eyJhbGci"),
     ("GET /x?token=abc123def&page=2", "abc123def"),
     ("link https://app.example/#verify/0123456789abcdef0123456789abcdef", "0123456789abcdef0123456789abcdef"),
+    ("link https://app.example/reset#pr1.short.tok", "pr1.short"),
+    ("link https://app.example/guardian#gc1.ab.cd", "gc1.ab"),
+    ("back to /signin#sso/abc123", "abc123"),
     ("callback?code=4/0AX4XfWh&state=zzz", "4/0AX4"),
 ])
 def test_scrub_removes_identifiers_and_credentials(raw, gone):

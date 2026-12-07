@@ -183,18 +183,19 @@ def client(tmp_path_factory):
     return TestClient(app)
 
 
-def test_app_csp_hashes_match_the_actual_inline_code(client):
-    r = client.get("/")
+@pytest.mark.parametrize("page,path", [("app.html", "/app"), ("app.html", "/signin"), ("landing.html", "/")])
+def test_pages_carry_no_inline_code_and_a_strict_csp(client, page, path):
+    """The app shell and the landing page load only same-origin files, so their policy needs no hashes and
+    no 'unsafe-inline' for scripts or style elements."""
+    r = client.get(path)
+    assert r.status_code == 200
     csp = r.headers["content-security-policy"]
     parsed = _Inline()
-    parsed.feed((WEB / "app.html").read_text(encoding="utf-8"))
-    assert len(parsed.scripts) == 1 and len(parsed.styles) == 1       # the page's one script and one stylesheet
+    parsed.feed((WEB / page).read_text(encoding="utf-8"))
+    assert parsed.scripts == [] and parsed.styles == [] and parsed.event_attrs == []
     script_src = [d for d in csp.split("; ") if d.startswith("script-src ")][0]
-    style_elem = [d for d in csp.split("; ") if d.startswith("style-src-elem ")][0]
-    assert _sha(parsed.scripts[0]) in script_src and _sha(parsed.styles[0]) in style_elem
     assert "'unsafe-inline'" not in script_src and "'unsafe-eval'" not in csp
-    for must in ("frame-ancestors 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
-                 "default-src 'self'", "style-src-attr 'unsafe-inline'"):
+    for must in ("frame-ancestors 'none'", "object-src 'none'", "default-src 'self'"):
         assert must in csp
 
 

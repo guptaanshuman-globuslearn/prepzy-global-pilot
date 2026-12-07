@@ -4,15 +4,15 @@ Until v0.14 `POST /v1/auth/signup` answered "an account with this email exists" 
 registered address, so anyone could test whether a given person studies with Prepzy, and no
 address was ever confirmed. v0.15 adds two sign-up modes:
 
-  verify   (default when PREPZY_ENV=production, or PREPZY_SIGNUP_MODE=verify)
+  verify   (PREPZY_SIGNUP_MODE=verify)
            Sign-up never creates an account and never says whether the address is registered.
            The reply is always 202 "check your email". A new address receives a link; spending
            it (POST /v1/auth/verify-email) creates the account, marks the address verified and
            signs the student in. A registered address instead receives "someone tried to sign
            up with your email: sign in or reset your password". The password is hashed before
            it is stored with the pending sign-up, which expires after PENDING_HOURS.
-  instant  (development and tests): the v0.14 behaviour, plus a verification link the student
-           can request from inside the app (POST /v1/auth/verify-email/resend).
+  instant  (the default): the account is created and signed in at once; a confirmation link is emailed in
+           the background and can be requested again from Settings (POST /v1/auth/verify-email/resend).
 
 Tokens are 256-bit random values; only their SHA-256 is stored. A link works once.
 """
@@ -46,11 +46,14 @@ class LinkInvalid(ValueError):
 
 
 def mode(env: dict | None = None) -> str:
+    """`instant` by default everywhere (product decision, Dec 2026): the account is created and signed in at
+    once and a confirmation link is emailed in the background, so nobody waits on their inbox to start.
+    PREPZY_SIGNUP_MODE=verify restores the email-first, enumeration-proof sign-up."""
     env = env if env is not None else os.environ
     m = env.get("PREPZY_SIGNUP_MODE")
     if m in {"verify", "instant"}:
         return m
-    return "verify" if env.get("PREPZY_ENV") == "production" else "instant"
+    return "instant"
 
 
 def _h(token: str) -> str:

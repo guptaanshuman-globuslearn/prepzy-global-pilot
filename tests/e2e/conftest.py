@@ -129,7 +129,9 @@ def live_server(server_app):
 def browser():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        # PREPZY_E2E_CHANNEL=msedge (or chrome) uses an installed browser instead of Playwright's own Chromium
+        channel = os.environ.get("PREPZY_E2E_CHANNEL") or None
+        b = p.chromium.launch(channel=channel)
         yield b
         b.close()
 
@@ -240,13 +242,13 @@ def call(live_server, token, method, path, body=None):
         return json.loads(r.read() or b"null")
 
 
-def sign_in(pg, live_server, account, *, exam="sat_math", tour_seen=True, route="#home"):
-    """Open the app already signed in as `account` (tokens in localStorage, as the app itself stores them)."""
+def sign_in(pg, live_server, account, *, exam="sat_math", route="/app"):
+    """Open the web app already signed in as `account`. The app keeps the refresh token in localStorage (pz_rt)
+    and the access token in sessionStorage (pz_at), exactly as it does after a real sign-in."""
     pg.goto(live_server + "/favicon.ico")
-    pg.evaluate("""([t, r, exam, id, seen]) => { localStorage.setItem('pz_token', t); if (r) localStorage.setItem('pz_refresh', r);
-        localStorage.setItem('pz_exam', exam); if (seen) localStorage.setItem('pz_tour_' + id, '1'); }""",
-                [account["token"], account.get("refresh_token"), exam, account.get("student_id"), tour_seen])
-    pg.goto(live_server + "/" + route)
+    pg.evaluate("""([t, r, exam]) => { sessionStorage.setItem('pz_at', t); if (r) localStorage.setItem('pz_rt', r);
+        localStorage.setItem('pz_exam', exam); }""", [account["token"], account.get("refresh_token"), exam])
+    pg.goto(live_server + route)
 
 
 def no_horizontal_overflow(pg) -> bool:

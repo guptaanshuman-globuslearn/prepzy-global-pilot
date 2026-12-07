@@ -335,7 +335,7 @@ class Billing:
                 "line_items[0][price_data][currency]": currency.lower(),
                 "line_items[0][price_data][unit_amount]": str(amount),
                 "line_items[0][price_data][product_data][name]": f"Prepzy {plan.name}",
-                "success_url": f"{base}/#paid", "cancel_url": f"{base}/#plans"}
+                "success_url": f"{base}/app/settings?paid=1#plan", "cancel_url": f"{base}/app/settings#plan"}
         r = self._http.post("https://api.stripe.com/v1/checkout/sessions", data=form,
                             headers={"Authorization": f"Bearer {key}",
                                      "Idempotency-Key": ref})

@@ -509,13 +509,13 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
                 if outcome == "new":
                     mailer.send(email, "Finish creating your Prepzy account",
                                 f"Open this link within {verify_mod.PENDING_HOURS} hours to confirm your email and "
-                                f"finish signing up:\n{mailer.public_url()}/#verify/{token}\n\nIf you did not try "
+                                f"finish signing up:\n{mailer.public_url()}/verify#{token}\n\nIf you did not try "
                                 f"to sign up, ignore this email and no account will be created.", kind="verify_signup")
                 else:
                     mailer.send(email, "Someone tried to sign up with your email",
                                 "Someone (perhaps you) tried to create a new Prepzy account with this address, "
                                 "but you already have one. Sign in instead, or use 'Forgot password' on the sign-in "
-                                f"screen:\n{mailer.public_url()}/#signin\n\nIf this was not you, no action is needed.",
+                                f"screen:\n{mailer.public_url()}/signin\n\nIf this was not you, no action is needed.",
                                 kind="signup_existing")
             return JSONResponse(status_code=202, content=verify_mod.CHECK_EMAIL)
         try:
@@ -530,6 +530,16 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
                                   "signup_checkbox")      # a possible minor's tick is never recorded as a yes
         analytics.safe(out["student_id"], "signup", {"method": "password"})
         funnel.safe(out["student_id"], "signup", {"method": "password"})
+        try:      # a confirmation link, in the background: the student is already in and never waits for it
+            started = verifier.start_verify(out["student_id"])
+            if started:
+                v_email, v_token = started
+                mailer.send(v_email, "Confirm your Prepzy email",
+                            f"Welcome to Prepzy. Confirm this address so you can always get back into your account "
+                            f"(the link works for {verify_mod.PENDING_HOURS} hours):\n"
+                            f"{mailer.public_url()}/verify#{v_token}", kind="verify_email")
+        except Exception:                     # noqa: BLE001 - mail trouble never blocks sign-up
+            logging.getLogger("prepzy.auth").exception("could not send the confirmation email")
         return out
 
     @r.post("/v1/auth/verify-email")
@@ -568,7 +578,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
             email, token = started
             mailer.send(email, "Confirm your Prepzy email",
                         f"Open this link within {verify_mod.PENDING_HOURS} hours to confirm this address:\n"
-                        f"{mailer.public_url()}/#verify/{token}", kind="verify_email")
+                        f"{mailer.public_url()}/verify#{token}", kind="verify_email")
         return {"sent": bool(started), "email_verified": not started and verifier.verified(s)}
 
     @r.post("/v1/auth/signin")
@@ -605,7 +615,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         accounts.record_failure(email_key)
         token = None if throttled else accounts.request_reset(email)
         if token:
-            link = f"{mailer.public_url()}/#reset/{token}"
+            link = f"{mailer.public_url()}/reset#{token}"
             mailer.send(email, "Reset your Prepzy password",
                         f"Someone asked to reset the password for this Prepzy account.\n\n"
                         f"Open this link within {RESET_LINK_MINUTES} minutes to choose a new one:\n"
@@ -633,7 +643,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
 
     # ------------------------------------------------------------ single sign-on (sso.py)
     def sso_back(fragment: str, clear_cookie: bool = True) -> RedirectResponse:
-        resp = RedirectResponse(url="/#" + fragment, status_code=303,
+        resp = RedirectResponse(url="/signin#" + fragment, status_code=303,
                                 headers={"Cache-Control": "no-store"})
         if clear_cookie:
             resp.delete_cookie("pz_sso", path="/v1/auth/sso")
@@ -834,7 +844,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         token, email, first = guardian.request(s, body.guardian_email)
         accounts.record_failure(ip_key)
         accounts.record_failure("guardian-req:" + s)
-        link = f"{mailer.public_url()}/#guardian/{token}"
+        link = f"{mailer.public_url()}/guardian#{token}"
         who = first or "A student"
         mailer.send(email, "Please review a Prepzy account approval request",
                     f"{who} has asked you, as their parent or guardian, to approve the optional AI "
@@ -872,7 +882,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
             mailer.send(row["guardian_email"], "Prepzy approval recorded",
                         "You approved the optional AI features of a Prepzy student account.\n\n"
                         "You can withdraw that approval at any time, and the features switch off at "
-                        f"once, with this link:\n{mailer.public_url()}/#guardian/{revoke_token}\n",
+                        f"once, with this link:\n{mailer.public_url()}/guardian#{revoke_token}\n",
                         kind="guardian_confirmed")
         return {"approved": True}
 

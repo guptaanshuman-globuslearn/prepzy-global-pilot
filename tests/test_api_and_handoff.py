@@ -64,12 +64,11 @@ def test_errors_are_clear():
 
 
 def test_web_page_is_served():
-    r = client.get("/")                       # v0.9: the student app
+    r = client.get("/")                       # Dec 2026: the landing page
+    assert r.status_code == 200 and "Struggling with" in r.text
+    r = client.get("/check")                  # legacy URL moves to practice in the web app
     assert r.status_code == 200 and "<title>Prepzy</title>" in r.text
-    r = client.get("/check")                  # legacy URL redirects to the authenticated student app
-    assert r.status_code == 200 and "<title>Prepzy</title>" in r.text
-    assert r.history and r.history[0].status_code == 307
-    assert "/#check" in r.history[0].headers["location"]
+    assert r.history and r.history[0].headers["location"] == "/app/practice"
 
 
 def test_english_endpoint_abstains_before_uncalibrated_model_call():

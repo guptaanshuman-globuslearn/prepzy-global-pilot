@@ -56,11 +56,68 @@ def admin_csp(html: str) -> str:
         "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"])
 
 
+# The student app shell (web/app.html) is one page for every app URL; the router in
+# web/static/js/app/main.js draws the right screen. Its scripts and styles are files under /static (no
+# inline script or style), so its CSP needs no hashes: 'self' plus the one payment provider it may load.
+APP_SHELL_PATHS = ("/app", "/signin", "/signup", "/forgot", "/reset", "/verify", "/guardian")
+APP_CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' https://checkout.razorpay.com",
+    "style-src 'self'",
+    "style-src-attr 'unsafe-inline'",          # Razorpay's checkout sets inline styles on the elements it adds
+    "font-src 'self'",
+    "img-src 'self' data: blob:",
+    "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com",
+    "frame-src https://checkout.razorpay.com https://api.razorpay.com",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+])
+STATIC_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+                ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp",
+                ".woff2": "font/woff2"}
+
+
+def static_files(web_dir: Path) -> dict[str, Path]:
+    """Every file under web/static that may be served, keyed by its URL path below /static/. An allowlist
+    built once at start-up: a request can never name a path outside it (no path joins on user input)."""
+    root = web_dir / "static"
+    if not root.is_dir():
+        return {}
+    return {p.relative_to(root).as_posix(): p for p in root.rglob("*")
+            if p.is_file() and p.suffix in STATIC_TYPES}
+
+
 def build_web_router(web_dir: Path, env=None) -> APIRouter:
     env = env if env is not None else os.environ
     r = APIRouter()
     icons = {p.name for p in (web_dir / "icons").glob("*") if p.suffix in (".png", ".svg")}
     fonts = {p.name for p in (web_dir / "fonts").glob("*") if p.suffix in (".woff2", ".txt")}
+    statics = static_files(web_dir)
+    shell_file = web_dir / "app.html"
+
+    def shell() -> Response:
+        return FileResponse(shell_file, media_type="text/html; charset=utf-8",
+                            headers={**NO_CACHE, "Content-Security-Policy": APP_CSP,
+                                     "X-Robots-Tag": "noindex, nofollow"})
+
+    for path in APP_SHELL_PATHS:
+        r.add_api_route(path, shell, methods=["GET", "HEAD"], include_in_schema=False)
+
+    @r.api_route("/app/{rest:path}", methods=["GET", "HEAD"], include_in_schema=False)
+    def app_deep(rest: str) -> Response:
+        return shell()
+
+    @r.get("/static/{path:path}", include_in_schema=False)
+    def static(path: str) -> FileResponse:
+        f = statics.get(path)
+        if f is None:
+            raise ApiError(404, "not_found", "unknown file")
+        # no-cache: the browser revalidates (ETag / Last-Modified), so a deploy is picked up at once
+        return FileResponse(f, media_type=STATIC_TYPES[f.suffix], headers=NO_CACHE)
 
     @r.get("/manifest.webmanifest", include_in_schema=False)
     def manifest() -> FileResponse:

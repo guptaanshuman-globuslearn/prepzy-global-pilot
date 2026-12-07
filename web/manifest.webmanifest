@@ -1,12 +1,12 @@
 {
   "id": "/",
-  "name": "Prepzy Global",
+  "name": "Prepzy",
   "short_name": "Prepzy",
-  "description": "Adaptive practice, timed mock exams and a mistake-fixing loop for SAT Math, GRE Quant and GMAT Quant, with more exams coming.",
-  "start_url": "/?source=pwa",
+  "description": "Your maths plan for the SAT, GRE and GMAT: practice, timed mocks, and the exact line where your working goes wrong.",
+  "start_url": "/app?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F6F8FB",
+  "background_color": "#FBFAF6",
   "theme_color": "#1C2541",
   "lang": "en",
   "dir": "ltr",
@@ -19,8 +19,8 @@
     {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Practice", "short_name": "Practice", "url": "/#practice", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
-    {"name": "Mock exams", "short_name": "Mocks", "url": "/#mocks", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
-    {"name": "Fix my mistakes", "short_name": "Mistakes", "url": "/#notebook", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+    {"name": "Practice", "short_name": "Practice", "url": "/app/practice", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Mock exams", "short_name": "Mocks", "url": "/app/mocks", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Fix my mistakes", "short_name": "Mistakes", "url": "/app/mistakes", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }

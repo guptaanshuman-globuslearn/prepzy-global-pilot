@@ -8,15 +8,17 @@
  *   3. A response is stored only if it is a plain 200, same-origin, and not `no-store` / `private`.
  *   4. A request that carries credentials (an Authorization header) is never cached.
  *   5. Signing out sends {type:"CLEAR"} and every cache is deleted.
- * Offline, a page navigation is answered with the cached app shell: the shell contains no student data
- * and shows its own "you are offline" state when its API calls fail.
+ * Offline, a navigation inside the app (/app, /app/..., the sign-in pages) is answered with the cached app shell
+ * (/app): the shell contains no student data and shows its own "you are offline" state when its API calls fail.
+ * Any other page (the landing page, legal pages) falls back to /offline.html.
  */
 "use strict";
-const SW_VERSION = "prepzy-shell-v1";   // the name is in the privacy notice (site_legal.py); a changed SHELL list re-installs anyway
-const SHELL = ["/", "/offline.html", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png",
-  "/icons/icon-512.png", "/icons/favicon-32.png",
-  "/fonts/atkinson-hyperlegible-latin-400-normal.woff2", "/fonts/atkinson-hyperlegible-latin-700-normal.woff2",
-  "/fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2", "/fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2"];
+const SW_VERSION = "prepzy-shell-v2";   // the name is in the privacy notice (site_legal.py); a changed SHELL list re-installs anyway
+const SHELL = ["/app", "/offline.html", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png",
+  "/icons/icon-512.png", "/icons/favicon-32.png", "/fonts/inter-var.woff2", "/fonts/instrument-serif.woff2",
+  "/fonts/instrument-serif-italic.woff2",
+  "/static/css/base.css", "/static/css/app.css"];
+const APP_PAGES = /^\/(app(\/.*)?|signin|signup|forgot|reset|verify|guardian)$/;
 const ALLOW = new Set(SHELL);
 
 function cacheable(request, url) {
@@ -51,13 +53,14 @@ self.addEventListener("fetch", (event) => {
   if (url.origin === self.location.origin && url.pathname.startsWith("/v1/")) return;   // rule 1: hands off
   if (request.method !== "GET") return;
   if (request.mode === "navigate" && url.origin === self.location.origin) {
+    const inApp = APP_PAGES.test(url.pathname);
     event.respondWith(fetch(request).then((r) => {
-      if (url.pathname === "/" && storable(r) && !request.headers.get("Authorization")) {
+      if (url.pathname === "/app" && storable(r) && !request.headers.get("Authorization")) {
         const copy = r.clone();
-        caches.open(SW_VERSION).then((c) => c.put("/", copy));
+        caches.open(SW_VERSION).then((c) => c.put("/app", copy));
       }
       return r;
-    }).catch(() => caches.open(SW_VERSION).then((c) => c.match("/").then((hit) => hit || c.match("/offline.html")))
+    }).catch(() => caches.open(SW_VERSION).then((c) => (inApp ? c.match("/app") : Promise.resolve(null)).then((hit) => hit || c.match("/offline.html")))
       .then((hit) => hit || new Response("You are offline.", {status: 503, headers: {"Content-Type": "text/plain"}}))));
     return;
   }
@@ -67,4 +70,4 @@ self.addEventListener("fetch", (event) => {
     return hit || fresh;                                   // cache first, refreshed in the background
   })));
 });
-if (typeof module !== "undefined") module.exports = {cacheable, storable, SHELL, SW_VERSION};
+if (typeof module !== "undefined") module.exports = {cacheable, storable, SHELL, SW_VERSION, APP_PAGES};

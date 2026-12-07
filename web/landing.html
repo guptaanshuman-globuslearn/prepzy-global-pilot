@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prepzy — Stop repeating the same maths mistakes | SAT, GRE &amp; GMAT</title>
+<meta name="description" content="Prepzy finds the exact line where your maths goes wrong, explains why, and drills that mistake on fresh questions until it's gone. Built for SAT Math, GRE Quant and GMAT Quant.">
+<link rel="canonical" href="/">
+<meta name="theme-color" content="#fbfaf6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prepzy">
+<meta property="og:title" content="Struggling with maths? Prepzy finds the exact line you went wrong.">
+<meta property="og:description" content="Practise, take timed mocks, see the first wrong step in your own working, and beat that mistake for good. SAT Math, GRE Quant, GMAT Quant.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/landing.css">
+<script src="/static/js/landing.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Prepzy home">
+      <svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="113" fill="#1C2541"/><rect x="157.7" y="127" width="61.4" height="258" fill="#FFE66D"/><rect x="157.7" y="127" width="113.7" height="153.6" fill="#FFE66D"/><path d="M271.4 127A76.8 76.8 0 0 1 271.4 280.6Z" fill="#FFE66D"/><rect x="219.1" y="170" width="46.1" height="67.6" fill="#1C2541"/><path d="M265.2 170A33.8 33.8 0 0 1 265.2 237.6Z" fill="#1C2541"/></svg>
+      <span>Prepzy</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#exams">Exams</a>
+      <a href="#why">Why Prepzy</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="/signin">Sign in</a>
+      <a class="btn btn-primary" href="/signup">Start free</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#how">How it works</a><a href="#try">Try it</a><a href="#exams">Exams</a><a href="#why">Why Prepzy</a><a href="#pricing">Pricing</a>
+    <div class="mobile-menu-cta"><a class="btn btn-block" href="/signin">Sign in</a><a class="btn btn-primary btn-block" href="/signup">Start free</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ hero -->
+  <section class="hero">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Maths prep for SAT · GRE · GMAT</p>
+        <h1 class="display hero-title">Struggling with <em>maths?</em></h1>
+        <p class="hero-sub">You don't need more questions. You need to stop making the <span class="hl">same mistake</span> again and again. Prepzy finds the exact line where your working goes wrong, shows you why, and drills it on fresh questions until it's gone.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/signup">Start learning with Prepzy
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="hero-trust" aria-label="Highlights">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free to start, no card</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every verdict checked by code</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real exam timing</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="Example: Prepzy checking a student's working">
+        <div class="sheet" id="hero-sheet">
+          <div class="sheet-head">
+            <span class="pill">SAT Math · Linear equations</span>
+            <span class="sheet-status" id="hero-status"><span class="pulse"></span>Checking your steps…</span>
+          </div>
+          <p class="sheet-q">If 3x + 5 = 20, what is the value of x?</p>
+          <ol class="sheet-lines">
+            <li data-i="1"><span class="ln">1</span><span class="m">3x + 5 = 20</span><span class="tick ok" aria-label="proven">✓</span></li>
+            <li data-i="2" class="is-wrong"><span class="ln">2</span><span class="m"><span class="mark">3x = 20 + 5</span></span><span class="tick bad" aria-label="first wrong step">✕</span></li>
+            <li data-i="3"><span class="ln">3</span><span class="m">x = 25/3</span><span class="tick dim" aria-label="follows from line 2">·</span></li>
+          </ol>
+          <div class="sheet-verdict" id="hero-verdict">
+            <p class="v-title"><b>Line 2 is where it breaks.</b> +5 moved across the = sign but kept its sign.</p>
+            <p class="v-fix">Fix: <span class="mono">3x = 20 − 5 = 15</span>, so <span class="mono">x = 5</span>.</p>
+            <div class="v-next"><span class="pill pill-hl">Mistake pattern: sign when moving a term</span><span class="pill">2 fresh questions to beat it →</span></div>
+          </div>
+        </div>
+        <div class="float-card fc-1" aria-hidden="true"><span class="fc-k">Mastered</span><span class="fc-v">Sign errors <b>✓</b></span></div>
+        <div class="float-card fc-2" aria-hidden="true"><span class="fc-k">Test day</span><span class="fc-v">43 days · on track</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ problem -->
+  <section class="band band-problem">
+    <div class="wrap">
+      <h2 class="display h2c">The real reason your score is stuck.</h2>
+      <div class="problem-grid">
+        <div class="problem"><span class="pn">01</span><p>You get a question wrong, read the solution, think <em>“oh, right”</em>…</p></div>
+        <div class="problem"><span class="pn">02</span><p>…and make the exact same slip next week, on a question that looks different.</p></div>
+        <div class="problem"><span class="pn">03</span><p>More practice doesn't fix it, because nobody ever showed you <b>which line</b> of your thinking broke.</p></div>
+      </div>
+      <p class="problem-out">Prepzy is built around one idea: <span class="hl">find the mistake, fix the mistake, prove it's fixed.</span></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ how it works -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2 class="display h2">One loop. Every mistake you make goes through it.</h2>
+        <p class="lead">No endless menus and no random quizzes. Prepzy runs one clear path from where you are to the score you want.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-n">1</div>
+          <h3>Set your goal, get a plan</h3>
+          <p>Pick SAT, GRE or GMAT, your test date and target. A short diagnostic finds your gaps, and you get a day-by-day plan.</p>
+          <div class="step-art art-plan" aria-hidden="true"><div><b>Today</b><span>Fix 1 mistake · 6 min</span></div><div><b>Tue</b><span>Quadratics practice</span></div><div><b>Sat</b><span>Timed mock</span></div></div>
+        </li>
+        <li class="step">
+          <div class="step-n">2</div>
+          <h3>Practise and take real mocks</h3>
+          <p>Adaptive practice that targets your weakest, highest-value skills. Mocks run on the real exam's timing and format.</p>
+          <div class="step-art art-timer" aria-hidden="true"><span class="t">34:12</span><span class="bar"><i></i></span><span class="tiny">Module 1 · Q 9 of 22</span></div>
+        </li>
+        <li class="step">
+          <div class="step-n">3</div>
+          <h3>See exactly where it broke</h3>
+          <p>Got one wrong? Write your steps and Prepzy marks the <b>first line that is provably wrong</b>, then names the mistake behind it.</p>
+          <div class="step-art art-lines" aria-hidden="true"><span>2x − 6 = 10</span><span class="bad"><i>2x = 4</i></span><span class="dim">x = 2</span></div>
+        </li>
+        <li class="step">
+          <div class="step-n">4</div>
+          <h3>Beat it for good</h3>
+          <p>Solve it step by step with hints, then fresh “twin” questions, a delayed review and a transfer question. Only then is it mastered.</p>
+          <div class="step-art art-track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><span>Review in 2 days</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ interactive demo -->
+  <section class="section section-ink" id="try">
+    <div class="wrap try-in">
+      <div class="try-copy">
+        <p class="kicker kicker-hl">Try it now</p>
+        <h2 class="display h2">Can you spot the wrong line?</h2>
+        <p class="lead">Tap the line you think is wrong, then see what Prepzy's checker found. These are recorded examples from the real checker; inside the app, it checks your own working.</p>
+        <div class="seg" role="tablist" aria-label="Choose an exam">
+          <button role="tab" type="button" aria-selected="true" data-demo="sat">SAT</button>
+          <button role="tab" type="button" aria-selected="false" data-demo="gre">GRE</button>
+          <button role="tab" type="button" aria-selected="false" data-demo="gmat">GMAT</button>
+        </div>
+      </div>
+      <div class="demo card" id="demo" aria-live="polite">
+        <noscript><p class="muted">Turn on JavaScript to try the example.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ mistake journey -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Your mistakes notebook</p>
+        <h2 class="display h2">“Fixed” means proven, not “I read the explanation.”</h2>
+        <p class="lead">Every mistake becomes a named pattern that Prepzy tracks until you've beaten it on questions you've never seen. If it comes back, it reopens.</p>
+      </div>
+      <div class="journey" role="list">
+        <div class="j-card" role="listitem"><span class="j-tag pill pill-bad">Spotted</span><h3>Found in your working</h3><p>Named only with proof: a wrong step, or the same slip on two different questions.</p></div>
+        <div class="j-card" role="listitem"><span class="j-tag pill pill-hl">Practising</span><h3>Two fresh twins</h3><p>New questions that set the same trap. Solve two in a row, on your own.</p></div>
+        <div class="j-card" role="listitem"><span class="j-tag pill pill-info">Review</span><h3>Come back later</h3><p>A spaced review a few days on, so it sticks beyond today's session.</p></div>
+        <div class="j-card" role="listitem"><span class="j-tag pill">Transfer</span><h3>New context</h3><p>Same skill, different kind of question. Proves you understand it, not that you memorised it.</p></div>
+        <div class="j-card j-win" role="listitem"><span class="j-tag pill pill-ok">Mastered</span><h3>Gone for good</h3><p>One less thing costing you points on test day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ exams -->
+  <section class="section section-paper" id="exams">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Exams</p>
+        <h2 class="display h2">Built for the maths section of your exam.</h2>
+        <p class="lead">Questions written to each exam's published blueprint, with each test's real format, timing and tools.</p>
+      </div>
+      <div class="exams">
+        <article class="exam">
+          <div class="exam-top"><span class="exam-badge">SAT</span><span class="pill">Digital SAT</span></div>
+          <h3>SAT Math</h3>
+          <ul><li>2 modules · 22 questions · 35 min each</li><li>Module 2 adapts to your Module 1</li><li>Algebra, Advanced Math, Data, Geometry &amp; Trig</li></ul>
+          <a class="btn btn-block" href="/signup?exam=sat_math">Prep for the SAT</a>
+        </article>
+        <article class="exam">
+          <div class="exam-top"><span class="exam-badge">GRE</span><span class="pill">GRE General Test</span></div>
+          <h3>GRE Quant</h3>
+          <ul><li>12 questions in 21 min, then 15 in 26</li><li>Quantitative Comparison, numeric entry, select-all</li><li>Arithmetic, Algebra, Geometry, Data Analysis</li></ul>
+          <a class="btn btn-block" href="/signup?exam=gre_quant">Prep for the GRE</a>
+        </article>
+        <article class="exam">
+          <div class="exam-top"><span class="exam-badge">GMAT</span><span class="pill">GMAT Focus</span></div>
+          <h3>GMAT Quant</h3>
+          <ul><li>21 questions in 45 minutes</li><li>Answered in order, up to 3 answer changes</li><li>Algebra, Arithmetic, word problems</li></ul>
+          <a class="btn btn-block" href="/signup?exam=gmat_quant">Prep for the GMAT</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ why -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Why Prepzy</p>
+        <h2 class="display h2">Why not just ask a chatbot?</h2>
+        <p class="lead">An AI chat will explain a wrong answer with total confidence and forget you tomorrow. Prepzy is built so you can trust it, and it remembers.</p>
+      </div>
+      <div class="compare card" role="table" aria-label="Prepzy compared with an AI chatbot and a question bank">
+        <div class="c-row c-head" role="row"><span role="columnheader"></span><span role="columnheader" class="c-us">Prepzy</span><span role="columnheader">AI chatbot</span><span role="columnheader">Question bank</span></div>
+        <div class="c-row" role="row"><span role="rowheader">Marks the exact line your working went wrong</span><span role="cell" class="y">Yes</span><span role="cell" class="m">Sometimes</span><span role="cell" class="n">No</span></div>
+        <div class="c-row" role="row"><span role="rowheader">Answers and verdicts proven by code</span><span role="cell" class="y">Yes</span><span role="cell" class="n">No</span><span role="cell" class="m">Answer key only</span></div>
+        <div class="c-row" role="row"><span role="rowheader">Says “I can't prove this” instead of guessing</span><span role="cell" class="y">Yes</span><span role="cell" class="n">Rarely</span><span role="cell" class="n">No</span></div>
+        <div class="c-row" role="row"><span role="rowheader">Remembers every mistake you make</span><span role="cell" class="y">Yes</span><span role="cell" class="n">No</span><span role="cell" class="n">No</span></div>
+        <div class="c-row" role="row"><span role="rowheader">Proves a mistake is fixed on new questions</span><span role="cell" class="y">Yes</span><span role="cell" class="n">No</span><span role="cell" class="n">No</span></div>
+        <div class="c-row" role="row"><span role="rowheader">Real exam timing and format</span><span role="cell" class="y">Yes</span><span role="cell" class="n">No</span><span role="cell" class="m">Some</span></div>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.4 8.4 8 9 4.6-.6 8-4.4 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Never confidently wrong</h3><p>A step is only called wrong when the maths engine proves it. If it can't prove something, it says so.</p></div>
+        <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><h3>Tells you what to do next</h3><p>A daily plan from your test date, your gaps and your due reviews. Open the app and press start.</p></div>
+        <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5m0 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m8 14 3-3 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Honest about your score</h3><p>Score estimates always come with a range. No made-up predictions, no official-score claims.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ pricing -->
+  <section class="section section-paper" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Pricing</p>
+        <h2 class="display h2">Start free. Upgrade when it's working for you.</h2>
+        <p class="lead">One-time passes, no auto-renewing subscription.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price"><span class="amt">₹0</span><span class="per">forever</span></p>
+          <ul><li>Your personal study plan</li><li>15 practice questions a day</li><li>1 timed section a day</li><li>Step-by-step mistake fixing</li><li>Mistakes notebook</li></ul>
+          <a class="btn btn-block" href="/signup">Start free</a>
+        </article>
+        <article class="plan plan-pop">
+          <span class="plan-flag">Most popular</span>
+          <h3>3-month pass</h3>
+          <p class="price"><span class="amt" data-price-inr="₹1,799" data-price-usd="$35">₹1,799</span><span class="per">one time · 90 days</span></p>
+          <ul><li>Everything in Free</li><li>Unlimited adaptive practice</li><li>Unlimited timed mocks</li><li>Twin questions for every mistake</li><li>Best for a full prep cycle</li></ul>
+          <a class="btn btn-primary btn-block" href="/signup?plan=pass_quarter">Get the 3-month pass</a>
+        </article>
+        <article class="plan">
+          <h3>1-month pass</h3>
+          <p class="price"><span class="amt" data-price-inr="₹699" data-price-usd="$14">₹699</span><span class="per">one time · 30 days</span></p>
+          <ul><li>Everything in Free</li><li>Unlimited adaptive practice</li><li>Unlimited timed mocks</li><li>Twin questions for every mistake</li></ul>
+          <a class="btn btn-block" href="/signup?plan=pass_month">Get the 1-month pass</a>
+        </article>
+      </div>
+      <p class="tiny muted center">Prices in INR for India and USD elsewhere. <button type="button" class="linkbtn" id="cur-toggle">Show USD</button></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ faq -->
+  <section class="section" id="faq">
+    <div class="wrap faq-in">
+      <div class="sec-head left">
+        <p class="kicker">FAQ</p>
+        <h2 class="display h2">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Which exams does Prepzy cover?</summary><p>The maths sections of the SAT (SAT Math), the GRE (Quantitative Reasoning) and the GMAT (Quantitative Reasoning). We focus on maths only, so we can do it properly.</p></details>
+        <details><summary>How does Prepzy know which line is wrong?</summary><p>You write your working one step per line. A maths engine checks whether each line really follows from the one before it, and compares your answer with a key that was itself checked by code. A line is only marked wrong when it is proven wrong; otherwise Prepzy tells you it couldn't prove it.</p></details>
+        <details><summary>Is this an AI chatbot?</summary><p>No. There is no open chat box. Answers, verdicts and scores are decided by code. That is why Prepzy can say “this line is wrong” without guessing.</p></details>
+        <details><summary>Will Prepzy predict my official score?</summary><p>No one can honestly do that. Prepzy gives a practice estimate with a range from your answers, and the range narrows as you practise. It is not an official score.</p></details>
+        <details><summary>I'm under 18. Can I use Prepzy?</summary><p>Yes. Some features need a parent or guardian's approval if you are under 18, and Prepzy asks for it during setup. Students under 13 never have their data sent to any outside AI service.</p></details>
+        <details><summary>Is Prepzy affiliated with the College Board, ETS or GMAC?</summary><p>No. All questions are original and written in the style of each exam. SAT is a trademark of the College Board; GRE is a trademark of ETS; GMAT is a trademark of GMAC. None of them endorse Prepzy.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ final cta -->
+  <section class="final">
+    <div class="wrap final-in">
+      <h2 class="display">Your next mistake is <em>your next point.</em></h2>
+      <p>Set your goal in two minutes and fix your first mistake today.</p>
+      <div class="final-actions">
+        <a class="btn btn-hl btn-lg" href="/signup">Start learning with Prepzy</a>
+        <a class="btn btn-lg btn-on-ink" href="/signin">I have an account</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="113" fill="#1C2541"/><rect x="157.7" y="127" width="61.4" height="258" fill="#FFE66D"/><rect x="157.7" y="127" width="113.7" height="153.6" fill="#FFE66D"/><path d="M271.4 127A76.8 76.8 0 0 1 271.4 280.6Z" fill="#FFE66D"/><rect x="219.1" y="170" width="46.1" height="67.6" fill="#1C2541"/><path d="M265.2 170A33.8 33.8 0 0 1 265.2 237.6Z" fill="#1C2541"/></svg><span>Prepzy</span></a>
+      <p class="small muted">Find the mistake. Fix the mistake. Prove it's fixed.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h4>Product</h4><a href="#how">How it works</a><a href="#exams">Exams</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <div><h4>Account</h4><a href="/signup">Create account</a><a href="/signin">Sign in</a><a href="/forgot">Reset password</a></div>
+      <div><h4>Legal</h4><a href="/legal/terms">Terms</a><a href="/legal/privacy">Privacy</a><a href="/legal/refund">Refunds</a><a href="/legal/guardian-consent">Guardian consent</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-base tiny muted">
+    <span>© <span id="yr">2026</span> GlobusLearn Services India Private Limited</span>
+    <span>SAT, GRE and GMAT are trademarks of their owners, who do not endorse Prepzy.</span>
+  </div>
+</footer>
+</body>
+</html>

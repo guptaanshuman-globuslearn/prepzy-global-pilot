@@ -43,7 +43,7 @@ def _minor(client, email=KID, year=2010):
 def _token(client, kind="guardian_request", to=GUARD):
     m = client.app.state.mailer.last(to=to, kind=kind)
     assert m, f"no {kind} mail"
-    return re.search(r"/#guardian/((?:gc1|gr1)\.[\w.\-]+)", m["body"]).group(1)
+    return re.search(r"/guardian#((?:gc1|gr1)\.[\w.\-]+)", m["body"]).group(1)
 
 
 def _approve(client, token, name="Parent Person", agree=True):

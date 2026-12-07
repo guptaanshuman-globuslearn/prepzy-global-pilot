@@ -142,7 +142,7 @@ def test_a_minor_can_still_reach_the_guardian_flow_while_terms_are_stale(client,
     r = client.post("/v1/guardian/request", headers=h, json={})
     assert r.status_code == 200 and r.json()["state"] == "pending", r.text
     m = client.app.state.mailer.last(to="parent@example.test", kind="guardian_request")
-    token = re.search(r"/#guardian/((?:gc1|gr1)\.[\w.\-]+)", m["body"]).group(1)
+    token = re.search(r"/guardian#((?:gc1|gr1)\.[\w.\-]+)", m["body"]).group(1)
     # the guardian has no student session: preview and confirm are never behind the student's gate
     assert client.post("/v1/guardian/preview", json={"token": token}).status_code == 200
     ok = client.post("/v1/guardian/confirm", json={"token": token, "agree": True, "guardian_name": "Parent P"})

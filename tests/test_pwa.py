@@ -44,7 +44,7 @@ def test_manifest_is_installable_and_every_icon_exists_at_its_declared_size():
         if icon["type"] == "image/png":
             assert "x".join(map(str, Image.open(path).size)) == icon["sizes"], icon["src"]
     for s in m["shortcuts"]:
-        assert s["url"].startswith("/#") and s["name"]
+        assert s["url"].startswith("/app/") and s["name"]
     assert "official" not in m["description"].lower() and "guarantee" not in m["description"].lower()
 
 
@@ -117,14 +117,16 @@ def test_service_worker_never_caches_student_data_and_degrades_safely():
         assert o[k] == "NOT_HANDLED", k
     assert o["api_added_to_cache"] == 0
     assert not [k for k in o["precached"] if k.startswith("/v1/")]
-    fonts = {f"/fonts/atkinson-hyperlegible-{s}-{w}-normal.woff2" for s in ("latin", "latin-ext") for w in (400, 700)}
-    assert set(o["precached"]) <= {"/", "/offline.html", "/manifest.webmanifest", "/icons/icon.svg",
-                                   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/favicon-32.png"} | fonts
+    fonts = {"/fonts/" + n for n in FONT_FILES}
+    assert set(o["precached"]) <= {"/app", "/offline.html", "/manifest.webmanifest", "/icons/icon.svg",
+                                   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/favicon-32.png",
+                                   "/static/css/base.css", "/static/css/app.css"} | fonts
     # rule 2 and 3: allowlisted assets only, and only plain cacheable 200s
     assert o["icon_stored"] == ["/icons/icon-192.png"]
     assert (o["stored_private"], o["stored_nostore"], o["stored_404"], o["stored_opaque"]) == (0, 0, 0, 0)
     # offline behaviour
-    assert o["shell_cached"] == ["/"] and o["offline_nav"] == "shell-html"
+    assert o["shell_cached"] == ["/app"] and o["offline_nav"] == "shell-html"
+    assert o["offline_nav_deep"] == "shell-html"            # any /app/... route opens the cached app shell
     assert o["offline_fallback"] == "offline-page" and o["offline_last_resort"] == 503
     # rule 5 and housekeeping
     assert o["after_clear"] == [] and o["after_activate"] == [o["exports"]["version"]]
@@ -140,14 +142,15 @@ def test_service_worker_source_has_no_api_cache_path():
 
 
 # ------------------------------------------------------------------ self-hosted web font (v0.19)
-FONT_FILES = [f"atkinson-hyperlegible-{s}-{w}-normal.woff2" for s in ("latin", "latin-ext") for w in (400, 700)]
+FONT_FILES = ["inter-var.woff2", "instrument-serif.woff2", "instrument-serif-italic.woff2"]
 
 
 def test_web_font_is_self_hosted_and_no_third_party_font_is_requested(client):
-    html = (WEB / "app.html").read_text(encoding="utf-8")
-    assert "googleapis" not in html and "gstatic" not in html
+    html = (WEB / "app.html").read_text(encoding="utf-8") + (WEB / "landing.html").read_text(encoding="utf-8")
+    css = (WEB / "static" / "css" / "base.css").read_text(encoding="utf-8")
+    assert "googleapis" not in html + css and "gstatic" not in html + css
     for name in FONT_FILES:
-        assert f"/fonts/{name}" in html, name                   # each @font-face points at this origin
+        assert f"/fonts/{name}" in css, name                    # each @font-face points at this origin
         r = client.get("/fonts/" + name)
         assert r.status_code == 200 and r.headers["content-type"] == "font/woff2"
         assert r.content[:4] == b"wOF2" and "immutable" in r.headers["cache-control"]

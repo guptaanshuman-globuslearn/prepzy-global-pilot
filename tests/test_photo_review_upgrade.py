@@ -104,8 +104,7 @@ def test_legacy_check_route_redirects_to_authenticated_student_app(tmp_path):
     response = client.get("/check")
     assert response.status_code == 200
     assert "Prepzy</title>" in response.text
-    assert response.history and response.history[0].status_code == 307
-    assert "/#check" in response.history[0].headers["location"]
+    assert response.history and response.history[0].headers["location"] == "/app/practice"
 
 
 def test_student_app_exposes_check_handoffs_and_photo_review_ui():

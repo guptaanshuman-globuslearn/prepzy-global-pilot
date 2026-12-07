@@ -1403,13 +1403,10 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
 
     if serve_web:
         from prepzy_check.site_routes import site_router; app.include_router(site_router)  # public site, SEO + llms.txt (docs/32)
-        @app.get("/")
-        def index(host: str | None = Header(default=None)):
-            from prepzy_check.site_routes import is_site_host
-            if is_site_host(host):                             # marketing host root: one indexable home (docs/50)
-                return RedirectResponse("/home", status_code=301)
-            return FileResponse(WEB.parent / "app.html",       # the student app (v0.9)
-                                headers={"Cache-Control": "no-cache"})
+        @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+        def index():
+            return FileResponse(WEB.parent / "landing.html",   # the public landing page; the app is /app
+                                media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-cache"})
 
         from prepzy_check.web_routes import build_web_router
         app.include_router(build_web_router(WEB.parent))     # manifest, service worker, icons, store files
@@ -1417,7 +1414,7 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
         @app.get("/check")
         def checker_page() -> RedirectResponse:
             # Keep old links working, but avoid a second checker UI with a separate auth flow.
-            return RedirectResponse(url="/#check", status_code=307)
+            return RedirectResponse(url="/app/practice", status_code=307)
 
     @app.middleware("http")
     async def latency_metrics(request, call_next):

@@ -64,7 +64,7 @@ def join(client, email, mode, **extra):
         assert r.status_code == 202 and "token" not in r.json()
         # no account and no way to sign in until the link is spent
         assert client.post("/v1/auth/signin", json={"email": email, "password": PW}).status_code == 401
-        link = mail_link(client, "verify_signup", "#verify/", to=email)
+        link = mail_link(client, "verify_signup", "/verify#", to=email)
         r = client.post("/v1/auth/verify-email", json={"token": link})
     assert r.status_code == 200, r.text
     return r.json()
@@ -90,7 +90,7 @@ def test_full_journey_to_deletion(tmp_path, monkeypatch, mode):
     if mode == "instant":
         assert me["email_verified"] is False
         assert c.post("/v1/auth/verify-email/resend", headers=h).json()["sent"] is True
-        link = mail_link(c, "verify_email", "#verify/", to=email)
+        link = mail_link(c, "verify_email", "/verify#", to=email)
         assert c.post("/v1/auth/verify-email", json={"token": link}).json() == {"email_verified": True}
         me = c.get("/v1/me", headers=h).json()
     assert me["email_verified"] is True and me["email"] == email
@@ -179,7 +179,7 @@ def test_full_journey_to_deletion(tmp_path, monkeypatch, mode):
 
     # ---- password reset by email: old sessions die, the link works once
     assert c.post("/v1/auth/forgot", json={"email": email}).json()["sent"] is True
-    rl = mail_link(c, "password_reset", "#reset/", to=email)
+    rl = mail_link(c, "password_reset", "/reset#", to=email)
     assert c.post("/v1/auth/reset", json={"token": rl, "new_password": PW}).json() == {"reset": True}
     assert c.post("/v1/auth/reset", json={"token": rl, "new_password": "another-pass1"}).status_code == 410
     assert c.get("/v1/me", headers=h).status_code == 401
@@ -255,7 +255,7 @@ def test_minor_needs_guardian_for_ai_and_withdrawal_switches_it_off(tmp_path, mo
     assert c.get("/v1/assistant/status", headers=h).json()["ai"] is False
     assert ai_text(c, h) == "guide"                      # canned guide, no model call
     assert c.post("/v1/guardian/request", headers=h, json={}).status_code == 200
-    token = mail_link(c, "guardian_request", "/#guardian/", to=GUARD)
+    token = mail_link(c, "guardian_request", "/guardian#", to=GUARD)
     prev = c.post("/v1/guardian/preview", json={"token": token}).json()
     assert prev                                          # the guardian reads the notice first
     ok = c.post("/v1/guardian/confirm", json={"token": token, "agree": True, "guardian_name": "Parent P"})
@@ -280,7 +280,7 @@ def test_under_13_is_blocked_from_ai_even_with_guardian_approval(tmp_path, monke
     # whatever happens on the guardian side, the model is never reached for an under-13
     m = c.app.state.mailer.last(to=GUARD, kind="guardian_request")
     if m:
-        t = re.search(r"/#guardian/([\w.\-]+)", m["body"]).group(1)
+        t = re.search(r"/guardian#([\w.\-]+)", m["body"]).group(1)
         c.post("/v1/guardian/confirm", json={"token": t, "agree": True, "guardian_name": "Parent P"})
     assert c.get("/v1/assistant/status", headers=h).json()["ai"] is False
     assert ai_text(c, h) == "guide"

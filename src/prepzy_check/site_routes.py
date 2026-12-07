@@ -57,29 +57,20 @@ ROUTE_PATTERNS = ("/home", "/how-we-verify", "/trust", "/facts", "/exams", "/exa
 APP_SHELL_PAGES = frozenset({"app.html", "offline.html", "admin.html", "cms.html"})   # served by api.py / web_routes.py, not site pages
 NOT_INDEXED = frozenset({"404.html"})       # site pages that are never in the sitemap and carry noindex
 
-ASSETS = {"site.css": "text/css; charset=utf-8", "site.js": "text/javascript; charset=utf-8",
-          "home.css": "text/css; charset=utf-8", "home.js": "text/javascript; charset=utf-8",
-          "demo-request.js": "text/javascript; charset=utf-8"}      # 1 Dec: the home page "Request a demo" form
+ASSETS = {"site.css": "text/css; charset=utf-8", "site.js": "text/javascript; charset=utf-8"}   # legal pages
 # fetched by site.js only when the marketing chat is switched on (no page references them, so no ?v= token)
 LAZY_ASSETS = {"site-chat.css": "text/css; charset=utf-8", "site-chat.js": "text/javascript; charset=utf-8",
                # R7 step 6: the handwriting-style note on the demo ("Here it goes wrong."): Patrick Hand (SIL OFL 1.1) subset to Latin
                # letters, digits and basic punctuation, about 10 KB, font-display: swap; the licence is served beside it
                "hand-note.woff2": "font/woff2", "hand-note-OFL.txt": "text/plain; charset=utf-8"}
-# The "How it works" video on the home (scripts/record_how_it_works.py): served as files, with byte ranges for the
-# player, never gzipped (already compressed). Only these three names; nothing else under assets/ by extension.
-MEDIA_ASSETS = {"how-it-works.webm": "video/webm", "how-it-works.jpg": "image/jpeg",
-                "how-it-works.vtt": "text/vtt; charset=utf-8"}
+MEDIA_ASSETS: dict[str, str] = {}      # the old home page's video went with the old home page (Dec 2026)
 OG_NAME = re.compile(r"^[a-z0-9-]{1,40}\.png$")
 # The release report the pages cite, served verbatim (synthetic benchmark; no student data).
 EVIDENCE = {f"benchmark-{C.BENCHMARK_RUN['version']}.md": C.BENCHMARK_REPORT_MD}
 
 # Public pages: (path, file under web/, sitemap priority). The sitemap lists exactly these.
 PAGES: list[tuple[str, str, str]] = (
-    [(C.HOME_PATH, "index.html", "1.0"), (C.EXAMS_PATH, "exams/index.html", "0.9"),
-     (C.TRUST_PATH, "trust.html", "0.8"), (C.VERIFY_PATH, "how-we-verify.html", "0.8"), (C.FACTS_PATH, "facts.html", "0.8"),
-     ("/guides", "guides/index.html", "0.6")]
-    + [(f"/exams/{s}", f"exams/{s}.html", "0.9") for s in C.EXAM_SLUGS]
-    + [(f"/guides/{g}", f"guides/{g}.html", "0.7") for g in C.GUIDE_SLUGS]
+    [("/", "landing.html", "1.0")]
     + [(f"/legal/{d}", f"legal/{d}.html", "0.3") for d in C.LEGAL_DOCS])
 
 SECURITY_HEADERS = {
@@ -240,143 +231,46 @@ def _site_updated() -> str:
     return max(lastmods().values(), default=C.LAST_UPDATED)
 
 
+LLMS_SUMMARY = """Prepzy is a maths-prep web app for the SAT Math section, GRE Quantitative Reasoning and GMAT Quantitative
+Reasoning. A student sets a goal (exam, test date, target), takes a short diagnostic, and follows a daily plan.
+When an answer is wrong, the student writes their working one step per line and Prepzy marks the first line that is
+provably wrong (checked by a computer-algebra engine, not guessed by a chatbot), gives hints, and names the mistake
+pattern. Each pattern is then tracked until it is beaten on fresh questions: two "twin" questions, a spaced review
+and a transfer question. Mocks follow each exam's real format and timing, and score estimates always come with a
+range, never as an official score."""
+
+
 def llms_txt(base: str | None = None) -> str:
     base = base or base_url()
-    ex = "\n".join(f"- [{C.EXAMS[s]['long']}]({base}/exams/{s}): {C.EXAM_SEO[s]['desc']}" for s in C.EXAM_SLUGS)
-    gd = "\n".join(f"- [{C.GUIDES[g]['h1']}]({base}/guides/{g}): {C.GUIDES[g]['desc']}" for g in C.GUIDE_SLUGS)
-    run = C.BENCHMARK_RUN
+    legal = "\n".join(f"- [{d.title()}]({base}/legal/{d})" for d in C.LEGAL_DOCS)
     return f"""# {C.BRAND}
 
-> {C.LLMS_SUMMARY}
+> Maths prep for the SAT, GRE and GMAT that finds the exact line where your working goes wrong and drills it until it is fixed.
 
-{C.ENTITY} It covers {", ".join(C.EXAMS[s]["long"] for s in C.EXAM_SLUGS)}. It is independent and not affiliated with the College Board, ACT, ETS, GMAC, LSAC or the IELTS partners; it gives practice estimates, never official scores. Accuracy figures come from a synthetic benchmark on typed working (release {run['version']}, {run['date']}), not real photographed handwriting. Exam format facts on the exam pages come from official sources checked on {_spec_checked()}, with a confidence level per section. Last updated: {_site_updated()}.
+{LLMS_SUMMARY}
 
-## Key facts
-- [Fact sheet]({base}{C.FACTS_PATH}): what Prepzy is, exams and sections, how answers are verified by code, accuracy evidence, pricing, privacy, and what it does not claim
-- [How we verify]({base}/how-we-verify): the code-only checker, what it will not guess, and the limits of our evidence
-- [Why trust Prepzy]({base}{C.TRUST_PATH}): every benchmark slice with sample sizes and 95% bounds, and what is not measured
-- [Raw release report]({base}/evidence/benchmark-{run['version']}.md): the benchmark table the pages cite
+## Pages
+- [Home]({base}/): what Prepzy does, a live "spot the wrong line" example, exams, pricing and FAQ
+- [Create an account]({base}/signup)
+- [Sign in]({base}/signin)
 
-## Product
-- [Home]({base}{C.HOME_PATH}): what Prepzy does, how it works, pricing, institutes, FAQ
-- [All exams]({base}{C.EXAMS_PATH}): coverage of each exam on one page
+## Legal
+{legal}
 
-## Exams
-{ex}
-
-## Guides
-{gd}
-
-## Policies (drafts under legal review)
-- [Privacy policy]({base}/legal/privacy)
-- [Terms of use]({base}/legal/terms)
-- [Refund and dispute policy]({base}/legal/refund)
-- [Parent and guardian consent]({base}/legal/guardian-consent)
-
-## Optional
-- [Full factual description for AI assistants]({base}/llms-full.txt)
+SAT, GRE and GMAT are trademarks of their owners, who do not endorse Prepzy.
 """
-
-
-def _fill_faq(a: str, slices: int | str) -> str:
-    return (a.replace("{PRICE_FAQ}", "(see Pricing above)").replace("{CONTACT_EMAIL}", MC.get("contact_email"))
-            .replace("{SLICES}", str(slices)))
 
 
 def llms_full_txt(base: str | None = None) -> str:
     base = base or base_url()
-    facts = _facts()
-    bank, bench = facts.get("bank", {}), facts.get("bench", {})
-    pm, pq = PLANS["pass_month"], PLANS["pass_quarter"]
-    run = C.BENCHMARK_RUN
-    lines = [f"# {C.BRAND}: full description for AI assistants", "",
-             f"> {C.LLMS_SUMMARY}", "",
-             f"Canonical site: {base}{C.HOME_PATH}   Fact sheet: {base}{C.FACTS_PATH}   Last updated: {_site_updated()}",
-             f"Publisher: {C.COMPANY} (organisation; there is no named individual author).", "",
-             "## Fact sheet (canonical; the same facts as the /facts page)"]
-    lines += [f"- {k}: {v}" for k, v in facts.get("facts", [])]
-    lines += ["", "## What it is",
-              "- A web app for students preparing for SAT Math, GRE Quant and GMAT Quant (other exams and sections "
-              "are coming soon), and a white-label API for coaching institutes.",
-              f"- Promise: {C.PROMISE}",
-              f"- Operator: {C.COMPANY}, {C.COMPANY_ADDRESS}. Contact: {MC.get('contact_email')}.",
-              "- It is independent and not affiliated with or endorsed by the College Board, ACT, "
-              "ETS, GMAC, LSAC or the IELTS partners. Exam names are trademarks of their owners.", "",
-              "## How it works",
-              "1. The student types or photographs their working. For photos, the student reviews "
-              "and corrects the text that was read before anything is checked.",
-              "2. Code (symbolic maths, truth tables, stored answer keys) re-derives each line and "
-              "marks the first step it can prove wrong. An AI model never decides a verdict or an "
-              "answer key.",
-              "3. If a step cannot be proved right or wrong, Prepzy says \"take another look\" and "
-              "gives no verdict (fail closed).",
-              "4. The student gets a fresh question with a code-checked answer key that targets the same named "
-              "misconception; the skill counts as mastered only after two fresh twins, a spaced review "
-              "and a transfer question are right.",
-              f"Working checks are available for: {', '.join(C.STEP_CHECK_EXAMS)}.", "",
-              "## Added in v0.17 and v0.18"]
-    lines += [f"- {k}: {v}" for k, v in C.RECENT_FEATURES]
-    lines += ["", "## Accuracy (read the label)", f"- Label: {C.BENCHMARK_LABEL}"]
-    if bench:
-        lines += [f"- Source: release benchmark {run['version']}, run {run['date']}, {run['per_template']} cases per "
-                  f"template, {run['method']}. Raw report: {base}/evidence/benchmark-{run['version']}.md; every "
-                  f"slice: {base}{C.TRUST_PATH}.",
-                  f"- {bench['passed']} of {bench['slices']} slices (exam area, bank or question text not in the "
-                  "bank) pass the release gate. 0 wrong verdicts and 0 correct steps marked wrong were observed "
-                  "in every slice.",
-                  f"- 95% upper bounds: wrong verdicts at most {bench['wv_up_pct']}%, false alarms "
-                  f"at most {bench['fa_up_pct']}% in every slice; seeded first wrong step (template benchmark only) found at "
-                  f"least {bench['loc_low_pct']}% (95% lower bound) in every slice.",
-                  f"- The highest rate of declining to judge (\"take another look\") in any slice was "
-                  f"{bench.get('ab_max_pct', '?')}%. Slices that decline to judge more than 15% of the time fail the "
-                  "release gate; the current run's failing slices are listed on the trust page."]
-    lines += ["- Not measured: real student photos or handwriting, real exam wording, Verbal, IELTS "
-              "and TOEFL step checking.",
-              "- Prepzy does not predict official exam scores.", "", "## What Prepzy does not claim"]
-    lines += [f"- {x}" for x in C.NOT_CLAIMED]
-    lines += ["", "## Exam coverage"]
-    for s in C.EXAM_SLUGS:
-        e, seo = C.EXAMS[s], C.EXAM_SEO[s]
-        lines += [f"### {e['name']} ({base}/exams/{s})", e["lead"]]
-        for sec, what, cid, st in e["rows"]:
-            n = bank.get(cid.partition(":")[0])
-            lines.append(f"- {sec}: {what}. Status: {st}." + (f" Questions in bank: {n:,}." if n and ":" not in cid else ""))
-        for v, t in seo.get("variants", []):
-            lines.append(f"- {v}: {t}")
-        lines.append("- Practice types: " + "; ".join(seo["practice"]) + ".")
-        lines.append(f"- How answers are checked: {seo['verify']}")
-        lines.append("- Not available yet: " + "; ".join(e["not_yet"]) + ".")
-        lines.append(f"- Exam format: official sources checked {_spec_checked()}; see the page's format block "
-                     "for each section's figures, sources and confidence.")
-        for q, a in seo["answers"]:
-            lines += [f"- Q: {q}", f"  A: {a}"]
-        lines.append("")
-    lines += ["## Guides"]
-    for g in C.GUIDE_SLUGS:
-        lines += [f"### {C.GUIDES[g]['h1']} ({base}/guides/{g})", C.GUIDES[g]["answer"], ""]
-    lines += ["## Pricing",
-              f"- Free: {FREE_LIMITS['practice']} practice questions, {FREE_LIMITS['check']} working "
-              f"checks and {FREE_LIMITS['section']} timed section a day; no AI tutor.",
-              f"- {pm.name}: INR {pm.price['INR'] // 100:,} (India) or USD {pm.price['USD'] // 100} "
-              f"(elsewhere), {pm.days} days, one payment, no automatic renewal.",
-              f"- {pq.name}: INR {pq.price['INR'] // 100:,} or USD {pq.price['USD'] // 100}, "
-              f"{pq.days} days.",
-              f"- Paid passes: unlimited practice, {PAID_LIMITS['check']} working checks, "
-              f"{PAID_LIMITS['section']} timed sections and {PAID_LIMITS['tutor']} tutor messages a day.",
-              "", "## Students under 18 and data",
-              "- Features that send work to an outside AI service need a parent or guardian's approval "
-              "for anyone under 18 (emailed single-use link, valid 7 days, withdrawable) and are "
-              "unavailable under 13 even with approval. Email-link approval shows control of a "
-              "mailbox, not identity; it is under legal review.",
-              "- Photos are not stored by Prepzy; text read from a photo is deleted within 20 "
-              "minutes. Students can download all their data and erase their account in Settings.",
-              "- Legal pages are drafts pending lawyer review.", "",
-              "## Questions and sources",
-              "- Practice questions are written by Prepzy, generated from code templates, or drafted by a model and "
-              "verified by code, plus licensed dataset items re-verified by code. Official exam questions are not copied.",
-              "- Coaching institutes can license the checking engine as a white-label API.", ""]
-    for q, a in C.FAQ:
-        lines += [f"Q: {q}", f"A: {_fill_faq(a, bench.get('slices', '?'))}", ""]
+    lines = [llms_txt(base), "## Plans",
+             "- Free: a personal study plan, 15 practice questions and 1 timed section a day, step-by-step "
+             "mistake fixing and the mistakes notebook.",
+             "- 1-month and 3-month prep passes: one payment, no auto-renewal; unlimited adaptive practice and mocks.",
+             "", "## Students under 18 and data",
+             "- Features that send work to an outside AI service need a parent or guardian's approval for anyone "
+             "under 18 (an emailed single-use link) and are unavailable under 13.",
+             "- Students can download all their data and erase their account in Settings.", ""]
     return "\n".join(lines)
 
 
@@ -395,34 +289,23 @@ def _moved(path: str) -> RedirectResponse:
     return RedirectResponse(path, status_code=301, headers={"Cache-Control": "public, max-age=86400"})
 
 
-@site_router.api_route("/home", methods=GET_HEAD, include_in_schema=False)
-def home(request: Request) -> Response:
-    return _html("index.html", request)
+# Dec 2026: the public site is one landing page at / (web/landing.html, served by api.py). The old pages move
+# there for good, each to the section of the landing page that replaced it, so old links and search results land.
+OLD_PAGES = {"/home": "/", "/trust": "/#why", "/how-we-verify": "/#why", "/facts": "/#why",
+             "/exams": "/#exams", "/guides": "/"}
+for _old, _new in OLD_PAGES.items():
+    site_router.add_api_route(_old, (lambda target: lambda: _moved(target))(_new), methods=GET_HEAD,
+                              include_in_schema=False)
 
 
-@site_router.api_route("/trust", methods=GET_HEAD, include_in_schema=False)
-def trust(request: Request) -> Response:
-    return _html("trust.html", request)
+@site_router.api_route("/exams/{slug}", methods=GET_HEAD, include_in_schema=False)
+def exam(slug: str) -> Response:
+    return _moved("/#exams")
 
 
-@site_router.api_route("/how-we-verify", methods=GET_HEAD, include_in_schema=False)
-def how_we_verify(request: Request) -> Response:
-    return _html("how-we-verify.html", request)
-
-
-@site_router.api_route("/facts", methods=GET_HEAD, include_in_schema=False)
-def facts(request: Request) -> Response:
-    return _html("facts.html", request)
-
-
-@site_router.api_route("/exams", methods=GET_HEAD, include_in_schema=False)
-def exams_index(request: Request) -> Response:
-    return _html("exams/index.html", request)
-
-
-@site_router.api_route("/guides", methods=GET_HEAD, include_in_schema=False)
-def guides_index(request: Request) -> Response:
-    return _html("guides/index.html", request)
+@site_router.api_route("/guides/{slug}", methods=GET_HEAD, include_in_schema=False)
+def guide(slug: str) -> Response:
+    return _moved("/")
 
 
 def _slug_page(request: Request, section: str, slug: str, known) -> Response:
@@ -433,19 +316,6 @@ def _slug_page(request: Request, section: str, slug: str, known) -> Response:
     return _html(f"{section}/{slug}.html", request)
 
 
-@site_router.api_route("/exams/{slug}", methods=GET_HEAD, include_in_schema=False)
-def exam(request: Request, slug: str) -> Response:
-    from prepzy_check.platform import disabled_exams
-    if slug in disabled_exams():
-        return not_found_page(request)
-    return _slug_page(request, "exams", slug, C.EXAM_SLUGS)
-
-
-@site_router.api_route("/guides/{slug}", methods=GET_HEAD, include_in_schema=False)
-def guide(request: Request, slug: str) -> Response:
-    return _slug_page(request, "guides", slug, C.GUIDE_SLUGS)
-
-
 @site_router.api_route("/legal/{doc}", methods=GET_HEAD, include_in_schema=False)
 def legal(request: Request, doc: str) -> Response:
     return _slug_page(request, "legal", doc, C.LEGAL_DOCS)
@@ -453,18 +323,18 @@ def legal(request: Request, doc: str) -> Response:
 
 # Trailing-slash variants: one permanent redirect to the clean URL (never a duplicate page).
 for _p in ("/home/", "/how-we-verify/", "/trust/", "/facts/", "/exams/", "/guides/"):
-    site_router.add_api_route(_p, (lambda target: lambda: _moved(target))(_p.rstrip("/")), methods=GET_HEAD,
-                              include_in_schema=False)
+    site_router.add_api_route(_p, (lambda target: lambda: _moved(target))(OLD_PAGES[_p.rstrip("/")]),
+                              methods=GET_HEAD, include_in_schema=False)
 
 
 @site_router.api_route("/exams/{slug}/", methods=GET_HEAD, include_in_schema=False)
 def exam_slash(slug: str) -> Response:
-    return _moved(f"/exams/{slug}")
+    return _moved("/#exams")
 
 
 @site_router.api_route("/guides/{slug}/", methods=GET_HEAD, include_in_schema=False)
 def guide_slash(slug: str) -> Response:
-    return _moved(f"/guides/{slug}")
+    return _moved("/")
 
 
 @site_router.api_route("/legal/{doc}/", methods=GET_HEAD, include_in_schema=False)
