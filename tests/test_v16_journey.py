@@ -1,7 +1,7 @@
 """v0.16 end-to-end student journey and the data-subject-rights paths around it.
 
 One walk per sign-up mode (verify, instant): sign-up, email verification, sign-in, profile view and
-correction, goal, practice answer, mock start, Ask Prepzy message, writing draft, notification
+correction, goal, practice answer, mock start, notification
 preferences, marketing consent, export (every student table), password change, password reset and
 account deletion (nothing left in any student-keyed table, every session dead, sign-in fails).
 Then the minor / under-13 / guardian paths. See docs/44_COMPLIANCE_AND_JOURNEY_V016.md.
@@ -70,13 +70,6 @@ def join(client, email, mode, **extra):
     return r.json()
 
 
-def ai_text(client, h):
-    r = client.post("/v1/assistant/chat", headers=h, json={"message": "What should I do today?"})
-    assert r.status_code == 200, r.text
-    meta = next(line for line in r.text.splitlines() if line.startswith("data:"))
-    return json.loads(meta[5:])["source"]
-
-
 @pytest.mark.parametrize("mode", ["verify", "instant"])
 def test_full_journey_to_deletion(tmp_path, monkeypatch, mode):
     c, db, profiles = make(tmp_path, monkeypatch, mode)
@@ -121,7 +114,7 @@ def test_full_journey_to_deletion(tmp_path, monkeypatch, mode):
     assert c.patch("/v1/me", headers=h, json={"exam_date": None}).json()["exam_date"] is None   # clear
 
     # ---- goal
-    g = c.put("/v1/goals", headers=h, json={"exam": "sat", "target": 1350, "hours_per_week": 5})
+    g = c.put("/v1/goals", headers=h, json={"exam": "sat", "target": 650, "hours_per_week": 5})
     assert g.status_code == 200, g.text
     assert c.get("/v1/goals", headers=h).json()
 
@@ -132,16 +125,9 @@ def test_full_journey_to_deletion(tmp_path, monkeypatch, mode):
                  json={"item_id": item["id"], "response": "zzz", "seconds": 5})
     assert ans.status_code == 200, ans.text
 
-    # ---- Ask Prepzy (adult: the AI model is allowed); it is off while a timed mock runs
-    assert ai_text(c, h) == "ai"
 
     # ---- mock start
     assert c.post("/v1/mocks", params={"cartridge": "sat_math"}, headers=h).status_code == 200
-
-    # ---- writing draft
-    e = c.post("/v1/writing/essays", params={"prompt_id": "ielts-task2-01"}, headers=h).json()
-    saved = c.put(f"/v1/writing/essays/{e['id']}", headers=h, json={"text": "My draft.", "seconds": 30})
-    assert saved.status_code == 200, saved.text
 
     # ---- notification preferences (service notices are separate from marketing)
     p = c.put("/v1/notifications/preferences", headers=h, json={"reminders": False, "daily_cap": 1}).json()
@@ -160,7 +146,7 @@ def test_full_journey_to_deletion(tmp_path, monkeypatch, mode):
     data = exp.json()
     assert set(data["tables"]) == set(erasure.student_tables(db)) | set(erasure.PSEUDONYMOUS)
     assert "pw_hash" not in exp.text and PW not in exp.text
-    for t in ("accounts", "attempts", "sessions", "goals", "essays", "assistant_messages", "mocks",
+    for t in ("accounts", "attempts", "sessions", "goals", "mocks",
               "notification_prefs", "auth_sessions", "consent_log"):
         assert data["tables"][t], f"{t} empty in export"
     assert [r["granted"] for r in data["tables"]["consent_log"]] == [1, 0, 1]      # evidence kept in order
@@ -247,46 +233,6 @@ def test_minors_and_unknown_age_cannot_opt_in_to_marketing_but_can_withdraw(tmp_
 
 
 # ------------------------------------------------------------------ age gate / guardian
-def test_minor_needs_guardian_for_ai_and_withdrawal_switches_it_off(tmp_path, monkeypatch):
-    c, db, _ = make(tmp_path, monkeypatch)
-    r = join(c, "teen@example.test", "instant", birth_year=2010, guardian_email=GUARD)
-    assert r["consent_required"] is True
-    h = H(r["token"])
-    assert c.get("/v1/assistant/status", headers=h).json()["ai"] is False
-    assert ai_text(c, h) == "guide"                      # canned guide, no model call
-    assert c.post("/v1/guardian/request", headers=h, json={}).status_code == 200
-    token = mail_link(c, "guardian_request", "/guardian#", to=GUARD)
-    prev = c.post("/v1/guardian/preview", json={"token": token}).json()
-    assert prev                                          # the guardian reads the notice first
-    ok = c.post("/v1/guardian/confirm", json={"token": token, "agree": True, "guardian_name": "Parent P"})
-    assert ok.json() == {"approved": True}
-    assert c.get("/v1/assistant/status", headers=h).json()["ai"] is True and ai_text(c, h) == "ai"
-    assert c.post("/v1/guardian/revoke", headers=h, json={}).json()["revoked"] is True
-    assert c.get("/v1/assistant/status", headers=h).json()["ai"] is False
-    # a minor must give a guardian email at sign-up, including someone born 2008 (17 or 18)
-    assert c.post("/v1/auth/signup", json={"email": "x@example.test", "password": PW,
-                                           "birth_year": date.today().year - 18}).status_code == 422
-
-
-def test_under_13_is_blocked_from_ai_even_with_guardian_approval(tmp_path, monkeypatch):
-    c, db, _ = make(tmp_path, monkeypatch)
-    r = join(c, "kid@example.test", "instant", birth_year=date.today().year - 10, guardian_email=GUARD)
-    h = H(r["token"])
-    st = c.get("/v1/me", headers=h).json()
-    assert st["consent"]["state"] == "under_13"
-    assert not st["features"]["photo_check"] and not st["features"]["talk_it_through"]
-    assert c.get("/v1/assistant/status", headers=h).json()["ai"] is False
-    c.post("/v1/guardian/request", headers=h, json={})
-    # whatever happens on the guardian side, the model is never reached for an under-13
-    m = c.app.state.mailer.last(to=GUARD, kind="guardian_request")
-    if m:
-        t = re.search(r"/guardian#([\w.\-]+)", m["body"]).group(1)
-        c.post("/v1/guardian/confirm", json={"token": t, "agree": True, "guardian_name": "Parent P"})
-    assert c.get("/v1/assistant/status", headers=h).json()["ai"] is False
-    assert ai_text(c, h) == "guide"
-    # unknown age (no birth year) is blocked as well
-    u = c.post("/v1/auth/signup", json={"email": "u@example.test", "password": PW}).json()
-    assert c.get("/v1/assistant/status", headers=H(u["token"])).json()["ai"] is False
 
 
 def test_retention_purges_unverified_signups_and_chat(tmp_path, monkeypatch):

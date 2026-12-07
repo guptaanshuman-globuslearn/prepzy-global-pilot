@@ -6,18 +6,18 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #F6F9FE;
+  --paper: #F5F5F7;
   --sheet: #FFFFFF;
-  --sheet-2: #EEF1FA;
-  --ink: #101828;
-  --ink-2: #3F4A5C;
-  --rule: #DCE2EF;
+  --sheet-2: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-2: #6E6E73;
+  --rule: #E8E8ED;
   --margin: #d77a72;           /* decorative only: never carries text */
   --pen: #C0262D;              /* red pen: errors, emphasis */
   --pen-bg: #FDECEC;
   --tick: #19734A;             /* green tick: correct, mastered */
   --tick-bg: #E3F3EA;
-  --blue: #3D348B;             /* primary action */
+  --blue: #0071E3;             /* primary action */
   --on-blue: #FFFFFF;
   --mark: #FFAA3E;             /* highlighter */
   --on-mark: #2A1B00;

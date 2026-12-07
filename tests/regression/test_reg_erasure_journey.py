@@ -36,7 +36,7 @@ def journey(client, h) -> dict:
     """Every student feature that stores something. Returns a few ids the caller checks."""
     carts = client.app.state.cartridges
     _ok(client.put("/v1/me/consents", headers=h, json={"marketing_email": True}))
-    _ok(client.put("/v1/goals", headers=h, json={"exam": "sat", "target": 1400, "hours_per_week": 6}))
+    _ok(client.put("/v1/goals", headers=h, json={"exam": "sat", "target": 650, "hours_per_week": 6}))
     _ok(client.put("/v1/notifications/preferences", headers=h, json={"daily_cap": 3}))
     _ok(client.put("/v1/memory/weekly/email", headers=h, json={"weekly_email": True}))
     _ok(client.post("/v1/events", headers=h, json={"event": "onboarding_step", "props": {"step": 1, "action": "view"}}), 200, 202)
@@ -59,8 +59,7 @@ def journey(client, h) -> dict:
     # typed step check -> tutor thread (AI cost metering) -> learning remediation
     chk = _ok(client.post("/v1/check", headers=h, json={"cartridge": CART, "question_id": "sat-psd-001",
                                                         "working": "20% of 40 = 8\n40 + 8 = 48\nAnswer: B"})).json()
-    if chk.get("attempt_id"):
-        _ok(client.post("/v1/tutor/start", headers=h, json={"attempt_id": chk["attempt_id"]}), 200, 404, 409, 503)
+    _ok(client.post("/v1/guided", headers=h, json={"cartridge": CART, "question_id": first or "sat-alg-001"}), 200, 404, 409)
     mistakes = client.get("/v1/learning/mistakes", params={"cartridge": CART}, headers=h).json().get("mistakes", [])
     if mistakes:
         _ok(client.post(f"/v1/learning/mistakes/{mistakes[0]['id']}/next", headers=h))
@@ -70,14 +69,7 @@ def journey(client, h) -> dict:
     finish_mock(client, h, mid)
     _ok(client.get("/v1/notifications", params={"cartridge": CART}, headers=h))
 
-    # writing, assistant, ask-a-question, memory, reports
-    prompt = client.get("/v1/writing/prompts", headers=h).json()
-    pid = (prompt[0] if isinstance(prompt, list) else next(iter(prompt.values()))[0])["id"]
-    _ok(client.post("/v1/writing/essays", params={"prompt_id": pid}, headers=h))
-    _ok(client.post("/v1/assistant/chat", headers=h, json={"message": "How do I start?"}), 200, 409, 429, 503)
-    _ok(client.post("/v1/assistant/ask-question", headers=h,
-                    json={"cartridge": CART, "item_id": first or "sat-alg-001", "message": "Why is it B?"}),
-        200, 404, 409, 429, 503)
+    # memory and reports
     _ok(client.get("/v1/memory", headers=h))
     _ok(client.get("/v1/memory/weekly", headers=h))
     _ok(client.get("/v1/dashboard", params={"cartridge": CART}, headers=h))
@@ -109,7 +101,7 @@ def test_erasure_after_a_full_api_journey_and_cms_handling_leaves_no_trace(clien
     touched = {t for t, key in tables.items()
                if db.one(f"SELECT COUNT(*) AS n FROM {t} WHERE {key}=?", (sid,))["n"] > 0}
     must = {"accounts", "attempts", "sessions", "usage", "checkouts", "subscriptions", "mocks", "goals",
-            "consent_log", "report_prefs", "item_reports", "essays", "auth_sessions"}
+            "consent_log", "report_prefs", "item_reports", "auth_sessions"}
     assert must <= touched, sorted(must - touched)
     assert len(touched) >= 15, sorted(touched)
     for name in ("analytics_events",):

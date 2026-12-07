@@ -35,14 +35,14 @@ def test_verify_mode_reply_is_identical_for_new_and_registered_addresses(monkeyp
     assert first.status_code == 202 and "token" not in first.json()
     assert store.one("SELECT COUNT(*) n FROM accounts")["n"] == 0          # nothing created yet
     box = _outbox(app)
-    link = box[-1]["body"].split("#verify/")[1].split()[0]
+    link = box[-1]["body"].split("/verify#")[1].split()[0]
     done = c.post("/v1/auth/verify-email", json={"token": link})
     assert done.status_code == 200 and done.json()["email_verified"] and done.json()["token"]
     h = {"Authorization": f"Bearer {done.json()['token']}"}
     assert c.get("/v1/me", headers=h).json()["email_verified"] is True
     again = c.post("/v1/auth/signup", json={**SIGN, "password": "otherpass9"})
     assert again.status_code == 202 and again.json() == first.json()          # no enumeration
-    assert "already have one" in box[-1]["body"] and "#verify/" not in box[-1]["body"]
+    assert "already have one" in box[-1]["body"] and "/verify#" not in box[-1]["body"]
     assert c.post("/v1/auth/verify-email", json={"token": link}).status_code == 410   # single use
     # the original password still works; the second attempt changed nothing
     assert c.post("/v1/auth/signin", json={"email": SIGN["email"], "password": "longpass1"}).status_code == 200
@@ -62,7 +62,7 @@ def test_bad_or_expired_links_are_refused(monkeypatch):
     c, app, store = _client(monkeypatch, "verify")
     assert c.post("/v1/auth/verify-email", json={"token": "x" * 40}).status_code == 410
     c.post("/v1/auth/signup", json=SIGN)
-    link = _outbox(app)[-1]["body"].split("#verify/")[1].split()[0]
+    link = _outbox(app)[-1]["body"].split("/verify#")[1].split()[0]
     with store.tx() as conn:
         conn.execute("UPDATE email_verifications SET expires=1")
     assert c.post("/v1/auth/verify-email", json={"token": link}).status_code == 410
@@ -74,7 +74,7 @@ def test_instant_mode_can_verify_from_inside_the_app(monkeypatch):
     h = {"Authorization": f"Bearer {tok}"}
     assert c.get("/v1/me", headers=h).json()["email_verified"] is False
     assert c.post("/v1/auth/verify-email/resend", headers=h).json()["sent"] is True
-    link = _outbox(app)[-1]["body"].split("#verify/")[1].split()[0]
+    link = _outbox(app)[-1]["body"].split("/verify#")[1].split()[0]
     assert c.post("/v1/auth/verify-email", json={"token": link}).json() == {"email_verified": True}
     assert c.get("/v1/me", headers=h).json()["email_verified"] is True
     assert c.post("/v1/auth/verify-email/resend", headers=h).json() == {"sent": False, "email_verified": True}

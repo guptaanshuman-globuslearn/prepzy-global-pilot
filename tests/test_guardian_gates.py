@@ -20,7 +20,9 @@ STAFF = "staff_session"     # v0.19 CMS: staff session (cms_auth.py), never a st
 MODEL = "model_gated"        # sends student content to an external model: consent gate required
 
 CLASSIFICATION = {
-    "/": PUBLIC, "/check": PUBLIC, "/health": PUBLIC, "/v1/release": PUBLIC,
+    "/": PUBLIC, "/check": PUBLIC, "/app": PUBLIC, "/app/{rest:path}": PUBLIC, "/static/{path:path}": PUBLIC,
+    "/signin": PUBLIC, "/signup": PUBLIC, "/forgot": PUBLIC, "/reset": PUBLIC, "/verify": PUBLIC, "/guardian": PUBLIC,
+    "/health": PUBLIC, "/v1/release": PUBLIC,
     "/v1/cartridges": PUBLIC, "/v1/cartridges/{cartridge_id}/questions": PUBLIC,
     "/v1/misconceptions/{misconception_id}": PUBLIC, "/v1/plans": PUBLIC,
     "/v1/mocks/formats": PUBLIC, "/v1/skill-graph": PUBLIC, "/v1/twin": PUBLIC, "/v1/notebook": PUBLIC,

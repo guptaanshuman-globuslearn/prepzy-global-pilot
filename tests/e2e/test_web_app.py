@@ -22,7 +22,7 @@ def onboarded(live_server, **kw) -> dict:
     call(live_server, acc["token"], "POST", "/v1/me/legal", {"accept": ["terms", "privacy"]})
     call(live_server, acc["token"], "PATCH", "/v1/me", {"exam": "sat_math"})
     call(live_server, acc["token"], "PUT", "/v1/goals",
-         {"exam": "sat", "target": 1400, "test_date": None, "hours_per_week": 6})
+         {"exam": "sat", "target": 650, "test_date": None, "hours_per_week": 6})
     call(live_server, acc["token"], "POST", "/v1/journey/onboarding", {"stage": "done"})
     return acc
 

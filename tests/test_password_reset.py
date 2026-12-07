@@ -136,7 +136,7 @@ def test_no_email_enumeration_in_responses_or_rate_limit_behaviour(env):
     # past the per-address limit the reply is still the same 200 body (it just sends nothing)
     replies = [c.post("/v1/auth/forgot", json={"email": "stu@example.test"}) for _ in range(5)]
     assert all(r.status_code == 200 and r.json() == known.json() for r in replies)
-    sent = [m for m in c.app.state.mailer.outbox if m["to"] == "stu@example.test"]
+    sent = [m for m in c.app.state.mailer.outbox if m["to"] == "stu@example.test" and m.get("kind") != "verify_email"]
     assert len(sent) == 3
     # an address with no account is throttled the same way (identical behaviour either side)
     more = [c.post("/v1/auth/forgot", json={"email": "nobody@example.test"}) for _ in range(5)]

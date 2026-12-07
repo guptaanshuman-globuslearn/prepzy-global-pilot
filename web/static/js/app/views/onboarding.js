@@ -72,8 +72,8 @@ export async function onboardingView(params, q) {
     const ex = EXAMS[draft.exam];
     const scale = (state.scales[ex.goal] && state.scales[ex.goal].scale) || null;
     const [lo, hi] = scale || [0, 100];
-    const stepSize = ex.goal === "sat" ? 10 : ex.goal === "gmat" ? 10 : 1;
-    if (draft.target == null && scale) draft.target = ex.goal === "sat" ? 1400 : ex.goal === "gre" ? 320 : 655;
+    const stepSize = ex.goal === "sat" ? 10 : 1;
+    if (draft.target == null && scale) draft.target = ex.goal === "sat" ? 650 : ex.goal === "gre" ? 160 : 80;
     const val = el("span", { class: "val" }, String(draft.target ?? ""));
     const range = scale ? el("input", { type: "range", min: String(lo), max: String(hi), step: String(stepSize), value: String(draft.target), "aria-label": `Target ${ex.short} score` }) : null;
     if (range) range.addEventListener("input", () => { draft.target = Number(range.value); val.textContent = range.value; });
