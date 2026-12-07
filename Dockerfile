@@ -29,8 +29,6 @@ COPY src ./src
 COPY cartridges ./cartridges
 COPY content ./content
 COPY web ./web
-COPY whitelabel ./whitelabel
-COPY doubt_solver_app ./doubt_solver_app
 COPY scripts ./scripts
 USER 10001:10001
 EXPOSE 8000

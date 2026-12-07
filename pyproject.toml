@@ -43,8 +43,8 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# the canonical command is plain `python -m pytest`: src/ (the package) and the repository root (whitelabel/,
-# doubt_solver_app/) are importable without setting PYTHONPATH (dev(7) review)
+# the canonical command is plain `python -m pytest`: src/ (the package) and the repository root (scripts, tests)
+# are importable without setting PYTHONPATH (dev(7) review)
 pythonpath = ["src", "."]
 markers = [
     "e2e: browser end-to-end tests (Playwright); run with -m e2e",
@@ -73,7 +73,7 @@ exclude_also = ["if __name__ == .__main__.:", "raise NotImplementedError", "prag
 [tool.ruff]
 target-version = "py311"
 line-length = 120
-extend-exclude = ["web", "cartridges", "content", "reports", "whitelabel", "doubt_solver_app"]
+extend-exclude = ["web", "cartridges", "content", "reports"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "B", "PLE", "S102", "S307"]
