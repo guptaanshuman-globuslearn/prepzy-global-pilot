@@ -620,19 +620,6 @@ def test_lsat_argument_forms_never_get_a_wrong_key(hand):
         assert keyed >= floor * len(mine), (name, keyed, len(mine))
 
 
-def test_flaw_name_that_depends_on_reading_unless_abstains(hand):
-    # "Unless met, not awarded" is not-met -> not-awarded (or, contrapositively, awarded ->
-    # met). Inferring "not met" from "not awarded" is affirming the consequent on the first
-    # reading and denying the antecedent on the second, so the flaw's name is not decidable.
-    from prepzy_check.logic import FLAW_TEXT
-    opts = list(FLAW_TEXT.values())[:5]
-    q = ("Unless the attendance requirement is met, the bootcamp does not award the certificate. "
-         "The bootcamp does not award the certificate. Therefore, the attendance requirement is "
-         "not met. The reasoning in the argument above is flawed because it "
-         + " ".join(f"({'ABCDE'[k]}) {o}" for k, o in enumerate(opts)))
-    assert abstains(hand, "lsat", q)
-
-
 def test_a_solved_value_with_a_free_symbol_abstains_instead_of_raising(hand):
     """R7 baseline: _verify raised TypeError ('Cannot convert expression to float') when the givens left the unknown in
     terms of another symbol. The resolver must abstain (no key, never a verdict) and say why."""

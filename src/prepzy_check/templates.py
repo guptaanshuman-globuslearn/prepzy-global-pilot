@@ -648,6 +648,10 @@ TEMPLATES.extend(_family_spec.load_dir(_family_spec.FAMILIES_DIR / "bank"))   # 
 from prepzy_check import templates_twins  # noqa: E402,F401  (2 Dec: twins for the figure-bank SAT traps)
 from prepzy_check import seed_gen_gre as _seed_gen_gre  # noqa: E402  (2 Dec: GRE QC families as twins, keys proved)
 TEMPLATES.extend(_seed_gen_gre.qc_templates())
+# Maths-only product: templates written for sections that are no longer offered (ACT Math, GMAT Data Insights) stay
+# in their modules but are not registered, so nothing generates items or twins for a cartridge that does not exist.
+_OFFERED = ("sat_math", "gre_quant", "gmat_quant")
+TEMPLATES[:] = [t for t in TEMPLATES if t.cartridge in _OFFERED]
 
 
 def top_up_choices(item: dict[str, Any], want: int) -> bool:

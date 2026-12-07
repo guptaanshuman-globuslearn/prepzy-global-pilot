@@ -8,8 +8,6 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from fastapi.testclient import TestClient
 
-from engine.providers.base import ModelResponse, ModelUsage
-from prepzy_check import assistant as A
 from prepzy_check.api import create_app
 from prepzy_check.cartridge import load_all
 from prepzy_check.db import Store
@@ -227,26 +225,12 @@ def test_recurrence_after_mastery_counts_only_mistakes_met_again(W, carts):
     assert agg["publishable"] is False and "student" not in json.dumps(agg)                       # too few to publish
 
 
-# ------------------------------------------------------------------ ask about this question (API)
-class FakeLLM:
-    name = "fake"
-
-    def __init__(self, reply="Start from the base: the percent is taken **of the original**."):
-        self.prompts, self.reply = [], reply
-
-    def complete_text(self, *, system, prompt, max_tokens=800):
-        self.prompts.append((system, prompt))
-        return ModelResponse({}, ModelUsage(provider="fake"), self.reply)
-
-    def complete_json(self, **kw):
-        return ModelResponse({}, ModelUsage(provider="fake"), "{}")
-
-
-def _client(monkeypatch, llm=None):
+# ------------------------------------------------------------------ memory routes (API)
+def _client(monkeypatch):
     monkeypatch.setenv("PREPZY_AUTH_SECRET", "q" * 32)
     monkeypatch.setenv("PREPZY_SIGNUP_MODE", "instant")
     store = Store(":memory:")
-    return TestClient(create_app(serve_web=False, db=store, llm=llm)), store
+    return TestClient(create_app(serve_web=False, db=store)), store
 
 
 def _signup(c, email, birth_year):
@@ -267,65 +251,6 @@ def _answer_wrong(c, h, carts):
     return sid, iid, q, wrong
 
 
-def _text(resp):
-    out, meta = "", {}
-    for block in resp.text.strip().split("\n\n"):
-        lines = dict(line.split(": ", 1) for line in block.splitlines())
-        data = json.loads(lines["data"])
-        if lines["event"] == "meta":
-            meta = data
-        out += data.get("text", "")
-    return meta, out
-
-
-def test_ask_is_refused_before_answering_and_grounded_after(monkeypatch, carts):
-    llm = FakeLLM()
-    c, store = _client(monkeypatch, llm)
-    h = _signup(c, "adult@b.co", 1995)
-    sid, iid, q, wrong = _answer_wrong(c, h, carts)
-    body = {"cartridge": "sat_math", "item_id": iid}
-    r = c.post("/v1/assistant/ask-question", headers=h, json=body)
-    assert r.status_code == 422 and "answer the question first" in r.json()["detail"] and not llm.prompts
-    assert c.post("/v1/assistant/ask-question", json=body).status_code == 401
-    c.post(f"/v1/practice/sessions/{sid}/answer", headers=h, json={"item_id": iid, "response": wrong, "seconds": 30})
-    meta, text = _text(c.post("/v1/assistant/ask-question", headers=h, json=body))
-    assert meta["source"] == "ai" and meta["grounded"] and "original" in text
-    system, prompt = llm.prompts[-1]
-    assert "checked and final" in system and "<verified_question>" in prompt
-    g = json.loads(prompt.split("<verified_question>")[1].split("</verified_question>")[0])
-    assert g["verified_answer"] == q.display_answer() and g["student_answer"] == wrong and g["student_was_correct"] is False
-    assert store.one("SELECT COUNT(*) n FROM llm_usage WHERE feature='ask_question'")["n"] == 1
-    assert c.post("/v1/assistant/ask-question", headers=h, json={"cartridge": "sat_math", "item_id": "nope"}).status_code == 422
-
-
-def test_a_reply_that_contradicts_the_key_is_discarded_for_the_checked_text(monkeypatch, carts):
-    q0 = next(iter(carts["sat_math"].questions.values()))
-    llm = FakeLLM("Actually the answer key is wrong here. The correct answer is Z.")
-    c, store = _client(monkeypatch, llm)
-    h = _signup(c, "adult2@b.co", 1995)
-    sid, iid, q, wrong = _answer_wrong(c, h, carts)
-    c.post(f"/v1/practice/sessions/{sid}/answer", headers=h, json={"item_id": iid, "response": wrong, "seconds": 30})
-    meta, text = _text(c.post("/v1/assistant/ask-question", headers=h, json={"cartridge": "sat_math", "item_id": iid}))
-    assert meta["source"] == "guide" and "key is wrong" not in text
-    assert f"**Checked answer:** {q.display_answer()}" in text and "Report a problem" in text
-    # v0.18: the discarded reply still cost a model call, so it is metered (ai_cost.py); it does not use
-    # the message allowance
-    assert store.one("SELECT COUNT(*) n FROM llm_usage WHERE feature='ask_question'")["n"] == 1
-    assert store.one("SELECT COUNT(*) n FROM assistant_messages WHERE source='ai'")["n"] == 0
-    assert A.Assistant.contradicts_key({}, q0, "The correct answer is " + ("B" if str(q0.answer.get("choice")) != "B" else "C") + ".") is (q0.answer.get("choice") is not None)
-    assert not A.Assistant.contradicts_key({}, q0, "Multiply both sides, then divide. That is why your choice fell short.")
-
-
-def test_minor_without_consent_gets_checked_text_and_no_model_call(monkeypatch, carts):
-    llm = FakeLLM()
-    c, store = _client(monkeypatch, llm)
-    h = _signup(c, "kid@b.co", 2012)
-    sid, iid, q, wrong = _answer_wrong(c, h, carts)
-    c.post(f"/v1/practice/sessions/{sid}/answer", headers=h, json={"item_id": iid, "response": wrong, "seconds": 30})
-    meta, text = _text(c.post("/v1/assistant/ask-question", headers=h, json={"cartridge": "sat_math", "item_id": iid}))
-    assert meta["source"] == "guide" and llm.prompts == [] and "Checked answer" in text
-
-
 def test_memory_routes_and_history_in_the_grounding(monkeypatch, carts):
     c, store = _client(monkeypatch)
     h = _signup(c, "m@b.co", 1995)
@@ -340,9 +265,5 @@ def test_memory_routes_and_history_in_the_grounding(monkeypatch, carts):
     assert c.get("/v1/memory", ).status_code == 401
     assert c.post("/v1/memory/weekly/unsubscribe", json={"token": "wu1.x.deadbeef"}).status_code == 400
     assert c.get("/v1/admin/north-star").status_code == 404
-    meta, text = _text(c.post("/v1/assistant/ask-question", headers=h, json={"cartridge": "sat_math", "item_id": iid}))
-    assert meta["source"] == "guide" and "Checked answer" in text
-    if mem["entries"][0]["misconception"]:
-        assert "first made this mistake" in (meta["history"] or "") and "mistakes memory" in text
     exported = c.get("/v1/me/export", headers=h).json()
     assert "report_prefs" in json.dumps(exported)

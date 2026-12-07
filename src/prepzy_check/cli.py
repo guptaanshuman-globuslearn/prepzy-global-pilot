@@ -13,7 +13,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -75,9 +74,6 @@ def main(argv: list[str] | None = None) -> int:
         print("  Solution:\n" + "\n".join(f"    {s}" for s in e.full_solution))
         if e.faster_method:
             print(f"  Faster: {e.faster_method}")
-    if result.doubt_solver:
-        print("\n  → Step-by-step doubt solver handoff ready "
-              f"({json.dumps(result.doubt_solver['payload']['contract'])}); --json to see it")
     print()
     return 0
 

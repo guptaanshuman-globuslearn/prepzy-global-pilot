@@ -132,25 +132,3 @@ def test_mathpix_errors_fail_closed():
     assert MathpixReader.from_env({}) is None
     with pytest.raises(ValueError):
         MathpixReader("", "")
-
-
-def test_writing_workspace_covers_every_essay_exam_and_never_scores(monkeypatch):
-    from prepzy_check import writing
-    assert {p["exam"] for p in writing.PROMPTS} == {"GRE", "ACT", "LSAT", "IELTS", "TOEFL iBT"}
-    c, app, store = _client(monkeypatch, "instant")
-    tok = c.post("/v1/auth/signup", json=SIGN).json()["token"]
-    h = {"Authorization": f"Bearer {tok}"}
-    prompts = c.get("/v1/writing/prompts").json()
-    assert any(p.get("figure", {}).get("src", "").startswith("data:image/svg+xml") for p in prompts)
-    e = c.post("/v1/writing/essays", params={"prompt_id": "ielts-task2-01"}, headers=h).json()
-    text = ("Some argue university should be free for every student.\n\nOthers say students should pay part of the cost. "
-            "I agree that cost matters.\n\nIn my view free study widens access.")
-    out = c.put(f"/v1/writing/essays/{e['id']}", headers=h, json={"text": text, "seconds": 600, "submit": True}).json()
-    checks = {x["check"]: x for x in out["checklist"]["checks"]}
-    assert checks["length"]["ok"] is False and "at least 250" in checks["length"]["detail"]
-    assert checks["engages the prompt"]["ok"] is True and checks["timing"]["ok"] is True
-    assert "score" not in out and "band" not in json.dumps(out["checklist"]).replace("bands stay", "")
-    assert c.put(f"/v1/writing/essays/{e['id']}", headers=h, json={"text": "x"}).status_code == 409
-    other = c.post("/v1/auth/signup", json={**SIGN, "email": "o@b.co"}).json()["token"]
-    assert c.get(f"/v1/writing/essays/{e['id']}", headers={"Authorization": f"Bearer {other}"}).status_code == 404
-    assert c.post("/v1/writing/essays", params={"prompt_id": "nope"}, headers=h).status_code == 404

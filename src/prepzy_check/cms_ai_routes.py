@@ -130,39 +130,6 @@ def build_cms_ai_router(ctx) -> APIRouter:
             {"request": body, "before": _pick(before, body), "after": _pick(out, body)}, sort_keys=True, default=str))
         return out
 
-    # ---------------------------------------------------------------- marketing chat (Session 4.4, D16)
-    def site_chat():
-        got = ctx.extras.get("site_chat")
-        if got is None:
-            from prepzy_check.site_chat import SiteChat
-            got = ctx.extras["site_chat"] = SiteChat(ctx.store)
-        return got
-
-    @r.get("/site-chat")
-    def site_chat_get(request: Request) -> dict:
-        ctx.auth.require(request, "ai.view")
-        sc = site_chat()
-        return {**sc.settings.view(), "usage_today": sc.usage_today()}
-
-    @r.put("/site-chat")
-    async def site_chat_put(request: Request) -> dict:
-        from prepzy_check.site_chat import SettingsError
-        staff = ctx.auth.require(request, "limits.manage")
-        body = await _json(request)
-        before = site_chat().settings.view()
-        try:
-            out = site_chat().settings.update(body, staff.id)
-        except SettingsError as exc:
-            raise ApiError(422, "invalid_input", str(exc)) from None
-        ctx.auth.audit(staff.id, "site_chat.update", "", "", json.dumps(
-            {"request": body, "before": _pick(before, body), "after": _pick(out, body)}, sort_keys=True, default=str))
-        return out
-
-    @r.get("/site-contacts")
-    def site_contacts_get(request: Request) -> dict:
-        ctx.auth.require(request, "ai.view")
-        return {"contacts": site_chat().contacts()}
-
     # ---------------------------------------------------------------- usage limits (v0.20)
     @r.get("/limits")
     def limits_get(request: Request) -> dict:

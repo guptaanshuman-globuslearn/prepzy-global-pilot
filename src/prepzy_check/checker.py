@@ -29,7 +29,6 @@ from engine.providers.base import ImageInput, ModelProvider, ProviderError
 from prepzy_check import plain_explanations
 from prepzy_check.answers import AnswerCheck, check_answer, find_answer, is_answer_line
 from prepzy_check.cartridge import Cartridge, Question
-from prepzy_check.handoff import build_handoff
 from prepzy_check.offbank import OffBankResolver, math_runs, same_numbers
 from prepzy_check.speed import coaching
 from prepzy_check.key_check import (
@@ -551,9 +550,6 @@ class Checker:
                     mistake.misconception = result.misconception
             result.remediation = self._remediation_for(result.mistakes, question)
         result.coaching = coaching(question, read.lines, verdict, request.seconds_spent)
-        # 7. hand off
-        if verdict == "incorrect":
-            result.doubt_solver = build_handoff(result, read.lines)
         return result
 
     def _independent_transition_mistakes(self, read: _Read, mapping: list[int], exam: str,

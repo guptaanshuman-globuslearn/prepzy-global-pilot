@@ -33,27 +33,14 @@ from prepzy_check.guardian import (REQUESTS_PER_IP_PER_HOUR, REQUESTS_PER_STUDEN
 from prepzy_check.concepts import Concepts
 from prepzy_check.impact import at_stake, readiness
 from prepzy_check import intelligence
-from prepzy_check.mocks import COVERAGE, EXTRA_TIME, FORMATS, FULL_EXAMS, TOEFL_MOCKS, MockError, Mocks
-from prepzy_check import ielts_speaking, toefl_speaking
-from prepzy_check.toefl_ms import audio_payload
+from prepzy_check.mocks import COVERAGE, EXTRA_TIME, FORMATS, FULL_EXAMS, MockError, Mocks
 from prepzy_check.errors import ApiError
 from prepzy_check.notifications import Mailer, Notifications
 from prepzy_check import verification as verify_mod
-from prepzy_check import writing as writing_mod
 from prepzy_check import marketing as marketing_mod
-from prepzy_check import assistant as assistant_mod
-from fastapi.responses import StreamingResponse
 from prepzy_check.sso import SSO, SSOError
-from prepzy_check.practice import Practice, grade as grade_for_handoff
+from prepzy_check.practice import Practice
 from prepzy_check.skill_profile import ProfileStore, observe_skill
-# v0.19: from the package itself. Importing doubt_solver_app here made the whole app fail to start whenever the
-# repository root was not on sys.path (an installed wheel, or a process started from another directory).
-from prepzy_check.handoff import CONTRACT, EXAM_CLASSES
-
-
-# tokens one assistant reply holds against the student's budget (prompt with context plus a 700-token reply):
-# below this the next message would be refused, so the status says so before the student types (v0.19)
-AI_REPLY_TOKENS = 1500
 
 
 class GoalBody(BaseModel):
@@ -61,34 +48,6 @@ class GoalBody(BaseModel):
     target: float | None = None
     test_date: str | None = Field(default=None, max_length=10)
     hours_per_week: float = 6
-
-
-class ChatBody(BaseModel):
-    message: str = Field(min_length=1, max_length=2000)
-    thread: str | None = Field(default=None, max_length=40)
-    screen: str | None = Field(default=None, max_length=40)
-    transcription: str | None = Field(default=None, max_length=60)       # id of the student's own confirmed transcription
-    working_text: str | None = Field(default=None, max_length=3000)      # or working typed on the app's scratchpad
-
-
-class StuckBody(BaseModel):
-    """Stuck-mode (stuck.py): `session` and `item_id` name the question the student's untimed practice set is serving.
-    `want` is hint (next rung of the ladder) or solution (granted only after an attempt or a second ask)."""
-    session: str = Field(min_length=1, max_length=60)
-    item_id: str = Field(min_length=1, max_length=200)
-    want: str = Field(default="hint", pattern="^(hint|solution)$")
-    thread: str | None = Field(default=None, max_length=40)
-
-
-class InterruptBody(BaseModel):
-    shown_chars: int = Field(ge=0, le=10_000)
-    reply_id: int | None = Field(default=None, ge=1)      # from the stream's meta event (v0.19)
-
-
-class EssayBody(BaseModel):
-    text: str = Field(default="", max_length=12_000)
-    seconds: float = Field(default=0, ge=0, le=36_000)
-    submit: bool = False
 
 
 class VerifyToken(BaseModel):
@@ -224,10 +183,6 @@ class MockAnswer(BaseModel):
     flag: bool | None = None
 
 
-class PlayBody(BaseModel):
-    audio_id: str = Field(max_length=120)
-
-
 class Prefs(BaseModel):
     reminders: bool | None = None
     progress: bool | None = None
@@ -259,18 +214,10 @@ class RazorpayPaid(BaseModel):
     razorpay_signature: str
 
 
-class TutorStart(BaseModel):
-    attempt_id: int = Field(ge=1)
-
-
-class TutorMessage(BaseModel):
-    message: str = Field(min_length=1, max_length=2000)
-
-
 def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: ProfileStore | None,
-                 skill_names: dict[str, str], tutor=None, llm=None,
+                 skill_names: dict[str, str],
                  external_checks_require_consent: bool = False,
-                 photo_check_available: bool = False, ai_cost=None, question_llm=None) -> APIRouter:
+                 photo_check_available: bool = False, ai_cost=None) -> APIRouter:
     secret = os.environ.get("PREPZY_AUTH_SECRET", "").encode()
     if len(secret) < 16:
         if os.environ.get("PREPZY_ENV") == "production":
@@ -287,7 +234,6 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     sso = SSO(store, accounts)
     verifier = verify_mod.Verification(store, accounts)
     consents = marketing_mod.Consents(store, secret)
-    writing = writing_mod.Writing(store)
     from prepzy_check import analytics as analytics_mod
     analytics = analytics_mod.Analytics(store, analytics_mod.analytics_secret(secret))
     from prepzy_check.funnel_events import Funnel
@@ -331,11 +277,6 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     goals = intelligence.Goals(store)
     planner = intelligence.StudyPlanner(store, cartridges, concept_model, goals)
     progress = intelligence.Progress(store, cartridges)
-    helper = assistant_mod.Assistant(store, cartridges, llm=llm, planner=planner, progress=progress,
-                                     concept_model=concept_model, question_llm=question_llm, learning=learning,
-                                     pasted_policy=lambda: cms_settings.get("chat.pasted_question_policy"))
-    from prepzy_check.stuck import Stuck, StuckError
-    stuck = Stuck(helper, learning, cartridges)
     from prepzy_check import ai_cost as ai_cost_mod
     ai_cost = ai_cost if ai_cost is not None else ai_cost_mod.AICost(store, mailer=mailer)
 
@@ -344,7 +285,6 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     r = APIRouter()
     # Shared with legacy API routes so every student-data surface verifies the same bearer token.
     r.accounts = accounts
-    r.tutor = tutor
     r.analytics = analytics
 
     def student_of(authorization: str | None) -> str:
@@ -388,82 +328,8 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
             raise HTTPException(status_code=404, detail="unknown exam")
         return c
 
-    def tutor_age_allowed(student: str) -> bool:
-        """The single shared rule (consent.py): unknown age, possible under-13s and possible
-        minors without recorded guardian consent are refused."""
-        return consent.student_status(store, student) == consent.ALLOWED
-
     def age_allows_external_working(student: str) -> bool:
         return consent.student_status(store, student) == consent.ALLOWED
-
-    def tutor_access(student: str) -> None:
-        if tutor is None or not getattr(tutor, "available", False):
-            raise HTTPException(status_code=503, detail="Talk it through tutor is not configured")
-        if not tutor_age_allowed(student):
-            raise HTTPException(status_code=403,
-                                detail=consent.tutor_detail(store, student))
-        if billing.entitlement(student)["plan"] == "free":
-            raise HTTPException(status_code=402, detail="Talk it through is a paid-plan feature")
-
-    def tutor_entitled(student: str) -> None:
-        tutor_access(student)
-        try:
-            billing.consume(student, "tutor")
-        except BillingError as exc:
-            raise HTTPException(status_code=402, detail=str(exc)) from exc
-
-    def verified_handoff(student: str, attempt_id: int) -> dict:
-        row = store.one("SELECT * FROM attempts WHERE id=? AND student=? AND correct=0",
-                        (attempt_id, student))
-        if row is None:
-            raise HTTPException(status_code=404, detail="wrong attempt not found for this account")
-        c = cart(row["cartridge"])
-        if c.exam.upper() not in EXAM_CLASSES:
-            raise HTTPException(status_code=422,
-                                detail="Talk it through is currently supported for SAT, GRE and GMAT maths")
-        try:
-            q = practice._question(c, row["item_id"])
-            verdict = grade_for_handoff(q, row["response"] or "")
-        except (KeyError, ValueError) as exc:
-            raise HTTPException(status_code=409, detail="stored attempt cannot be re-verified") from exc
-        if verdict.correct:
-            raise HTTPException(status_code=409, detail="stored attempt no longer verifies as incorrect")
-        misconception_id = (verdict.misconception or row["misconception"] or
-                            "unclassified_answer_mismatch")
-        m = misconceptions.get(misconception_id)
-        # Do not pretend every distractor has a proven cognitive diagnosis. A stable,
-        # explicit fallback lets the tutor see that classification is unavailable.
-        misconception_name = (m.name if m else
-                              "Unclassified answer mismatch (specific cause not established)")
-        reason = verdict.why or (m.name if m else
-                 "The response does not match the verified key; the specific misconception is not classified.")
-        corrected = verdict.corrected_step or (q.solution[0] if q.solution else "Review the verified solution below.")
-        first_wrong = {"line_number": 1, "basis": "answer_choice", "reason": reason}
-        return {"contract": CONTRACT, "exam": c.exam.upper(), "question": q.question,
-                "stimulus": q.stimulus, "choices": dict(q.choices),
-                "content_area": q.content_area, "skill": q.skill,
-                "skill_name": c.skills.get(q.skill, {}).get("name", q.skill),
-                "student_answer": row["response"], "student_lines": ["Selected answer: " + str(row["response"])],
-                "misconception": misconception_id,
-                "misconception_name": misconception_name,
-                "first_wrong_step": first_wrong, "corrected_step": corrected,
-                "correct_answer": q.display_answer(), "answer_key": q.display_answer(),
-                "reference_solution": list(q.solution)}
-
-    def tutor_reply(student: str, thread_id: str, payload: dict, message: str, prior: list) -> dict:
-        """One tutor turn with its model call metered (ai_cost.py). Over the student's token budget or
-        a global spend cap the tutor gives its verified fallback text and the paid unit is returned."""
-        with ai_cost.attribute(student, "talk_it_through", plan_of(student), thread=thread_id) as attr:
-            result = tutor.respond(payload, message, prior)
-        if attr.refused:
-            result["guard_reason"] = "ai_paused:" + attr.refused
-            billing.refund(student, "tutor")
-        elif attr.calls == 0 and (result.get("input_tokens") or result.get("output_tokens")):
-            # a tutor whose provider is not the metered one still reports its tokens: record them
-            ai_cost.record(attr, str(result.get("provider") or "unknown"), str(result.get("model") or ""),
-                           int(result.get("input_tokens") or 0), int(result.get("output_tokens") or 0),
-                           estimated=False)
-        return result
 
     # ------------------------------------------------------------ accounts
     def client_ip(request: Request) -> str:
@@ -751,12 +617,11 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         age_ok = age_allows_external_working(s)
         pw = store.one("SELECT pw_hash FROM accounts WHERE id=?", (s,))
         return {**accounts.me(s), "entitlement": ent, "consent": guardian.status(s),
-                "phone_verify_required": consent.phone_verify_required(),
+                "phone_verify_required": False,     # phone verification is gone; kept for shape
                 "legal": consent.legal_status(store, s),
                 "has_password": bool(pw) and pw["pw_hash"] != UNUSABLE_HASH,
                 "disabled_exams": list(platform.disabled()),
-                "features": {"talk_it_through": bool(tutor and tutor.available
-                    and ent["plan"] != "free" and tutor_age_allowed(s)),
+                "features": {"talk_it_through": False,     # the tutor is gone (maths-only web product); kept for shape
                     "photo_check": age_ok and photo_on(),
                     "photo_check_available": photo_on(),
                     "transcription_v2": _tx_routes.enabled() and photo_on()
@@ -1171,145 +1036,6 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
             cids = [c for c in spec["sections"] + spec.get("extra", []) if c in cartridges]
         return progress.report(s, cids)
 
-    # ------------------------------------------------------------ writing workspace (v0.15)
-    @r.get("/v1/writing/prompts")
-    def writing_prompts(exam: str | None = None) -> list[dict]:
-        return [writing_mod.public_prompt(p) for p in writing_mod.PROMPTS if exam is None or p["exam"] == exam]
-
-    @r.get("/v1/writing/essays")
-    def my_essays(authorization: str | None = Header(default=None)) -> list[dict]:
-        return writing.history(student_of(authorization))
-
-    @r.post("/v1/writing/essays")
-    def start_essay(prompt_id: str, authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        from prepzy_check import catalog
-        if not catalog.english_open():
-            raise ApiError(403, "coming_soon", "Writing practice is coming soon, with the English sections.")
-        try:
-            return writing.start(s, prompt_id)
-        except writing_mod.WritingError as exc:
-            raise HTTPException(status_code=404, detail=str(exc)) from exc
-
-    def essay_call(fn, *a, **kw):
-        try:
-            return fn(*a, **kw)
-        except KeyError as exc:
-            raise HTTPException(status_code=404, detail="unknown essay") from exc
-        except writing_mod.WritingError as exc:
-            raise HTTPException(status_code=409, detail=str(exc)) from exc
-
-    @r.get("/v1/writing/essays/{eid}")
-    def get_essay(eid: str, authorization: str | None = Header(default=None)) -> dict:
-        return essay_call(writing.get, student_of(authorization), eid)
-
-    @r.put("/v1/writing/essays/{eid}")
-    def save_essay(eid: str, body: EssayBody, authorization: str | None = Header(default=None)) -> dict:
-        return essay_call(writing.save, student_of(authorization), eid, body.text, body.seconds, body.submit)
-
-    # ------------------------------------------------------------ Ask Prepzy: live chat (v0.15)
-    @r.get("/v1/assistant/status")
-    def assistant_status(authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        _st = consent.student_status(store, s)
-        consented, phone_needed = _st == consent.ALLOWED, _st == consent.PHONE_REQUIRED
-        allowed = helper.ai_available and consented
-        plan = plan_of(s)
-        limit = assistant_mod.daily_limit(store, plan)
-        used = helper.ai_used_today(s)
-        # token budget across every AI feature (ai_cost.py); `paused` = a global spend cap is reached
-        budget = ai_cost.budget_status(s, plan)
-        # what the next message will most likely get (v0.19): the app shows the allowance left and, when AI is
-        # off for any reason, says why and that answers come from Prepzy's checked material
-        refused = ("spend_cap" if budget.get("paused") else
-                   "budget" if min(budget.get("daily_remaining", 1 << 30),
-                                   budget.get("monthly_remaining", 1 << 30)) < AI_REPLY_TOKENS else None)
-        reason = None if allowed and used < limit and refused is None else assistant_mod.ai_reason(
-            configured=helper.ai_available, consented=consented, phone_needed=phone_needed, refused=refused,
-            allowance_left=limit - used, source="guide")
-        return {"ai": allowed, "ai_configured": helper.ai_available, "daily_limit": limit,
-                "used_today": used, "allowance_left": max(0, limit - used), "ai_reason": reason,
-                "consent": consent.student_status(store, s), "threads": helper.threads(s),
-                "exam_running": helper.exam_running(s), "budget": budget}
-
-    @r.get("/v1/assistant/threads/{thread}")
-    def assistant_thread(thread: str, authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        return {"thread": thread, "messages": helper.history(s, thread)}
-
-    @r.post("/v1/assistant/chat")
-    def assistant_chat(body: ChatBody, authorization: str | None = Header(default=None)):
-        """Server-sent events: `meta` (thread, source), `delta` (text pieces), `done`. The client
-        may stop reading at any time (barge-in) and then report what was shown."""
-        s = student_of(authorization)
-        plan = plan_of(s)
-        _st = consent.student_status(store, s)
-        consented, phone_needed = _st == consent.ALLOWED, _st == consent.PHONE_REQUIRED
-        use_ai = helper.ai_available and consented
-        limit = assistant_mod.daily_limit(store, plan)
-        try:
-            # the message allowance is checked and claimed inside reply(); the token budget and the
-            # spend caps inside the metered provider (ai_cost.py), each in one transaction. The model
-            # call's usage and cost are recorded there too.
-            with ai_cost.attribute(s, "assistant", plan) as attr:
-                thread, source, text = helper.reply(s, body.thread, body.message, screen=body.screen,
-                                                    use_ai=use_ai, daily_limit=limit,
-                                                    transcription=body.transcription, working_text=body.working_text)
-        except assistant_mod.ExamRunning as exc:
-            raise ApiError(409, "exam_running", str(exc)) from exc
-        except assistant_mod.AssistantError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
-        used = helper.ai_used_today(s)
-        meta = {"thread": thread, "source": source, "reply_id": helper.last_reply_id(s, thread),
-                "ai_reason": assistant_mod.ai_reason(configured=helper.ai_available, consented=consented,
-                                                     phone_needed=phone_needed, refused=attr.refused, allowance_left=limit - used,
-                                                     source=source),
-                "allowance_left": max(0, limit - used)}
-
-        def events():
-            yield f"event: meta\ndata: {json.dumps(meta)}\n\n"
-            for piece in assistant_mod.chunks(text):
-                yield f"event: delta\ndata: {json.dumps({'text': piece})}\n\n"
-            yield "event: done\ndata: {}\n\n"
-        return StreamingResponse(events(), media_type="text/event-stream",
-                                 headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
-
-    @r.post("/v1/assistant/stuck")
-    def assistant_stuck(body: StuckBody, authorization: str | None = Header(default=None)) -> dict:
-        """Stuck-mode: the next rung of the hint ladder for the open practice question, or (after an attempt or a
-        second ask) its checked solution. Refused in any timed section whatever the client says. The model, when the
-        consent rule allows one, only rephrases code-built text and its reply is guarded (stuck.py)."""
-        s = student_of(authorization)
-        plan = plan_of(s)
-        _st = consent.student_status(store, s)
-        consented, phone_needed = _st == consent.ALLOWED, _st == consent.PHONE_REQUIRED
-        use_ai = helper.ai_available and consented
-        limit = assistant_mod.daily_limit(store, plan)
-        try:
-            with ai_cost.attribute(s, "ask_question", plan) as attr:
-                if body.want == "solution":
-                    out = stuck.solution(s, body.session, body.item_id, thread=body.thread)
-                else:
-                    out = stuck.hint(s, body.session, body.item_id, thread=body.thread, use_ai=use_ai,
-                                     daily_limit=limit)
-        except assistant_mod.ExamRunning as exc:
-            raise ApiError(409, "exam_running", str(exc)) from exc
-        except StuckError as exc:
-            status, code = {"timed": (409, "exam_running"), "answered": (409, "already_answered")}.get(
-                exc.code, (404, "not_found"))
-            raise ApiError(status, code, str(exc), reason=exc.code) from exc
-        g = out.get("guard")
-        out["ai_reason"] = assistant_mod.ai_reason(
-            configured=helper.ai_available, consented=consented, phone_needed=phone_needed,
-            refused=attr.refused or (g if g in ("allowance", "error") else ("checked" if g else None)),
-            allowance_left=None, source=out["source"])
-        return out
-
-    @r.post("/v1/assistant/threads/{thread}/interrupt")
-    def assistant_interrupt(thread: str, body: InterruptBody, authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        return {"ok": helper.interrupted(s, thread, body.shown_chars, body.reply_id)}
-
     @r.get("/v1/notebook", include_in_schema=False)
     def notebook_removed() -> JSONResponse:
         """Removed in v0.13. Its `progress_stage` was a weaker parallel mastery rule (no
@@ -1400,8 +1126,7 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         extra_ok(extra_time)
         from prepzy_check import catalog
         if not catalog.full_mock_open(exam):
-            raise ApiError(403, "coming_soon", "Full-length mocks open when the English sections do. Take a maths "
-                                               "section mock now.")
+            raise ApiError(403, "coming_soon", "Full-length mocks are not offered. Take a maths section mock now.")
         if exam not in FULL_EXAMS:
             raise HTTPException(status_code=404, detail="unknown exam")
         if not mocks.full_availability(exam)["available"]:
@@ -1417,75 +1142,6 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         except HTTPException:
             billing.refund(s, "section")
             raise
-
-    # ------------------------------------------------------------ TOEFL multistage, listening, speaking (v0.16)
-    @r.get("/v1/mocks/toefl")
-    def toefl_formats(authorization: str | None = Header(default=None)) -> dict:
-        student_of(authorization)
-        return mocks.toefl_availability()
-
-    @r.post("/v1/mocks/toefl")
-    def new_toefl(section: str, extra_time: float = 1.0, authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        exam_open("toefl")
-        extra_ok(extra_time)
-        if section not in TOEFL_MOCKS:
-            raise HTTPException(status_code=404, detail="unknown TOEFL section")
-        if not mocks.toefl_availability()[section]["available"]:
-            raise HTTPException(status_code=409, detail="this TOEFL practice section is not available yet")
-        try:
-            billing.consume(s, "section")
-        except BillingError as exc:
-            raise HTTPException(status_code=402, detail=str(exc)) from exc
-        try:
-            return with_extra(s, mock_call(mocks.create_toefl, s, section), extra_time)
-        except HTTPException:
-            billing.refund(s, "section")
-            raise
-
-    @r.post("/v1/mocks/{mid}/play")
-    def mock_play(mid: str, part: int | None = None, body: PlayBody | None = None,
-                  authorization: str | None = Header(default=None)) -> dict:
-        """One listening play under test conditions. TOEFL: body {audio_id} releases that
-        recording's script once. IELTS: ?part=N counts one play of that part."""
-        s = student_of(authorization)
-        if body is not None:
-            return mock_call(mocks.play, s, mid, body.audio_id)
-        if part is not None:
-            return mock_call(mocks.play_part, s, mid, part)
-        raise HTTPException(status_code=422, detail="send audio_id (TOEFL) or part (IELTS)")
-
-    audio_index: dict = {}
-
-    @r.get("/v1/toefl/audio/{audio_id}")
-    def toefl_audio(audio_id: str, authorization: str | None = Header(default=None)) -> dict:
-        """Practice mode: a recording can be replayed. Refused while the student has an unfinished
-        TOEFL exam that contains it, so practice cannot be used to read a test's script."""
-        s = student_of(authorization)
-        if not audio_index and "toefl_english" in cartridges:
-            for q in cartridges["toefl_english"].questions.values():
-                a = (q.stimulus or {}).get("audio_id")
-                if a:
-                    audio_index.setdefault(a, q)
-        q = audio_index.get(audio_id)
-        if q is None:
-            raise HTTPException(status_code=404, detail="unknown recording")
-        for row in store.all("SELECT state FROM mocks WHERE student=? AND finished IS NULL AND cartridge=?",
-                             (s, "toefl_english")):
-            if audio_id in row["state"]:
-                raise HTTPException(status_code=409, detail="finish or end your TOEFL exam before replaying "
-                                                            "its recordings in practice")
-        return audio_payload(q)
-
-    @r.get("/v1/toefl/speaking")
-    def toefl_speaking_prompts() -> dict:
-        """Speaking practice prompts. Audio never reaches the server: the browser records and scores."""
-        return toefl_speaking.public_speaking()
-
-    @r.get("/v1/ielts/speaking")
-    def ielts_speaking_prompts() -> dict:
-        """IELTS Speaking cue-card practice (Parts 1-3). Prompts only: no audio, no score, no band."""
-        return ielts_speaking.public_ielts_speaking()
 
     @r.get("/v1/mocks/{mid}")
     def mock_view(mid: str, authorization: str | None = Header(default=None)) -> dict:
@@ -1745,90 +1401,12 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
                                                         "<p>You can turn them back on in Settings.</p>"),
                         media_type="text/html")
 
-    # ------------------------------------------------------------ retrieval-free exam tutor
-    def _tutor_history(row) -> list[dict[str, str]]:
-        try:
-            value = json.loads(row["history"])
-        except (TypeError, json.JSONDecodeError):
-            return []
-        return value if isinstance(value, list) else []
-
-    def _store_tutor_reply(student: str, thread_id: str, attempt_id: int,
-                           payload: dict, history: list[dict[str, str]], result: dict,
-                           create: bool = False) -> None:
-        encoded_payload = json.dumps(payload, ensure_ascii=False)
-        encoded_history = json.dumps(history, ensure_ascii=False)
-        with store.tx() as conn:
-            if create:
-                conn.execute("INSERT INTO tutor_threads(id, student, attempt_id, payload, history, "
-                             "guard_status) VALUES (?,?,?,?,?,?)",
-                             (thread_id, student, attempt_id, encoded_payload, encoded_history,
-                              result.get("guard_reason")))
-            else:
-                conn.execute("UPDATE tutor_threads SET history=?, guard_status=?, "
-                             "updated=datetime('now') WHERE id=? AND student=?",
-                             (encoded_history, result.get("guard_reason"), thread_id, student))
-
-    @r.post("/v1/tutor/start")
-    def tutor_start(body: TutorStart, authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        tutor_access(s)
-        payload = verified_handoff(s, body.attempt_id)
-        try:
-            billing.consume(s, "tutor")
-        except BillingError as exc:
-            raise HTTPException(status_code=402, detail=str(exc)) from exc
-        thread_id = "tt_" + secrets.token_urlsafe(15)
-        prompt = "Help me understand why my answer was wrong. Start from the recorded misconception and guide me one step at a time."
-        result = tutor_reply(s, thread_id, payload, prompt, [])
-        history = [{"role": "assistant", "content": result["message"]}]
-        _store_tutor_reply(s, thread_id, body.attempt_id, payload, history, result, create=True)
-        return {"thread_id": thread_id, "messages": history,
-                "guarded": result["guarded"], "guard_reason": result["guard_reason"]}
-
-    @r.post("/v1/tutor/{thread_id}/message")
-    def tutor_message(thread_id: str, body: TutorMessage,
-                      authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        row = store.one("SELECT * FROM tutor_threads WHERE id=? AND student=?", (thread_id, s))
-        if row is None:
-            raise HTTPException(status_code=404, detail="tutor conversation not found")
-        tutor_entitled(s)
-        payload = json.loads(row["payload"])
-        history = _tutor_history(row)
-        prior = history[-8:]
-        result = tutor_reply(s, thread_id, payload, body.message.strip(), prior)
-        history = [*history, {"role": "user", "content": body.message.strip()},
-                   {"role": "assistant", "content": result["message"]}]
-        _store_tutor_reply(s, thread_id, int(row["attempt_id"]), payload, history, result)
-        return {"thread_id": thread_id, "messages": history[-10:],
-                "guarded": result["guarded"], "guard_reason": result["guard_reason"]}
-
-    @r.get("/v1/tutor/{thread_id}")
-    def tutor_get(thread_id: str, authorization: str | None = Header(default=None)) -> dict:
-        s = student_of(authorization)
-        trial_thread = thread_id.startswith("tt_trial_")       # the one free reply stays readable on the free plan
-        if trial_thread:
-            if tutor is None or not getattr(tutor, "available", False):
-                raise HTTPException(status_code=503, detail="Talk it through tutor is not configured")
-            if not tutor_age_allowed(s):
-                raise HTTPException(status_code=403, detail=consent.tutor_detail(store, s))
-        else:
-            tutor_access(s)
-        row = store.one("SELECT id, history, guard_status FROM tutor_threads WHERE id=? AND student=?",
-                        (thread_id, s))
-        if row is None:
-            raise HTTPException(status_code=404, detail="tutor conversation not found")
-        return {"thread_id": thread_id, "messages": _tutor_history(row),
-                "guard_reason": row["guard_status"], "trial": trial_thread and plan_of(s) == "free"}
-
     # ------------------------------------------------------------ billing
     @r.get("/v1/plans")
     def plans() -> list[dict]:
         from prepzy_check.upgrade import advertised_features
-        ready = tutor is not None and bool(getattr(tutor, "available", False))
         return [{"id": p.id, "name": p.name, "days": p.days, "price": p.price,
-                 "features": advertised_features(p.features, ready)} for p in PLANS.values()]
+                 "features": advertised_features(p.features, False)} for p in PLANS.values()]
 
     @r.post("/v1/billing/checkout")
     def checkout(body: Checkout, authorization: str | None = Header(default=None)) -> dict:
@@ -1959,56 +1537,39 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     from prepzy_check.reports import ItemReports
     from prepzy_check.trust_routes import build_trust_router
     item_reports = ItemReports(store, cartridges)
-    r.trust_router = build_trust_router(item_reports, student_of, helper.exam_running)   # mounted by api.py
+    from prepzy_check.mocks import exam_running
+    r.trust_router = build_trust_router(item_reports, student_of, lambda s: exam_running(store, s))   # mounted by api.py
     from prepzy_check.memory import Memory
     from prepzy_check.memory_routes import build_memory_router
     memory = Memory(store, cartridges, secret)
-    helper.memory = memory                      # grounds "ask about this question" on the student's history
     r.memory = memory
     from prepzy_check.personal import Personal
     personal = Personal(store, cartridges, learning.flag_on)      # backlog section 5: insights, remembered, reset
     r.personal = personal
     r.memory_router = build_memory_router(       # mounted by api.py
-        memory, helper, notes, store, student_of, plan_of, ai_cost=ai_cost, personal=personal, profiles=profiles)
+        memory, notes, store, student_of, personal=personal, profiles=profiles)
     r.ai_cost = ai_cost
     from prepzy_check.analytics_routes import build_analytics_router
-    r.verified_handoff = verified_handoff      # the Talk it through payload builder (contract tests)
     r.analytics_router = build_analytics_router(analytics, memory, student_of,       # mounted by api.py
                                                 cartridges=cartridges)
     r.item_reports = item_reports
     r.learning = learning
-    from prepzy_check import whatsapp_otp
-    from prepzy_check.whatsapp_routes import build_phone_router
-    r.phone_verifier = whatsapp_otp.PhoneVerifier(store, secret, whatsapp_otp.provider_from_env)
-    r.phone_router = build_phone_router(r.phone_verifier, student_of, accounts, client_ip)   # mounted by api.py
-    # ---- Round 5 (A5, A6): upgrade decision and prompts, the one-time tutor trial, the demo hand-off, the funnel
+    # ---- Round 5 (A5, A6): upgrade decision and prompts, the demo hand-off, the funnel
     from prepzy_check.cms_settings import CmsSettings
     from prepzy_check.commercial_routes import build_commercial_router
-    from prepzy_check.tutor_trial import TutorTrial
     from prepzy_check.upgrade import Upgrade
     cms_settings = CmsSettings(store)
-
-    def tutor_ready() -> bool:
-        return tutor is not None and bool(getattr(tutor, "available", False))
-    upgrade = Upgrade(store, billing, funnel, cms_settings, feature_flags, tutor_ready=tutor_ready)
-    tutor_trial = TutorTrial(store, cms_settings, funnel, tutor_ready=tutor_ready)
+    upgrade = Upgrade(store, billing, funnel, cms_settings, feature_flags)
     r.commercial_router = build_commercial_router(     # mounted by api.py
-        store=store, funnel=funnel, upgrade=upgrade, trial=tutor_trial, billing=billing, accounts=accounts,
-        tutor=tutor, ai_cost=ai_cost, student_of=student_of, verified_handoff=verified_handoff,
-        store_reply=lambda s, t, a, p, h, res: _store_tutor_reply(s, t, a, p, h, res, create=True))
+        store=store, funnel=funnel, upgrade=upgrade, billing=billing, accounts=accounts, student_of=student_of)
     r.funnel = funnel
     r.cms_settings = cms_settings
     r.upgrade = upgrade
-    r.tutor_trial = tutor_trial
     from prepzy_check.journey import Journey
     from prepzy_check.journey_routes import build_journey_router
     journey = Journey(store, cartridges, learning, drill_available)
     r.journey = journey
     r.journey_router = build_journey_router(journey, student_of, cart, planner.plan, profile_of)     # mounted by api.py (Round 5 A)
-    from prepzy_check.revision import Revision
-    from prepzy_check.revision_routes import build_revision_router
-    r.revision = Revision(store, cartridges)
-    r.revision_router = build_revision_router(r.revision, student_of, cart)     # mounted by api.py (backlog 6)
     r.billing = billing          # tests reach the configured instance
     r.feature_flags = feature_flags
     r.platform = platform        # exams on/off and admin overrides, shared with the CMS and the site

@@ -3,7 +3,7 @@
 Stored as JSON in `cms_meta` under `platform_settings`, read at most every 5 seconds by every process, so the
 student app, the marketing site and the CMS converge without a restart.
 
-  disabled_exams          exam families that are switched off: sat, act, gre, gmat, lsat, ielts, toefl.
+  disabled_exams          exam families that are switched off: sat, gre, gmat (maths sections only).
                           Student app: not offered at onboarding or in the pickers; starting practice, a mock
                           or setting a goal for it is refused (403). Marketing site: its hub answers 404 and
                           links and cards to it are hidden. Existing student data is kept, nothing is deleted.
@@ -23,9 +23,11 @@ from typing import Any
 
 META_KEY = "platform_settings"
 REFRESH_SECONDS = 5.0
-EXAM_FAMILIES = ("sat", "act", "gre", "gmat", "lsat", "ielts", "toefl")
-EXAM_NAMES = {"sat": "SAT", "act": "ACT", "gre": "GRE", "gmat": "GMAT", "lsat": "LSAT", "ielts": "IELTS",
-              "toefl": "TOEFL iBT"}
+EXAM_FAMILIES = ("sat", "gre", "gmat")
+EXAM_NAMES = {"sat": "SAT", "gre": "GRE", "gmat": "GMAT"}
+# Exams removed from the product (maths-only web app). The public site treats them as switched off, so their hub
+# pages answer 404 and links to them are hidden (disabled_exams below).
+REMOVED_FAMILIES = ("act", "lsat", "ielts", "toefl")
 DEFAULTS: dict[str, Any] = {"disabled_exams": [], "admin_override": True, "admin_self_approve": False}
 
 
@@ -34,7 +36,7 @@ class PlatformError(ValueError):
 
 
 def family_of(x: str | None) -> str | None:
-    """sat_math, sat_full, ielts_academic, toefl_english, lsat ... -> the exam family, or None."""
+    """sat_math, sat_full, gre_quant, gmat_quant ... -> the exam family, or None."""
     head = str(x or "").lower().split("_", 1)[0]
     return head if head in EXAM_FAMILIES else None
 
@@ -124,7 +126,8 @@ def activate(settings: PlatformSettings | None) -> None:
 
 
 def disabled_exams() -> tuple[str, ...]:
+    """Switched-off exams for the public site: the CMS choice plus the exams removed from the product."""
     try:
-        return _ACTIVE.disabled() if _ACTIVE is not None else ()
+        return (_ACTIVE.disabled() if _ACTIVE is not None else ()) + REMOVED_FAMILIES
     except Exception:                                       # noqa: BLE001 - the site must render regardless
-        return ()
+        return REMOVED_FAMILIES

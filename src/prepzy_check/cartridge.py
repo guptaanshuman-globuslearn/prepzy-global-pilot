@@ -343,12 +343,6 @@ def _question(item: dict[str, Any], manifest: dict[str, Any], where: str) -> Que
     if fmt in {"multiple_choice", "multiple_choice_one", "multiple_choice_multi",
                "quantitative_comparison", "data_sufficiency"} and not chosen:
         raise CartridgeError(f"{where}: a {fmt} question needs a choice answer")
-    if (item.get("stimulus") or {}).get("type") in {"passage", "reading_text", "segmented_passage"}:
-        try:
-            from prepzy_check.english_content import validate_reading_item
-            validate_reading_item(item)
-        except (ValueError, KeyError, TypeError) as exc:
-            raise CartridgeError(f"{where}: reading evidence rejected: {exc}") from exc
     traps = []
     for t in item.get("traps") or []:
         error_type = _require(t, "error_type", where)

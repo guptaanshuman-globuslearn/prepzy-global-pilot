@@ -35,7 +35,7 @@ def test_every_historical_doc_carries_its_banner():
 
 def test_no_relative_markdown_link_is_dead():
     bad = []
-    for f in [ROOT / "README.md", ROOT / "NEXT_SESSION_PROMPT.md", *ROOT.glob("docs/**/*.md")]:
+    for f in [ROOT / "README.md", *ROOT.glob("docs/**/*.md")]:
         if "archive" in f.parts or not f.exists():
             continue
         for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", f.read_text(errors="ignore")):
@@ -55,7 +55,7 @@ def test_the_trust_page_quotes_only_the_benchmark_the_site_is_built_from():
 
 
 # ------------------------------------------------------------------ Round 4 (2.1.6): figures read from code
-CURRENT_DOCS = ("README.md", "NEXT_SESSION_PROMPT.md", "docs/00_START_HERE.md", "docs/03_CARTRIDGES.md",
+CURRENT_DOCS = ("README.md", "docs/00_START_HERE.md", "docs/03_CARTRIDGES.md",
                 "docs/09_LIMITATIONS.md", "docs/51_TESTING_AND_CICD.md", "docs/57_ROUND3_EXAM_LEVEL.md",
                 "docs/VISION.md")
 
@@ -76,7 +76,7 @@ def _counts():
 def test_item_and_cartridge_counts_in_docs_are_load_all_counts():
     carts, total, open_ = _counts()
     words = {"thirteen": 13, "twelve": 12, "fourteen": 14, "eleven": 11}
-    for doc in ("README.md", "NEXT_SESSION_PROMPT.md", "docs/03_CARTRIDGES.md"):
+    for doc in ("README.md", "docs/03_CARTRIDGES.md"):
         text = _read(doc)
         stated = [int(n.replace(",", "")) for n in re.findall(r"\b(\d{1,2},\d{3}) (?:items|in total)", text)]
         assert stated, f"{doc} should state the served item count"
@@ -124,7 +124,7 @@ def test_benchmark_figures_in_docs_are_the_in_scope_figure():
     from prepzy_check import site_content as C
     b = C.benchmark_scope()
     headline = C.benchmark_headline(b)
-    for doc in ("README.md", "docs/57_ROUND3_EXAM_LEVEL.md", "NEXT_SESSION_PROMPT.md", "docs/09_LIMITATIONS.md",
+    for doc in ("README.md", "docs/57_ROUND3_EXAM_LEVEL.md", "docs/09_LIMITATIONS.md",
                 "docs/51_TESTING_AND_CICD.md"):
         text = _read(doc).replace("**", "")
         assert headline in text, f"{doc} must quote the in-scope figure: {headline}"
@@ -149,5 +149,3 @@ def test_owner_decisions_and_blueprints_are_linked_and_models_are_dated():
     start = (ROOT / "docs/00_START_HERE.md").read_text()
     for doc in ("OWNER_DECISIONS.md", "content/BLUEPRINTS.md", "content/LEVEL_AUDIT.md"):
         assert doc in start
-    nxt = (ROOT / "NEXT_SESSION_PROMPT.md").read_text()
-    assert "confirmed by a different model (gpt-6-luna)" not in nxt          # undated alias replaced (D5)

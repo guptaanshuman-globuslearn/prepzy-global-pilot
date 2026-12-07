@@ -62,7 +62,7 @@ def _relevel(folder: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("command", choices=["generate", "repair-choices", "build-v15", "benchmark", "provenance", "content-audit", "release-audit",
-                             "difficulty", "draft-english", "import-dataset", "review", "auto-review", "auto-review-challenge",
+                             "difficulty", "import-dataset", "review", "auto-review", "auto-review-challenge",
                              "auto-review-reaudit", "learning-reconcile", "level-audit", "level-sample", "level-compare"])
     ap.add_argument("--cartridges", default=str(ROOT / "cartridges"))
     ap.add_argument("--per-template", type=int, default=40)
@@ -180,60 +180,6 @@ def main(argv: list[str] | None = None) -> int:
             _relevel(Path(a.cartridges) / a.exam)   # served items need relative difficulty
         print(f"{a.dataset} -> {path}: {stats}")
         return 0
-
-    if a.command == "draft-english":
-        if not a.exam or not a.out:
-            ap.error("draft-english requires --exam and --out; content is never written to an implicit path")
-        if a.count < 1 or a.count > 10:
-            ap.error("--count must be between 1 and 10")
-        output_path = Path(a.out)
-        if output_path.exists() and not a.force:
-            ap.error(f"{output_path} already exists; choose a new path or pass --force")
-        from engine.providers.http import from_env
-        from prepzy_check.english_content import draft_passage_items
-        try:
-            provider = from_env()
-            if provider is None:
-                raise ValueError("configure PREPZY_LLM, PREPZY_LLM_MODEL and the matching API key")
-            # v0.19.1: the command line is metered like the app (same database, global caps, ai_spend),
-            # under the feature "content_drafting"
-            from prepzy_check import ai_cost
-            from prepzy_check.db import Store
-            _ledger = ai_cost.AICost(Store())
-            provider = ai_cost.metered(provider, _ledger)
-            _scope = _ledger.attribute(None, "content_drafting")
-            _scope.__enter__()
-            existing = cartridges[a.exam]
-            start_index = len([q for q in existing.questions.values()
-                               if q.stimulus and q.stimulus.get("type") == "passage"])
-            items = draft_passage_items(provider, exam=a.exam, count=a.count,
-                                        start_index=start_index)
-            seen_ids = set(existing.questions)
-            seen_text = {" ".join(q.question.casefold().split()) for q in existing.questions.values()}
-            for item in items:
-                if item["id"] in seen_ids:
-                    raise ValueError("generated item id collides with an existing bank id")
-                if " ".join(item["question"].casefold().split()) in seen_text:
-                    raise ValueError("generated item duplicates an existing question stem")
-                cartridge_question = existing.item_to_question(item)
-                verdict = check_item(item)
-                if not verdict.allowed:
-                    raise ValueError("provenance gate rejected an original-author item: "
-                                     + "; ".join(verdict.reasons))
-                # The in-memory load validator and provenance gate both pass before file IO.
-                seen_ids.add(cartridge_question.id)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            temp_path = output_path.with_suffix(output_path.suffix + ".tmp")
-            payload = "".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n"
-                              for item in items)
-            temp_path.write_text(payload, encoding="utf-8")
-            temp_path.replace(output_path)
-            print(f"validated {len(items)} original {a.exam} passage items -> {output_path} "
-                  f"({provider.name}/{provider.model}); no student data was sent")
-            return 0
-        except Exception as exc:
-            print(f"draft-english stopped; no validated output was published: {exc}", file=sys.stderr)
-            return 1
 
     if a.command == "difficulty":
         # difficulty relative to the other items of the same skill (difficulty.assign_levels).

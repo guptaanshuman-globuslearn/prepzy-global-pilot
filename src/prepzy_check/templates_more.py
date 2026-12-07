@@ -487,27 +487,3 @@ TEMPLATES.extend([
              ("func.negative_squared",)),
 ])
 
-
-# v0.12: logical reasoning with answers proven by truth table (logic.py)
-from prepzy_check import logic as _logic  # noqa: E402
-
-def _lsat(name: str, skill: str, build, *errors: str) -> Template:
-    return Template(name, "lsat", skill, "Logical Reasoning", "multiple_choice_one", build, errors)
-
-
-L_ = _logic
-TEMPLATES.extend([
-    _lsat("cond", "conditional_reasoning", L_.build_item, L_.AC, L_.DA, L_.SWAP, L_.POSSIBLE,
-          L_.CONTRADICTS),
-    _lsat("chain", "conditional_reasoning", L_.build_chain, L_.AC, L_.SWAP, L_.CHAIN,
-          L_.POSSIBLE, L_.CONTRADICTS),
-    _lsat("trans", "conditional_translation", L_.build_trans, L_.SWAP, L_.UNLESS, L_.NODROP,
-          L_.ILLICIT, L_.HALF),
-    _lsat("equiv", "conditional_translation", L_.build_equiv, L_.CONVERSE_EQ, L_.HALF,
-          L_.NODROP),
-    _lsat("nsid", "necessary_sufficient", L_.build_nsid, L_.SWAP),
-    _lsat("nsrel", "necessary_sufficient", L_.build_nsrel, L_.SWAP, L_.BICOND, L_.CONTRADICTS),
-    _lsat("flaw", "argument_form", L_.build_flaw, L_.MISNAMED),
-    _lsat("parallel", "argument_form", L_.build_parallel, L_.AC, L_.DA, L_.SWAP, L_.CHAIN,
-          L_.UNLINKED, L_.ILLICIT),
-])

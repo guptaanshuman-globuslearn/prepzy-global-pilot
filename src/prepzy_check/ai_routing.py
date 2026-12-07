@@ -85,15 +85,8 @@ class Feature:
 
 
 FEATURES: dict[str, Feature] = {f.id: f for f in (
-    Feature("assistant_chat", "Study assistant chat", "llm", "assistant"),
-    Feature("ask_question", "Ask about this question", "llm", "ask_question"),
-    Feature("site_chat", "Marketing chat on the public site (facts only)", "llm", "site_chat"),
-    Feature("talk_it_through", "Talk it through (tutor)", "llm", "talk_it_through"),
     Feature("photo_reading", "Photo reading (working and question photos)", "vision", "photo_check"),
     Feature("typed_extraction", "Typed checking (question extraction, step judge)", "llm", "check"),
-    Feature("english_scoring", "English writing scoring", "llm", "english_score"),
-    Feature("tts", "Text to speech (listening recordings)", "tts", None),
-    Feature("stt", "Speech to text (speaking practice)", "stt", None),
     Feature("question_generation", "Question generation (drafts for review)", "generation", "question_generation"),
     # Round 4: Checker v2 for typed questions not in the bank. Two DIFFERENT models must formalise the question and
     # agree on the key; a third feature parses the working (model A when it is not set). Off unless the checker_v2 flag is on (flags.py).

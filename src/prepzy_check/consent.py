@@ -36,9 +36,6 @@ def possibly_minor(birth_year: int | None, today_year: int | None = None) -> boo
 
 
 UNKNOWN, UNDER_13, NEEDS_CONSENT, ALLOWED = "unknown", "under_13", "needs_consent", "allowed"
-# Optional extra condition (PREPZY_REQUIRE_PHONE_VERIFY=1, whatsapp_otp.py): an age-cleared student whose WhatsApp number
-# is not verified yet. Every AI gate compares with ALLOWED, so this fails closed everywhere without a second rule.
-PHONE_REQUIRED = "needs_phone"
 
 # What the guardian is shown and asked to agree to. The version and a SHA-256 of the exact text are
 # stored with every consent, so the evidence says precisely what was agreed. Changing the text means
@@ -90,35 +87,16 @@ def external_processing_status(birth_year: int | None, guardian_consent_at: str 
 
 
 def student_status(store, student: str) -> str:
-    row = store.one("SELECT birth_year, guardian_consent_at, phone_verified_at FROM accounts WHERE id=?", (student,))
+    row = store.one("SELECT birth_year, guardian_consent_at FROM accounts WHERE id=?", (student,))
     if row is None:
         return UNKNOWN
-    status = external_processing_status(row["birth_year"], row["guardian_consent_at"])
-    if status == ALLOWED and phone_verify_required() and not row["phone_verified_at"]:
-        return PHONE_REQUIRED
-    return status
-
-
-def phone_verify_required(env=None) -> bool:
-    import os
-    env = os.environ if env is None else env
-    return (env.get("PREPZY_REQUIRE_PHONE_VERIFY") or "").strip().lower() in {"1", "true", "yes", "on"}
-
-
-TUTOR_AGE_DETAIL = "Talk it through is disabled until adult age is verified or guardian consent is recorded"
-
-
-def tutor_detail(store, student: str) -> str:
-    """The 403 text for the tutor gate: the age/guardian sentence, or the phone one when that is what is missing."""
-    st = student_status(store, student)
-    return refusal(st, "Talk it through") if st == PHONE_REQUIRED else TUTOR_AGE_DETAIL
+    return external_processing_status(row["birth_year"], row["guardian_consent_at"])
 
 
 def refusal(status: str, purpose: str) -> str:
     return {UNKNOWN: f"{purpose} is disabled until your age is verified.",
             UNDER_13: f"{purpose} is not available for accounts under 13.",
             NEEDS_CONSENT: f"{purpose} is disabled until verified guardian consent is recorded.",
-            PHONE_REQUIRED: f"{purpose} needs your WhatsApp number to be verified first. Open Settings to verify it.",
             }[status]
 
 

@@ -109,22 +109,7 @@ def register(setting: Setting) -> Setting:
     return setting
 
 
-# ---- the marketing chat (owner decision D16; Session 4.4 owns the chat itself and reads these) -------------------
-# Fail closed: off, a small per-visitor limit and a small daily spend cap until staff change them.
-register(Setting("marketing_chat.enabled", "Marketing chat on", "bool", False, group="Marketing chat",
-                 help="Off by default. The chat answers only from site facts (owner decision D16). Switching it off "
-                      "stops new messages within 5 seconds."))
-register(Setting("marketing_chat.daily_message_limit", "Messages per visitor per day", "int", 10,
-                group="Marketing chat", minimum=0, maximum=200, unit="messages",
-                help="0 means no messages. Counted by the chat, per anonymous visitor, per UTC day."))
-register(Setting("marketing_chat.daily_spend_cap_usd", "Marketing chat spend cap per day", "float", 2.0,
-                group="Marketing chat", minimum=0, maximum=100, unit="US$",
-                help="The chat stops for the rest of the UTC day when its model spend reaches this. It is in "
-                     "addition to, never instead of, the global AI caps (PREPZY_AI_DAILY_CAP_USD)."))
-
-
-# ---- Round 5 (A5): upgrade prompts and the one-time tutor trial (docs/64_TUTOR_TRIAL.md) ------------------------------
-# The trial is OFF by default (fail closed). Prompts follow the same frequency limits for everyone, server-side.
+# ---- Round 5 (A5): upgrade prompts. Prompts follow the same frequency limits for everyone, server-side.
 register(Setting("upgrade.prompts_enabled", "Upgrade prompts at value moments", "bool", True, group="Upgrade prompts", two_person=True,
                  help="A prompt is offered only after the first mistake is fixed and only at a value moment (a repeat "
                       "mistake pattern, a review that is due). Off stops every prompt; the pricing page stays."))
@@ -139,28 +124,6 @@ register(Setting("pilot.small_cells", "Pilot: show groups smaller than 5", "bool
                  help="Closed pilot only. Off by default. When on, the staff Pilot metrics page shows loop and funnel "
                       "figures for groups of 1 to 4 students (with n and intervals). Never applies to exports, "
                       "public pages or anything a student sees. Every change is in the audit log."))
-register(Setting("tutor_trial.enabled", "One-time free tutor try", "bool", False, group="Tutor trial", two_person=True,
-                 help="Off by default. When on, a free adult (or guardian-approved) account gets ONE tutor reply after "
-                      "its first mistake is fixed. The free daily tutor allowance is not changed. Switching it off "
-                      "stops new trials within 5 seconds."))
-register(Setting("tutor_trial.max_output_tokens", "Tutor trial reply limit", "int", 350, group="Tutor trial", two_person=True,
-                 minimum=100, maximum=700, unit="tokens",
-                 help="Output token ceiling for the single trial reply (the paid tutor uses 700)."))
-register(Setting("tutor_trial.daily_trials", "Tutor trials per day (all students)", "int", 100, group="Tutor trial", two_person=True,
-                 minimum=0, maximum=10000, unit="trials",
-                 help="0 means none. Counted per UTC day from the AI usage ledger."))
-register(Setting("tutor_trial.daily_spend_cap_usd", "Tutor trial spend cap per day", "float", 1.0, group="Tutor trial", two_person=True,
-                 minimum=0, maximum=100, unit="US$",
-                 help="The trial stops for the rest of the UTC day when its model spend reaches this. It is in "
-                      "addition to, never instead of, the global AI caps (PREPZY_AI_DAILY_CAP_USD)."))
-
-# ---- Round 7 (docs/64 section 8): a practice question pasted into the general chat. Owner decision D30 is open; the
-# safer behaviour is the default and a missing or invalid value serves it.
-register(Setting("chat.pasted_question_policy", "Practice question pasted into the chat", "choice", "withhold",
-                 group="Ask Prepzy", two_person=True, choices=("withhold", "allow"),
-                 help="withhold (default): the chat teaches the approach and never states the key or the complete solution of a "
-                      "question a student pastes in; code checks every reply. allow: the chat may solve a pasted question, as "
-                      "it did before. Stuck-mode and the timed-section rule do not depend on this."))
 
 
 class CmsSettings:

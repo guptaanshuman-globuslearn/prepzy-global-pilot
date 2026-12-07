@@ -238,9 +238,9 @@ def field_diff(before: dict[str, Any] | None, after: dict[str, Any]) -> list[dic
 # ====================================================================== fixed forms
 
 def fixed_form_position(cartridge_id: str, q: Question) -> dict[str, Any] | None:
-    """Where an item sits in a fixed form (IELTS full tests, TOEFL Form A), or None.
-    Fixed forms are assembled from these fields (mocks.forms / _form_items / toefl_module_ids)."""
-    from prepzy_check.mocks import FULL_EXAMS, TOEFL_FORM, TOEFL_MOCKS
+    """Where an item sits in a fixed form (a full test assembled from authored forms), or None.
+    Fixed forms are assembled from these fields (mocks.forms / _form_items)."""
+    from prepzy_check.mocks import FULL_EXAMS
     ev = q.evidence or {}
     for exam_id, spec in FULL_EXAMS.items():
         f = spec.get("forms")
@@ -248,13 +248,6 @@ def fixed_form_position(cartridge_id: str, q: Question) -> dict[str, Any] | None
                 and ev.get("variant") == f.get("variant")):
             return {"form": exam_id, "test": ev.get("test"), "n": ev.get("n"), "content_area": q.content_area,
                     "variant": ev.get("variant")}
-    prov = q.provenance or {}
-    if cartridge_id == "toefl_english" and prov.get("form") == TOEFL_FORM:
-        for section, spec in TOEFL_MOCKS.items():
-            if q.content_area == spec["area"] and q.task_type in spec["tasks"]:
-                return {"form": f"toefl_{section}", "toefl_form": TOEFL_FORM, "module": prov.get("module"),
-                        "task_type": q.task_type, "content_area": q.content_area, "set_id": q.set_id,
-                        "set_pos": q.set_pos}
     return None
 
 
@@ -359,14 +352,6 @@ def _verify_machine_proofs(cart: Cartridge, q: Question, item: dict[str, Any], e
                 errors.append(_issue("givens_false_at_key",
                                      f"given {w.line + 1} is not true at the key: {w.evidence or w.reason}",
                                      f"givens[{w.line}]"))
-    if isinstance(item.get("logic"), dict):
-        from prepzy_check.logic import reverify
-        try:
-            problems = reverify(item)
-        except Exception as exc:                      # noqa: BLE001
-            problems = [f"could not re-prove: {exc}"]
-        for p in problems:
-            errors.append(_issue("logic_key_unproven", f"truth-table proof: {p}", "logic"))
     ds = item.get("ds")
     if isinstance(ds, dict) and q.answer_format == "data_sufficiency":
         from prepzy_check.ds import analyse
@@ -379,19 +364,6 @@ def _verify_machine_proofs(cart: Cartridge, q: Question, item: dict[str, Any], e
                                      f"{', '.join(sorted(q.correct_choices))}", "answer"))
         except Exception as exc:                      # noqa: BLE001
             errors.append(_issue("ds_key_mismatch", f"the statements could not be analysed: {exc}", "ds"))
-    ev = item.get("evidence") or {}
-    if isinstance(ev, dict) and ev.get("contract") == "listening_v1":
-        from prepzy_check.toefl_ms import validate_listening_item
-        try:
-            validate_listening_item(item)
-        except (ValueError, KeyError, TypeError) as exc:
-            errors.append(_issue("listening_evidence_invalid", str(exc), "evidence"))
-    if isinstance(ev, dict) and isinstance(ev.get("form"), dict) and cart.id == "lsat":
-        from prepzy_check.lsat_v17_lr import reverify_parallel
-        try:
-            reverify_parallel(item)
-        except Exception as exc:                      # noqa: BLE001
-            errors.append(_issue("parallel_form_invalid", str(exc), "evidence.form"))
 
 
 def _audit(cart: Cartridge, q: Question, errors: list, warnings: list,

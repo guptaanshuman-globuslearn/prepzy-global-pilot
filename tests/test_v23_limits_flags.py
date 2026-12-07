@@ -1,20 +1,9 @@
-"""Brief 8.2 / D8: Ask Prepzy's allowance is a CMS usage limit; feature flags with cohorts; the transcription V2
+"""Brief 8.2 / D8: feature flags with cohorts; the transcription V2
 staged rollout and its automatic pause."""
-from prepzy_check import assistant
 from prepzy_check.db import Store
 from prepzy_check.flags import FlagError, Flags, bucket, wilson_upper
-from prepzy_check.limits import KINDS, UsageLimits
 
 import pytest
-
-
-def test_assistant_allowance_is_a_usage_limit_the_cms_can_change(monkeypatch):
-    monkeypatch.setenv("PREPZY_LIMITS_PROFILE", "standard")
-    db = Store(":memory:")
-    assert "assistant" in KINDS
-    assert assistant.daily_limit(db, "free") == 15 and assistant.daily_limit(db, "paid") == 150
-    UsageLimits(db).update({"free": {"assistant": 40}}, "owner-1")
-    assert assistant.daily_limit(db, "free") == 40
 
 
 def test_cohort_rollout_is_stable_and_staged():

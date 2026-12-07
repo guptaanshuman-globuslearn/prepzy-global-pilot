@@ -27,8 +27,6 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                          "label": "Handwriting review (transcription V2): staged 5% -> 25% -> 100%"},
     "writing_pad_repair": {"on": True, "percent": 100, "exams": [], "plans": [], "paused": False,
                            "label": "Repair step on the writing pad"},
-    "assistant": {"on": True, "percent": 100, "exams": [], "plans": [], "paused": False,
-                  "label": "Ask Prepzy assistant"},
     "checker_v2": {"on": False, "percent": 0, "exams": [], "plans": [], "paused": False,
                    "label": "Checker v2 for typed questions not in the bank (models parse, code proves)"},
     "guided_solve": {"on": True, "percent": 100, "exams": [], "plans": [], "paused": False,

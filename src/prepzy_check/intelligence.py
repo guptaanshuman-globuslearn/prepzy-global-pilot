@@ -156,23 +156,14 @@ _MAP: dict[str, str] = {
     "act_science:act.science.conflicting_viewpoints": "science.models",
 }
 
-# The exams a goal can name: which cartridges make up the scored test, and how its total is formed
+# The exams a goal can name: which cartridges make up the scored test, and how its total is formed. Prepzy is
+# maths-only, so each exam is its maths section and a goal is on that section's own scale.
 EXAMS: dict[str, dict[str, Any]] = {
-    "sat": {"name": "SAT", "sections": ["sat_rw", "sat_math"], "scale": (400, 1600), "total": "sum", "full": "sat_full"},
-    "act": {"name": "ACT", "sections": ["act_english", "act_math"], "scale": (1, 36), "total": "mean", "full": "act_full",
-            "extra": ["act_science"]},
-    "gre": {"name": "GRE", "sections": ["gre_verbal", "gre_quant"], "scale": (260, 340), "total": "sum", "full": "gre_full"},
-    "gmat": {"name": "GMAT", "sections": ["gmat_quant", "gmat_verbal", "gmat_di"], "scale": (205, 805), "total": "gmat",
-             "full": "gmat_full"},
-    "lsat": {"name": "LSAT", "sections": ["lsat"], "scale": (120, 180), "total": "single", "full": "lsat_full"},
-    "ielts": {"name": "IELTS", "sections": ["ielts_english"], "scale": None, "total": None, "full": None},
-    "toefl": {"name": "TOEFL iBT", "sections": ["toefl_english"], "scale": None, "total": None, "full": None},
+    "sat": {"name": "SAT", "sections": ["sat_math"], "scale": (200, 800), "total": "sum", "full": None},
+    "gre": {"name": "GRE", "sections": ["gre_quant"], "scale": (130, 170), "total": "single", "full": None},
+    "gmat": {"name": "GMAT", "sections": ["gmat_quant"], "scale": (60, 90), "total": "single", "full": None},
 }
-SECTION_SCALE = {"sat_rw": (200, 800, 500, 100), "sat_math": (200, 800, 500, 100),
-                 "act_english": (1, 36, 20, 5), "act_math": (1, 36, 20, 5),
-                 "gre_verbal": (130, 170, 150, 6), "gre_quant": (130, 170, 150, 6),
-                 "gmat_quant": (60, 90, 75, 5), "gmat_verbal": (60, 90, 75, 5), "gmat_di": (60, 90, 75, 5),
-                 "lsat": (120, 180, 150, 10)}
+SECTION_SCALE = {"sat_math": (200, 800, 500, 100), "gre_quant": (130, 170, 150, 6), "gmat_quant": (60, 90, 75, 5)}
 BORROW = 0.5           # weight of evidence borrowed from the same concept in another exam
 HALF_LIFE_DAYS = 30.0  # older answers count for less
 

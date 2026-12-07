@@ -172,28 +172,6 @@ def audit_question(cartridge: Cartridge, q: Question, audit: ContentAudit) -> No
                "the keyed option is at least 1.3x as long as the longest distractor (and 50+ characters), "
                "so a test-taker can pick it by length alone")
 
-    if q.stimulus and q.stimulus.get("type") in {"passage", "reading_text", "segmented_passage"}:
-        try:
-            from prepzy_check.english_content import validate_reading_item
-            # Re-audit the persisted item data, not the builder's in-memory claims.
-            raw = {
-                "id": q.id, "exam": q.exam, "answer_format": q.answer_format,
-                "stimulus": q.stimulus, "evidence": q.evidence, "answer": q.answer,
-                "choices": q.choices, "key_check": q.key_check, "provenance": q.provenance,
-                "traps": [dict(t) if isinstance(t, dict) else {"answer": t.answer, "why": t.why, "misconception": getattr(t, "misconception", None)} for t in (q.traps or [])],
-            }
-            validate_reading_item(raw)
-        except (ValueError, KeyError, TypeError) as exc:
-            _issue(audit, q, "error", "reading_evidence_invalid", str(exc))
-
-    if (q.evidence or {}).get("contract") == "ielts_v1":
-        from prepzy_check.ielts_tests import validate_row
-        raw = {"id": q.id, "answer_format": q.answer_format, "question": q.question, "choices": q.choices,
-               "answer": q.answer, "stimulus": q.stimulus, "evidence": q.evidence, "key_check": q.key_check,
-               "traps": [{"answer": t.answer, "why": t.why, "misconception": t.misconception,
-                          "kind": (q.evidence.get("trap_kinds") or {}).get(str(t.answer))} for t in q.traps]}
-        for msg in validate_row(raw):
-            _issue(audit, q, "error", "ielts_key_invalid", msg)
 
     if q.difficulty is not None and q.difficulty.lower() not in {"easy", "medium", "hard"}:
         _issue(audit, q, "error", "bad_difficulty", f"unknown difficulty {q.difficulty!r}")
