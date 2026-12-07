@@ -1,6 +1,6 @@
 # 03 · Cartridges: the question banks
 
-Status: current for v0.19.1.
+Status: current for v0.22.1-dev.
 
 A **cartridge** is one exam section packaged as plain files. The checker, practice, mocks and the learning
 loop read everything exam-specific from it. You can extend the data without touching code.
@@ -17,29 +17,22 @@ cartridges/sat_math/
 The loader (`cartridge.load_cartridge`) reads `questions.jsonl`, then `generated/*.jsonl`, then
 `imported/*.jsonl`. A line that carries `review_status` is loaded only when it is `approved`.
 
-Thirteen cartridges ship, for seven exams; four sections are open today (`catalog.LIVE`) and the rest are coming soon. Item counts are what `load_all` serves from the files in this
-release (6,787 in total on 1 Dec 2026 (served: the serve gate withholds the rest), counted with `load_all`; 3,848 of them in the three open sections SAT Math, GRE Quant and GMAT Quant (GMAT Data Insights is coming soon, D15)); they move whenever content is added, so read the live number from
-`GET /v1/cartridges` or the CMS coverage dashboard.
+3 cartridges ship, one per exam, and all three are open (`catalog.LIVE`). Item counts are what `load_all` serves
+from the files in this release (3,848 in total on 7 Dec 2026; the serve gate withholds the rest); they move whenever
+content is added, so read the live number from `GET /v1/cartridges` or the CMS coverage dashboard.
 
 | Cartridge | Exam | Items | Answer formats |
 |---|---|---|---|
-| `sat_math` | SAT | 2,079 | multiple_choice · student_produced_response |
-| `sat_rw` | SAT | 204 | multiple_choice_one |
-| `act_math` | ACT | 802 | multiple_choice |
-| `act_english` (English and Reading) | ACT | 150 | multiple_choice_one |
-| `act_science` | ACT | 165 | multiple_choice |
-| `gre_quant` | GRE | 1,221 | quantitative_comparison · multiple_choice_one · multiple_choice_multi · numeric_entry |
-| `gre_verbal` | GRE | 171 | multiple_choice_one · multiple_choice_multi · multi_blank_choice · passage_select |
+| `sat_math` | SAT | 2,049 | multiple_choice · student_produced_response |
+| `gre_quant` | GRE | 1,181 | quantitative_comparison · multiple_choice_one · multiple_choice_multi · numeric_entry |
 | `gmat_quant` | GMAT | 618 | multiple_choice_one |
-| `gmat_verbal` | GMAT | 125 | multiple_choice_one |
-| `gmat_di` (Data Insights) | GMAT | 338 | data_sufficiency · multiple_choice_one · multi_blank_choice |
-| `lsat` (Logical Reasoning and Reading Comprehension) | LSAT | 592 | multiple_choice_one |
-| `ielts_english` (Listening and Reading, Academic and General Training) | IELTS | 212 | multiple_choice_one · multiple_choice_multi · matching · text_completion · text_entry |
-| `toefl_english` (Reading, Listening, Build a Sentence) | TOEFL | 180 | multiple_choice_one · word_completion · word_order |
+
+The non-maths cartridges of earlier releases (ACT, LSAT, IELTS, TOEFL, SAT Reading and Writing, GRE and GMAT
+Verbal, GMAT Data Insights) were removed.
 
 > **Source.** Every item is original, written or generated for Prepzy in the style of each exam, or taken
 > from a public dataset whose licence allows commercial use (`datasets.py` refuses the others). None is an
-> official item of the College Board, ACT, ETS, GMAC, LSAC or the IELTS partners. Each cartridge's
+> official item of the College Board, ETS or GMAC. Each cartridge's
 > `source_note` states its sources.
 
 **Live edits.** The files are the baseline, reviewed in git. A revision published in the CMS is an overlay

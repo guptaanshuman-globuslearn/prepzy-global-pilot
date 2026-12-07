@@ -1,8 +1,14 @@
 # 02 · Architecture
 
-Status: current for v0.22.1-dev. One Python application (FastAPI, Python 3.11 or later) serves the student app, the
-staff CMS, the operator page, the public site and the HTTP API. It keeps its data in one SQL database: SQLite
-for development and tests, PostgreSQL 16 in production.
+Status: current for v0.22.1-dev. Prepzy is a maths exam-prep web product for SAT Math, GRE Quant and GMAT Quant
+only. One Python application (FastAPI, Python 3.11 or later) serves the student app, the staff CMS, the operator
+page, the public site and the HTTP API. It keeps its data in one SQL database: SQLite for development and tests,
+PostgreSQL 16 in production.
+
+Earlier releases also carried non-maths exams (ACT, LSAT, IELTS, TOEFL and the verbal and English sections), a
+mobile app, a white-label API, the "Talk it through" tutor, open-ended AI chat (Ask Prepzy and the marketing chat),
+the writing workspace, revision notes and WhatsApp phone verification. All of them were removed from the code. Their
+database tables stay (migrations are forward-only and never destructive); section 5 marks them.
 
 ## 1. The system in one picture
 
@@ -29,13 +35,15 @@ The three containers share one image (`Dockerfile`). The local stack with Postgr
 | Path | What it is |
 |---|---|
 | `src/prepzy_check/api.py` | `create_app()`: builds the checker, the AI routing and cost ledger, and mounts every router. `app` is the production entry point; it calls `config.enforce_production()` first |
-| `src/prepzy_check/checker.py`, `answers.py`, `key_check.py`, `offbank*.py`, `ds.py`, `logic.py` | Prepzy Check: finds the question, proves steps, compares the answer with the key, decides the verdict (docs/04) |
+| `src/prepzy_check/checker.py`, `answers.py`, `key_check.py`, `offbank*.py`, `ds.py` | Prepzy Check: finds the question, proves steps, compares the answer with the key, decides the verdict (docs/04) |
 | `src/engine/` | The maths engine (reads maths, proves steps, explains a proven error). Used as a library; knows nothing about exams |
-| `src/prepzy_check/cartridge.py`, `cartridges/` | The 13 question banks as files (docs/03) |
+| `src/prepzy_check/cartridge.py`, `cartridges/` | The 3 question banks as files: `sat_math`, `gre_quant`, `gmat_quant` (docs/03) |
+| `catalog.py`, `platform.py` | Which sections are open (`catalog.LIVE`) and the exam families the site and app know (`sat`, `gre`, `gmat`) |
 | `src/prepzy_check/app_routes.py`, `accounts.py`, `guardian.py`, `consent.py`, `sso.py`, `verification.py` | Accounts, sessions, age gate and guardian consent, sign-in with Google or Apple |
-| `practice.py`, `adaptive.py`, `mocks.py`, `ielts_tests.py`, `toefl_ms*.py`, `writing.py` | Practice sessions, section and full-length mocks, IELTS and TOEFL forms, the writing workspace |
+| `practice.py`, `adaptive.py`, `mocks.py`, `guided.py` | Practice sessions, timed section mocks (full-length mocks are not offered), guided solutions |
 | `learning.py`, `memory.py`, `intelligence.py`, `skill_profile.py`, `twins.py`, `impact.py` | The mistake loop, mistakes memory, goals and study plan, skill profiles, twin questions |
-| `assistant.py`, `memory_routes.py`, `doubt_solver_app/exam_tutor.py` | Ask Prepzy chat, "ask about this question", the in-process "Talk it through" tutor (docs/49) |
+| `memory_routes.py`, `personal.py` | The mistakes memory, weekly report and patterns |
+| `templates*.py`, `seed_gen_*.py`, `family_gen.py`, `data_insights.py`, `content_v15.py` | Code-verified question generators and content jobs for the maths banks |
 | `ai_cost.py`, `ai_routing.py` | Every model call: pinned and priced models, budgets, spend caps, metering, per-feature routing (docs/48 section 9) |
 | `billing.py` | Plans, Stripe and Razorpay checkout, webhooks, refunds and disputes |
 | `reports.py`, `trust_routes.py` | "Report a problem", automatic and staff pulls (`item_status`), the audit trail |
@@ -45,8 +53,7 @@ The three containers share one image (`Dockerfile`). The local stack with Postgr
 | `erasure.py`, `retention.py` | Account erasure and export; the retention purge that runs inside every app process |
 | `config.py`, `security.py`, `observability.py`, `errors.py` | Environment registry and production start-up check; headers, CSP, proxy handling; logs, probes, metrics; error codes |
 | `db.py`, `sqlcompat.py`, `migrate.py`, `migrations/` | One store for both engines; SQL written once in the SQLite dialect and translated for PostgreSQL; versioned migrations from 0001 onwards (section 5 lists them) |
-| `whitelabel/` | The separate Verified Step-Check API for other businesses (docs/12) |
-| `web/` | `app.html` (student app, PWA), `cms.html`, `admin.html`, generated site pages, self-hosted font |
+| `web/` | `app.html` (student app), `cms.html`, `admin.html`, generated site pages, self-hosted font |
 
 ## 3. Data flow of one check
 
@@ -78,7 +85,7 @@ The three containers share one image (`Dockerfile`). The local stack with Postgr
       │                                                                               │
       │ 5 _decide ───────── one decision table ──► verdict + first_wrong_step          │
       │ 6 _explain ──────── reason, evidence, corrected step, solution, faster method  │
-      │ 7 build_handoff ─── doubt-solver payload (only when incorrect)                 │
+      │                     (`doubt_solver` in the result is always null)              │
       └───────────────────────────────────────┬───────────────────────────────────────┘
                                               ▼
                                       CheckResult (JSON)
@@ -94,7 +101,7 @@ photo checks before any of this.
 
 | Layer | Path | Owns | Knows about exams? |
 |---|---|---|---|
-| Product layer | `src/prepzy_check/` | Cartridges, answers, key proofs, the decision, the result, the handoff, API, everything in section 2 | Only through cartridges |
+| Product layer | `src/prepzy_check/` | Cartridges, answers, key proofs, the decision, the result, API, everything in section 2 | Only through cartridges |
 | Maths engine | `src/engine/` | Reading maths, proving steps, explaining a proven error | No: general school maths |
 
 The engine is reused **as a library** (version `1.0.32-satgre-ref`). The product layer never edits engine
@@ -122,8 +129,8 @@ Imports were renamed from `app.` to `engine.`. Nothing else in the kept files ch
 
 | Migration | Tables |
 |---|---|
-| 0001 baseline | `accounts`, `auth_sessions`, `refresh_tokens`, `auth_throttle`, `password_resets`, `guardian_requests`, `guardian_consents`, `sso_states`, `sso_identities`, `sso_exchanges`, `attempts`, `sessions`, `item_stats`, `ability`, `targeted_mistake_sessions`, `mistake_progress`, `subscriptions`, `payment_events`, `usage`, `checkouts`, `tutor_threads`, `llm_usage`, `photo_check_previews`, `request_latency` |
-| 0002 feature tables | `mocks`, `essays`, `goals`, `learning_events`, `mistakes`, `notifications`, `notification_prefs`, `assistant_messages`, `email_verifications` |
+| 0001 baseline | `accounts`, `auth_sessions`, `refresh_tokens`, `auth_throttle`, `password_resets`, `guardian_requests`, `guardian_consents`, `sso_states`, `sso_identities`, `sso_exchanges`, `attempts`, `sessions`, `item_stats`, `ability`, `targeted_mistake_sessions`, `mistake_progress`, `subscriptions`, `payment_events`, `usage`, `checkouts`, `tutor_threads` (removed feature), `llm_usage`, `photo_check_previews`, `request_latency` |
+| 0002 feature tables | `mocks`, `essays` (removed feature), `goals`, `learning_events`, `mistakes`, `notifications`, `notification_prefs`, `assistant_messages` (removed feature), `email_verifications` |
 | 0003 | `skill_profiles` |
 | 0004 | `consent_log` |
 | 0005 | `item_reports`, `item_status`, `item_audit` |
@@ -146,12 +153,12 @@ Imports were renamed from `app.` to `engine.`. Nothing else in the kept files ch
 | 0022 | `legal_acceptance` |
 | 0023 | `resolved_model` on `llm_usage`, `resolved_models` on `ai_spend` (the model id the provider returned) |
 | 0024 | CMS control tables (settings, two-person change requests; docs/48) |
-| 0025 | `site_chat_usage`, `site_contacts` (marketing chat counters and the optional contact email; no student column) |
+| 0025 | `site_chat_usage`, `site_contacts` (removed feature: marketing chat counters and the optional contact email; no student column) |
 | 0026 | `offbank_evidence` (docs/59) |
 | 0027 | `funnel_events`, `funnel_outcomes` (pseudonymous), `demo_attempts`, `upgrade_prompts` (docs/66) |
 | 0028 | `onboarding_state` (server-held first-use stage; erasure, export, retention) |
 | 0029 | `checker_v2_audit` (reviewed Checker v2 outcomes for the kill switch, no student column; docs/59 section 9) |
-| 0030 | `whatsapp_verify` (`phone_otps` table: keyed hash and masked number of one-time codes, 2-day retention; three phone columns on `accounts`; docs/WHATSAPP_VERIFICATION.md) |
+| 0030 | `whatsapp_verify` (removed feature: `phone_otps` table, keyed hash and masked number of one-time codes, 2-day retention; three phone columns on `accounts`) |
 | 0031 | `check_outcomes` (daily verdict counts per student for the Pilot monitor; erasure, export, 180-day retention) |
 | 0032 | `check_verdict_reports` ("this verdict looks wrong" reports from the check result; erasure, export, 90-day retention) |
 | 0033 | `content_person_approvals` (a person's CMS override approval of an item whose key code could not prove; staff data) |
@@ -159,20 +166,21 @@ Imports were renamed from `app.` to `engine.`. Nothing else in the kept files ch
 | 0035 | `mistake_spacing` (where a fixed pattern's 1/3/7/21-day retention ladder restarts, behind the off-by-default `mistake_spacing` flag) and `memory_resets` (the student's own "reset what Prepzy remembers": when, and row counts only); both erased and exported (personal.py) |
 | 0036 | `review_reminders` (the daily "reviews due" email: the student's on/off choice and the last day one was sent; erasure, export, kept while the account lives) |
 | 0037 | `feedback_ratings` (in-app "How helpful was this?" 1-5 ratings with an optional comment, the screen, exam and input mode, once per student per day; Owner site-approval fields; erasure, export, 365-day retention) and `feedback_publish_consent` (the student's own consent to be quoted on the website, first name and exam only; adults only; erasure, export, kept while the account lives) |
-| 0038 | `demo_requests` ("Request a demo" on the home page, demo_requests.py: name, email, exam, role, optional message, consent version, a keyed hash of the network address for the rate limit, contacted status; no student column; 180 days in retention.py, erased by email and with an erased account's email; CMS > Demo requests, Owner and Support, audited) |
+| 0038 | `demo_requests` (removed feature: "Request a demo" on the home page: name, email, exam, role, optional message, consent version, a keyed hash of the network address for the rate limit, contacted status; no student column; 180 days in retention.py, erased by email and with an erased account's email; CMS > Demo requests, Owner and Support, audited) |
 | 0039 | `handwriting_image_optin` (D45: the adult student's opt-in to keep handwritten pages 12 months, each choice with time, text version and where; erasure, export, kept while the account lives) and `tx_submissions.keep_images` (set at upload when opted in; retention.py keeps those uploads `HANDWRITING_OPTIN_DAYS` = 365 instead of 30; cleared on withdrawal) |
 
 Migrations are forward-only, checksummed and recorded in `schema_migrations` (`migrate.py`). Tables from 0009
 to 0013 hold no student data; 0014 and the learning, check, guided-session and legal tables after it hold student data. Every student-keyed table is covered by `erasure.py`, the export and
-`retention.py`; `tests/test_erasure.py` fails when a new one is not.
+`retention.py`; `tests/test_erasure.py` fails when a new one is not. Tables of removed features stay covered by
+erasure, export and retention, so rows written before the removal are still erased and purged.
 
 ## 6. Decisions worth knowing
 
 - **Code decides, models read and explain.** Keys, verdicts and scores come from code and the answer key. A
-  model can transcribe a photo, suggest where to look and converse; it can never create a proof or change a
+  model can transcribe a photo and suggest where to look; it can never create a proof or change a
   final-answer comparison ([04](04_CHECKING_RULES.md), `tests/test_red_team.py`).
 - **Fail closed.** With no model, over budget, at a spend cap or without consent, a feature gives its
-  code-built answer or says it is paused; it never guesses (docs/49 sections 2 and 3).
+  code-built answer or says it is paused; it never guesses.
 - **Cartridges are data, not code.** Exams differ only in their cartridge ([03](03_CARTRIDGES.md)). A
   published CMS revision is an overlay on the cartridge file and reaches every app process within about five
   seconds, without a restart (docs/48 section 4).

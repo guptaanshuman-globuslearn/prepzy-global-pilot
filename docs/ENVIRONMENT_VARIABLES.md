@@ -5,9 +5,8 @@ file's history or check the live list with `python -m prepzy_check.config list`.
 only: never put a real value in this file, in git, in chat or in email.** Values live only in the server's `.env`
 (chmod 600). `python -m prepzy_check.config check` validates them (clean = "ready for production", exit code 0).
 
-Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.md` section 6 and
-`docs/HANDOVER_DEVELOPER_PILOT_2026-11-30.md` section 3 (for example `PREPZY_SITE_CHAT_ENABLED=0`, the AI caps, and
-`PREPZY_TRANSCRIPTION_V2` set to 1 only after `scripts/pilot_enable.py --apply`).
+Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.md` section 6 (for example the AI
+caps, and `PREPZY_TRANSCRIPTION_V2` set to 1 only after `scripts/pilot_enable.py --apply`).
 
 ## Core
 
@@ -23,10 +22,8 @@ Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.
 | `CARTRIDGES_DIR` | optional |  | <repo>/cartridges |  | Folder of exam cartridges (question banks). |
 | `PREPZY_RELEASE_RECORD` | optional |  | release_record.json |  | Path of release_record.json served at /v1/release. |
 | `PREPZY_CMS_TOTP_ISSUER` | optional |  | Prepzy CMS |  | Issuer name staff authenticator apps show for the CMS second factor (docs/48). |
-| `PREPZY_ENGLISH_CALIBRATION_FILE` | optional |  |  |  | Calibration registry JSON that unlocks AI English scoring. Without it the scorer abstains. |
 | `PREPZY_REVIEWER` | optional |  |  |  | Reviewer name recorded by the content-review command line tool only. |
 | `ISOLATION_IDLE_WORKERS` | optional |  | 4 |  | Idle sandbox workers kept for the maths engine (0-16). |
-| `DOUBT_SOLVER_URL` | optional |  |  |  | Optional external tutor URL placed in handoff payloads. |
 | `PREPZY_LOCAL_STACK` | optional |  | 0 |  | Local docker compose only: `1` relaxes the production checks that cannot hold on a laptop (http://localhost public URL, Postgres without TLS, plaintext SMTP to the mail catcher). Secrets are still enforced. Never set in a deployment. |
 
 ## Question bank
@@ -72,7 +69,6 @@ Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.
 | `PREPZY_SMTP_TIMEOUT` | optional |  | 15 |  | Seconds for connect and each SMTP command. |
 | `PREPZY_SMTP_RETRIES` | optional |  | 3 |  | Delivery attempts for transient failures (exponential back-off). |
 | `PREPZY_MAIL_FROM` | required in production |  | Prepzy <no-reply@localhost> | Prepzy <no-reply@prepzy.ai> | From header; must be a verified sender/domain at your mail provider. |
-| `PREPZY_DEMO_REQUEST_EMAIL` | optional |  |  | owner@prepzy.ai | Owner address that receives each "Request a demo" form from the home page (demo_requests.py; sent with the app's mail settings). Unset: PREPZY_ALERT_EMAIL; neither set: the request is stored for the CMS and only logged. |
 | `PREPZY_REVIEW_REMINDER_EMAIL` | optional |  | 1 |  | The daily reviews-due email (review_reminders.py, release B4): on unless set to `0`. One email per student per UTC day, default on for adults only. |
 | `PREPZY_SES_CONFIGURATION_SET` | optional |  |  |  | Optional Amazon SES configuration set name (bounce and complaint tracking); sent as X-SES-CONFIGURATION-SET. |
 
@@ -80,11 +76,6 @@ Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.
 
 | Name | Required? | Secret | Default | Example format | Purpose |
 |---|---|---|---|---|---|
-| `AISENSY_API_KEY` | optional | yes |  | (secret: set on the server) | AiSensy API Campaign key (AiSensy dashboard, Manage, API Key). Sends the one-time WhatsApp verification code (docs/WHATSAPP_VERIFICATION.md). Never log or commit it; regenerate it in AiSensy if it leaks. Unset = the verify step answers 'could not send' (fails closed). Example shape only; there is no default: a real key is a long random string. |
-| `AISENSY_CAMPAIGN_NAME` | optional |  |  |  | Name of the Live AiSensy API campaign that is linked to your APPROVED authentication template (it must match exactly), for example `prepzy_phone_otp`. |
-| `AISENSY_URL` | optional |  | https://backend.aisensy.com/campaign/t1/api/v2 |  | AiSensy campaign API endpoint; https only. |
-| `AISENSY_COPY_CODE_BUTTON` | optional |  | 1 |  | `1` also sends the code in the template's Copy code button parameter (WhatsApp authentication templates need it); `0` sends the body parameter only. Match the 'Test Campaign' script in your AiSensy dashboard. |
-| `PREPZY_REQUIRE_PHONE_VERIFY` | optional |  | 0 |  | `1` makes a verified WhatsApp number a condition of the AI features (photo checking, the tutor, Ask Prepzy AI replies); practice and mocks stay open. Needs the AiSensy settings above. Default off: verification is optional. |
 
 ## Edge
 
@@ -105,7 +96,6 @@ Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.
 | `PREPZY_ADMIN_TOKEN` | optional | yes |  | (secret: set on the server) | Header X-Admin-Token for the operator routes (/v1/admin/reports*, /v1/admin/north-star, /v1/admin/ai-cost). Unset = those routes answer 404. 24+ characters. |
 | `PREPZY_REPORT_PULL_THRESHOLD` | optional |  | 3 |  | Distinct students reporting an answer problem before a question is pulled from practice automatically. |
 | `PREPZY_ANALYTICS_SECRET` | optional | yes |  | (secret: set on the server) | Key for the pseudonymous product-analytics ids (HMAC of the student id). Unset = derived from PREPZY_AUTH_SECRET. 16+ characters. Changing it unlinks older events, including from erasure (they then expire after 13 months). |
-| `PREPZY_SITE_CHAT_SALT` | optional | yes |  | (secret: set on the server) | Key for the pseudonymous marketing-chat rate-limit ids. Unset = derived from PREPZY_AUTH_SECRET. 16+ characters. Holds no student data. |
 
 ## Payments
 
@@ -147,7 +137,6 @@ Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.
 | `PREPZY_UNPINNED_MODEL_ALLOW` | optional |  |  | gpt-6-luna | Comma list of model ids exempt from the dated-snapshot rule because the operator accepts that the vendor may change them (for example `gpt-6-luna`). Empty: every id must be dated. Still priced, metered and capped. |
 | `PREPZY_DRAFTER_MODEL` | optional |  | gpt-6-luna |  | Content generation only (scripts, never the student app): the model that drafts question families in `python -m prepzy_check.family_gen`. Default gpt-6-luna. |
 | `PREPZY_CONFIRMER_MODEL` | optional |  |  |  | Content generation only: the model that independently confirms each drafted family before code admits it (family_gen). |
-| `PREPZY_SITE_CHAT_ENABLED` | optional |  | 0 | 0 | `1` shows the website chat as live at start (the CMS Site chat setting overrides it later). Its own daily message and spend caps apply. |
 
 ## AI cost
 
@@ -202,17 +191,8 @@ Pilot settings that differ from the defaults are in `docs/PILOT_PACK_2026-12-01.
 
 | Name | Required? | Secret | Default | Example format | Purpose |
 |---|---|---|---|---|---|
-| `TENANTS_FILE` | optional |  |  |  | JSON file of white-label tenants and API keys (whitelabel/ service). Contains secrets: mount it from the secret store. |
 
 ## Legacy tutor
 
 | Name | Required? | Secret | Default | Example format | Purpose |
 |---|---|---|---|---|---|
-| `DOUBT_SOLVER_CHECKPOINT_DB` | optional |  |  |  | SQLite path for the legacy doubt_solver_app checkpoint store (not started by the container). |
-| `GROQ_API_KEY` | optional | yes |  | (secret: set on the server) | Legacy doubt_solver_app only (not started by the container). |
-| `PINECONE_API_KEY` | optional | yes |  | (secret: set on the server) | Legacy doubt_solver_app only. |
-| `PINECONE_INDEX` | optional |  |  |  | Legacy doubt_solver_app only. |
-| `PINECONE_CACHE_INDEX` | optional |  |  |  | Legacy doubt_solver_app only. |
-| `PINECONE_NEET` | optional |  |  |  | Legacy doubt_solver_app only. |
-| `TYPESAFE_API_KEY` | optional | yes |  | (secret: set on the server) | Legacy doubt_solver_app only (optional). |
-| `TYPESAFE_JEV_MODEL` | optional |  | jev-latest |  | Legacy doubt_solver_app only. |
