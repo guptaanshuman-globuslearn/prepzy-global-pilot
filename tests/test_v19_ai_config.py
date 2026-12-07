@@ -129,16 +129,16 @@ def _signup(c, birth_year=1990):
     return r["student_id"], {"Authorization": "Bearer " + r["token"]}
 
 
-def _chat(c, h, message="How should I think about percent change?"):
-    r = c.post("/v1/assistant/chat", headers=h, json={"message": message})
-    assert r.status_code == 200, r.text
-    meta, text = {}, ""
-    for block in r.text.strip().split("\n\n"):
-        lines = dict(line.split(": ", 1) for line in block.splitlines())
-        data = json.loads(lines["data"])
-        meta = data if lines["event"] == "meta" else meta
-        text += data.get("text", "")
-    return meta, text
+def _call(c, sid, message="How should I think about percent change?"):
+    """One metered call through the app's routed typed-checking provider: (reply text or None, refusal or None)."""
+    from prepzy_check.ai_cost import AIRefused
+    ledger = c.app.state.ai_cost
+    try:
+        with ledger.attribute(sid, "check", "free"):
+            r = c.app.state.checker.llm.complete_text(system="s", prompt=message, max_tokens=800)
+    except AIRefused as exc:
+        return None, exc.reason
+    return r.raw_text, None
 
 
 def _put(c, feature, body, who=None):
@@ -164,7 +164,7 @@ def test_every_ai_route_needs_a_staff_session_even_with_an_empty_or_broken_body(
     assert len(routes) >= 8
     _, student = _signup(world)
     for method, path in routes:
-        url = path.replace("{feature}", "assistant_chat")
+        url = path.replace("{feature}", "typed_extraction")
         for kw in ({}, {"content": b""}, {"content": b"{not json"}, {"headers": student}):
             r = world.request(method, url, **kw)
             assert r.status_code == 401, (method, path, kw, r.status_code)
@@ -179,9 +179,9 @@ def test_view_configure_and_generate_permissions(world):
     assert world.get("/v1/cms/ai/features", headers=world.approver[1]).status_code == 200
     assert world.get("/v1/cms/ai/jobs", headers=world.approver[1]).status_code == 200
     # approvers view and generate but do not configure
-    assert _put(world, "assistant_chat", {"provider": "off", "enabled": False}, world.approver).status_code == 403
+    assert _put(world, "typed_extraction", {"provider": "off", "enabled": False}, world.approver).status_code == 403
     assert world.put("/v1/cms/ai/generation-routes", headers=world.approver[1], json={"routes": []}).status_code == 403
-    assert _put(world, "assistant_chat", {"provider": "off", "enabled": False}).status_code == 200
+    assert _put(world, "typed_extraction", {"provider": "off", "enabled": False}).status_code == 200
     # generation outside the approver's exam scope is a 404 (scope does not leak)
     r = world.post("/v1/cms/ai/generate", headers=world.approver[1],
                    json={"cartridge": "gre_quant", "content_area": "Arithmetic", "count": 1})
@@ -206,20 +206,18 @@ def test_catalog_shows_whether_keys_are_set_never_the_keys(world, monkeypatch):
 
 # ------------------------------------------------------------------ validation (422) and history
 @pytest.mark.parametrize("feature,body,needle", [
-    ("assistant_chat", {"provider": "anthropic", "model": "claude-sonnet-4-5", "enabled": True}, "pinned"),
-    ("assistant_chat", {"provider": "anthropic", "model": "claude-3-5-sonnet-latest", "enabled": True}, "pinned"),
-    ("assistant_chat", {"provider": "openai", "model": MODEL, "enabled": True}, "anthropic model"),
+    ("typed_extraction", {"provider": "anthropic", "model": "claude-sonnet-4-5", "enabled": True}, "pinned"),
+    ("typed_extraction", {"provider": "anthropic", "model": "claude-3-5-sonnet-latest", "enabled": True}, "pinned"),
+    ("typed_extraction", {"provider": "openai", "model": MODEL, "enabled": True}, "anthropic model"),
     ("photo_reading", {"provider": "anthropic", "model": "claude-3-5-haiku-20241022", "enabled": True}, "vision"),
-    ("assistant_chat", {"provider": "anthropic", "model": "claude-sonnet-9-20250101", "enabled": True}, "catalog"),
-    ("assistant_chat", {"provider": "browser", "enabled": True}, "only for tts and stt"),
-    ("tts", {"provider": "openai", "model": "gpt-4o-mini-tts-2025-03-20", "enabled": True}, "server speech"),
-    ("stt", {"provider": "openai", "model": "gpt-4o-mini-transcribe-2025-03-20", "enabled": True}, "server speech"),
-    ("assistant_chat", {"provider": "mistral", "model": MODEL, "enabled": True}, "provider"),
-    ("assistant_chat", {"provider": "anthropic", "model": MODEL, "params": {"temperature": 3}}, "temperature"),
-    ("assistant_chat", {"provider": "anthropic", "model": MODEL, "params": {"api_key": "x"}}, "unknown parameter"),
-    ("assistant_chat", {"provider": "anthropic", "model": MODEL, "params": {"voice": "alloy"}}, "not used"),
-    ("assistant_chat", {"provider": "anthropic", "model": MODEL, "api_key": "x"}, "unknown field"),
-    ("assistant_chat", {"provider": "anthropic", "model": MODEL, "enabled": "yes"}, "enabled"),
+    ("typed_extraction", {"provider": "anthropic", "model": "claude-sonnet-9-20250101", "enabled": True}, "catalog"),
+    ("typed_extraction", {"provider": "browser", "enabled": True}, "only for tts and stt"),
+    ("typed_extraction", {"provider": "mistral", "model": MODEL, "enabled": True}, "provider"),
+    ("typed_extraction", {"provider": "anthropic", "model": MODEL, "params": {"temperature": 3}}, "temperature"),
+    ("typed_extraction", {"provider": "anthropic", "model": MODEL, "params": {"api_key": "x"}}, "unknown parameter"),
+    ("typed_extraction", {"provider": "anthropic", "model": MODEL, "params": {"voice": "alloy"}}, "not used"),
+    ("typed_extraction", {"provider": "anthropic", "model": MODEL, "api_key": "x"}, "unknown field"),
+    ("typed_extraction", {"provider": "anthropic", "model": MODEL, "enabled": "yes"}, "enabled"),
 ])
 def test_bad_choices_are_refused_with_422(world, feature, body, needle):
     r = _put(world, feature, body)
@@ -230,16 +228,16 @@ def test_bad_choices_are_refused_with_422(world, feature, body, needle):
 
 def test_missing_key_and_missing_price_are_refused(world, monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY")
-    r = _put(world, "assistant_chat", {"provider": "openai", "model": MINI, "enabled": True})
+    r = _put(world, "typed_extraction", {"provider": "openai", "model": MINI, "enabled": True})
     assert r.status_code == 422 and "OPENAI_API_KEY is not set" in r.json()["detail"]
     # a catalogued, pinned model with no price
     monkeypatch.setenv("OPENAI_API_KEY", "k")
     monkeypatch.setenv("PREPZY_AI_CATALOG", json.dumps({"gpt-4.1-nano-2025-04-14": {"provider": "openai",
                                                                                     "capabilities": ["chat"]}}))
-    r = _put(world, "assistant_chat", {"provider": "openai", "model": "gpt-4.1-nano-2025-04-14", "enabled": True})
+    r = _put(world, "typed_extraction", {"provider": "openai", "model": "gpt-4.1-nano-2025-04-14", "enabled": True})
     assert r.status_code == 422 and "no price" in r.json()["detail"]
     monkeypatch.setenv("PREPZY_LLM_PRICES", json.dumps({"gpt-4.1-nano-2025-04-14": [0.1, 0.4]}))
-    r = _put(world, "assistant_chat", {"provider": "openai", "model": "gpt-4.1-nano-2025-04-14", "enabled": True})
+    r = _put(world, "typed_extraction", {"provider": "openai", "model": "gpt-4.1-nano-2025-04-14", "enabled": True})
     assert r.status_code == 200, r.text
 
 
@@ -249,17 +247,17 @@ def test_unknown_feature_is_404(world):
 
 
 def test_saved_rows_are_versioned_audited_and_hold_no_key(world):
-    r = _put(world, "assistant_chat", {"provider": "openai", "model": MINI, "params": {"temperature": 0.2,
+    r = _put(world, "typed_extraction", {"provider": "openai", "model": MINI, "params": {"temperature": 0.2,
                                                                                          "max_tokens": 500}})
     assert r.status_code == 200, r.text
     row = r.json()
     assert {k: row[k] for k in ("feature", "kind", "provider", "model", "params", "enabled", "source", "version",
                                 "updated_by")} == {
-        "feature": "assistant_chat", "kind": "llm", "provider": "openai", "model": MINI,
+        "feature": "typed_extraction", "kind": "llm", "provider": "openai", "model": MINI,
         "params": {"temperature": 0.2, "max_tokens": 500}, "enabled": True, "source": "cms", "version": 1,
         "updated_by": world.admin[0].id}
-    assert _put(world, "assistant_chat", {"provider": "off", "enabled": False}).json()["version"] == 2
-    hist = world.get("/v1/cms/ai/features/assistant_chat/history", headers=world.approver[1]).json()["history"]
+    assert _put(world, "typed_extraction", {"provider": "off", "enabled": False}).json()["version"] == 2
+    hist = world.get("/v1/cms/ai/features/typed_extraction/history", headers=world.approver[1]).json()["history"]
     assert [(h["version"], h["provider"], h["enabled"], h["by"]) for h in hist] == [
         (2, "off", False, world.admin[0].id), (1, "openai", True, world.admin[0].id)]
     audit = world.store.all("SELECT action, detail FROM cms_audit WHERE action='ai.feature.update' ORDER BY id")
@@ -272,44 +270,35 @@ def test_saved_rows_are_versioned_audited_and_hold_no_key(world):
 def test_without_rows_the_environment_decides(world, monkeypatch):
     feats = {f["feature"]: f for f in world.get("/v1/cms/ai/features", headers=world.approver[1]).json()["features"]}
     assert set(feats) == set(AR.FEATURES)
-    assert (feats["assistant_chat"]["provider"], feats["assistant_chat"]["model"],
-            feats["assistant_chat"]["source"]) == ("anthropic", MODEL, "env")
-    assert (feats["tts"]["provider"], feats["stt"]["provider"]) == ("browser", "browser")
+    assert (feats["typed_extraction"]["provider"], feats["typed_extraction"]["model"],
+            feats["typed_extraction"]["source"]) == ("anthropic", MODEL, "env")
     assert feats["photo_reading"]["kind"] == "vision" and feats["question_generation"]["kind"] == "generation"
     monkeypatch.setenv("PREPZY_LLM", "openai")
     monkeypatch.setenv("PREPZY_LLM_MODEL", MINI)
-    res = world.app.state.ai_routing.resolve("ask_question")
+    res = world.app.state.ai_routing.resolve("typed_extraction")
     assert tuple(res) == ("openai", MINI, {}, True) and res.source == "env"
-
-
-def test_speech_stays_on_the_device(world):
-    assert _put(world, "tts", {"provider": "browser", "params": {"voice": "f", "language": "en-GB"}}).status_code == 200
-    assert _put(world, "stt", {"provider": "off", "enabled": False}).status_code == 200
-    routing = world.app.state.ai_routing
-    assert tuple(routing.resolve("tts")) == ("browser", "", {"voice": "f", "language": "en-GB"}, True)
-    assert routing.target(routing.resolve("tts")) is None
 
 
 # ------------------------------------------------------------------ runtime routing
 def test_a_cms_change_switches_one_feature_at_the_next_call_without_restart(world):
     sid, h = _signup(world)
-    meta, _ = _chat(world, h)
-    assert meta["source"] == "ai" and len(world.base.calls) == 1
-    assert _put(world, "assistant_chat", {"provider": "openai", "model": MINI,
-                                          "params": {"max_tokens": 300}}).status_code == 200
-    meta, text = _chat(world, h)
-    assert meta["source"] == "ai" and MINI in text
+    text, refused = _call(world, sid)
+    assert text and refused is None and len(world.base.calls) == 1
+    assert _put(world, "typed_extraction", {"provider": "openai", "model": MINI,
+                                            "params": {"max_tokens": 300}}).status_code == 200
+    text, _ = _call(world, sid)
+    assert MINI in text
     assert world.factory.calls_for(MINI) == [("text", MINI, 300)]         # the configured model, capped tokens
     assert len(world.base.calls) == 1
     rows = world.store.all("SELECT provider, model, cost_micro_usd FROM llm_usage WHERE student=? ORDER BY id", (sid,))
     assert [(r["provider"], r["model"]) for r in rows] == [("anthropic", MODEL), ("openai", MINI)]
     assert rows[1]["cost_micro_usd"] == 270          # 1000 * 0.15 + 200 * 0.60 micro-USD
-    agg = world.store.one("SELECT calls, cost_micro_usd FROM ai_spend WHERE day=? AND feature='assistant' "
+    agg = world.store.one("SELECT calls, cost_micro_usd FROM ai_spend WHERE day=? AND feature='check' "
                           "AND model=?", (_today(), MINI))
     assert (agg["calls"], agg["cost_micro_usd"]) == (1, 270)
-    # ask-about-a-question is its own feature: still the start-up model
+    # photo reading is its own feature: still the start-up model
     routing = world.app.state.ai_routing
-    assert routing.resolve("ask_question").source == "env"
+    assert routing.resolve("photo_reading").source == "env"
     assert world.app.state.checker.llm.feature == "typed_extraction"
 
 
@@ -317,21 +306,21 @@ def test_another_process_sees_the_change_within_the_refresh_window():
     store = Store(":memory:")
     a = AR.AIRouting(store, env={"ANTHROPIC_API_KEY": "k"})
     b = AR.AIRouting(store, env={"ANTHROPIC_API_KEY": "k"}, refresh_seconds=3600)
-    a.set_feature("ask_question", {"provider": "anthropic", "model": HAIKU}, "s1")
-    assert a.resolve("ask_question").model == HAIKU
-    assert b.resolve("ask_question").source == "env"            # inside its 1 h window: cached
+    a.set_feature("typed_extraction", {"provider": "anthropic", "model": HAIKU}, "s1")
+    assert a.resolve("typed_extraction").model == HAIKU
+    assert b.resolve("typed_extraction").source == "env"            # inside its 1 h window: cached
     b.refresh_seconds = 0
-    assert b.resolve("ask_question").model == HAIKU
+    assert b.resolve("typed_extraction").model == HAIKU
 
 
 def test_off_or_disabled_gives_the_code_built_answer(world):
     sid, h = _signup(world)
-    assert _put(world, "assistant_chat", {"provider": "off", "enabled": True}).status_code == 200
-    meta, _ = _chat(world, h)
-    assert meta["source"] == "guide" and world.base.calls == []
-    assert _put(world, "assistant_chat", {"provider": "openai", "model": MINI, "enabled": False}).status_code == 200
-    meta, _ = _chat(world, h)
-    assert meta["source"] == "guide" and world.factory.made == [] and world.base.calls == []
+    assert _put(world, "typed_extraction", {"provider": "off", "enabled": True}).status_code == 200
+    text, refused = _call(world, sid)
+    assert text is None and refused and world.base.calls == []
+    assert _put(world, "typed_extraction", {"provider": "openai", "model": MINI, "enabled": False}).status_code == 200
+    text, refused = _call(world, sid)
+    assert text is None and refused and world.factory.made == [] and world.base.calls == []
     assert world.store.one("SELECT COUNT(*) AS n FROM llm_usage WHERE student=?", (sid,))["n"] == 0
 
 
@@ -341,12 +330,12 @@ def test_routed_provider_unit_off_marks_the_scope_refused():
     ledger = AICost(store, env={})
     base = Fake()
     routing = AR.AIRouting(store, env={"ANTHROPIC_API_KEY": "k"}, ledger=ledger, base=base)
-    tutor = routing.routed("talk_it_through", base)
-    assert (tutor.name, tutor.model) == ("anthropic", MODEL)
-    routing.set_feature("talk_it_through", {"provider": "off"}, "s1")
-    with ledger.attribute(None, "talk_it_through") as attr:
+    routed = routing.routed("typed_extraction", base)
+    assert (routed.name, routed.model) == ("anthropic", MODEL)
+    routing.set_feature("typed_extraction", {"provider": "off"}, "s1")
+    with ledger.attribute(None, "check") as attr:
         with pytest.raises(AIRefused):
-            tutor.complete_json(system="s", prompt="p")
+            routed.complete_json(system="s", prompt="p")
     assert attr.refused == "feature_off" and base.calls == []
 
 
@@ -357,18 +346,17 @@ def test_photo_reading_and_typed_checking_are_separate_routed_features(tmp_path)
     checker = client.app.state.checker
     assert checker.reader._reader._provider.feature == "photo_reading"
     assert checker.vision_llm.feature == "photo_reading" and checker.llm.feature == "typed_extraction"
-    assert client.app.state.tutor.provider.feature == "talk_it_through"
 
 
 def test_keyless_app_keeps_working_and_stores_rows(tmp_path):
     client, _ = _app(tmp_path)
     assert client.app.state.checker.llm is None
     admin = make_staff(client, "admin", ("*",))
-    r = client.put("/v1/cms/ai/features/assistant_chat", headers=admin[1],
+    r = client.put("/v1/cms/ai/features/typed_extraction", headers=admin[1],
                    json={"provider": "anthropic", "model": MODEL})
     assert r.status_code == 200
     feats = {f["feature"]: f for f in client.get("/v1/cms/ai/features", headers=admin[1]).json()["features"]}
-    assert feats["typed_extraction"]["provider"] == "off" and feats["assistant_chat"]["source"] == "cms"
+    assert feats["photo_reading"]["provider"] == "off" and feats["typed_extraction"]["source"] == "cms"
 
 
 # ------------------------------------------------------------------ generation routes

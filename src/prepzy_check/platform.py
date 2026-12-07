@@ -25,9 +25,6 @@ META_KEY = "platform_settings"
 REFRESH_SECONDS = 5.0
 EXAM_FAMILIES = ("sat", "gre", "gmat")
 EXAM_NAMES = {"sat": "SAT", "gre": "GRE", "gmat": "GMAT"}
-# Exams removed from the product (maths-only web app). The public site treats them as switched off, so their hub
-# pages answer 404 and links to them are hidden (disabled_exams below).
-REMOVED_FAMILIES = ("act", "lsat", "ielts", "toefl")
 DEFAULTS: dict[str, Any] = {"disabled_exams": [], "admin_override": True, "admin_self_approve": False}
 
 
@@ -126,8 +123,7 @@ def activate(settings: PlatformSettings | None) -> None:
 
 
 def disabled_exams() -> tuple[str, ...]:
-    """Switched-off exams for the public site: the CMS choice plus the exams removed from the product."""
     try:
-        return (_ACTIVE.disabled() if _ACTIVE is not None else ()) + REMOVED_FAMILIES
+        return _ACTIVE.disabled() if _ACTIVE is not None else ()
     except Exception:                                       # noqa: BLE001 - the site must render regardless
-        return REMOVED_FAMILIES
+        return ()
