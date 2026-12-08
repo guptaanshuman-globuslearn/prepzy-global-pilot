@@ -832,7 +832,7 @@ body.pad-open{overflow:hidden}
 .thumb.written img{background:#fff}
 .thumb-open{padding:0;border:0;background:none;cursor:pointer;display:block}
 .tool-hl{color:var(--hl-ink)}
-.thumb .thumb-open{position:static;width:100%;height:100%;border-radius:0;background:none;display:block}.thumb .thumb-open img{width:100%;height:100%;object-fit:cover}
+.thumb .thumb-open{position:static;width:100%;height:100%;border-radius:0;background:none;display:block}.thumb .thumb-open img{width:100%;height:100%;object-fit:contain}
 
 /* ======================================================================= brand v2 in the app
    Same paper, ink and red pen as the landing page. Page titles in the serif; one "Next up" card on Home so the next
@@ -884,6 +884,7 @@ body.app{background:var(--paper)}
 /* mock scratch pad: on a wide screen it sits beside the question like the paper on your desk, never over it */
 @media (min-width:1100px){
   .exam-ui.scratch-on .drawer.scratch{top:72px;bottom:96px;width:min(460px,36vw)}
+  .exam-ui.scratch-on .drawer.calc{right:calc(min(460px,36vw) + 28px)}
   .exam-ui.scratch-on .exam-body,.exam-ui.scratch-on .exam-body.with-map{width:auto;margin-right:calc(min(460px,36vw) + 32px);margin-left:28px;grid-template-columns:minmax(0,1fr)}
   .exam-ui.scratch-on .qmap{position:static}
 }
@@ -903,3 +904,5 @@ body.app{background:var(--paper)}
 .btn-google{--bg:#fff;--fg:#1f1f1f;--bd:#747775;font-weight:500}
 .score-hero{background-color:var(--ink-900);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px}
 .score-hero .big{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(4.2rem,10vw,6.6rem)}
+/* plan hero sits on paper now: the date label reads in pen, not in highlighter */
+.ph-main .k{color:var(--pen)}

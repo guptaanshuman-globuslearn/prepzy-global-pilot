@@ -25,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -348,28 +349,49 @@ class Resolution:
 
 
 _SHAPES: dict[str, set[str]] = {}
+_SHAPES_LOCK = threading.Lock()
+
+
+def warm_transfer_shapes(cartridges: dict) -> None:
+    """Build every cartridge's transfer-shape set ahead of the first off-bank check (Dec 2026). Building one renders
+    40 seeds of each g_* family and takes about 30 s of CPU; done inside a request it made the first typed check after
+    every restart outlast the browser's 20 s timeout, so the student saw nothing and still lost a check. The server
+    runs this in a background thread at start-up; a check that arrives sooner waits on the lock instead of doing the
+    same work twice."""
+    for cid, cart in cartridges.items():
+        try:
+            _transfer_shape(cid, "", cart)
+        except Exception:                                # noqa: BLE001 - warming is best effort; the request retries
+            pass
 
 
 def _transfer_shape(cartridge_id: str, text: str, cartridge=None) -> bool:
     """Does this text have the shape of a model-drafted (g_*) family question of this cartridge?"""
     from prepzy_check.learning import _shape
     if cartridge_id not in _SHAPES:
-        from prepzy_check.templates import TEMPLATES
-        from prepzy_check.twins import make_item
-        shapes: set[str] = set()
-        # round 3: the exam-level bank families (g_x*) are already in the bank as items; their shapes come from those
-        # items, so the first off-bank check does not solve thousands of equations
-        if cartridge is not None:
-            shapes |= {_shape(q.question) for q in cartridge.questions.values() if "-gen-g_x" in q.id}
-        for t in TEMPLATES:
-            if t.cartridge == cartridge_id and t.name.startswith("g_") and not t.name.startswith("g_x"):
-                for seed in range(40):
-                    try:
-                        shapes.add(_shape(make_item(t, seed)["question"]))
-                    except Exception:                    # noqa: BLE001 - a family that fails to build has no shape
-                        break
-        _SHAPES[cartridge_id] = shapes
+        with _SHAPES_LOCK:
+            if cartridge_id not in _SHAPES:
+                _SHAPES[cartridge_id] = _build_shapes(cartridge_id, cartridge)
     return _shape(text) in _SHAPES[cartridge_id]
+
+
+def _build_shapes(cartridge_id: str, cartridge=None) -> set[str]:
+    from prepzy_check.learning import _shape
+    from prepzy_check.templates import TEMPLATES
+    from prepzy_check.twins import make_item
+    shapes: set[str] = set()
+    # round 3: the exam-level bank families (g_x*) are already in the bank as items; their shapes come from those
+    # items, so the first off-bank check does not solve thousands of equations
+    if cartridge is not None:
+        shapes |= {_shape(q.question) for q in cartridge.questions.values() if "-gen-g_x" in q.id}
+    for t in TEMPLATES:
+        if t.cartridge == cartridge_id and t.name.startswith("g_") and not t.name.startswith("g_x"):
+            for seed in range(40):
+                try:
+                    shapes.add(_shape(make_item(t, seed)["question"]))
+                except Exception:                    # noqa: BLE001 - a family that fails to build has no shape
+                    break
+    return shapes
 
 
 class OffBankResolver:

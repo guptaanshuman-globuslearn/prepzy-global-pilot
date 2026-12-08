@@ -114,10 +114,13 @@ function micButton(target, { multiline = true, onChange } = {}) {
   b.addEventListener("click", () => {
     if (rec) { rec.stop(); return; }
     rec = new Speech(); rec.lang = "en-US"; rec.interimResults = false; rec.continuous = true;
-    const base = target.value; let heard = "";
+    const base = target.value; const heard = [];
     rec.onresult = (e) => {
-      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heard += " " + e.results[i][0].transcript;
-      target.value = (base ? base + (multiline ? "\n" : " ") : "") + spokenToMaths(heard);
+      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heard[i] = e.results[i][0].transcript;
+      // each pause is a new line of working: "x equals ten over two" then "x equals five" must not merge into
+      // "x = 10/2x = 5" (the 2 and the next x used to be glued into 2x)
+      const said = multiline ? heard.filter(Boolean).map(spokenToMaths).join("\n") : spokenToMaths(heard.filter(Boolean).join(" "));
+      target.value = (base ? base + (multiline ? "\n" : " ") : "") + said;
       target.dispatchEvent(new Event("input")); if (onChange) onChange();
     };
     rec.onend = () => { rec = null; b.setAttribute("aria-pressed", "false"); b.classList.remove("live"); };
@@ -313,8 +316,9 @@ export async function askView() {
     let read;
     try { read = await upload("/v1/check/photo/preview", fd); }
     catch (err) { toast((err && err.message) || "That photo could not be read. Try a sharper, brighter photo, or type it.", "bad"); return; }
+    const written = wPhotos.length > 0 && wPhotos.every((p) => p.strokes);
     clearPhotos();
-    work.read = { preview_id: read.preview_id, question_text: question || read.question_text || "", lines: read.lines.map((l) => ({ text: l.text, unsure: !!l.needs_attention })), askedQuestion: !question };
+    work.read = { preview_id: read.preview_id, question_text: question || read.question_text || "", lines: read.lines.map((l) => ({ text: l.text, unsure: !!l.needs_attention })), askedQuestion: !question, written };
     work.stage = "review"; save(); paint();
   }
 
@@ -329,13 +333,13 @@ export async function askView() {
       if (!lines.length) { toast("Add at least one line of working.", "bad"); return; }
       work.question = question;
       let r;
-      try { r = await post("/v1/check/photo/confirm", { preview_id: rd.preview_id, working: lines.join("\n"), question_text: question || undefined }); }
+      try { r = await post("/v1/check/photo/confirm", { preview_id: rd.preview_id, working: lines.join("\n"), question_text: question || undefined }, { timeout: 75000 }); }
       catch (err) { errorToast(err); return; }
       work.read = null; record(r, lines);
     }));
     return el("div", { class: "stack" }, steps(0),
       el("section", { class: "panel fm-card fm-review" },
-        el("div", { class: "row-between" }, el("h2", { class: "h-md" }, "Check what I read"), el("span", { class: "pill pill-hl" }, icon("image"), "Read from your photo")),
+        el("div", { class: "row-between" }, el("h2", { class: "h-md" }, "Check what I read"), el("span", { class: "pill pill-hl" }, icon(rd.written ? "scribble" : "image"), rd.written ? "Read from your writing" : "Read from your photo")),
         el("p", { class: "muted" }, "Fix anything I misread. Nothing is marked until you press check."),
         unsure.length ? el("p", { class: "alert alert-hl" }, icon("flag"), `I'm not sure about line${unsure.length > 1 ? "s" : ""} ${unsure.join(", ")}. Please look closely.`) : null,
         el("div", { class: "fm-field" }, el("div", { class: "fm-label" }, el("label", {}, "Question")), q),
@@ -344,9 +348,13 @@ export async function askView() {
   }
 
   /* ---------------- 2-4. the line, the fix, the practice */
+  let attemptKey = null;
   async function check(lines) {
     let r;
-    try { r = await post("/v1/check", { cartridge: state.exam, question_text: work.question, working: lines.join("\n") }); }
+    // The same question and working keep one attempt key, so a retry after a timeout replays the check instead of using another one.
+    const sig = `${state.exam}\u0000${work.question || ""}\u0000${lines.join("\n")}`;
+    if (!attemptKey || attemptKey.sig !== sig) attemptKey = { sig, key: "web_" + Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("") };
+    try { r = await post("/v1/check", { cartridge: state.exam, question_text: work.question, working: lines.join("\n"), attempt_key: attemptKey.key }, { timeout: 75000 }); }
     catch (err) { errorToast(err); return; }
     record(r, lines);
   }

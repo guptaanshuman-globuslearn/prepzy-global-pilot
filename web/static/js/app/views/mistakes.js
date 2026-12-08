@@ -197,7 +197,7 @@ export async function fixView({ id }, q, alive) {
     if (stage === 4 || m.state === "mastered") {
       fill(main, back, head, el("section", { class: "win" }, el("h3", {}, "Mastered. Gone for good."),
         el("p", {}, "You beat this on fresh questions, after a delay, and in a new context. If it ever comes back, it reopens here."),
-        el("div", { class: "row" }, el("a", { class: "btn btn-hl", href: "/app/mistakes" }, "Next mistake"), el("a", { class: "btn btn-on-ink", href: "/app" }, "Today"))));
+        el("div", { class: "row" }, el("a", { class: "btn btn-mark", href: "/app/mistakes" }, "Next mistake"), el("a", { class: "btn btn-on-ink", href: "/app" }, "Today"))));
       return;
     }
     if (!n.item) {

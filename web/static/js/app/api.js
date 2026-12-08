@@ -54,7 +54,7 @@ function friendly(status, body) {
   return "That didn't work. Please try again.";
 }
 
-async function raw(method, path, { body, query, auth: useAuth = true, signal } = {}) {
+async function raw(method, path, { body, query, auth: useAuth = true, signal, timeout = TIMEOUT_MS } = {}) {
   const url = new URL(path, location.origin);
   if (url.origin !== location.origin) throw new ApiError(0, "blocked", "Blocked a request to another site.");
   if (query) for (const [k, v] of Object.entries(query)) if (v != null && v !== "") url.searchParams.set(k, v);
@@ -62,7 +62,7 @@ async function raw(method, path, { body, query, auth: useAuth = true, signal } =
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (useAuth && accessToken) headers.Authorization = "Bearer " + accessToken;
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => ctl.abort(), timeout);
   if (signal) signal.addEventListener("abort", () => ctl.abort(), { once: true });
   let res;
   try {

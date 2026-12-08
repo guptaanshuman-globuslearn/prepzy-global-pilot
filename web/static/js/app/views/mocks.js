@@ -84,7 +84,9 @@ export async function mockPlayer({ id }, q, alive) {
   let view, timerId = null, cur = 0, deadline = 0;
   const answers = {}, flags = new Set();
   const saveQueue = new Map();
-  let calcOpen = false, reviewing = false, scratchOpen = false, pad = null;
+  let calcOpen = false, reviewing = false, scratchOpen = false, pad = null, calcExpr = "";
+  // On a narrow screen the calculator and the scratch pad share one spot, so opening one closes the other.
+  const narrow = () => !window.matchMedia("(min-width:1100px)").matches;
   const isAnswered = (itemId) => answers[itemId] != null && answers[itemId] !== "" && !(Array.isArray(answers[itemId]) && !answers[itemId].length);
 
   async function load() {
@@ -137,19 +139,18 @@ export async function mockPlayer({ id }, q, alive) {
   }
 
   function calculator() {
-    let expr = "";
-    const screen = el("div", { class: "calc-screen", "aria-live": "polite" }, "0");
+    const screen = el("div", { class: "calc-screen", "aria-live": "polite" }, calcExpr || "0");
     const show = (v) => { screen.textContent = v || "0"; };
     const keys = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "(", "+", ")", "C", "⌫", "="];
-    return el("div", { class: "drawer", role: "dialog", "aria-label": "Calculator" },
+    return el("div", { class: "drawer calc", role: "dialog", "aria-label": "Calculator" },
       el("div", { class: "row-between" }, el("b", {}, "Calculator"), el("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { calcOpen = false; draw(); } }, "Close")),
       screen,
       el("div", { class: "calc-keys" }, keys.map((k) => el("button", { type: "button", class: "×÷−+".includes(k) ? "op" : k === "=" ? "eq" : "",
         onclick: () => {
-          if (k === "C") expr = ""; else if (k === "⌫") expr = expr.slice(0, -1);
-          else if (k === "=") { const v = calc(expr); expr = v == null ? "" : String(v); show(v == null ? "Error" : expr); return; }
-          else expr += k;
-          show(expr);
+          if (k === "C") calcExpr = ""; else if (k === "⌫") calcExpr = calcExpr.slice(0, -1);
+          else if (k === "=") { const v = calc(calcExpr); calcExpr = v == null ? "" : String(v); show(v == null ? "Error" : calcExpr); return; }
+          else calcExpr += k;
+          show(calcExpr);
         } }, k))));
   }
 
@@ -194,8 +195,8 @@ export async function mockPlayer({ id }, q, alive) {
     }));
     const prevBtn = !seq || reviewPhase ? el("button", { class: "btn", type: "button", disabled: cur === 0, onclick: () => { flush(); cur--; draw(); } }, icon("back"), "Back") : null;
     const tools = el("div", { class: "tools" },
-      it ? el("button", { class: "btn", type: "button", "aria-expanded": String(scratchOpen), onclick: () => { scratchOpen = !scratchOpen; draw(); } }, icon("scribble"), "Scratch pad") : null,
-      (sec.tools || []).includes("calculator") ? el("button", { class: "btn", type: "button", "aria-expanded": String(calcOpen), onclick: () => { calcOpen = !calcOpen; draw(); } }, icon("calc"), "Calculator") : null,
+      it ? el("button", { class: "btn", type: "button", "aria-expanded": String(scratchOpen), onclick: () => { scratchOpen = !scratchOpen; if (scratchOpen && narrow()) calcOpen = false; draw(); } }, icon("scribble"), "Scratch pad") : null,
+      (sec.tools || []).includes("calculator") ? el("button", { class: "btn", type: "button", "aria-expanded": String(calcOpen), onclick: () => { calcOpen = !calcOpen; if (calcOpen && narrow()) scratchOpen = false; draw(); } }, icon("calc"), "Calculator") : null,
       el("button", { class: "btn", type: "button", onclick: () => (seq && !reviewPhase ? submitSection(false) : openReview()) }, seq && !reviewPhase ? "End section" : "Submit section"));
 
     fill(root, el("div", { class: "exam-ui" + (scratchOpen && it && !reviewing ? " scratch-on" : "") },
@@ -268,7 +269,7 @@ export async function mockPlayer({ id }, q, alive) {
   }
 
   function breakScreen() {
-    const go = el("button", { class: "btn btn-hl btn-lg", type: "button", dataset: { busyLabel: "Starting…" } }, "Start the next section");
+    const go = el("button", { class: "btn btn-mark btn-lg", type: "button", dataset: { busyLabel: "Starting…" } }, "Start the next section");
     go.addEventListener("click", () => busy(go, async () => {
       try { const out = await post(`/v1/mocks/${encodeURIComponent(id)}/start-next`, {}); if (out.finished) return navigate(`/app/mocks/${encodeURIComponent(id)}/results`, { replace: true }); cur = 0; load(); } catch (e) { errorToast(e); }
     }));

@@ -108,7 +108,7 @@ export function sheet({ strokes = [], height = START_H, onChange } = {}) {
     if (pid !== null) return;
     e.preventDefault();
     pid = e.pointerId;
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* no capture: the stroke still draws while over the sheet */ }
     const pt = at(e);
     const erasing = tool === "eraser" || e.button === 5 || (e.buttons & 32);
     if (erasing) { cur = { erase: true }; eraseAt(pt); return; }

@@ -227,6 +227,11 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
                     logging.getLogger("prepzy.check").exception("check reconciliation failed")
                 await asyncio.sleep(retention.PURGE_INTERVAL_SECONDS)
         recon = asyncio.create_task(reconcile_loop())
+        # the off-bank transfer shapes take ~30 s of CPU to build; build them now, not inside the first student's check
+        from prepzy_check import offbank as _offbank
+        import threading as _threading
+        _threading.Thread(target=_offbank.warm_transfer_shapes, args=(dict(cartridges),),
+                          name="prepzy-warm-offbank", daemon=True).start()
         _app.state.retention_task = task            # /readyz checks it is still alive (observability.py)
         _app.state.retention_started = _time.time()
         _app.state.retention_interval = retention.PURGE_INTERVAL_SECONDS
