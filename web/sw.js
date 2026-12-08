@@ -64,9 +64,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (!cacheable(request, url)) return;                    // not ours to touch: the browser handles it
-  event.respondWith(caches.open(SW_VERSION).then((c) => c.match(url.pathname).then((hit) => {
-    const fresh = fetch(request).then((r) => { if (storable(r)) c.put(url.pathname, r.clone()); return r; });
-    return hit || fresh;                                   // cache first, refreshed in the background
-  })));
+  // network first: a deploy shows at once (a cache-first stylesheet once paired new scripts with old styles);
+  // the cached copy is only for when the network is down
+  event.respondWith(caches.open(SW_VERSION).then((c) => fetch(request)
+    .then((r) => { if (storable(r)) c.put(url.pathname, r.clone()); return r; })
+    .catch(() => c.match(url.pathname).then((hit) => hit || Response.error()))));
 });
 if (typeof module !== "undefined") module.exports = {cacheable, storable, SHELL, SW_VERSION, APP_PAGES};

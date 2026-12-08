@@ -71,3 +71,10 @@ fallback(() => {
 auth.onSignedOut(() => { booted = false; state.me = null; navigate("/signin", { replace: true }); });
 window.addEventListener("unhandledrejection", (e) => { if (e.reason && e.reason.status) { errorToast(e.reason); e.preventDefault(); } });
 start();
+
+// Offline shell + install as an app. Registering on every load also makes the browser pick up a changed sw.js,
+// which replaces any older worker still holding stale files. Signing out clears its caches (sw.js, rule 5).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {}); });
+  auth.onSignedOut(() => { if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "CLEAR" }); });
+}
