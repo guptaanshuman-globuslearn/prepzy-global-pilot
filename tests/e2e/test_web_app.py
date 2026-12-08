@@ -322,3 +322,53 @@ def test_study_plan_sizes_the_day_from_the_test_date(live_server, page_for):
     ics = open(dl.value.path(), encoding="utf-8").read()
     assert "BEGIN:VCALENDAR" in ics and "T223000" in ics
     no_errors(pg)
+
+
+# ------------------------------------------------------------------ Dec 2026 redesign: next up, the writing pad, the landing story
+def test_home_leads_with_one_next_step(live_server, page_for):
+    acc = onboarded(live_server)
+    pg = page_for(1280)
+    sign_in(pg, live_server, acc)
+    card = pg.get_by_role("region", name="Next up")
+    expect(card).to_be_visible()
+    expect(card.locator(".btn-mark")).to_have_count(1)                   # exactly one thing to press
+    expect(card.get_by_role("link", name="See the whole plan")).to_have_attribute("href", "/app/plan")
+    no_errors(pg)
+
+
+def _scribble(pg, canvas):
+    box = canvas.bounding_box()
+    x0, y0 = box["x"] + 40, box["y"] + 50
+    for stroke in ([(0, 0), (30, 40)], [(30, 0), (0, 40)], [(60, 12), (95, 12)], [(60, 28), (95, 28)]):
+        pg.mouse.move(x0 + stroke[0][0], y0 + stroke[0][1]); pg.mouse.down()
+        for dx, dy in stroke[1:]:
+            pg.mouse.move(x0 + dx, y0 + dy, steps=4)
+        pg.mouse.up()
+
+
+def test_write_it_pad_adds_a_handwritten_page_to_find_my_mistake(live_server, page_for):
+    acc = onboarded(live_server)
+    pg = page_for(1280)
+    sign_in(pg, live_server, acc, route="/app/ask")
+    pg.get_by_role("button", name="Write it").click()
+    _scribble(pg, pg.locator(".pad-canvas"))
+    pg.get_by_role("button", name="Undo").click()
+    pg.get_by_role("button", name="Redo").click()
+    pg.get_by_role("button", name="Add this page").click()
+    expect(pg.locator(".thumb.written")).to_have_count(1)
+    expect(pg.locator(".pad-overlay")).to_have_count(0)
+    no_errors(pg)
+
+
+def test_landing_page_sells_the_loop_and_shows_the_prices(live_server, page_for):
+    pg = page_for(1280)
+    pg.goto(live_server + "/")
+    for anchor in ("#how", "#snap", "#mocks", "#library", "#try", "#exams", "#pricing", "#faq"):
+        expect(pg.locator(anchor)).to_have_count(1)
+    pg.locator("#pricing").scroll_into_view_if_needed()
+    expect(pg.locator("#pricing").get_by_role("link", name="Start free")).to_have_attribute("href", "/signup")
+    expect(pg.locator("#pricing .amt").first).to_have_text(re.compile(r"^(₹|\$)0$"))
+    pg.locator("#try").scroll_into_view_if_needed()
+    pg.locator(".demo-line").nth(1).click()                              # the recorded demo still answers
+    expect(pg.locator(".demo-result")).to_be_visible()
+    no_errors(pg)

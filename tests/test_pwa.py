@@ -142,7 +142,7 @@ def test_service_worker_source_has_no_api_cache_path():
 
 
 # ------------------------------------------------------------------ self-hosted web font (v0.19)
-FONT_FILES = ["inter-var.woff2"]
+FONT_FILES = ["inter-var.woff2", "instrument-serif-regular.woff2", "instrument-serif-italic.woff2"]
 
 
 def test_web_font_is_self_hosted_and_no_third_party_font_is_requested(client):

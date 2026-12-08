@@ -796,3 +796,110 @@ body.app{background:var(--paper)}
 .split-k i.c-new{background:#ff453a}.split-k i.c-fix{background:var(--ok)}
 .col i[style*="height: 0%"]{min-height:0}
 .score-hero>.pill{justify-self:start}
+
+/* ======================================================================= writing pad (pad.js) */
+body.pad-open{overflow:hidden}
+.pad-overlay{position:fixed;inset:0;z-index:60;background:#ecebe6;display:grid;grid-template-rows:auto auto 1fr;animation:pad-in .22s var(--ease-out)}
+@keyframes pad-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pad-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:10px clamp(12px,3vw,28px);background:#fff;border-bottom:1px solid var(--line)}
+.pad-title{display:grid;gap:1px;min-width:0}
+.pad-title span{font-size:.8rem;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pad-tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:8px 12px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.pad-group{display:flex;gap:4px;align-items:center}
+.pad-group+.pad-group{padding-left:14px;border-left:1px solid var(--line)}
+.pad-tool{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:.86rem;color:var(--text);cursor:pointer}
+.pad-tool svg{width:18px;height:18px}
+.pad-tool:hover{background:rgba(0,0,0,.05)}
+.pad-tool[aria-pressed="true"]{background:var(--text);color:#fff}
+.pad-ink{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--ink);box-shadow:0 0 0 1px var(--line-2);cursor:pointer;padding:0}
+.pad-ink[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.pad-scroll{overflow:auto;padding:clamp(10px,3vw,36px);overscroll-behavior:contain}
+.pad-sheet{--grid:32px;position:relative;width:min(1000px,100%);margin:0 auto;background-color:#fffefb;
+  background-image:linear-gradient(rgba(10,91,216,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(10,91,216,.09) 1px,transparent 1px);
+  background-size:var(--grid) var(--grid);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 40px -18px rgba(0,0,0,.25)}
+.pad-canvas{display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.pad-sheet.erasing .pad-canvas{cursor:cell}
+.pad-sheet.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (max-width:640px){.pad-title span{display:none}.pad-tool span{display:none}.pad-group+.pad-group{padding-left:8px}}
+/* the pad as a mock scratch drawer */
+.drawer.scratch{width:min(460px,calc(100% - 32px));bottom:96px;grid-template-rows:auto auto 1fr auto;padding:12px}
+.drawer.scratch .pad-tools{justify-content:flex-start;padding:4px 0;background:transparent;border:0;backdrop-filter:none}
+.drawer.scratch .pad-tool{min-height:34px;padding:0 8px}
+.scratch-sheet{overflow:auto;border-radius:8px;min-height:0}
+.scratch-sheet .pad-sheet{width:100%;box-shadow:none;border:1px solid var(--line)}
+/* written pages in Find my mistake */
+.thumb.written img{background:#fff}
+.thumb-open{padding:0;border:0;background:none;cursor:pointer;display:block}
+.tool-hl{color:var(--hl-ink)}
+.thumb .thumb-open{position:static;width:100%;height:100%;border-radius:0;background:none;display:block}.thumb .thumb-open img{width:100%;height:100%;object-fit:cover}
+
+/* ======================================================================= brand v2 in the app
+   Same paper, ink and red pen as the landing page. Page titles in the serif; one "Next up" card on Home so the next
+   click is never a guess; the old blue glows and gradients are replaced by ink and the highlighter. */
+body.app{background:var(--paper)}
+.page-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,3.6vw,2.9rem);letter-spacing:-.015em;line-height:1.05}
+.page-head p{margin-top:6px}
+.panel-head h2,.panel h2{letter-spacing:-.02em}
+.t-hl .t-ic{background:var(--ink-900);color:#fff;box-shadow:none}
+.t-ic{background:var(--ink-50);color:var(--ink-900)}
+.tiles .t-hl{box-shadow:0 0 0 1.5px var(--ink-900)}
+.range .band,.score-hero .range .band{background:linear-gradient(90deg,rgba(255,225,77,.6),var(--mark))}
+.editor:focus-within{box-shadow:inset 0 0 0 2px rgba(22,23,27,.25)}
+.fm .editor:focus-within{border-color:var(--ink-900);box-shadow:0 0 0 4px rgba(22,23,27,.08)}
+.fm .drop{border-color:var(--ink-900)!important;box-shadow:0 0 0 4px rgba(255,225,77,.45)!important}
+.fixbox{background:#fffdf3;box-shadow:inset 0 0 0 1px rgba(91,71,0,.2)}
+.rung.open{box-shadow:inset 0 0 0 1px var(--ink-300);background:#fff}
+.phase.now .pz-dot{box-shadow:0 0 0 5px rgba(255,225,77,.5)}
+.next-card::after,.plan-hero::before{display:none}
+.plan-hero{background:#fff}
+.ph-main h2 .big{font-family:var(--serif);font-weight:400;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink-900);-webkit-text-fill-color:var(--ink-900)}
+.s-timed,.s-full-length{background:var(--ink-700)!important}.s-adaptive{background:var(--ink-900)!important}.s-light{background:var(--mark)!important}
+
+/* Home: next up */
+.next-up{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding:clamp(24px,3.2vw,36px);
+  border-radius:22px;background-color:var(--ink-900);color:#f3f1eb;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px}
+.nu-main{display:grid;gap:10px;justify-items:start}
+.nu-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mark)}
+.nu-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pen);box-shadow:0 0 0 4px rgba(224,68,43,.25)}
+.nu-title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);line-height:1.04;letter-spacing:-.01em;color:#fff;max-width:640px}
+.nu-why{color:rgba(243,241,235,.72);max-width:560px;line-height:1.5}
+.btn.btn-mark{--bg:var(--mark);--bd:var(--mark);--fg:var(--ink-900)}
+.btn.btn-mark:hover{--bg:#ffd61a;--bd:#ffd61a}
+.nu-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
+.nu-alt{color:#f3f1eb;text-decoration:underline;text-decoration-color:rgba(243,241,235,.35);text-underline-offset:3px;font-size:.92rem}
+.nu-side{display:grid;gap:10px;min-width:180px}
+.nu-stat{display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07)}
+.nu-stat b{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1;color:#fff}
+.nu-stat span,.nu-stat a{font-size:.8rem;color:rgba(243,241,235,.65)}
+.nu-stat a{color:var(--mark)}
+@media (max-width:760px){.next-up{grid-template-columns:1fr}.nu-side{grid-template-columns:1fr 1fr;min-width:0}}
+
+/* mistake states, shared by the library and the plan */
+.state-pill{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+.state-pill.active{background:var(--bad-soft);color:var(--bad-ink)}
+.state-pill.fading{background:var(--hl-soft);color:var(--hl-ink)}
+.state-pill.beaten{background:var(--ok-soft);color:var(--ok-ink)}
+/* mock scratch pad: on a wide screen it sits beside the question like the paper on your desk, never over it */
+@media (min-width:1100px){
+  .exam-ui.scratch-on .drawer.scratch{top:72px;bottom:96px;width:min(460px,36vw)}
+  .exam-ui.scratch-on .exam-body,.exam-ui.scratch-on .exam-body.with-map{width:auto;margin-right:calc(min(460px,36vw) + 32px);margin-left:28px;grid-template-columns:minmax(0,1fr)}
+  .exam-ui.scratch-on .qmap{position:static}
+}
+.exam-bar{background:var(--ink-900)}
+.exam-bar .timer{font-family:var(--mono)}
+/* sign in / sign up in brand v2: a sheet of graph paper on the left, the red pen on the wrong line */
+.auth-aside{background-color:var(--paper);background-image:linear-gradient(var(--grid-ink) 1px,transparent 1px),linear-gradient(90deg,var(--grid-ink) 1px,transparent 1px);background-size:28px 28px}
+.auth-quote h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,4vw,3.6rem);letter-spacing:-.015em;line-height:1.02}
+.auth-quote h2 em{font-style:italic;color:var(--text);background:var(--grad-accent)}
+.auth-form h1{font-family:var(--serif);font-weight:400;font-size:2.8rem;letter-spacing:-.015em;line-height:1.02}
+.auth-mini{background:#fffdf7;border-radius:8px;transform:rotate(-1deg);font-family:var(--hand);font-size:1.6rem;gap:4px}
+.auth-mini .hw{color:#1b2a4a;justify-self:start;position:relative;padding:0 .2em}
+.auth-mini .w{background:none;color:#1b2a4a;text-decoration:none;padding:0 .2em}
+.auth-mini .w::after{content:"";position:absolute;inset:-.08em -.35em 0;border:2px solid var(--pen);border-radius:50% 46% 52% 44%/58% 50% 46% 52%;transform:rotate(-2deg)}
+.auth-mini .note{font-family:var(--hand);font-size:1.15rem;color:var(--pen);margin-top:6px}
+.legal-line a,.auth-switch a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.btn-google{--bg:#fff;--fg:#1f1f1f;--bd:#747775;font-weight:500}
+.score-hero{background-color:var(--ink-900);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px}
+.score-hero .big{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(4.2rem,10vw,6.6rem)}

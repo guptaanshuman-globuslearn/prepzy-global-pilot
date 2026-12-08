@@ -21,7 +21,7 @@ function frame(form) {
       el("div", { class: "auth-quote" },
         el("h2", {}, "Find the mistake. Fix it. ", el("em", {}, "Prove it's fixed.")),
         el("div", { class: "auth-mini", "aria-hidden": "true" },
-          el("span", {}, "2x − 6 = 10"), el("span", { class: "w" }, "2x = 4"),
+          el("span", { class: "hw" }, "2x − 6 = 10"), el("span", { class: "hw w" }, "2x = 4"),
           el("span", { class: "note" }, "Line 2: −6 crossed the = sign but kept its sign.")),
         el("ul", { class: "auth-points" },
           el("li", {}, el("b", {}, "1"), "A study plan built from your test date and your gaps"),
@@ -104,7 +104,7 @@ export async function signupView(params, q) {
   const submit = el("button", { class: "btn btn-primary btn-lg btn-block", type: "submit", dataset: { busyLabel: "Creating your account…" } }, "Create account");
   const form = el("form", { class: "auth-form", novalidate: true },
     el("div", {}, el("h1", {}, "Start learning"), el("p", { class: "sub" }, "Free to start. Set up takes two minutes.")),
-    await googleBlock("Sign up with Google"),
+    await googleBlock("Continue with Google"),
     alert, name.node, email.node, pw.node, submit,
     el("p", { class: "legal-line" }, "By creating an account you agree to the ",
       el("a", { href: "/legal/terms", target: "_blank", rel: "noopener" }, "Terms"), " and ",

@@ -12,6 +12,7 @@ import { post, upload } from "../api.js";
 import { state, EXAMS } from "../state.js";
 import { shell, setTitle } from "../layout.js";
 import { startSession } from "./practice.js";
+import { openPad } from "../pad.js";
 
 const STORE = "pz_ask";               // this tab only: the work survives moving around the app
 const MAX_PAGES = 4;
@@ -27,7 +28,7 @@ const blank = () => ({ stage: "input", question: "", working: "", read: null, at
 let work = load();
 let qPhoto = null;                   // { file, url }: never stored, lives only while the page needs it
 let wPhotos = [];                    // [{ file, url }]
-let incoming = null;                 // handed over from Home: { question, photo }
+let incoming = null;                 // handed over from Home or a mock: { question, photo, pages }
 
 function load() {
   try { const c = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (c && c.attempts && c.cart === state.exam) return c; } catch { /* fresh */ }
@@ -42,7 +43,7 @@ function clearPhotos() {
 function reset() { clearPhotos(); work = { ...blank(), cart: state.exam }; save(); }
 
 /** Home's "stuck on a question?" box hands the question (and maybe a photo of it) straight in. */
-export function handoffToAsk({ question = "", photo = null } = {}) { incoming = { question, photo }; }
+export function handoffToAsk({ question = "", photo = null, pages = [] } = {}) { incoming = { question, photo, pages }; }
 
 /* ------------------------------------------------------------------ spoken maths (dictation) */
 // Number words first ("twenty five" -> 25, "three hundred and four" -> 304, "three point five" -> 3.5), then the
@@ -161,9 +162,11 @@ function lineEditor({ value = "", placeholder = "", label, rows = 5, start = 1 }
   return { box, ta };
 }
 
-function thumbs(list, onRemove) {
-  return list.map((p, i) => el("span", { class: "thumb" }, el("img", { src: p.url, alt: `Photo ${i + 1}` }),
-    el("button", { type: "button", "aria-label": `Remove photo ${i + 1}`, onclick: () => onRemove(i) }, icon("x"))));
+function thumbs(list, onRemove, onEdit) {
+  return list.map((p, i) => el("span", { class: "thumb" + (p.strokes ? " written" : "") },
+    p.strokes && onEdit ? el("button", { type: "button", class: "thumb-open", "aria-label": `Edit written page ${i + 1}`, onclick: () => onEdit(i) }, el("img", { src: p.url, alt: "" }))
+      : el("img", { src: p.url, alt: p.strokes ? `Written page ${i + 1}` : `Photo ${i + 1}` }),
+    el("button", { type: "button", class: "thumb-x", "aria-label": `Remove ${p.strokes ? "written page" : "photo"} ${i + 1}`, onclick: () => onRemove(i) }, icon("x"))));
 }
 
 function steps(current) {
@@ -195,6 +198,7 @@ export async function askView() {
   if (incoming) {
     reset(); work.question = incoming.question || "";
     if (incoming.photo) qPhoto = await asPhoto(incoming.photo);
+    for (const pg of incoming.pages || []) wPhotos.push({ ...(await asPhoto(pg.file)), strokes: pg.strokes || null });
     incoming = null; save();
   }
   const exam = EXAMS[state.exam];
@@ -232,13 +236,22 @@ export async function askView() {
     };
     const paintThumbs = () => {
       fill(qThumbs, qPhoto ? thumbs([qPhoto], () => { URL.revokeObjectURL(qPhoto.url); qPhoto = null; paintThumbs(); }) : null);
-      fill(wThumbs, thumbs(wPhotos, (i) => { URL.revokeObjectURL(wPhotos[i].url); wPhotos.splice(i, 1); paintThumbs(); }));
+      fill(wThumbs, thumbs(wPhotos, (i) => { URL.revokeObjectURL(wPhotos[i].url); wPhotos.splice(i, 1); paintThumbs(); }, (i) => writePage(i)));
       qThumbs.hidden = !qPhoto; wThumbs.hidden = !wPhotos.length;
       w.box.classList.toggle("has-photos", wPhotos.length > 0);
     };
     const setQ = async (fs) => { const f = fs.find((x) => x.type.startsWith("image/")); if (!f) return; if (qPhoto) URL.revokeObjectURL(qPhoto.url); qPhoto = await asPhoto(f); paintThumbs(); };
     const addW = async (fs) => { for (const f of fs.filter((x) => x.type.startsWith("image/")).slice(0, MAX_PAGES - wPhotos.length)) wPhotos.push(await asPhoto(f)); paintThumbs(); };
     const qIn = pick(false, null, setQ), wIn = pick(true, null, addW), wCam = pick(false, "environment", addW);
+    // the writing pad: a page written with a stylus, finger or mouse is read like a photo, and stays editable
+    async function writePage(i = -1) {
+      if (i < 0 && wPhotos.length >= MAX_PAGES) { toast(`Up to ${MAX_PAGES} pages at a time.`, "bad"); return; }
+      const r = await openPad({ title: "Write your working", done: i < 0 ? "Add this page" : "Save changes", strokes: i >= 0 ? wPhotos[i].strokes : [] });
+      if (!r || !r.file) return;
+      const page = { file: r.file, url: URL.createObjectURL(r.file), strokes: r.strokes };
+      if (i >= 0) { URL.revokeObjectURL(wPhotos[i].url); wPhotos[i] = page; } else wPhotos.push(page);
+      paintThumbs();
+    }
     const tool = (ic, label, fn, cls = "") => el("button", { class: "tool " + cls, type: "button", onclick: fn }, icon(ic), el("span", {}, label));
     q.addEventListener("paste", (e) => { const fs = [...(e.clipboardData || {}).files || []]; if (fs.length) { e.preventDefault(); setQ(fs); } });
     w.ta.addEventListener("paste", (e) => { const fs = [...(e.clipboardData || {}).files || []]; if (fs.length) { e.preventDefault(); addW(fs); } });
@@ -253,7 +266,7 @@ export async function askView() {
       keep();
       const question = q.value.trim(), lines = splitLines(w.ta.value);
       if (!question && !qPhoto) { toast("Add the question first: type it or add a photo.", "bad"); q.focus(); return; }
-      if (!lines.length && !wPhotos.length) { toast("Add your working: type your steps or add a photo of your page.", "bad"); w.ta.focus(); return; }
+      if (!lines.length && !wPhotos.length) { toast("Add your working: type your steps, write them or add a photo of your page.", "bad"); w.ta.focus(); return; }
       if (qPhoto || wPhotos.length) await readPhotos(question, lines);
       else await check(lines);
     }));
@@ -269,6 +282,7 @@ export async function askView() {
         el("div", { class: "fm-label" }, el("span", { class: "n" }, "2"), el("label", {}, "Your working"), el("span", { class: "hint" }, "One step per line")),
         w.box, wThumbs,
         el("div", { class: "tools" },
+          tool("scribble", "Write it", () => writePage(), "tool-hl"),
           tool("image", "Photos of your page", () => wIn.click()),
           tool("camera", "Take a photo", () => wCam.click(), "only-touch"),
           micButton(w.ta)), wIn, wCam),
@@ -278,7 +292,7 @@ export async function askView() {
       el("section", { class: "panel" },
         el("h2", { class: "h-sm" }, "How it works"),
         el("ol", { class: "how" },
-          el("li", {}, el("b", {}, "Send it your way."), " Type it, say it or photograph your page. You check what was read before anything is marked."),
+          el("li", {}, el("b", {}, "Send it your way."), " Type it, write it with a pen or finger, say it or photograph your page. You check what was read before anything is marked."),
           el("li", {}, el("b", {}, "See the exact line."), " A line is only marked wrong when the maths engine can show it."),
           el("li", {}, el("b", {}, "Fix it yourself."), " Rewrite from that line. Take a hint only if you need one."),
           el("li", {}, el("b", {}, "Beat it for good."), " The mistake goes to your notebook and comes back on fresh questions."))),
@@ -294,7 +308,7 @@ export async function askView() {
     fd.append("cartridge", state.exam);
     if (question) fd.append("question_text", question);
     if (qPhoto) fd.append("question_photo", qPhoto.file, "question.jpg");
-    wPhotos.forEach((p, i) => fd.append("photos", p.file, `page-${i + 1}.jpg`));
+    wPhotos.forEach((p, i) => fd.append("photos", p.file, p.strokes ? `written-${i + 1}.png` : `page-${i + 1}.jpg`));
     if (!wPhotos.length && typedLines.length) fd.append("working_text", typedLines.join("\n"));
     let read;
     try { read = await upload("/v1/check/photo/preview", fd); }

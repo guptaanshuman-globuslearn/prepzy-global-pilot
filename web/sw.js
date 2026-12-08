@@ -15,7 +15,7 @@
 "use strict";
 const SW_VERSION = "prepzy-shell-v2";   // the name is in the privacy notice (site_legal.py); a changed SHELL list re-installs anyway
 const SHELL = ["/app", "/offline.html", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png",
-  "/icons/icon-512.png", "/icons/favicon-32.png", "/fonts/inter-var.woff2",
+  "/icons/icon-512.png", "/icons/favicon-32.png", "/fonts/inter-var.woff2", "/fonts/instrument-serif-regular.woff2", "/fonts/instrument-serif-italic.woff2",
   "/static/css/base.css", "/static/css/app.css"];
 const APP_PAGES = /^\/(app(\/.*)?|signin|signup|forgot|reset|verify|guardian)$/;
 const ALLOW = new Set(SHELL);

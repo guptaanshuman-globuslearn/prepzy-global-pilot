@@ -33,6 +33,14 @@ const STATE_TABS = [
 const waiting = (m) => (m.next_step || {}).action === "wait";
 const TYPE_CLASS = { concept: "t-concept", slip: "t-slip", misread: "t-misread", strategy: "t-strategy", unclassified: "t-un" };
 
+// one word for where a mistake stands: Active (still costing you points), Fading (beaten once, waiting on a review
+// or a new context), Beaten (proven fixed on questions you had not seen)
+export function statusOf(m, stage = stageOf(m)) { return stage >= 4 || m.open === false ? "beaten" : stage >= 2 ? "fading" : "active"; }
+function statusPill(m, stage) {
+  const k = statusOf(m, stage);
+  return el("span", { class: "state-pill " + k }, k === "beaten" ? "Beaten" : k === "fading" ? "Fading" : "Active");
+}
+
 function libCard(m) {
   const stage = stageOf(m);
   const step = m.next_step || {};
@@ -44,7 +52,8 @@ function libCard(m) {
     el("div", { class: "lib-top" },
       el("span", { class: "pill " + (TYPE_CLASS[m.error_type] || "") }, m.error_label || "Mistake"),
       m.reopened ? el("span", { class: "pill pill-bad" }, "Came back") : null,
-      el("span", { class: "small muted" }, m.occurrences > 1 ? `Seen ${m.occurrences} times` : "Seen once")),
+      el("span", { class: "small muted" }, m.occurrences > 1 ? `Seen ${m.occurrences} times` : "Seen once"),
+      statusPill(m, stage)),
     el("h3", {}, m.name),
     unnamed ? null : el("p", { class: "sk" }, m.skill_name || ""),
     m.why ? el("p", { class: "lib-why" }, prettyMath(m.why)) : null,

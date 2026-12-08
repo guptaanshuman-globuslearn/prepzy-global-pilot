@@ -7,6 +7,18 @@ import { state, EXAMS } from "../state.js";
 import { shell, setTitle } from "../layout.js";
 import { navigate } from "../router.js";
 import { handoffToAsk } from "./ask.js";
+import { sheet, toolbar, strokesToFile } from "../pad.js";
+
+// scratch work per mock question, kept in this tab only (vectors, small): it never leaves the device unless the
+// student sends a question's scratch work to Find my mistake from the results
+const scratchKey = (mid) => `pz_scratch:${mid}`;
+function scratchAll(mid) { try { return JSON.parse(sessionStorage.getItem(scratchKey(mid)) || "{}"); } catch { return {}; } }
+function scratchSave(mid, qid, strokes) {
+  const all = scratchAll(mid);
+  if (strokes.length) all[qid] = strokes.map((st) => ({ ...st, p: st.p.map(([x, y, pr]) => [Math.round(x), Math.round(y), pr]) }));
+  else delete all[qid];
+  try { sessionStorage.setItem(scratchKey(mid), JSON.stringify(all)); } catch { /* full: scratch is a convenience */ }
+}
 
 export async function mocksHome() {
   setTitle("Mock tests");
@@ -72,7 +84,7 @@ export async function mockPlayer({ id }, q, alive) {
   let view, timerId = null, cur = 0, deadline = 0;
   const answers = {}, flags = new Set();
   const saveQueue = new Map();
-  let calcOpen = false, reviewing = false;
+  let calcOpen = false, reviewing = false, scratchOpen = false, pad = null;
   const isAnswered = (itemId) => answers[itemId] != null && answers[itemId] !== "" && !(Array.isArray(answers[itemId]) && !answers[itemId].length);
 
   async function load() {
@@ -182,15 +194,17 @@ export async function mockPlayer({ id }, q, alive) {
     }));
     const prevBtn = !seq || reviewPhase ? el("button", { class: "btn", type: "button", disabled: cur === 0, onclick: () => { flush(); cur--; draw(); } }, icon("back"), "Back") : null;
     const tools = el("div", { class: "tools" },
+      it ? el("button", { class: "btn", type: "button", "aria-expanded": String(scratchOpen), onclick: () => { scratchOpen = !scratchOpen; draw(); } }, icon("scribble"), "Scratch pad") : null,
       (sec.tools || []).includes("calculator") ? el("button", { class: "btn", type: "button", "aria-expanded": String(calcOpen), onclick: () => { calcOpen = !calcOpen; draw(); } }, icon("calc"), "Calculator") : null,
       el("button", { class: "btn", type: "button", onclick: () => (seq && !reviewPhase ? submitSection(false) : openReview()) }, seq && !reviewPhase ? "End section" : "Submit section"));
 
-    fill(root, el("div", { class: "exam-ui" },
+    fill(root, el("div", { class: "exam-ui" + (scratchOpen && it && !reviewing ? " scratch-on" : "") },
       el("header", { class: "exam-bar" },
         el("span", { class: "sec" }, sec.name, el("span", {}, `  ·  ${Math.min(cur + 1, sec.n)} of ${sec.n}`)),
         el("span", { class: "timer", id: "mock-timer", role: "timer", "aria-label": "Time left" }, fmtClock((deadline - Date.now()) / 1000)),
         tools),
       calcOpen ? calculator() : null,
+      scratchOpen && it && !reviewing ? scratchDrawer(it) : null,
       el("main", { class: "exam-body" + (map ? " with-map" : ""), id: "main" },
         el("div", { class: "exam-q" },
           reviewPhase ? el("div", { class: "alert alert-info" }, `Review: you can change up to ${sec.edits_left} answer${sec.edits_left === 1 ? "" : "s"}.`) : null,
@@ -205,6 +219,18 @@ export async function mockPlayer({ id }, q, alive) {
   }
 
   function openReview() { flush(); reviewing = true; draw(); }
+
+  // the scratch pad: a sheet of squared paper per question, like the paper you get on test day
+  function scratchDrawer(it) {
+    if (pad) pad.destroy();
+    pad = sheet({ strokes: scratchAll(id)[it.id] || [], height: 900, onChange: (list) => scratchSave(id, it.id, list) });
+    return el("aside", { class: "drawer scratch", "aria-label": `Scratch pad for question ${cur + 1}` },
+      el("div", { class: "row-between" }, el("b", {}, `Scratch pad · Q${cur + 1}`),
+        el("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { scratchOpen = false; draw(); } }, "Close")),
+      toolbar(pad, { compact: true }),
+      el("div", { class: "scratch-sheet" }, pad.node),
+      el("p", { class: "tiny muted" }, "Kept for this question. After the test you can send it to Find my mistake."));
+  }
 
   // the check before submitting: what is unanswered and what was flagged, each one a click away
   function reviewScreen(items) {
@@ -317,12 +343,13 @@ export async function mockResults({ id }) {
   const filters = el("div", { class: "seg", role: "group", "aria-label": "Show questions" });
   const list = el("div", { class: "stack" });
   const review = (r.review || []).map((x, i) => ({ x, i }));
+  const scratch = scratchAll(id);
   function draw() {
     fill(filters, groups.map((g) => el("button", { type: "button", "aria-pressed": String(show === g.id), onclick: () => { show = g.id; draw(); } },
       g.name, el("span", { class: "n" }, String(review.filter(({ x }) => g.test(x)).length)))));
     const g = groups.find((y) => y.id === show);
     const rows = review.filter(({ x }) => g.test(x));
-    fill(list, rows.length ? rows.map(({ x, i }) => reviewItem(x, i, cart)) : el("p", { class: "muted" }, "None here."));
+    fill(list, rows.length ? rows.map(({ x, i }) => reviewItem(x, i, cart, scratch)) : el("p", { class: "muted" }, "None here."));
   }
   fill(main, 
     el("a", { class: "back", href: "/app/mocks" }, icon("back"), "Mock tests"),
@@ -358,10 +385,16 @@ export async function mockResults({ id }) {
   draw();
 }
 
-function reviewItem(x, i, cart) {
+function reviewItem(x, i, cart, scratch) {
   const none = x.your_answer == null || x.your_answer === "" || (Array.isArray(x.your_answer) && !x.your_answer.length);
-  const ask = el("button", { class: "btn btn-sm", type: "button" }, icon("ask"), "Find the wrong step");
-  ask.addEventListener("click", () => { handoffToAsk({ question: x.question }); navigate("/app/ask"); });
+  const mine = scratch && scratch[x.id];
+  const ask = el("button", { class: "btn btn-sm", type: "button" }, icon(mine ? "scribble" : "ask"), mine ? "Check my scratch work" : "Find the wrong step");
+  ask.addEventListener("click", async () => {
+    const choices = x.choices && Object.keys(x.choices).length ? "\n" + Object.entries(x.choices).map(([k, v]) => `${k}. ${v}`).join("\n") : "";
+    const file = mine ? await strokesToFile(mine, `scratch-q${i + 1}.png`) : null;
+    handoffToAsk({ question: x.question + choices, pages: file ? [{ file, strokes: mine }] : [] });
+    navigate("/app/ask");
+  });
   return el("details", { class: "review-item" },
     el("summary", {}, el("span", { class: "n " + (x.correct ? "ok" : none ? "skip" : "bad") }, String(i + 1)),
       el("span", { class: "q1" }, prettyMath(x.question)),
