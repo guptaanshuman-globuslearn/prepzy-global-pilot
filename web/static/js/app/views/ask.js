@@ -1,9 +1,11 @@
-// Find my mistake: a chat that takes a question and the student's working (typed, spoken or photographed),
-// shows the first line that is provably wrong, and then coaches the fix one step at a time.
+// Find my mistake: a workspace, not a chat. The student gives the question and their working (typed, spoken or
+// photographed). Prepzy shows the working back line by line with the first provably wrong line marked, and the
+// student rewrites from that line, right there, until every line holds up. Help comes as a ladder (hint, why,
+// the right step, the full solution) so the student reaches for as little as they need.
 //
-// Guardrails: nothing is sent until the student presses Send or Check. A photo is read once, shown as text the
-// student corrects, and only then checked (one metered check for the whole read-and-check). Hints, the corrected
-// step and the full solution come from the check already made: asking for them costs nothing and calls nothing.
+// Guardrails: nothing is sent until the student presses the button. A photo is read once and shown as text the
+// student corrects before anything is judged (one metered check for the read and the check). Hints, the right
+// step and the solution come from the check already made: opening them costs nothing and calls nothing.
 "use strict";
 import { el, icon, fill, prettyMath, errorToast, toast, busy } from "../ui.js";
 import { post, upload } from "../api.js";
@@ -11,28 +13,36 @@ import { state, EXAMS } from "../state.js";
 import { shell, setTitle } from "../layout.js";
 import { startSession } from "./practice.js";
 
-const STORE = "pz_ask";               // this tab only: the conversation survives moving around the app
+const STORE = "pz_ask";               // this tab only: the work survives moving around the app
 const MAX_PAGES = 4;
 const EXAMPLES = {
   sat_math: { q: "If 3x + 5 = 20, what is the value of x?", w: "3x + 5 = 20\n3x = 20 + 5\nx = 25/3" },
   gre_quant: { q: "A tank was 45 percent full of dye. After 6 quarts of dye were added, it was 60 percent full. What is the capacity of the tank, in quarts?", w: "0.45t + 6 = 0.60t\n6 = 0.15t\nt = 6 × 0.15\nt = 0.9" },
   gmat_quant: { q: "The average of 5 numbers is 18. If the number 30 is removed, what is the average of the remaining 4 numbers?", w: "sum = 5 × 18 = 90\nsum = 90 − 30 = 60\na = 60/5 = 12" },
 };
+const ERROR_TYPE = { concept: "Concept gap", slip: "Slip", misread: "Misread the question", strategy: "Strategy" };
 
-/* ------------------------------------------------------------------ conversation state */
-const blank = () => ({ stage: "question", question: "", questionPhoto: null, working: [], wrongLine: null, result: null, msgs: [] });
-let convo = load();
-let pending = [];                    // photos attached in the composer: { file, url }
+/* ------------------------------------------------------------------ state */
+const blank = () => ({ stage: "input", question: "", working: "", read: null, attempts: [], opened: [], fix: null });
+let work = load();
+let qPhoto = null;                   // { file, url }: never stored, lives only while the page needs it
+let wPhotos = [];                    // [{ file, url }]
+let incoming = null;                 // handed over from Home: { question, photo }
 
 function load() {
-  try { const c = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (c && c.msgs && c.cart === state.exam) return c; } catch { /* start fresh */ }
+  try { const c = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (c && c.attempts && c.cart === state.exam) return c; } catch { /* fresh */ }
   return { ...blank(), cart: state.exam };
 }
-function save() {
-  const { questionPhoto, ...rest } = convo;          // photos are never kept: they stay on the device only while needed
-  try { sessionStorage.setItem(STORE, JSON.stringify({ ...rest, questionPhoto: null, cart: state.exam })); } catch { /* full */ }
+function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ ...work, cart: state.exam })); } catch { /* full */ } }
+function clearPhotos() {
+  if (qPhoto) URL.revokeObjectURL(qPhoto.url);
+  wPhotos.forEach((p) => URL.revokeObjectURL(p.url));
+  qPhoto = null; wPhotos = [];
 }
-function reset() { convo = { ...blank(), cart: state.exam }; pending = []; save(); }
+function reset() { clearPhotos(); work = { ...blank(), cart: state.exam }; save(); }
+
+/** Home's "stuck on a question?" box hands the question (and maybe a photo of it) straight in. */
+export function handoffToAsk({ question = "", photo = null } = {}) { incoming = { question, photo }; }
 
 /* ------------------------------------------------------------------ spoken maths (dictation) */
 const SPOKEN = [
@@ -50,6 +60,28 @@ export function spokenToMaths(text) {
   for (const [re, rep] of SPOKEN) s = s.replace(re, rep);
   return s.replace(/(\d) (?=\d)/g, "$1").replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
 }
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function micButton(target, { multiline = true, onChange } = {}) {
+  if (!Speech) return null;
+  const b = el("button", { class: "tool", type: "button", "aria-label": "Dictate", title: "Say it", "aria-pressed": "false" }, icon("mic"), el("span", {}, "Say it"));
+  let rec = null;
+  b.addEventListener("click", () => {
+    if (rec) { rec.stop(); return; }
+    rec = new Speech(); rec.lang = "en-US"; rec.interimResults = false; rec.continuous = true;
+    const base = target.value; let heard = "";
+    rec.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heard += " " + e.results[i][0].transcript;
+      target.value = (base ? base + (multiline ? "\n" : " ") : "") + spokenToMaths(heard);
+      target.dispatchEvent(new Event("input")); if (onChange) onChange();
+    };
+    rec.onend = () => { rec = null; b.setAttribute("aria-pressed", "false"); b.classList.remove("live"); };
+    rec.onerror = (e) => { if (e.error === "not-allowed") toast("Allow the microphone for Prepzy to dictate.", "bad"); };
+    b.setAttribute("aria-pressed", "true"); b.classList.add("live");
+    rec.start();
+  });
+  return b;
+}
 
 /* ------------------------------------------------------------------ photos */
 async function shrink(file) {
@@ -65,329 +97,317 @@ async function shrink(file) {
     return blob ? new File([blob], "photo.jpg", { type: "image/jpeg" }) : file;
   } catch { return file; }
 }
+const asPhoto = async (f) => { const s = await shrink(f); return { file: s, url: URL.createObjectURL(s) }; };
 
-/* ------------------------------------------------------------------ messages */
-function linesBlock(lines, { wrong = null, statuses = null } = {}) {
-  return el("ol", { class: "c-lines" }, lines.map((t, i) => {
+/* ------------------------------------------------------------------ small pieces */
+const splitLines = (t) => String(t || "").split("\n").map((s) => s.trim()).filter(Boolean);
+
+/** A notebook editor: numbered lines on the left, the working on the right. */
+function lineEditor({ value = "", placeholder = "", label, rows = 5, start = 1 }) {
+  const gutter = el("div", { class: "gutter", "aria-hidden": "true" });
+  const ta = el("textarea", { "aria-label": label, spellcheck: "false", autocapitalize: "off", placeholder }, value);
+  const paint = () => {
+    const n = Math.max(rows, ta.value.split("\n").length);
+    fill(gutter, Array.from({ length: n }, (_, i) => el("div", {}, el("span", {}, String(i + start)))));
+    ta.style.height = "auto"; ta.style.height = Math.max(n * 34 + 24, ta.scrollHeight) + "px";
+  };
+  ta.addEventListener("input", paint);
+  const box = el("div", { class: "editor" }, gutter, ta);
+  requestAnimationFrame(paint); paint();
+  return { box, ta };
+}
+
+function thumbs(list, onRemove) {
+  return list.map((p, i) => el("span", { class: "thumb" }, el("img", { src: p.url, alt: `Photo ${i + 1}` }),
+    el("button", { type: "button", "aria-label": `Remove photo ${i + 1}`, onclick: () => onRemove(i) }, icon("x"))));
+}
+
+function steps(current) {
+  const names = ["Question and working", "Find the line", "Fix it", "Practise"];
+  return el("ol", { class: "fm-steps", "aria-label": "Progress" }, names.map((n, i) =>
+    el("li", { class: i < current ? "done" : i === current ? "now" : "", "aria-current": i === current ? "step" : null },
+      el("span", { class: "n" }, i < current ? icon("check") : String(i + 1)), el("span", {}, n))));
+}
+
+/** The working, line by line, with the proof marks; the wrong line can open a rewrite box under it. */
+function markedLines(lines, statuses, wrong, fixBox) {
+  return el("ol", { class: "wl" }, lines.flatMap((t, i) => {
+    const n = i + 1, isWrong = wrong === n, after = wrong != null && n > wrong;
     const st = statuses ? statuses[i] : null;
-    const isWrong = wrong != null && i + 1 === wrong;
-    const after = wrong != null && i + 1 > wrong;
-    return el("li", { class: isWrong ? "bad" : st === "ok" ? "ok" : after ? "after" : "" },
-      el("span", { class: "ln" }, String(i + 1)),
+    const row = el("li", { class: isWrong ? "bad" : after ? "after" : st === "ok" ? "ok" : "" },
+      el("span", { class: "ln" }, String(n)),
       el("span", { class: "m math" }, prettyMath(t)),
-      isWrong ? el("span", { class: "c-mk bad", "aria-label": "first wrong line" }, icon("x"))
-        : st === "ok" ? el("span", { class: "c-mk ok", "aria-label": "proven" }, icon("check")) : el("span", { class: "c-mk" }));
+      isWrong ? el("span", { class: "wmk bad", "aria-label": "first wrong line" }, icon("x"))
+        : !after && st === "ok" ? el("span", { class: "wmk ok", "aria-label": "holds up" }, icon("check"))   : el("span", { class: "wmk" }));
+    if (after && fixBox) return [];
+    return isWrong && fixBox ? [row, el("li", { class: "fixrow" }, fixBox)] : [row];
   }));
-}
-
-function bubble(m) {
-  if (m.role === "me") {
-    return el("div", { class: "msg me" }, el("div", { class: "b" },
-      m.photos ? el("div", { class: "c-photos" }, Array.from({ length: m.photos }, () => el("span", { class: "c-photo-ph" }, icon("image")))) : null,
-      m.kind === "working" ? linesBlock(m.lines) : m.text ? el("p", { class: "c-text" }, prettyMath(m.text)) : null));
-  }
-  const body = el("div", { class: "b" });
-  if (m.kind === "result") body.append(...resultParts(m));
-  else if (m.kind === "lines") body.append(el("p", {}, m.text), linesBlock(m.lines, { wrong: m.wrong }));
-  else if (m.kind === "list") body.append(el("p", {}, m.text), el("ol", { class: "c-sol" }, m.items.map((t) => el("li", { class: "math" }, prettyMath(t)))));
-  else body.append(...String(m.text).split("\n\n").map((p) => el("p", {}, prettyMath(p))));
-  return el("div", { class: "msg ai" + (m.tone ? " " + m.tone : "") }, el("span", { class: "av", "aria-hidden": "true" }, icon("sparkles")), body);
-}
-
-function resultParts(m) {
-  const r = m.r;
-  const fw = r.first_wrong_step;
-  const out = [];
-  if (r.verdict === "correct") {
-    out.push(el("p", { class: "c-head ok" }, el("span", { class: "dot ok" }, icon("check")), "Every line holds up."),
-      el("p", {}, r.headline));
-  } else if (fw) {
-    out.push(el("p", { class: "c-head bad" }, el("span", { class: "dot bad" }, icon("x")), `Line ${fw.line_number} is where it goes wrong.`),
-      el("p", {}, fw.reason));
-    if (fw.evidence) out.push(el("p", { class: "c-ev" }, "Check it yourself: " + fw.evidence));
-  } else {
-    out.push(el("p", { class: "c-head" }, r.headline));
-    (r.notes || []).slice(0, 2).forEach((n) => out.push(el("p", { class: "small muted" }, n)));
-  }
-  const lines = (r.lines || []).map((l) => l.text);
-  if (lines.length) out.push(linesBlock(lines, { wrong: fw ? fw.line_number : null, statuses: (r.lines || []).map((l) => l.status) }));
-  const pattern = r.question && r.question.skill_name;
-  if (fw && fw.misconception || pattern) {
-    out.push(el("div", { class: "c-tags" },
-      pattern ? el("span", { class: "pill" }, pattern) : null,
-      fw && fw.error_type ? el("span", { class: "pill pill-bad" }, { concept: "Concept", slip: "Slip", misread: "Misread", strategy: "Strategy" }[fw.error_type] || fw.error_type) : null,
-      r.attempt_id || r.misconception ? el("span", { class: "pill pill-hl" }, icon("book"), "Saved to your notebook") : null));
-  }
-  if (r.ai_paused) out.push(el("p", { class: "small muted" }, r.ai_paused));
-  return out;
 }
 
 /* ------------------------------------------------------------------ the view */
 export async function askView() {
   setTitle("Find my mistake");
-  if (convo.cart !== state.exam) reset();
+  if (work.cart !== state.exam) reset();
+  if (incoming) {
+    reset(); work.question = incoming.question || "";
+    if (incoming.photo) qPhoto = await asPhoto(incoming.photo);
+    incoming = null; save();
+  }
   const exam = EXAMS[state.exam];
-  const scroll = el("div", { class: "chat-scroll", "aria-live": "polite" });
-  const actions = el("div", { class: "c-actions" });
-  const chips = el("div", { class: "c-attach" });
-  const ta = el("textarea", { class: "c-input", rows: "1", "aria-label": "Message", maxlength: "4000" });
-  const fileIn = el("input", { type: "file", accept: "image/*", multiple: true, hidden: true });
-  const camIn = el("input", { type: "file", accept: "image/*", capture: "environment", hidden: true });
-  const sendBtn = el("button", { class: "c-send", type: "submit", "aria-label": "Send" }, icon("send"));
-  const photoBtn = el("button", { class: "c-tool", type: "button", "aria-label": "Add a photo", title: "Add a photo" }, icon("image"));
-  const camBtn = el("button", { class: "c-tool c-cam", type: "button", "aria-label": "Take a photo", title: "Take a photo" }, icon("camera"));
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const micBtn = Speech ? el("button", { class: "c-tool", type: "button", "aria-label": "Dictate", title: "Speak your maths", "aria-pressed": "false" }, icon("mic")) : null;
-  const form = el("form", { class: "composer" }, chips,
-    el("div", { class: "c-row" }, el("div", { class: "c-tools" }, photoBtn, camBtn, micBtn), ta, sendBtn), fileIn, camIn);
-  const note = el("p", { class: "c-note" }, `Checking against ${exam.name}. A line is only marked wrong when the maths engine proves it.`);
+  const body = el("div", { class: "fm" });
   const newBtn = el("button", { class: "btn btn-sm", type: "button" }, icon("plus"), "New question");
-  newBtn.addEventListener("click", () => { reset(); paint(); ta.focus(); });
-
-  const head = el("header", { class: "chat-head" },
-    el("div", {}, el("h1", {}, "Find my mistake"), el("p", { class: "muted small" }, "Send a question and your working. Type it, say it or snap it.")),
+  newBtn.addEventListener("click", () => { reset(); paint(); });
+  const head = el("div", { class: "page-head" },
+    el("div", {}, el("h1", {}, "Find my mistake"),
+      el("p", {}, `${exam.name}. Prepzy marks the first line that is provably wrong, then you fix it yourself.`)),
     newBtn);
-  const main = shell(el("div", { class: "chat" }, head, scroll, el("div", { class: "chat-dock" }, actions, form, note)), { chat: true });
-
-  /* ---------------- composer behaviour */
-  const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 220) + "px"; };
-  ta.addEventListener("input", grow);
-  ta.addEventListener("keydown", (e) => {
-    // a question is one message (Enter sends); working is several lines (Enter is a new line, Ctrl+Enter sends)
-    if (e.key === "Enter" && ((e.ctrlKey || e.metaKey) || (!e.shiftKey && convo.stage === "question"))) { e.preventDefault(); form.requestSubmit(); }
-  });
-  const addFiles = async (files) => {
-    for (const f of [...files].slice(0, MAX_PAGES - pending.length)) {
-      if (!f.type.startsWith("image/")) continue;
-      const small = await shrink(f);
-      pending.push({ file: small, url: URL.createObjectURL(small) });
-    }
-    paintChips();
-  };
-  photoBtn.addEventListener("click", () => fileIn.click());
-  camBtn.addEventListener("click", () => camIn.click());
-  fileIn.addEventListener("change", () => { addFiles(fileIn.files); fileIn.value = ""; });
-  camIn.addEventListener("change", () => { addFiles(camIn.files); camIn.value = ""; });
-  ta.addEventListener("paste", (e) => { const fs = [...(e.clipboardData || {}).files || []]; if (fs.length) { e.preventDefault(); addFiles(fs); } });
-  form.addEventListener("dragover", (e) => { e.preventDefault(); form.classList.add("drop"); });
-  form.addEventListener("dragleave", () => form.classList.remove("drop"));
-  form.addEventListener("drop", (e) => { e.preventDefault(); form.classList.remove("drop"); addFiles(e.dataTransfer.files); });
-
-  if (micBtn) {
-    let rec = null;
-    micBtn.addEventListener("click", () => {
-      if (rec) { rec.stop(); return; }
-      rec = new Speech(); rec.lang = "en-US"; rec.interimResults = false; rec.continuous = true;
-      const base = ta.value;
-      let heard = "";
-      rec.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heard += " " + e.results[i][0].transcript;
-        ta.value = (base ? base + (convo.stage === "question" ? " " : "\n") : "") + spokenToMaths(heard); grow(); };
-      rec.onend = () => { rec = null; micBtn.setAttribute("aria-pressed", "false"); micBtn.classList.remove("live"); };
-      rec.onerror = (e) => { if (e.error === "not-allowed") toast("Allow the microphone for Prepzy to dictate.", "bad"); };
-      micBtn.setAttribute("aria-pressed", "true"); micBtn.classList.add("live");
-      rec.start();
-    });
-  }
-
-  function paintChips() {
-    fill(chips, pending.map((p, i) => el("span", { class: "chip-ph" }, el("img", { src: p.url, alt: `Photo ${i + 1}` }),
-      el("button", { type: "button", "aria-label": `Remove photo ${i + 1}`, onclick: () => { URL.revokeObjectURL(p.url); pending.splice(i, 1); paintChips(); } }, icon("x")))));
-    chips.hidden = !pending.length;
-    sendBtn.disabled = !ta.value.trim() && !pending.length;
-  }
-  ta.addEventListener("input", () => { sendBtn.disabled = !ta.value.trim() && !pending.length; });
-
-  /* ---------------- the conversation */
-  const say = (m) => { convo.msgs.push(m); save(); };
-
-  function placeholder() {
-    const small = matchMedia("(max-width:640px)").matches;
-    if (convo.stage === "question") return pending.length ? "Add a note, or just send" : small ? "Type the question or add a photo" : "Paste or type the question, or add a photo of it…";
-    if (convo.stage === "working") return small ? "Your working, one step per line" : "Your working, one step per line. Or add photos of your page.";
-    if (convo.stage === "fix") return `Rewrite line ${convo.wrongLine} and the steps after it…`;
-    return "Ask about another question…";
-  }
+  const main = shell(el("div", { class: "stack-lg" }, head, body));
 
   function paint() {
-    const empty = !convo.msgs.length;
-    const intro = empty ? el("section", { class: "c-intro" },
-      el("span", { class: "c-orb", "aria-hidden": "true" }, icon("sparkles")),
-      el("h2", {}, "Where did it go wrong?"),
-      el("p", {}, `Send any ${exam.short} maths question and how you solved it. Prepzy finds the exact line that breaks, then helps you fix it yourself.`),
-      el("div", { class: "c-starts" },
-        startCard("camera", "Snap your page", "Photograph the question and your working.", () => camIn.click()),
-        startCard("pencil", "Type it in", "Paste the question, then your steps.", () => ta.focus()),
-        startCard("sparkles", "See an example", `A real ${exam.short} slip, checked.`, example))) : null;
-    fill(scroll, intro, convo.msgs.map(bubble));
-    ta.placeholder = placeholder();
-    paintActions();
-    paintChips();
-    requestAnimationFrame(() => { scroll.scrollTop = scroll.scrollHeight; });
+    newBtn.hidden = work.stage === "input" && !work.question && !work.working;
+    if (work.stage === "input") fill(body, inputStage());
+    else if (work.stage === "review") fill(body, reviewStage());
+    else fill(body, resultStage());
+    window.scrollTo({ top: 0 });
   }
 
-  function startCard(ic, title, sub, onclick) {
-    return el("button", { class: "c-start", type: "button", onclick }, el("span", { class: "ic" }, icon(ic)), el("b", {}, title), el("span", {}, sub));
+  /* ---------------- 1. question and working */
+  function inputStage() {
+    const q = el("textarea", { class: "input fm-q", rows: "3", "aria-label": "Question", maxlength: "4000",
+      placeholder: "Type or paste the question. Include the answer choices if it has them." }, work.question);
+    const w = lineEditor({ value: work.working, label: "Your working, one step per line", placeholder: "One step per line, the way you wrote it.\ne.g.  3x + 5 = 20\n      3x = 15" });
+    const qThumbs = el("div", { class: "thumbs" }), wThumbs = el("div", { class: "thumbs" });
+    const go = el("button", { class: "btn btn-primary btn-lg", type: "button", dataset: { busyLabel: "Checking…" } }, icon("check"), "Find my mistake");
+    const keep = () => { work.question = q.value; work.working = w.ta.value; save(); };
+    q.addEventListener("input", keep); w.ta.addEventListener("input", keep);
+
+    const pick = (multi, capture, onFiles) => {
+      const inp = el("input", { type: "file", accept: "image/*", hidden: true, multiple: multi || null, capture: capture || null });
+      inp.addEventListener("change", async () => { await onFiles([...inp.files]); inp.value = ""; });
+      return inp;
+    };
+    const paintThumbs = () => {
+      fill(qThumbs, qPhoto ? thumbs([qPhoto], () => { URL.revokeObjectURL(qPhoto.url); qPhoto = null; paintThumbs(); }) : null);
+      fill(wThumbs, thumbs(wPhotos, (i) => { URL.revokeObjectURL(wPhotos[i].url); wPhotos.splice(i, 1); paintThumbs(); }));
+      qThumbs.hidden = !qPhoto; wThumbs.hidden = !wPhotos.length;
+      w.box.classList.toggle("has-photos", wPhotos.length > 0);
+    };
+    const setQ = async (fs) => { const f = fs.find((x) => x.type.startsWith("image/")); if (!f) return; if (qPhoto) URL.revokeObjectURL(qPhoto.url); qPhoto = await asPhoto(f); paintThumbs(); };
+    const addW = async (fs) => { for (const f of fs.filter((x) => x.type.startsWith("image/")).slice(0, MAX_PAGES - wPhotos.length)) wPhotos.push(await asPhoto(f)); paintThumbs(); };
+    const qIn = pick(false, null, setQ), wIn = pick(true, null, addW), wCam = pick(false, "environment", addW);
+    const tool = (ic, label, fn, cls = "") => el("button", { class: "tool " + cls, type: "button", onclick: fn }, icon(ic), el("span", {}, label));
+    q.addEventListener("paste", (e) => { const fs = [...(e.clipboardData || {}).files || []]; if (fs.length) { e.preventDefault(); setQ(fs); } });
+    w.ta.addEventListener("paste", (e) => { const fs = [...(e.clipboardData || {}).files || []]; if (fs.length) { e.preventDefault(); addW(fs); } });
+    [[q, setQ], [w.box, addW]].forEach(([zone, fn]) => {
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drop"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drop"));
+      zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("drop"); fn([...e.dataTransfer.files]); });
+    });
+    w.ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go.click(); } });
+
+    go.addEventListener("click", () => busy(go, async () => {
+      keep();
+      const question = q.value.trim(), lines = splitLines(w.ta.value);
+      if (!question && !qPhoto) { toast("Add the question first: type it or add a photo.", "bad"); q.focus(); return; }
+      if (!lines.length && !wPhotos.length) { toast("Add your working: type your steps or add a photo of your page.", "bad"); w.ta.focus(); return; }
+      if (qPhoto || wPhotos.length) await readPhotos(question, lines);
+      else await check(lines);
+    }));
+    const example = () => { const ex = EXAMPLES[state.exam]; q.value = ex.q; w.ta.value = ex.w; w.ta.dispatchEvent(new Event("input")); keep(); go.focus(); };
+    paintThumbs();
+
+    const card = el("section", { class: "panel fm-card" },
+      el("div", { class: "fm-field" },
+        el("div", { class: "fm-label" }, el("span", { class: "n" }, "1"), el("label", {}, "The question")),
+        q, qThumbs,
+        el("div", { class: "tools" }, tool("image", qPhoto ? "Change photo" : "Photo of the question", () => qIn.click()), micButton(q, { multiline: false })), qIn),
+      el("div", { class: "fm-field" },
+        el("div", { class: "fm-label" }, el("span", { class: "n" }, "2"), el("label", {}, "Your working"), el("span", { class: "hint" }, "One step per line")),
+        w.box, wThumbs,
+        el("div", { class: "tools" },
+          tool("image", "Photos of your page", () => wIn.click()),
+          tool("camera", "Take a photo", () => wCam.click(), "only-touch"),
+          micButton(w.ta)), wIn, wCam),
+      el("div", { class: "fm-go" }, go, el("button", { class: "linkbtn", type: "button", onclick: example }, "Try an example")));
+
+    const aside = el("aside", { class: "fm-aside" },
+      el("section", { class: "panel" },
+        el("h2", { class: "h-sm" }, "How it works"),
+        el("ol", { class: "how" },
+          el("li", {}, el("b", {}, "Send it your way."), " Type it, say it or photograph your page. You check what was read before anything is marked."),
+          el("li", {}, el("b", {}, "See the exact line."), " A line is only marked wrong when the maths engine can show it."),
+          el("li", {}, el("b", {}, "Fix it yourself."), " Rewrite from that line. Take a hint only if you need one."),
+          el("li", {}, el("b", {}, "Beat it for good."), " The mistake goes to your notebook and comes back on fresh questions."))),
+      el("section", { class: "panel tip" },
+        el("h2", { class: "h-sm" }, "For a clean read"),
+        el("ul", {}, el("li", {}, "One step per line, top to bottom"), el("li", {}, "Flat page, good light, no shadow"), el("li", {}, `Works for ${exam.short} maths: algebra, word problems, data, geometry`))));
+    return el("div", { class: "fm-input" }, card, aside);
   }
 
-  function example() {
-    const ex = EXAMPLES[state.exam];
-    convo.question = ex.q; convo.stage = "working";
-    say({ role: "me", text: ex.q });
-    say({ role: "ai", text: "Got the question. Now send your working, one step per line." });
-    ta.value = ex.w; grow(); sendBtn.disabled = false;
-    paint(); ta.focus();
-  }
-
-  function paintActions() {
-    const r = convo.result, fw = r && r.first_wrong_step, ex = r && r.explanation || {};
-    const btns = [];
-    const add = (label, ic, fn, cls = "") => btns.push(el("button", { class: "btn btn-sm " + cls, type: "button", onclick: fn }, icon(ic), label));
-    if (r && convo.stage === "fix") {
-      if (fw && fw.hint && !convo.usedHint) add("Hint", "bulb", () => { convo.usedHint = true; say({ role: "ai", text: fw.hint }); paint(); });
-      if (ex.what_went_wrong && !convo.usedWhy) add("Why is it wrong?", "ask", () => { convo.usedWhy = true; say({ role: "ai", text: ex.what_went_wrong }); paint(); });
-      if (ex.corrected_step && !convo.usedFix) add("Show the right step", "edit", () => { convo.usedFix = true; say({ role: "ai", text: `Line ${convo.wrongLine} should be:\n\n${ex.corrected_step}\n\nCarry on from there. Send the rest of your steps.` }); paint(); });
-      if ((ex.full_solution || []).length && !convo.usedSol) add("Full solution", "book", () => { convo.usedSol = true; say({ role: "ai", kind: "list", text: "Here is a full solution" + (ex.correct_answer ? `. Answer: ${ex.correct_answer}.` : "."), items: ex.full_solution }); paint(); });
-    }
-    if (r && (convo.stage === "fix" || convo.stage === "done")) {
-      const q = r.question || {};
-      if (q.question_id && q.matched_by === "id" || q.question_id && (q.match_score || 0) >= 0.9) {
-        btns.push(el("a", { class: "btn btn-sm", href: `/app/solve/${encodeURIComponent(q.cartridge || state.exam)}/${encodeURIComponent(q.question_id)}` }, icon("pencil"), "Guided solver"));
-      }
-      if (q.skill) {
-        const b = el("button", { class: "btn btn-sm btn-primary", type: "button", dataset: { busyLabel: "Picking questions…" } }, icon("bolt"), `Practise ${q.skill_name || "this skill"}`);
-        b.addEventListener("click", () => startSession(b, { mode: "skill", skill: q.skill, length: 6 }));
-        btns.push(b);
-      }
-    }
-    fill(actions, btns);
-    actions.hidden = !btns.length;
-  }
-
-  /* ---------------- send */
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const text = ta.value.trim();
-    if (!text && !pending.length) return;
-    const photos = pending.slice(); pending = [];
-    ta.value = ""; grow();
-
-    if (convo.stage === "question" || convo.stage === "done") {
-      if (convo.stage === "done") { const keep = convo.msgs; reset(); convo.msgs = keep; }
-      if (photos.length > 1) toast("Using the first photo for the question. Add your working photos next.");
-      convo.question = text; convo.questionPhoto = photos[0] ? photos[0].file : null;
-      say({ role: "me", text: text || "", photos: photos[0] ? 1 : 0 });
-      convo.stage = "working";
-      say({ role: "ai", text: photos[0] && !text ? "Got the photo of the question. Now send your working: type the steps, one per line, or add photos of your page." : "Got it. Now send your working, one step per line. Photos of your page work too." });
-      paint(); ta.focus();
-      return;
-    }
-
-    if (convo.stage === "working") {
-      const lines = text.split("\n").map((s) => s.trim()).filter(Boolean);
-      say(photos.length ? { role: "me", text: text, photos: photos.length } : { role: "me", kind: "working", lines });
-      paint();
-      if (photos.length || convo.questionPhoto) await readPhotos(photos, text);
-      else await runCheck(lines);
-      return;
-    }
-
-    if (convo.stage === "fix") {
-      const fixLines = text.split("\n").map((s) => s.trim()).filter(Boolean);
-      const lines = convo.working.slice(0, convo.wrongLine - 1).concat(fixLines);
-      say({ role: "me", kind: "working", lines: fixLines });
-      paint();
-      await runCheck(lines, { retry: true });
-    }
-  });
-
-  async function thinking(label, fn) {
-    const t = el("div", { class: "msg ai thinking" }, el("span", { class: "av", "aria-hidden": "true" }, icon("sparkles")),
-      el("div", { class: "b" }, el("span", { class: "dots" }, el("i"), el("i"), el("i")), el("span", { class: "small muted" }, label)));
-    scroll.append(t); scroll.scrollTop = scroll.scrollHeight;
-    form.classList.add("busy"); sendBtn.disabled = true;
-    try { return await fn(); } finally { t.remove(); form.classList.remove("busy"); sendBtn.disabled = false; }
-  }
-
-  async function readPhotos(photos, typed) {
+  /* ---------------- photo review: the student confirms what was read */
+  async function readPhotos(question, typedLines) {
     const fd = new FormData();
     fd.append("cartridge", state.exam);
-    if (convo.question) fd.append("question_text", convo.question);
-    if (convo.questionPhoto) fd.append("question_photo", convo.questionPhoto, "question.jpg");
-    photos.forEach((p, i) => fd.append("photos", p.file, `page-${i + 1}.jpg`));
-    if (!photos.length && typed) fd.append("working_text", typed);
+    if (question) fd.append("question_text", question);
+    if (qPhoto) fd.append("question_photo", qPhoto.file, "question.jpg");
+    wPhotos.forEach((p, i) => fd.append("photos", p.file, `page-${i + 1}.jpg`));
+    if (!wPhotos.length && typedLines.length) fd.append("working_text", typedLines.join("\n"));
     let read;
-    try {
-      read = await thinking(photos.length ? "Reading your handwriting…" : "Reading the question…", () => upload("/v1/check/photo/preview", fd));
-    } catch (err) {
-      say({ role: "ai", tone: "warn", text: (err && err.message) || "That photo could not be read. Try a sharper, brighter photo, or type it." });
-      paint(); return;
-    } finally { photos.forEach((p) => URL.revokeObjectURL(p.url)); }
-    convo.questionPhoto = null;
-    reviewCard(read);
+    try { read = await upload("/v1/check/photo/preview", fd); }
+    catch (err) { toast((err && err.message) || "That photo could not be read. Try a sharper, brighter photo, or type it.", "bad"); return; }
+    clearPhotos();
+    work.read = { preview_id: read.preview_id, question_text: question || read.question_text || "", lines: read.lines.map((l) => ({ text: l.text, unsure: !!l.needs_attention })), askedQuestion: !question };
+    work.stage = "review"; save(); paint();
   }
 
-  function reviewCard(read) {
-    // the student confirms what was read before anything is judged
-    const qBox = read.question_text && !convo.question ? el("textarea", { class: "input c-edit", rows: "3", "aria-label": "Question as read" }, read.question_text) : null;
-    const wBox = el("textarea", { class: "input c-edit mono", rows: String(Math.max(3, read.lines.length + 1)), "aria-label": "Working as read" },
-      read.lines.map((l) => l.text).join("\n"));
-    const unsure = read.lines.map((l, i) => l.needs_attention ? i + 1 : null).filter(Boolean);
-    const go = el("button", { class: "btn btn-primary", type: "button", dataset: { busyLabel: "Checking…" } }, icon("check"), "Check my working");
-    const card = el("div", { class: "msg ai" }, el("span", { class: "av", "aria-hidden": "true" }, icon("sparkles")),
-      el("div", { class: "b review" },
-        el("p", {}, "Here's what I read. Fix anything I got wrong, then check."),
-        qBox ? el("label", { class: "label" }, "Question") : null, qBox,
-        el("label", { class: "label" }, "Your working"), wBox,
-        unsure.length ? el("p", { class: "small c-warn" }, `I'm not sure about line${unsure.length > 1 ? "s" : ""} ${unsure.join(", ")}. Please check ${unsure.length > 1 ? "them" : "it"}.`) : null,
-        el("div", { class: "row" }, go)));
-    scroll.append(card); scroll.scrollTop = scroll.scrollHeight;
+  function reviewStage() {
+    const rd = work.read;
+    const q = el("textarea", { class: "input fm-q", rows: "3", "aria-label": "Question as read" }, rd.question_text);
+    const w = lineEditor({ value: rd.lines.map((l) => l.text).join("\n"), label: "Working as read", rows: Math.max(3, rd.lines.length) });
+    const unsure = rd.lines.map((l, i) => (l.unsure ? i + 1 : null)).filter(Boolean);
+    const go = el("button", { class: "btn btn-primary btn-lg", type: "button", dataset: { busyLabel: "Checking…" } }, icon("check"), "Looks right, check it");
     go.addEventListener("click", () => busy(go, async () => {
-      const lines = wBox.value.split("\n").map((s) => s.trim()).filter(Boolean);
+      const lines = splitLines(w.ta.value), question = q.value.trim();
       if (!lines.length) { toast("Add at least one line of working.", "bad"); return; }
-      const q = qBox ? qBox.value.trim() : convo.question;
-      if (qBox) { convo.question = q; }
+      work.question = question;
       let r;
-      try { r = await post("/v1/check/photo/confirm", { preview_id: read.preview_id, working: lines.join("\n"), question_text: q || undefined }); }
+      try { r = await post("/v1/check/photo/confirm", { preview_id: rd.preview_id, working: lines.join("\n"), question_text: question || undefined }); }
       catch (err) { errorToast(err); return; }
-      card.remove();
-      if (qBox) say({ role: "me", text: q });
-      say({ role: "me", kind: "working", lines });
-      handleResult(r, lines);
+      work.read = null; record(r, lines);
     }));
+    return el("div", { class: "stack" }, steps(0),
+      el("section", { class: "panel fm-card fm-review" },
+        el("div", { class: "row-between" }, el("h2", { class: "h-md" }, "Check what I read"), el("span", { class: "pill pill-hl" }, icon("image"), "Read from your photo")),
+        el("p", { class: "muted" }, "Fix anything I misread. Nothing is marked until you press check."),
+        unsure.length ? el("p", { class: "alert alert-hl" }, icon("flag"), `I'm not sure about line${unsure.length > 1 ? "s" : ""} ${unsure.join(", ")}. Please look closely.`) : null,
+        el("div", { class: "fm-field" }, el("div", { class: "fm-label" }, el("label", {}, "Question")), q),
+        el("div", { class: "fm-field" }, el("div", { class: "fm-label" }, el("label", {}, "Your working")), w.box),
+        el("div", { class: "fm-go" }, go, el("button", { class: "linkbtn", type: "button", onclick: () => { work.stage = "input"; work.read = null; save(); paint(); } }, "Start again"))));
   }
 
-  async function runCheck(lines, { retry = false } = {}) {
+  /* ---------------- 2-4. the line, the fix, the practice */
+  async function check(lines) {
     let r;
-    try {
-      r = await thinking("Checking every line…", () => post("/v1/check", { cartridge: state.exam, question_text: convo.question, working: lines.join("\n") }));
-    } catch (err) {
-      say({ role: "ai", tone: "warn", text: (err && err.message) || "That check didn't go through. Please try again." });
-      if (retry) convo.stage = "fix";
-      paint(); return;
-    }
-    handleResult(r, lines, { retry });
+    try { r = await post("/v1/check", { cartridge: state.exam, question_text: work.question, working: lines.join("\n") }); }
+    catch (err) { errorToast(err); return; }
+    record(r, lines);
   }
 
-  function handleResult(r, lines, { retry = false } = {}) {
-    convo.result = r; convo.working = (r.lines || []).length ? r.lines.map((l) => l.text) : lines;
-    convo.usedHint = convo.usedWhy = convo.usedFix = convo.usedSol = false;
-    say({ role: "ai", kind: "result", r });
+  function record(r, lines) {
+    const shown = (r.lines || []).length ? r.lines.map((l) => l.text) : lines;
+    work.attempts.push({ lines: shown, r });
+    work.opened = [];
+    work.fix = null;
     const fw = r.first_wrong_step;
-    if (r.verdict === "correct") {
-      convo.stage = "done";
-      say({ role: "ai", tone: "good", text: retry ? "That's it. You found and fixed the mistake yourself, which is what makes it stick. Practise the skill once more so it's still there on test day." : "Nothing to fix here. Send another question whenever you like." });
-    } else if (fw) {
-      convo.stage = "fix"; convo.wrongLine = fw.line_number;
-      const okPart = fw.line_number === 1 ? "The very first step needs another look." : fw.line_number === 2 ? "Line 1 holds up." : `Lines 1 to ${fw.line_number - 1} hold up.`;
-      say({ role: "ai", text: `${okPart} Rewrite line ${fw.line_number} and carry on from there. Stuck? Ask for a hint.` });
-    } else {
-      convo.stage = "done";
-      say({ role: "ai", text: "I couldn't prove a line wrong here, so I won't guess. If your answer doesn't match, check each step again or try the full solution in Practice." });
+    work.stage = r.verdict === "correct" ? "solved" : fw ? "fixing" : "unproven";
+    save(); paint();
+  }
+
+  function resultStage() {
+    const last = work.attempts[work.attempts.length - 1];
+    const r = last.r, fw = r.first_wrong_step, ex = r.explanation || {};
+    const q = r.question || {};
+    const solved = work.stage === "solved", fixing = work.stage === "fixing";
+    const statuses = (r.lines || []).map((l) => l.status);
+
+    // the rewrite box sits right under the wrong line
+    let fixBox = null;
+    if (fixing) {
+      const from = fw.line_number;
+      const ed = lineEditor({ value: work.fix ?? last.lines.slice(from - 1).join("\n"), label: `Rewrite from line ${from}`, rows: 2, start: from });
+      ed.ta.addEventListener("input", () => { work.fix = ed.ta.value; save(); });
+      const again = el("button", { class: "btn btn-primary", type: "button", dataset: { busyLabel: "Checking…" } }, icon("check"), "Check again");
+      again.addEventListener("click", () => busy(again, async () => {
+        const fixLines = splitLines(ed.ta.value);
+        if (!fixLines.length) { toast(`Rewrite line ${from} first.`, "bad"); return; }
+        await check(last.lines.slice(0, from - 1).concat(fixLines));
+      }));
+      ed.ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); again.click(); } });
+      fixBox = el("div", { class: "fixbox" },
+        el("p", { class: "fix-t" }, icon("edit"), `Rewrite line ${from} and carry on from there`),
+        ed.box,
+        el("div", { class: "row" }, again, micButton(ed.ta)));
+      requestAnimationFrame(() => ed.ta.focus({ preventScroll: true }));
     }
-    paint(); ta.focus();
+
+    // verdict
+    let verdict;
+    if (solved) {
+      verdict = el("section", { class: "verdict ok" },
+        el("p", { class: "v-h" }, el("span", { class: "dot" }, icon("check")), "Every line holds up."),
+        el("p", {}, work.attempts.length > 1
+          ? `You found and fixed it yourself${work.attempts.length > 2 ? ` in ${work.attempts.length - 1} tries` : ""}. That is what makes it stick.`
+          : r.headline || "Nothing to fix here."));
+    } else if (fixing) {
+      verdict = el("section", { class: "verdict bad" },
+        el("p", { class: "v-h" }, el("span", { class: "dot" }, icon("x")), `Line ${fw.line_number} is where it goes wrong.`),
+        el("p", { class: "v-why" }, fw.reason),
+        fw.evidence ? el("p", { class: "v-ev" }, el("b", {}, "Check it yourself: "), fw.evidence) : null,
+        el("div", { class: "row" },
+          q.skill_name ? el("span", { class: "pill" }, q.skill_name) : null,
+          fw.error_type ? el("span", { class: "pill pill-bad" }, ERROR_TYPE[fw.error_type] || fw.error_type) : null,
+          r.attempt_id || fw.misconception ? el("span", { class: "pill pill-hl" }, icon("book"), "Saved to your notebook") : null));
+    } else {
+      verdict = el("section", { class: "verdict" },
+        el("p", { class: "v-h" }, el("span", { class: "dot" }, icon("flag")), r.headline || "I couldn't prove a line wrong."),
+        el("p", {}, "I won't guess. If your answer doesn't match, check each step again, or open the full solution below."),
+        (r.notes || []).slice(0, 2).map((n) => el("p", { class: "small muted" }, n)));
+    }
+
+    // the paper: question + marked working (+ the rewrite box)
+    const paper = el("section", { class: "panel paper" },
+      el("div", { class: "paper-q" }, el("span", { class: "label-k" }, "Question"), el("p", { class: "math" }, prettyMath(work.question || "From your photo"))),
+      el("div", { class: "paper-w" },
+        el("div", { class: "row-between" }, el("span", { class: "label-k" }, "Your working"),
+          work.attempts.length > 1 ? el("span", { class: "small muted" }, `Attempt ${work.attempts.length}`) : null),
+        markedLines(last.lines, statuses, fixing ? fw.line_number : null, fixBox)));
+
+    // help ladder: take as little as you need
+    const rungs = [
+      { id: "hint", label: "Hint", sub: "A nudge, not the answer", ic: "bulb", body: fw && fw.hint },
+      { id: "why", label: "Why is it wrong?", sub: "What went wrong in that step", ic: "ask", body: ex.what_went_wrong },
+      { id: "step", label: "Show the right step", sub: fw ? `What line ${fw.line_number} should be` : "The corrected step", ic: "edit", body: ex.corrected_step, math: true },
+      { id: "sol", label: "Full solution", sub: ex.correct_answer ? "Every step, and the answer" : "Every step", ic: "book", list: ex.full_solution, answer: ex.correct_answer },
+    ].filter((g) => g.body || (g.list && g.list.length));
+    const help = rungs.length && !solved ? el("section", { class: "panel help" },
+      el("div", { class: "panel-head" }, el("h2", {}, "Stuck? Get help one step at a time"), null),
+      el("p", { class: "small muted help-sub" }, "Try the hint first. Fixing it yourself is what makes it stick."),
+      el("ol", { class: "ladder" }, rungs.map((g, i) => {
+        const open = work.opened.includes(g.id);
+        const content = !open ? null : g.list
+          ? el("div", { class: "rung-body" }, el("ol", { class: "sol math" }, g.list.map((t) => el("li", {}, prettyMath(t)))), g.answer ? el("p", { class: "ans" }, "Answer: ", el("b", { class: "math" }, prettyMath(g.answer))) : null)
+          : el("div", { class: "rung-body" + (g.math ? " math mono" : "") }, prettyMath(g.body));
+        return el("li", { class: "rung" + (open ? " open" : "") },
+          el("button", { type: "button", class: "rung-h", "aria-expanded": String(open), onclick: () => {
+            work.opened = open ? work.opened.filter((x) => x !== g.id) : [...work.opened, g.id]; save(); paint(); } },
+            el("span", { class: "rn" }, String(i + 1)), el("span", { class: "rt" }, el("b", {}, g.label), el("span", {}, g.sub)), el("span", { class: "rc" }, icon(open ? "x" : "plus"))),
+          content);
+      }))) : null;
+
+    // what next
+    const nextBtns = [];
+    if (q.skill) {
+      const b = el("button", { class: "btn " + (solved ? "btn-primary" : ""), type: "button", dataset: { busyLabel: "Picking questions…" } }, icon("bolt"), `Practise ${q.skill_name || "this skill"}`);
+      b.addEventListener("click", () => startSession(b, { mode: "skill", skill: q.skill, length: 6 }));
+      nextBtns.push(b);
+    }
+    if (q.question_id && (q.matched_by === "id" || (q.match_score || 0) >= 0.9)) {
+      nextBtns.push(el("a", { class: "btn", href: `/app/solve/${encodeURIComponent(q.cartridge || state.exam)}/${encodeURIComponent(q.question_id)}` }, icon("pencil"), "Guided solver"));
+    }
+    nextBtns.push(el("button", { class: "btn", type: "button", onclick: () => { reset(); paint(); } }, icon("plus"), "Check another question"));
+    const next = el("section", { class: "panel next" + (solved ? " won" : "") },
+      el("h2", { class: "h-sm" }, solved ? "Lock it in" : "When you've fixed it"),
+      el("p", { class: "small muted" }, solved
+        ? "Six fresh questions on the same skill. Getting them right on your own is how a mistake stays fixed."
+        : "Fresh questions on the same skill turn this fix into a habit."),
+      el("div", { class: "row" }, nextBtns));
+
+    return el("div", { class: "stack" }, steps(solved ? 3 : fixing ? 2 : 1),
+      el("div", { class: "fm-result" + (solved ? " is-solved" : "") },
+        el("div", { class: "a-verdict" }, verdict), el("div", { class: "a-paper" }, paper),
+        help ? el("div", { class: "a-help" }, help) : null, el("div", { class: "a-next" }, next)));
   }
 
   paint();
-  ta.focus();
   return main;
 }

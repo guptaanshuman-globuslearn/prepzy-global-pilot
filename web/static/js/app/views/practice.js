@@ -42,9 +42,10 @@ export async function practiceHome() {
     const pct = Math.round((m.expected_success ?? 0) * 100);
     const btn = el("button", { class: "btn btn-sm", type: "button", dataset: { busyLabel: "Starting…" }, "aria-label": "Practise " + m.name }, "Practise");
     btn.addEventListener("click", () => startSession(btn, { mode: "skill", skill: m.skill, length: 8 }));
+    // no bar until there are answers: a starting guess is not a level
     const bar = el("div", { class: "bar " + (pct >= 75 ? "ok" : ""), "aria-hidden": "true" }, el("i"));
-    bar.firstChild.style.width = Math.max(4, pct) + "%";
-    return el("li", { class: "plan-item" },
+    bar.firstChild.style.width = (m.answers ? Math.max(4, pct) : 0) + "%";
+    return el("li", { class: "skill-row" },
       el("div", { class: "txt" },
         el("b", {}, m.name),
         el("span", {}, (LEVEL[m.level] || m.level || "") + (m.answers ? ` · ${m.answers} answered` : "") + (m.open_patterns ? ` · ${m.open_patterns} open mistake${m.open_patterns > 1 ? "s" : ""}` : "")),
@@ -64,7 +65,7 @@ export async function practiceHome() {
     el("section", { class: "panel" },
       el("div", { class: "panel-head" }, el("h2", {}, "Practise a skill"), el("span", { class: "small muted" }, "Level is a practice estimate from your answers")),
       mastery.length ? el("div", { class: "stack" }, [...areas.entries()].map(([area, rows]) =>
-        el("div", { class: "stack" }, el("h3", { class: "small muted" }, area), el("ul", { class: "plan-list" }, rows.map(skillRow)))))
+        el("div", { class: "skill-area" }, el("h3", { class: "label-k" }, area), el("ul", { class: "skill-grid" }, rows.map(skillRow)))))
         : el("p", { class: "muted" }, "Skills load here once the question bank is available.")));
 }
 

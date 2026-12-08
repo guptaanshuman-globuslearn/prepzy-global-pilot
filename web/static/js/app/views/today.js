@@ -1,32 +1,36 @@
-// Home: a hub. One door into every part of Prepzy (Find my mistake, Practice, Mock tests, Mistakes, Study plan),
-// the single next step, and a compact view of progress. The plan itself lives on its own page.
+// Home: where a student starts every session.
+//   1. a door into every section, each with a live number
+//   2. today's plan as a short checklist, with how much of today's questions are done
+//   3. "stuck on a question?": straight into Find my mistake, typed or as a photo
+//   4. the skills worth the most points on this exam, one tap to practise
+//   5. progress: days left, this week, streak, practice estimate
 "use strict";
 import { el, icon, skeleton, errorToast, greeting, daysUntil, fill } from "../ui.js";
 import { get } from "../api.js";
 import { state, EXAMS } from "../state.js";
-import { shell, setTitle, setMistakeCount } from "../layout.js";
+import { shell, setTitle, setMistakeCount, go } from "../layout.js";
 import { startSession } from "./practice.js";
-import { buildPlan } from "./plan.js";
+import { buildPlan, WEEK } from "./plan.js";
+import { handoffToAsk } from "./ask.js";
 
-function primaryAction(p) {
-  if (!p) return null;
-  if (p.kind === "remediate" && p.mistake_id) return { href: `/app/mistakes/${encodeURIComponent(p.mistake_id)}`, label: "Start fixing" };
-  if (p.kind === "diagnostic") return { href: "/app/welcome/diagnostic", label: "Continue the baseline" };
-  return { session: { mode: p.skill || (p.detail && p.detail.skill) ? "skill" : "adaptive", skill: p.skill || (p.detail && p.detail.skill) || undefined, length: 10 }, label: "Start" };
+function tile(href, ic, title, value, sub, cls = "") {
+  return el("a", { class: "tile2 " + cls, href },
+    el("span", { class: "t-ic" }, icon(ic)),
+    el("span", { class: "t-txt" }, el("b", {}, title), el("span", {}, sub)),
+    value != null ? el("span", { class: "t-v" }, value) : null);
 }
 
-function door(href, ic, title, sub, meta, cls = "") {
-  return el("a", { class: "door " + cls, href },
-    el("span", { class: "door-ic" }, icon(ic)),
-    el("span", { class: "door-t" }, title),
-    el("span", { class: "door-s" }, sub),
-    meta ? el("span", { class: "door-m" }, meta) : null,
-    el("span", { class: "door-go", "aria-hidden": "true" }, icon("arrow")));
+function task({ done = false, ic, title, sub, action, tone = "" }) {
+  return el("li", { class: "task" + (done ? " done" : "") },
+    el("span", { class: "task-ic " + tone }, icon(done ? "check" : ic)),
+    el("span", { class: "task-t" }, el("b", {}, title), el("span", {}, sub)),
+    action);
 }
 
 export async function todayView() {
   setTitle("Home");
-  const main = shell(el("div", { class: "stack" }, skeleton(48), el("div", { class: "grid-2" }, skeleton(260), skeleton(260)), el("div", { class: "grid-4" }, skeleton(150), skeleton(150), skeleton(150), skeleton(150))));
+  const main = shell(el("div", { class: "stack-lg" }, skeleton(56), el("div", { class: "tiles" }, skeleton(76, 1), skeleton(76, 1), skeleton(76, 1), skeleton(76, 1)),
+    el("div", { class: "home-grid" }, skeleton(320), skeleton(320))));
   const cart = state.exam, exam = EXAMS[cart];
   let today = null, dash = null, mistakes = null;
   try {
@@ -44,71 +48,104 @@ export async function todayView() {
   const due = open.filter((m) => (m.next_step || {}).action !== "wait");
   setMistakeCount(due.length);
   const week = dash && dash.this_week || { answered: 0, correct: 0 };
+  const doneToday = (dash && dash.entitlement && dash.entitlement.used_today && dash.entitlement.used_today.practice) || 0;
+  const goalToday = plan.questions;
+  const pctToday = Math.min(100, Math.round((doneToday / Math.max(1, goalToday)) * 100));
+  const dayPlan = WEEK[(new Date().getDay() + 6) % 7];
 
-  // ------------------------------------------------ feature: find my mistake
-  const feature = el("a", { class: "feature", href: "/app/ask" },
-    el("div", { class: "f-copy" },
-      el("span", { class: "k" }, icon("sparkles"), "Find my mistake"),
-      el("h2", {}, "Stuck on a question?", el("br"), el("span", {}, "Snap it.")),
-      el("p", {}, "Send the question and your working, typed or as a photo. See the exact line that breaks, then fix it yourself."),
-      el("span", { class: "btn btn-hl f-btn" }, icon("camera"), "Check my working")),
-    el("div", { class: "f-art", "aria-hidden": "true" },
-      el("div", { class: "f-line" }, el("i", {}, "1"), el("span", {}, "2x − 6 = 10"), el("b", { class: "ok" }, icon("check"))),
-      el("div", { class: "f-line bad" }, el("i", {}, "2"), el("span", {}, "2x = 4"), el("b", { class: "bad" }, icon("x"))),
-      el("div", { class: "f-line dim" }, el("i", {}, "3"), el("span", {}, "x = 2"), el("b")),
-      el("div", { class: "f-note" }, "−6 crossed the = sign but kept its sign.")));
+  /* ------------------------------------------------ 1. doors */
+  const tiles = el("nav", { class: "tiles", "aria-label": "Sections" },
+    tile("/app/ask", "camera", "Find my mistake", null, "Snap or type your working", "t-hl"),
+    tile("/app/practice", "practice", "Practice", week.answered ? String(week.answered) : null, week.answered ? `answered this week` : "Adaptive sets and skills"),
+    tile("/app/mocks", "mock", "Mock tests", null, `${exam.format.questions} Q · ${exam.format.minutes} min, real format`),
+    tile("/app/mistakes", "mistakes", "Mistakes", (due.length || open.length) ? String(due.length || open.length) : null, due.length ? "to fix now" : open.length ? "in progress" : "Nothing to fix yet", due.length ? "t-bad" : ""),
+    tile("/app/plan", "plan", "Study plan", plan.dated ? String(plan.days) : null, plan.dated ? "days to test day" : "Set your test date"));
 
-  // ------------------------------------------------ up next (the one step the loop says to take)
+  /* ------------------------------------------------ 2. today's plan */
   const p = today && today.primary;
-  const act = primaryAction(p);
-  let cta;
-  if (act && act.href) cta = el("a", { class: "btn btn-primary", href: act.href }, act.label, icon("arrow"));
-  else {
-    cta = el("button", { class: "btn btn-primary", type: "button", dataset: { busyLabel: "Picking questions…" } }, (act && act.label) || "Start", icon("arrow"));
-    cta.addEventListener("click", () => startSession(cta, (act && act.session) || { mode: "adaptive", length: 10 }));
+  const startBtn = (label, body, primary = true) => {
+    const b = el("button", { class: "btn btn-sm " + (primary ? "btn-primary" : ""), type: "button", dataset: { busyLabel: "Starting…" } }, label);
+    b.addEventListener("click", () => startSession(b, body));
+    return b;
+  };
+  const tasks = [];
+  if (p && p.kind === "diagnostic") {
+    tasks.push(task({ ic: "target", tone: "hl", title: "Finish your baseline", sub: "12 questions that find your gaps", action: el("a", { class: "btn btn-sm btn-primary", href: "/app/welcome/diagnostic" }, "Continue") }));
   }
-  const next = el("section", { class: "upnext", "aria-labelledby": "next-h" },
-    el("span", { class: "k" }, "Up next"),
-    el("h2", { id: "next-h" }, p ? p.what : "A quick adaptive set"),
-    el("p", {}, p && p.why ? p.why.charAt(0).toUpperCase() + p.why.slice(1) + "." : "Ten questions picked around your weakest, highest-value skills."),
-    el("div", { class: "meta" },
-      p && p.minutes ? el("span", { class: "pill" }, icon("clock"), `About ${p.minutes} min`) : null,
-      p && p.detail && p.detail.skill_name ? el("span", { class: "pill" }, p.detail.skill_name) : null),
-    el("div", { class: "dose" },
-      el("div", {}, el("b", {}, String(plan.questions)), el("span", {}, "questions today")),
-      el("div", {}, el("b", {}, String(plan.minutes)), el("span", {}, "minutes")),
-      el("div", {}, el("b", {}, String(due.length)), el("span", {}, due.length === 1 ? "mistake due" : "mistakes due"))),
-    el("div", { class: "upnext-go" }, cta, el("a", { class: "more", href: "/app/plan" }, "Your plan")));
+  if (due.length) {
+    const m = due[0];
+    tasks.push(task({ ic: "mistakes", tone: "bad", title: due.length === 1 ? `Fix: ${m.name || "1 mistake"}` : `Fix ${due.length} mistakes`,
+      sub: "Fresh questions that set the same trap", action: el("a", { class: "btn btn-sm btn-primary", href: due.length === 1 && m.id ? `/app/mistakes/${encodeURIComponent(m.id)}` : "/app/mistakes" }, "Fix") }));
+  }
+  const skill = p && p.detail && p.detail.skill;
+  const practiceDone = doneToday >= goalToday;
+  tasks.push(task({ done: practiceDone, ic: "bolt", tone: "hl",
+    title: practiceDone ? `${goalToday} questions done` : skill ? `Practise ${p.detail.skill_name}` : "A smart practice set",
+    sub: practiceDone ? "Today's practice is in. More is a bonus." : `${Math.max(0, goalToday - doneToday)} questions to go · about ${plan.minutes} min`,
+    action: startBtn(practiceDone ? "More" : doneToday ? "Continue" : "Start", skill ? { mode: "skill", skill, length: 10 } : { mode: "adaptive", length: 10 }, !due.length && !practiceDone) }));
+  if (dayPlan.kind === "mock") tasks.push(task({ ic: "mock", tone: "warn", title: "Timed section", sub: exam.format.parts, action: el("a", { class: "btn btn-sm", href: "/app/mocks" }, "Open") }));
+  else if (dayPlan.kind === "fix" && !due.length) tasks.push(task({ ic: "ask", tone: "hl", title: "Check a question you got wrong", sub: "From homework or a past paper", action: el("a", { class: "btn btn-sm", href: "/app/ask" }, "Check") }));
+  else if (dayPlan.kind === "rest") tasks.push(task({ ic: "clock", title: "Rest day on your plan", sub: "Light review only, if you want it", action: null }));
 
-  // ------------------------------------------------ the doors
-  const doors = el("nav", { class: "doors", "aria-label": "Sections" },
-    door("/app/practice", "practice", "Practice", `Adaptive ${exam.short} sets and single skills`, week.answered ? `${week.answered} answered this week` : "Start with 10 questions"),
-    door("/app/mocks", "mock", "Mock tests", exam.format.parts, "Real timing and format"),
-    door("/app/mistakes", "mistakes", "Mistakes", "Your notebook of patterns to beat", due.length ? `${due.length} to fix now` : open.length ? `${open.length} in progress` : "All clear", due.length ? "hot" : ""),
-    door("/app/plan", "plan", "Study plan", plan.dated ? `${plan.days} days to test day` : "Set your test date", `${plan.questions} questions a day`));
+  const todayCard = el("section", { class: "panel today" },
+    el("div", { class: "panel-head" },
+      el("div", {}, el("h2", {}, "Today"), el("p", { class: "small muted" }, `${dayPlan.d} · ${dayPlan.t}`)),
+      el("a", { href: "/app/plan" }, "Your plan")),
+    el("div", { class: "today-meter" },
+      el("div", { class: "row-between" }, el("span", {}, el("b", {}, String(doneToday)), ` of ${goalToday} questions`), el("span", { class: "small muted" }, `${pctToday}%`)),
+      el("div", { class: "bar hl", role: "progressbar", "aria-valuenow": String(pctToday), "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": "Today's questions" }, el("i", { style: `width:${Math.max(pctToday, 2)}%` }))),
+    el("ul", { class: "tasks" }, tasks));
 
-  // ------------------------------------------------ progress strip
+  /* ------------------------------------------------ 3. stuck on a question? */
+  const qBox = el("textarea", { class: "input", rows: "2", "aria-label": "Your question", placeholder: `Paste a ${exam.short} question you're stuck on…` });
+  const photoIn = el("input", { type: "file", accept: "image/*", hidden: true });
+  photoIn.addEventListener("change", () => { const f = photoIn.files[0]; if (!f) return; handoffToAsk({ question: qBox.value.trim(), photo: f }); go("/app/ask"); });
+  const askGo = () => { handoffToAsk({ question: qBox.value.trim() }); go("/app/ask"); };
+  qBox.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); askGo(); } });
+  const stuck = el("section", { class: "panel stuck" },
+    el("div", {}, el("h2", { class: "h-sm" }, "Stuck on a question?"),
+      el("p", { class: "small muted" }, "Add your working next. Prepzy shows the exact line that goes wrong.")),
+    qBox,
+    el("div", { class: "row" },
+      el("button", { class: "btn btn-primary btn-sm", type: "button", onclick: askGo }, "Next: add my working", icon("arrow")),
+      el("button", { class: "btn btn-sm", type: "button", onclick: () => photoIn.click() }, icon("camera"), "Use a photo")),
+    photoIn);
+
+  /* ------------------------------------------------ 4. skills worth the most points */
+  const worth = (dash && dash.worth_most_points || []).slice(0, 4);
+  const skills = worth.length ? el("section", { class: "panel skills-card" },
+    el("div", { class: "panel-head" }, el("h2", {}, "Worth the most points"), el("a", { href: "/app/practice" }, "All skills")),
+    el("ul", { class: "skills" }, worth.map((s) => {
+      const pct = Math.round((s.mastery || 0) * 100);
+      return el("li", {},
+        el("div", { class: "sk-t" }, el("b", {}, s.name), el("span", {}, `≈ ${s.questions_at_stake.toFixed(1)} questions per test`)),
+        el("div", { class: "sk-m" }, el("div", { class: "bar hl" }, el("i", { style: `width:${Math.max(pct, 2)}%` })), el("span", {}, `${pct}%`)),
+        startBtn("Practise", { mode: "skill", skill: s.skill, length: 8 }, false));
+    })),
+    el("p", { class: "tiny muted" }, "Level is a practice estimate from your answers. It firms up as you answer more.")) : null;
+
+  /* ------------------------------------------------ 5. progress */
   const r = dash && dash.readiness;
-  const progress = el("section", { class: "progress-strip", "aria-label": "Progress" },
-    pstat(days == null ? "—" : days > 0 ? String(days) : days === 0 ? "Today" : "Done", days > 0 ? "days to test day" : "test day", days == null ? { href: "/app/plan", text: "Add your date" } : null),
-    pstat(String(week.answered), "answered this week", week.answered ? { text: `${Math.round((week.correct / week.answered) * 100)}% correct` } : null),
-    pstat(String(dash ? dash.streak_days : 0), "day streak"),
-    r && r.questions_per_test ? pstat(`${Math.round(r.expected_correct)}/${r.questions_per_test}`, "practice estimate", { text: `likely ${Math.round(r.range[0] * r.questions_per_test)}–${Math.round(r.range[1] * r.questions_per_test)}` })
-      : pstat("—", "practice estimate", { text: "Answer a few to see it" }));
+  const acc = week.answered ? Math.round((week.correct / week.answered) * 100) : null;
+  const progress = el("section", { class: "panel prog" },
+    el("div", { class: "panel-head" }, el("h2", {}, "Progress")),
+    el("dl", { class: "kv" },
+      kv("Test day", days == null ? el("a", { href: "/app/plan" }, "Add your date") : days > 0 ? `${days} days` : days === 0 ? "Today" : "Done"),
+      kv("Target", goal && goal.target ? String(goal.target) : "—"),
+      kv("This week", `${week.answered} answered` + (acc != null ? ` · ${acc}%` : "")),
+      kv("Streak", `${dash ? dash.streak_days : 0} day${dash && dash.streak_days === 1 ? "" : "s"}`),
+      kv("Practice estimate", r && r.questions_per_test ? `${Math.round(r.expected_correct)} of ${r.questions_per_test}` : "—")),
+    r && r.evidence_checks < 20 ? el("p", { class: "tiny muted" }, "The estimate is wide until you've answered 20 questions.") : null);
 
   fill(main,
     el("div", { class: "page-head" },
-      el("div", {}, el("p", { class: "small muted" }, new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })),
-        el("h1", { class: "display" }, `${greeting()}${state.firstName ? ", " + state.firstName : ""}.`)),
-      el("div", { class: "row" },
-        goal && goal.target ? el("span", { class: "pill pill-info" }, icon("target"), `Target ${goal.target}`) : null,
-        days != null && days > 0 ? el("span", { class: "pill" }, icon("plan"), `${days} days to ${exam.short}`) : null)),
-    el("div", { class: "hub-top" }, feature, next),
-    doors,
-    progress);
+      el("div", {},
+        el("h1", {}, `${greeting()}${state.firstName ? ", " + state.firstName : ""}`),
+        el("p", {}, [exam.name, days != null && days > 0 ? `${days} days to test day` : null, goal && goal.target ? `target ${goal.target}` : null].filter(Boolean).join(" · ")))),
+    tiles,
+    el("div", { class: "home-grid" },
+      el("div", { class: "stack" }, todayCard, skills),
+      el("div", { class: "stack" }, stuck, progress)));
 }
 
-function pstat(v, k, extra) {
-  return el("div", { class: "ps" }, el("b", {}, v), el("span", {}, k),
-    extra ? extra.href ? el("a", { href: extra.href }, extra.text) : el("small", {}, extra.text) : null);
-}
+function kv(k, v) { return el("div", { class: "kv-r" }, el("dt", {}, k), el("dd", {}, v)); }

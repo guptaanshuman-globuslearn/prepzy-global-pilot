@@ -118,7 +118,7 @@ def test_sign_up_onboarding_and_the_first_plan(live_server, page_for):
     pg.get_by_role("button", name="Skip for now").click()
     expect(pg).to_have_url(re.compile(r"/app$"))
     expect(pg.get_by_role("heading", level=1)).to_contain_text("Asha")
-    expect(pg.get_by_text("Up next", exact=True).first).to_be_visible()
+    expect(pg.get_by_role("heading", name="Today")).to_be_visible()
     expect(pg.get_by_text("Confirm your email")).to_be_visible()     # instant sign-up, confirmation in the background
     no_errors(pg)
 
@@ -250,12 +250,16 @@ def test_home_is_a_hub_with_a_door_to_every_section(live_server, page_for):
     acc = onboarded(live_server)
     pg = page_for(1280)
     sign_in(pg, live_server, acc)
-    main = pg.locator("main")
-    for name, path in (("Practice", "/app/practice"), ("Mock tests", "/app/mocks"),
+    doors = pg.get_by_role("navigation", name="Sections")
+    for name, path in (("Find my mistake", "/app/ask"), ("Practice", "/app/practice"), ("Mock tests", "/app/mocks"),
                        ("Mistakes", "/app/mistakes"), ("Study plan", "/app/plan")):
-        expect(main.locator(f'a[href="{path}"]').filter(has_text=name).first).to_be_visible()
-    main.get_by_role("link", name=re.compile("Check my working")).click()
+        expect(doors.locator(f'a[href="{path}"]').filter(has_text=name)).to_be_visible()
+    expect(pg.get_by_text(re.compile(r"\d+ of \d+ questions"))).to_be_visible()      # today's dose, from the plan
+    expect(pg.get_by_role("heading", name="Worth the most points")).to_be_visible()
+    pg.get_by_role("textbox", name="Your question").fill("If 2x - 6 = 10, what is x?")   # stuck? straight in
+    pg.get_by_role("button", name="Next: add my working").click()
     expect(pg).to_have_url(re.compile(r"/app/ask$"))
+    expect(pg.get_by_role("textbox", name="Question")).to_have_value("If 2x - 6 = 10, what is x?")
     no_errors(pg)
 
 
@@ -264,18 +268,24 @@ def test_find_my_mistake_flags_the_line_and_the_student_fixes_it(live_server, pa
     pg = page_for(1280)
     sign_in(pg, live_server, acc, route="/app/ask")
     expect(pg.get_by_role("heading", level=1)).to_have_text("Find my mistake")
-    pg.get_by_role("button", name=re.compile("See an example")).click()
-    expect(pg.locator(".c-input")).to_have_value(re.compile(r"3x = 20 \+ 5"))
-    pg.get_by_role("button", name="Send").click()
+    pg.get_by_role("button", name="Find my mistake").click()                    # nothing to check yet: says so
+    expect(pg.get_by_text("Add the question first", exact=False)).to_be_visible()
+    pg.get_by_role("button", name="Try an example").click()
+    expect(pg.get_by_role("textbox", name="Your working, one step per line")).to_have_value(re.compile(r"3x = 20 \+ 5"))
+    pg.get_by_role("button", name="Find my mistake").click()
     expect(pg.get_by_text("Line 2 is where it goes wrong.")).to_be_visible(timeout=30000)
-    expect(pg.locator(".c-lines li.bad .ln").last).to_have_text("2")
-    pg.locator(".c-input").fill("3x = 20 - 5\nx = 5")
-    pg.get_by_role("button", name="Send").click()
-    expect(pg.get_by_text("Every line holds up.").last).to_be_visible(timeout=30000)
-    pg.reload()                                                        # the conversation survives a refresh
-    expect(pg.get_by_text("Every line holds up.").last).to_be_visible()
+    expect(pg.locator(".wl li.bad .ln")).to_have_text("2")
+    pg.get_by_role("button", name=re.compile("^1 Hint")).click()                # help opens one rung at a time
+    expect(pg.locator(".rung.open")).to_have_count(1)
+    pg.get_by_role("textbox", name="Rewrite from line 2").fill("3x = 20 - 5\nx = 5")
+    pg.get_by_role("button", name="Check again").click()
+    expect(pg.get_by_text("Every line holds up.")).to_be_visible(timeout=30000)
+    expect(pg.get_by_text("Attempt 2")).to_be_visible()
+    pg.reload()                                                                  # the work survives a refresh
+    expect(pg.get_by_text("Every line holds up.")).to_be_visible()
+    expect(pg.get_by_role("button", name=re.compile("Practise Linear equations"))).to_be_visible()
     pg.get_by_role("button", name="New question").click()
-    expect(pg.get_by_role("button", name=re.compile("See an example"))).to_be_visible()
+    expect(pg.get_by_role("button", name="Try an example")).to_be_visible()
     no_errors(pg)
 
 

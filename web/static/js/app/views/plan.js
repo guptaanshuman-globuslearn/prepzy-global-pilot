@@ -57,7 +57,7 @@ export function buildPlan({ cart, testDate, hoursPerWeek, today = new Date() }) 
 }
 
 // the weekly rhythm (one rest day); the day kinds map onto real actions in the app
-const WEEK = [
+export const WEEK = [
   { d: "Mon", kind: "skill", t: "Skill block", s: "Your highest-value weak skill" },
   { d: "Tue", kind: "mixed", t: "Mixed set", s: "Interleaved topics" },
   { d: "Wed", kind: "fix", t: "Fix mistakes", s: "Reviews due + notebook" },
