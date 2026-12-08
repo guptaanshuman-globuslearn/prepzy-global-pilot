@@ -122,3 +122,34 @@ export const get = (path, query, opts = {}) => api(path, { ...opts, method: "GET
 export const post = (path, body = {}, opts = {}) => api(path, { ...opts, method: "POST", body });
 export const put = (path, body = {}, opts = {}) => api(path, { ...opts, method: "PUT", body });
 export const patch = (path, body = {}, opts = {}) => api(path, { ...opts, method: "PATCH", body });
+
+/** Multipart upload (photos). Same origin, same auth and one-refresh rule as api(); a longer timeout,
+ *  because reading handwriting takes a few seconds. Never deduplicated: each call is a deliberate tap. */
+export async function upload(path, form, { timeout = 90000 } = {}) {
+  const send = async () => {
+    const url = new URL(path, location.origin);
+    if (url.origin !== location.origin) throw new ApiError(0, "blocked", "Blocked a request to another site.");
+    const headers = { Accept: "application/json" };
+    if (accessToken) headers.Authorization = "Bearer " + accessToken;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), timeout);
+    let res;
+    try {
+      res = await fetch(url, { method: "POST", headers, body: form, credentials: "same-origin", cache: "no-store", signal: ctl.signal });
+    } catch {
+      throw new ApiError(0, ctl.signal.aborted ? "timeout" : "offline",
+        ctl.signal.aborted ? "Reading the photo is taking too long. Please try again." : friendly(0));
+    } finally { clearTimeout(timer); }
+    const text = await res.text();
+    let data = null;
+    if (text) { try { data = JSON.parse(text); } catch { data = null; } }
+    if (!res.ok) throw new ApiError(res.status, (data && data.code) || "http_" + res.status, friendly(res.status, data), data);
+    return data;
+  };
+  if (!accessToken && localStorage.getItem(RT_KEY)) await refresh();
+  try { return await send(); } catch (e) {
+    if (e.status === 401 && localStorage.getItem(RT_KEY) && await refresh()) return send();
+    if (e.status === 401) { auth.clear(); listeners.forEach((fn) => fn()); }
+    throw e;
+  }
+}

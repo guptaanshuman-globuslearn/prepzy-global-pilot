@@ -58,6 +58,8 @@ from prepzy_check.billing import BillingError
 from prepzy_check.result import CheckResult
 from prepzy_check.skill_profile import AccessDenied, ProfileStore, observe, observe_skill
 from engine.pipeline.reader import prepare_image
+from engine.providers.base import ImageInput
+from prepzy_check.latex_plain import plain_maths
 
 ROOT = Path(__file__).resolve().parents[2]
 CARTRIDGES = Path(os.environ.get("CARTRIDGES_DIR", ROOT / "cartridges"))
@@ -94,6 +96,8 @@ class RepairBody(BaseModel):
 class PhotoConfirmBody(BaseModel):
     preview_id: str = Field(min_length=20, max_length=100)
     working: str = Field(min_length=1, max_length=12000)
+    # the question as the student corrected it after a photo of it was read (ignored for a bank question)
+    question_text: str | None = Field(default=None, max_length=4000)
 
 
 class ObserveBody(BaseModel):
@@ -856,13 +860,17 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
 
     @app.post("/v1/check/photo/preview")
     async def check_photo_preview(cartridge: str = Form(...), question_id: str | None = Form(None),
-                                  question_text: str | None = Form(None),
-                                  photos: list[UploadFile] = File(...),
+                                  question_text: str | None = Form(None, max_length=4000),
+                                  photos: list[UploadFile] = File(default=[]),
+                                  question_photo: UploadFile | None = File(None),
+                                  working_text: str | None = Form(None, max_length=12000),
                                   authorization: str | None = Header(default=None)) -> dict[str, object]:
-        """Read a photo and return editable lines before any verdict is produced.
+        """Read the photos and return editable text before any verdict is produced.
 
-        The check unit is consumed here because handwriting transcription can call a paid
-        vision model. The account-bound preview ticket carries that paid unit to confirmation.
+        The working comes as photos (read line by line) or as typed text; the question comes as text, a bank id
+        or one photo (read once, here). At least one photo is needed, otherwise /v1/check is the route. The check
+        unit is consumed here because reading can call a paid service, and the account-bound preview ticket
+        carries that one unit to confirmation: reading the question and the working costs one check, not two.
         """
         started = perf_counter()
         student_id = bearer_student(authorization)
@@ -871,14 +879,23 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
         require_external_check_consent(student_id, "Photo checking")
         if cartridge not in cartridges:
             raise HTTPException(status_code=422, detail="unknown cartridge")
-        if not photos or len(photos) > MAX_PHOTOS:
-            raise HTTPException(status_code=413, detail=f"upload between 1 and {MAX_PHOTOS} photos")
+        typed = (working_text or "").strip()
+        if len(photos) > MAX_PHOTOS or (not photos and not typed):
+            raise HTTPException(status_code=413, detail=f"upload between 1 and {MAX_PHOTOS} photos of your working, "
+                                "or type it")
+        if not photos and question_photo is None:
+            raise HTTPException(status_code=422, detail="nothing to read: send a photo, or use the typed check")
         images: list[bytes] = []
         for photo in photos:
             data = await photo.read(MAX_PHOTO_BYTES + 1)
             if len(data) > MAX_PHOTO_BYTES:
                 raise HTTPException(status_code=413, detail="photo too large")
             images.append(data)
+        question_image: bytes | None = None
+        if question_photo is not None:
+            question_image = await question_photo.read(MAX_PHOTO_BYTES + 1)
+            if len(question_image) > MAX_PHOTO_BYTES:
+                raise HTTPException(status_code=413, detail="question photo too large")
         if question_id:
             from prepzy_check.reports import withheld as _withheld
             if _withheld(_pulled(cartridge), question_id):
@@ -891,9 +908,22 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
             raise HTTPException(status_code=402, detail=str(exc)) from exc
         try:
             with ai_scope(student_id, "photo_check") as attr:
-                read = checker.read_working(
-                    CheckRequest(cartridge=cartridge, question_id=question_id,
-                                 question_text=question_text, images=images), question_text)
+                if question_image is not None and not (question_text or "").strip() and not question_id:
+                    if checker.reader is None:
+                        raise NoReaderError("Reading a photo of the question needs a reader. Type the question.")
+                    read_q, _usage = checker.reader.read([ImageInput(data=question_image)], None)
+                    question_text = "\n".join(plain_maths(s.latex) for s in
+                                              sorted(read_q.steps, key=lambda s: s.index)).strip()[:4000]
+                    if not question_text:
+                        raise ValueError("no question text was found in that photo; type the question instead")
+                if images:
+                    read = checker.read_working(
+                        CheckRequest(cartridge=cartridge, question_id=question_id,
+                                     question_text=question_text, images=images), question_text)
+                else:
+                    read = checker.read_working(
+                        CheckRequest(cartridge=cartridge, question_id=question_id,
+                                     question_text=question_text, working_text=typed), question_text)
         except NoReaderError as exc:
             app.state.billing.refund(student_id, "check")
             raise HTTPException(status_code=501, detail=str(exc)) from exc
@@ -911,7 +941,7 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
             # student must not pay for a check that never ran
             app.state.billing.refund(student_id, "check")
             raise
-        lines = [{"text": line, "read_confidence": read.confidence[i],
+        lines = [{"text": plain_maths(line), "read_confidence": read.confidence[i],
                   "needs_attention": read.confidence[i] < 0.8}
                  for i, line in enumerate(read.lines)]
         preview_id = secrets.token_urlsafe(24)
@@ -927,7 +957,7 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
         except Exception:
             app.state.billing.refund(student_id, "check")
             raise
-        return {"preview_id": preview_id, "lines": lines,
+        return {"preview_id": preview_id, "lines": lines, "question_text": question_text,
                 "message": "Review and correct every line before running the check.",
                 "server_latency_ms": round((perf_counter() - started) * 1000, 1)}
 
@@ -969,8 +999,11 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
                          (body.preview_id,))
         try:
             with ai_scope(student_id, "photo_check") as attr:
+                question_text = row["question_text"]
+                if not row["question_id"] and body.question_text and body.question_text.strip():
+                    question_text = body.question_text.strip()
                 result = run(CheckRequest(cartridge=row["cartridge"], question_id=row["question_id"],
-                                          question_text=row["question_text"],
+                                          question_text=question_text,
                                           working_text=body.working))
             result.ai_paused = ai_paused_reason(attr)      # confirmed text is checked by code alone
             result = remember(result, student_id, store.issue_token(student_id), "photo_confirmed",

@@ -156,7 +156,7 @@ function demo() {
 /* ---------------------------------------------------------------- reveal + currency */
 function reveals() {
   // only what starts below the fold fades in; anything already on screen is never hidden
-  const targets = $$(".sec-head, .tile, .j-card, .exam, .plan, .pillar, .compare, .big-copy, .demo, .final-in")
+  const targets = $$(".sec-head, .snap-copy, .tile, .j-card, .exam, .plan, .pillar, .compare, .big-copy, .demo, .final-in")
     .filter((t) => t.getBoundingClientRect().top > window.innerHeight);
   if (reduced || !("IntersectionObserver" in window)) return;
   targets.forEach((t) => t.classList.add("reveal"));

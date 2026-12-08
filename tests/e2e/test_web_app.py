@@ -118,7 +118,7 @@ def test_sign_up_onboarding_and_the_first_plan(live_server, page_for):
     pg.get_by_role("button", name="Skip for now").click()
     expect(pg).to_have_url(re.compile(r"/app$"))
     expect(pg.get_by_role("heading", level=1)).to_contain_text("Asha")
-    expect(pg.get_by_text("Your next step", exact=False).first).to_be_visible()
+    expect(pg.get_by_text("Up next", exact=True).first).to_be_visible()
     expect(pg.get_by_text("Confirm your email")).to_be_visible()     # instant sign-up, confirmation in the background
     no_errors(pg)
 
@@ -234,7 +234,7 @@ def test_mock_runs_with_a_timer_and_hands_over_to_the_next_module(live_server, p
     no_errors(pg)
 
 
-@pytest.mark.parametrize("path", ["/app", "/app/practice", "/app/mistakes", "/app/mocks", "/app/settings"])
+@pytest.mark.parametrize("path", ["/app", "/app/ask", "/app/plan", "/app/practice", "/app/mistakes", "/app/mocks", "/app/settings"])
 def test_every_app_page_fits_a_phone(live_server, page_for, path):
     acc = onboarded(live_server)
     pg = page_for(390)
@@ -242,4 +242,56 @@ def test_every_app_page_fits_a_phone(live_server, page_for, path):
     expect(pg.get_by_role("heading", level=1).first).to_be_visible()
     assert no_horizontal_overflow(pg)
     expect(pg.locator(".tabbar")).to_be_visible()
+    no_errors(pg)
+
+
+# ------------------------------------------------------------------ home hub, find my mistake, study plan
+def test_home_is_a_hub_with_a_door_to_every_section(live_server, page_for):
+    acc = onboarded(live_server)
+    pg = page_for(1280)
+    sign_in(pg, live_server, acc)
+    main = pg.locator("main")
+    for name, path in (("Practice", "/app/practice"), ("Mock tests", "/app/mocks"),
+                       ("Mistakes", "/app/mistakes"), ("Study plan", "/app/plan")):
+        expect(main.locator(f'a[href="{path}"]').filter(has_text=name).first).to_be_visible()
+    main.get_by_role("link", name=re.compile("Check my working")).click()
+    expect(pg).to_have_url(re.compile(r"/app/ask$"))
+    no_errors(pg)
+
+
+def test_find_my_mistake_flags_the_line_and_the_student_fixes_it(live_server, page_for):
+    acc = onboarded(live_server)
+    pg = page_for(1280)
+    sign_in(pg, live_server, acc, route="/app/ask")
+    expect(pg.get_by_role("heading", level=1)).to_have_text("Find my mistake")
+    pg.get_by_role("button", name=re.compile("See an example")).click()
+    expect(pg.locator(".c-input")).to_have_value(re.compile(r"3x = 20 \+ 5"))
+    pg.get_by_role("button", name="Send").click()
+    expect(pg.get_by_text("Line 2 is where it goes wrong.")).to_be_visible(timeout=30000)
+    expect(pg.locator(".c-lines li.bad .ln").last).to_have_text("2")
+    pg.locator(".c-input").fill("3x = 20 - 5\nx = 5")
+    pg.get_by_role("button", name="Send").click()
+    expect(pg.get_by_text("Every line holds up.").last).to_be_visible(timeout=30000)
+    pg.reload()                                                        # the conversation survives a refresh
+    expect(pg.get_by_text("Every line holds up.").last).to_be_visible()
+    pg.get_by_role("button", name="New question").click()
+    expect(pg.get_by_role("button", name=re.compile("See an example"))).to_be_visible()
+    no_errors(pg)
+
+
+def test_study_plan_sizes_the_day_from_the_test_date(live_server, page_for):
+    acc = onboarded(live_server)
+    call(live_server, acc["token"], "PUT", "/v1/goals",
+         {"exam": "sat", "target": 700, "test_date": time.strftime("%Y-%m-%d", time.localtime(time.time() + 40 * 86400)),
+          "hours_per_week": 6})
+    pg = page_for(1280)
+    sign_in(pg, live_server, acc, route="/app/plan")
+    expect(pg.get_by_role("heading", level=1)).to_have_text("Study plan")
+    expect(pg.locator("main")).to_contain_text(re.compile(r"(39|40) days"))
+    expect(pg.get_by_text("questions a day", exact=False).first).to_be_visible()
+    pg.get_by_label("Daily study time").fill("22:30")
+    with pg.expect_download() as dl:
+        pg.get_by_role("link", name="Add to calendar").click()
+    ics = open(dl.value.path(), encoding="utf-8").read()
+    assert "BEGIN:VCALENDAR" in ics and "T223000" in ics
     no_errors(pg)

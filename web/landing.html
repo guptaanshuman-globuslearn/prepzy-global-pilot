@@ -29,6 +29,7 @@
       <span>Prepzy</span>
     </a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#snap">Find my mistake</a>
       <a href="#how">How it works</a>
       <a href="#try">Try it</a>
       <a href="#exams">Exams</a>
@@ -44,7 +45,7 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#how">How it works</a><a href="#try">Try it</a><a href="#exams">Exams</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#snap">Find my mistake</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#exams">Exams</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     <div class="mobile-menu-cta"><a class="btn btn-block" href="/signin">Sign in</a><a class="btn btn-primary btn-block" href="/signup">Get started</a></div>
   </div>
 </header>
@@ -54,7 +55,7 @@
   <section class="hero">
     <div class="wrap hero-in">
       <p class="eyebrow">Maths prep for SAT, GRE and GMAT</p>
-      <h1 class="hero-title">Struggling with<br>maths?</h1>
+      <h1 class="hero-title">Struggling with<br><span class="grad">maths?</span></h1>
       <p class="hero-sub">Prepzy finds the exact line where your working goes wrong, and makes sure you never make that mistake again.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="/signup">Start learning with Prepzy</a>
@@ -96,6 +97,36 @@
   <section class="statement">
     <div class="wrap narrow">
       <p class="big-copy">You don't need more questions. <span>You read the solution, think “oh, right”, and make the same slip next week. Nobody ever showed you which line of your thinking broke.</span> Prepzy does.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ find my mistake -->
+  <section class="section snap" id="snap">
+    <div class="wrap snap-in">
+      <div class="snap-copy">
+        <p class="kicker">Find my mistake</p>
+        <h2 class="h2">Snap it.<br>See the line.<br><span class="grad">Fix it yourself.</span></h2>
+        <p class="lead">Stuck on a SAT, GRE or GMAT question? Photograph the question and your working, or just type it. Prepzy reads your handwriting, finds the first line that goes wrong and coaches you to rewrite it.</p>
+        <ol class="snap-steps">
+          <li><span class="sn">1</span><div><b>Send it your way</b><p>A photo of the page, typed steps or your voice. You check what it read before anything is marked.</p></div></li>
+          <li><span class="sn">2</span><div><b>The exact line, with proof</b><p>A line is only marked wrong when the maths engine can show it. No guessing.</p></div></li>
+          <li><span class="sn">3</span><div><b>Fix it from there</b><p>A hint first. Then rewrite from the wrong line until every step holds up.</p></div></li>
+        </ol>
+        <a class="btn btn-primary btn-lg" href="/signup">Check my working</a>
+      </div>
+      <div class="phone" aria-label="Example: checking a photo of handwritten working">
+        <div class="phone-in">
+          <div class="ph-bar"><b>Find my mistake</b></div>
+          <div class="ph-msg me"><div class="ph-paper" aria-hidden="true"><i>5x − 7 = 18</i><i>5x = 11</i><i>x = 11/5</i></div><span class="ph-cap">Photo · your working</span></div>
+          <div class="ph-msg ai">
+            <p class="ph-head"><span class="x">✕</span>Line 2 is where it goes wrong.</p>
+            <ol class="ph-lines"><li class="ok">5x − 7 = 18</li><li class="bad">5x = 11</li><li class="dim">x = 11/5</li></ol>
+            <p class="ph-hint">Hint: when −7 moves across the = sign, what happens to its sign?</p>
+          </div>
+          <div class="ph-msg me"><p>5x = 25<br>x = 5</p></div>
+          <div class="ph-msg ai good"><p class="ph-head"><span class="v">✓</span>Every line holds up.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 

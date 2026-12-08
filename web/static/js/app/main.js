@@ -13,6 +13,8 @@ import { mistakesView, fixView } from "./views/mistakes.js";
 import { mocksHome, mockPlayer, mockResults } from "./views/mocks.js";
 import { settingsView } from "./views/settings.js";
 import { guardianView } from "./views/guardian.js";
+import { askView } from "./views/ask.js";
+import { planView } from "./views/plan.js";
 
 let booted = false;
 async function ensureSession({ allowOnboarding = false } = {}) {
@@ -50,6 +52,8 @@ route("/guardian", guardianView);
 route("/app/welcome", guarded(onboardingView, { allowOnboarding: true }));
 route("/app/welcome/diagnostic", guarded(diagnosticView, { allowOnboarding: true }));
 route("/app", guarded(todayView));
+route("/app/ask", guarded(askView));
+route("/app/plan", guarded(planView));
 route("/app/practice", guarded(practiceHome));
 route("/app/practice/s/:sid", guarded(sessionView));
 route("/app/solve/:cartridge/:item", guarded(solveView));

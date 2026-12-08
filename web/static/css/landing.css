@@ -295,3 +295,54 @@ section[id]{scroll-margin-top:52px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
 @media print{.nav,.seg,.demo{display:none}.reveal{opacity:1;transform:none}}
+
+/* ------------------------------------------------------------------ refinement: gradient words, find my mistake, scroll depth */
+@font-face{font-family:"Hand Note";src:url(/assets/hand-note.woff2) format("woff2");font-display:swap}
+.grad{background:linear-gradient(100deg,#2997ff 0%,#0071e3 45%,#5e5ce6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero-title .grad{padding-right:.04em}
+
+.snap{position:relative;overflow:hidden;background:
+  radial-gradient(60% 50% at 85% 20%,rgba(94,92,230,.10),transparent 70%),
+  radial-gradient(50% 50% at 70% 90%,rgba(41,151,255,.12),transparent 70%),#fff}
+.snap-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,96px);align-items:center}
+.snap-copy .lead{margin-top:22px;max-width:520px}
+.snap-copy .btn{margin-top:34px}
+.snap-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:22px;max-width:520px}
+.snap-steps li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.snap-steps .sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:#fff;background:var(--grad-accent);box-shadow:0 8px 20px -8px rgba(0,113,227,.7)}
+.snap-steps b{font-size:1.08rem;letter-spacing:-.02em}
+.snap-steps p{margin-top:3px;color:var(--text-2);font-size:.98rem;line-height:1.45}
+
+.phone{justify-self:center;width:min(360px,100%);padding:12px;border-radius:52px;background:linear-gradient(160deg,#3a3a3c,#0b0b0c 40%,#1d1d1f);
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 60px 120px -40px rgba(0,40,120,.45),0 30px 60px -30px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.phone-in{border-radius:41px;background:var(--paper);padding:22px 16px 22px;display:grid;gap:14px;min-height:600px;align-content:start;overflow:hidden}
+.ph-bar{text-align:center;font-size:.86rem;padding:6px 0 10px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ph-msg{max-width:88%;border-radius:20px;padding:12px 14px;font-size:.9rem;line-height:1.45}
+.ph-msg.me{justify-self:end;background:var(--text);color:#fff;border-bottom-right-radius:6px}
+.ph-msg.ai{justify-self:start;background:#fff;box-shadow:var(--sh-1);border-bottom-left-radius:6px}
+.ph-msg.good{background:linear-gradient(#fff,#f2fbf4)}
+.ph-paper{display:grid;gap:2px;padding:12px 16px;border-radius:12px;background:#fffdf6;color:#1b2a4a;transform:rotate(1.2deg);
+  background-image:repeating-linear-gradient(transparent 0 27px,rgba(0,113,227,.16) 27px 28px);font-family:"Hand Note","Segoe Print","Bradley Hand",cursive;font-size:1.25rem;line-height:28px}
+.ph-paper i{font-style:normal}
+.ph-cap{display:block;margin-top:8px;font-size:.72rem;color:#a1a1a6}
+.ph-head{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-.015em}
+.ph-head .x,.ph-head .v{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;color:#fff;background:var(--bad);flex:none}
+.ph-head .v{background:var(--ok)}
+.ph-lines{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-family:var(--mono,ui-monospace,monospace);font-size:.86rem}
+.ph-lines li{padding:6px 10px;border-radius:8px}
+.ph-lines .bad{background:var(--bad-soft);color:var(--bad-ink);text-decoration:underline wavy rgba(227,0,0,.55);text-underline-offset:5px}
+.ph-lines .dim{color:var(--ink-300)}
+.ph-hint{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--hl-soft);color:#0b4a8f;font-size:.84rem}
+@media (max-width:900px){.snap-in{grid-template-columns:1fr}.phone{transform:none}.phone-in{min-height:0}}
+
+/* depth: the hero window rises and settles as you scroll; bento tiles lift */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .window{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes settle{from{transform:perspective(1600px) rotateX(14deg) scale(.92);opacity:.6}to{transform:none;opacity:1}}
+    @media (min-width:901px){.phone{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 40%}}
+    @keyframes rise{from{transform:translateY(60px) rotate(2deg)}to{transform:rotate(-2deg)}}
+  }
+}
+.tile{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+@media (hover:hover){.tile:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}}

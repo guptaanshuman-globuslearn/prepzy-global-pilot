@@ -6,10 +6,12 @@ import { patch } from "./api.js";
 import { navigate, render } from "./router.js";
 
 const NAV = [
-  { href: "/app", label: "Today", ic: "today", match: (p) => p === "/app" || p === "/app/" },
-  { href: "/app/practice", label: "Practice", ic: "practice", match: (p) => p.startsWith("/app/practice") || p.startsWith("/app/solve") },
-  { href: "/app/mocks", label: "Mock tests", ic: "mock", match: (p) => p.startsWith("/app/mocks") },
-  { href: "/app/mistakes", label: "Mistakes", ic: "mistakes", match: (p) => p.startsWith("/app/mistakes") },
+  { href: "/app", label: "Home", tab: "Home", ic: "today", match: (p) => p === "/app" || p === "/app/" },
+  { href: "/app/ask", label: "Find my mistake", tab: "Check", ic: "ask", match: (p) => p.startsWith("/app/ask") },
+  { href: "/app/practice", label: "Practice", tab: "Practice", ic: "practice", match: (p) => p.startsWith("/app/practice") || p.startsWith("/app/solve") },
+  { href: "/app/mocks", label: "Mock tests", tab: "Mocks", ic: "mock", match: (p) => p.startsWith("/app/mocks") },
+  { href: "/app/mistakes", label: "Mistakes", tab: "Mistakes", ic: "mistakes", match: (p) => p.startsWith("/app/mistakes") },
+  { href: "/app/plan", label: "Study plan", tab: null, ic: "plan", match: (p) => p.startsWith("/app/plan") },
 ];
 
 let openMistakes = 0;
@@ -55,7 +57,7 @@ function banners() {
 }
 
 /** Render a signed-in page. `content` is a node; returns the <main> so pages can fill it later. */
-export function shell(content, { narrow = false } = {}) {
+export function shell(content, { narrow = false, chat = false } = {}) {
   const path = location.pathname;
   const navLinks = NAV.map((n) => el("a", { class: "navlink", href: n.href, "aria-current": n.match(path) ? "page" : null },
     icon(n.ic), el("span", {}, n.label),
@@ -74,12 +76,12 @@ export function shell(content, { narrow = false } = {}) {
         el("span", { class: "who" }, el("b", {}, me.name || "Your account"), el("span", {}, me.email || "Settings")))));
   const top = el("header", { class: "topbar" }, logo("/app"), examSelect(""),
     el("a", { href: "/app/settings", "aria-label": "Account and settings" }, el("span", { class: "avatar" }, initials())));
-  const tabs = el("nav", { class: "tabbar", "aria-label": "Main" }, NAV.map((n) =>
-    el("a", { href: n.href, "aria-current": n.match(path) ? "page" : null }, icon(n.ic), el("span", {}, n.label.replace("Mock tests", "Mocks")),
+  const tabs = el("nav", { class: "tabbar", "aria-label": "Main" }, NAV.filter((n) => n.tab).map((n) =>
+    el("a", { href: n.href, "aria-current": n.match(path) ? "page" : null }, icon(n.ic), el("span", {}, n.tab),
       n.ic === "mistakes" ? el("span", { class: "badge", "data-mk-badge": true, hidden: !openMistakes }, String(openMistakes)) : null)));
-  const main = el("main", { class: "page" + (narrow ? " page-narrow" : ""), id: "main", tabindex: "-1" }, content);
+  const main = el("main", { class: "page" + (narrow ? " page-narrow" : "") + (chat ? " page-chat" : ""), id: "main", tabindex: "-1" }, content);
   const root = document.getElementById("root");
-  fill(root, el("div", { class: "shell" }, side, el("div", { class: "main" }, top, banners(), main), tabs));
+  fill(root, el("div", { class: "shell" + (chat ? " shell-chat" : "") }, side, el("div", { class: "main" }, top, banners(), main), tabs));
   return main;
 }
 
