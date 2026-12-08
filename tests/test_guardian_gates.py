@@ -55,7 +55,7 @@ CLASSIFICATION = {
     "/v1/mocks/{mid}": ACCOUNT, "/v1/mocks/{mid}/answer": ACCOUNT,
     "/v1/mocks/{mid}/results": ACCOUNT, "/v1/mocks/{mid}/submit-section": ACCOUNT,
     "/v1/mocks/{mid}/start-next": ACCOUNT, "/v1/mocks/full": ACCOUNT,
-    "/v1/intelligence/concepts": ACCOUNT, "/v1/goals": ACCOUNT, "/v1/study-plan": ACCOUNT,
+    "/v1/intelligence/concepts": ACCOUNT, "/v1/goals": ACCOUNT, "/v1/study-plan": ACCOUNT, "/v1/coach/plan": ACCOUNT, "/v1/coach/library": ACCOUNT,
     "/v1/progress": ACCOUNT,
     "/v1/next-question": ACCOUNT, "/v1/notifications": ACCOUNT,
     "/v1/notifications/preferences": ACCOUNT, "/v1/notifications/read": ACCOUNT,

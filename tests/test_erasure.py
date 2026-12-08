@@ -89,6 +89,7 @@ def _populate(client, db, sid, h):
         c.execute("INSERT INTO student_limit_overrides(student, kind, daily_limit, reason, expires, created_by) "
                   "VALUES (?, 'assistant', 50, 'beta tester', '2099-01-01 00:00:00', 'staff1')", (sid,))   # migration 0024
         c.execute("INSERT INTO goals(student, exam, hours_per_week) VALUES (?, 'sat', 5)", (sid,))
+        c.execute("INSERT INTO exam_goals(student, exam, hours_per_week) VALUES (?, 'sat', 5)", (sid,))
         c.execute("INSERT INTO report_prefs(student, weekly_email) VALUES (?, 1)", (sid,))
         c.execute("INSERT INTO review_reminders(student, email, last_sent_day) VALUES (?, 1, '2026-12-01')", (sid,))   # 0036
         c.execute("INSERT INTO feedback_ratings(id, student, day, rating, comment, screen) "

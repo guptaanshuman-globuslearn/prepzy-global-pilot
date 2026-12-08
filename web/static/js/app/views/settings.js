@@ -47,12 +47,18 @@ export async function settingsView() {
   }
 
   /* goal */
-  const goal = state.goal || {};
+  const goal = state.examGoal || {};
   const ex = el("select", { class: "select", id: "s-exam" }, Object.entries(EXAMS).map(([id, e]) => el("option", { value: id, selected: id === state.exam }, e.name)));
-  const date = el("input", { class: "input", type: "date", id: "s-date", value: goal.test_date || me.exam_date || "" });
+  const date = el("input", { class: "input", type: "date", id: "s-date", value: goal.test_date || "" });
   const target = el("input", { class: "input", type: "number", id: "s-target", value: goal.target ?? "", inputmode: "numeric" });
   const hours = el("select", { class: "select", id: "s-hours" }, [3, 6, 10, 15].map((h) => el("option", { value: String(h), selected: Number(goal.hours_per_week) === h }, `About ${h} hours a week`)));
   const saveGoal = el("button", { class: "btn btn-primary", type: "submit", dataset: { busyLabel: "Saving…" } }, "Update plan");
+  // each exam keeps its own date, target and hours: picking another exam shows that exam's goal (empty if none yet)
+  ex.addEventListener("change", () => {
+    const g = state.goals[EXAMS[ex.value].goal] || {};
+    date.value = g.test_date || ""; target.value = g.target ?? "";
+    hours.value = String([3, 6, 10, 15].includes(Number(g.hours_per_week)) ? Number(g.hours_per_week) : 6);
+  });
   const goalForm = el("form", {},
     el("div", { class: "field" }, el("label", { for: "s-exam" }, "Exam"), ex),
     el("div", { class: "grid-2" }, el("div", { class: "field" }, el("label", { for: "s-date" }, "Test date"), date),

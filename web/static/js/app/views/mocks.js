@@ -6,6 +6,7 @@ import { get, post } from "../api.js";
 import { state, EXAMS } from "../state.js";
 import { shell, setTitle } from "../layout.js";
 import { navigate } from "../router.js";
+import { handoffToAsk } from "./ask.js";
 
 export async function mocksHome() {
   setTitle("Mock tests");
@@ -46,8 +47,15 @@ export async function mocksHome() {
       mine.length ? el("ul", { class: "plan-list" }, mine.map((h) => el("li", {},
         el("a", { class: "plan-item", href: h.finished ? `/app/mocks/${encodeURIComponent(h.id)}/results` : `/app/mocks/${encodeURIComponent(h.id)}` },
           el("span", { class: "ic " + (h.finished ? "ok" : "hl") }, icon(h.finished ? "chart" : "clock")),
-          el("span", { class: "txt" }, el("b", {}, h.finished ? "Results" : "Unfinished: resume"), el("span", {}, "Started " + fmtDate(h.created))),
-          el("span", { class: "go" }, icon("arrow")))))) : el("p", { class: "muted" }, "No mocks yet. Take one early: it shows you where the points are.")));
+          el("span", { class: "txt" }, el("b", {}, h.finished ? (h.answered ? `${h.right} right of ${h.answered} answered` : "Results") : "Unfinished: resume"),
+            el("span", {}, (h.finished ? "Taken " + fmtDate(h.finished) : "Started " + fmtDate(h.created)) + (h.finished ? " · review every question" : ""))),
+          el("span", { class: "go" }, icon("arrow")))))) : el("p", { class: "muted" }, "No mocks yet. Take one early: it shows you where the points are.")),
+    el("section", { class: "panel" },
+      el("div", { class: "panel-head" }, el("h2", {}, "How a mock feeds the rest of Prepzy")),
+      el("ol", { class: "feeds" },
+        el("li", {}, el("b", {}, "Every miss becomes a mistake"), el("span", {}, "It lands in your mistake library, named and with fresh questions to beat it.")),
+        el("li", {}, el("b", {}, "Your plan re-ranks"), el("span", {}, "Skills you missed in your last two mocks move up your study plan, with the count shown as the reason.")),
+        el("li", {}, el("b", {}, "Any question can be checked line by line"), el("span", {}, "From the results, send a missed question to Find my mistake and see which step went wrong.")))));
 }
 
 function api_newMock(cart, extra) {
@@ -64,7 +72,8 @@ export async function mockPlayer({ id }, q, alive) {
   let view, timerId = null, cur = 0, deadline = 0;
   const answers = {}, flags = new Set();
   const saveQueue = new Map();
-  let calcOpen = false;
+  let calcOpen = false, reviewing = false;
+  const isAnswered = (itemId) => answers[itemId] != null && answers[itemId] !== "" && !(Array.isArray(answers[itemId]) && !answers[itemId].length);
 
   async function load() {
     try { view = await get(`/v1/mocks/${encodeURIComponent(id)}`); } catch (e) {
@@ -145,10 +154,20 @@ export async function mockPlayer({ id }, q, alive) {
       draw();
     } }, icon("flag"), flags.has(it.id) ? "Flagged" : "Flag for review") : null;
 
+    const nAns = items.filter((x) => isAnswered(x.id)).length, nFlag = items.filter((x) => flags.has(x.id)).length;
     const grid = seq && !reviewPhase ? null : el("div", { class: "qgrid", role: "navigation", "aria-label": "Questions" },
-      items.map((x, i) => el("button", { type: "button", class: [answers[x.id] != null && answers[x.id] !== "" ? "ans" : "", i === cur ? "cur" : "", flags.has(x.id) ? "flag" : ""].join(" "),
-        "aria-label": `Question ${i + 1}${answers[x.id] != null ? ", answered" : ""}${flags.has(x.id) ? ", flagged" : ""}`, "aria-current": i === cur ? "true" : null,
-        onclick: () => { flush(); cur = i; draw(); } }, String(i + 1))));
+      items.map((x, i) => el("button", { type: "button", class: [isAnswered(x.id) ? "ans" : "", i === cur ? "cur" : "", flags.has(x.id) ? "flag" : ""].join(" "),
+        "aria-label": `Question ${i + 1}${isAnswered(x.id) ? ", answered" : ", not answered"}${flags.has(x.id) ? ", flagged" : ""}`, "aria-current": i === cur ? "true" : null,
+        onclick: () => { flush(); cur = i; reviewing = false; draw(); } }, String(i + 1))));
+    const map = grid ? el("aside", { class: "qmap" },
+      el("div", { class: "qmap-h" }, el("b", {}, "Question map"), el("span", { class: "small muted" }, `${nAns} of ${items.length} answered`)),
+      el("div", { class: "qmap-bar" }, (() => { const i = el("i"); i.style.width = (nAns / Math.max(1, items.length)) * 100 + "%"; return i; })()),
+      grid,
+      el("ul", { class: "qmap-key small" },
+        el("li", {}, el("span", { class: "k ans" }), `Answered (${nAns})`),
+        el("li", {}, el("span", { class: "k" }), `Not answered (${items.length - nAns})`),
+        el("li", {}, el("span", { class: "k flag" }), `Flagged (${nFlag})`))) : null;
+    const status = it ? el("span", { class: "qstatus " + (isAnswered(it.id) ? "ok" : "") }, isAnswered(it.id) ? "Answered" : "Not answered yet") : null;
 
     const nextBtn = el("button", { class: "btn btn-primary", type: "button", dataset: { busyLabel: "Saving…" } }, seq && !reviewPhase ? "Confirm and next" : "Next", icon("arrow"));
     nextBtn.addEventListener("click", () => busy(nextBtn, async () => {
@@ -159,12 +178,12 @@ export async function mockPlayer({ id }, q, alive) {
         return load();
       }
       flush();
-      if (cur < items.length - 1) { cur++; draw(); } else submitSection(false);
+      if (cur < items.length - 1) { cur++; draw(); } else openReview();
     }));
     const prevBtn = !seq || reviewPhase ? el("button", { class: "btn", type: "button", disabled: cur === 0, onclick: () => { flush(); cur--; draw(); } }, icon("back"), "Back") : null;
     const tools = el("div", { class: "tools" },
       (sec.tools || []).includes("calculator") ? el("button", { class: "btn", type: "button", "aria-expanded": String(calcOpen), onclick: () => { calcOpen = !calcOpen; draw(); } }, icon("calc"), "Calculator") : null,
-      el("button", { class: "btn", type: "button", onclick: () => submitSection(false) }, seq && !reviewPhase ? "End section" : "Submit section"));
+      el("button", { class: "btn", type: "button", onclick: () => (seq && !reviewPhase ? submitSection(false) : openReview()) }, seq && !reviewPhase ? "End section" : "Submit section"));
 
     fill(root, el("div", { class: "exam-ui" },
       el("header", { class: "exam-bar" },
@@ -172,13 +191,35 @@ export async function mockPlayer({ id }, q, alive) {
         el("span", { class: "timer", id: "mock-timer", role: "timer", "aria-label": "Time left" }, fmtClock((deadline - Date.now()) / 1000)),
         tools),
       calcOpen ? calculator() : null,
-      el("main", { class: "exam-body", id: "main" },
-        reviewPhase ? el("div", { class: "alert alert-info" }, `Review: you can change up to ${sec.edits_left} answer${sec.edits_left === 1 ? "" : "s"}.`) : null,
-        sec.calculator_note ? el("p", { class: "small muted" }, sec.calculator_note) : null,
-        it ? el("section", { class: "qcard", "aria-label": `Question ${cur + 1}` }, questionBlock({ ...it, difficulty: null }, { meta: false }), input.node,
-          el("div", { class: "row" }, flagBtn)) : el("p", {}, "No question here."),
-        grid ? el("section", { class: "panel" }, el("div", { class: "panel-head" }, el("h2", {}, "Questions"), el("span", { class: "small muted" }, `${Object.keys(answers).filter((k) => answers[k] != null && answers[k] !== "").length} answered`)), grid) : null),
-      el("footer", { class: "exam-foot" }, prevBtn || el("span"), nextBtn)));
+      el("main", { class: "exam-body" + (map ? " with-map" : ""), id: "main" },
+        el("div", { class: "exam-q" },
+          reviewPhase ? el("div", { class: "alert alert-info" }, `Review: you can change up to ${sec.edits_left} answer${sec.edits_left === 1 ? "" : "s"}.`) : null,
+          sec.calculator_note ? el("p", { class: "small muted" }, sec.calculator_note) : null,
+          reviewing ? reviewScreen(items) :
+            it ? el("section", { class: "qcard", "aria-label": `Question ${cur + 1}` },
+              el("div", { class: "row-between qcard-h" }, el("b", {}, `Question ${cur + 1}`), status),
+              questionBlock({ ...it, difficulty: null }, { meta: false }), input.node,
+              el("div", { class: "row" }, flagBtn)) : el("p", {}, "No question here.")),
+        map),
+      reviewing ? null : el("footer", { class: "exam-foot" }, prevBtn || el("span"), nextBtn)));
+  }
+
+  function openReview() { flush(); reviewing = true; draw(); }
+
+  // the check before submitting: what is unanswered and what was flagged, each one a click away
+  function reviewScreen(items) {
+    const un = items.map((x, i) => ({ x, i })).filter(({ x }) => !isAnswered(x.id));
+    const fl = items.map((x, i) => ({ x, i })).filter(({ x }) => flags.has(x.id));
+    const jump = ({ i }) => el("button", { type: "button", class: "jump", onclick: () => { cur = i; reviewing = false; draw(); } }, String(i + 1));
+    const submit = el("button", { class: "btn btn-primary", type: "button", dataset: { busyLabel: "Submitting…" } }, "Submit section");
+    submit.addEventListener("click", () => busy(submit, () => submitSection(false, true)));
+    return el("section", { class: "qcard review-screen", "aria-label": "Before you submit" },
+      el("h2", {}, "Before you submit"),
+      el("p", {}, `${items.length - un.length} of ${items.length} answered.` + (un.length ? " A blank answer scores nothing; a guess might." : " Every question has an answer.")),
+      un.length ? el("div", { class: "stack" }, el("b", {}, `Not answered (${un.length})`), el("div", { class: "jumps" }, un.map(jump))) : null,
+      fl.length ? el("div", { class: "stack" }, el("b", {}, `Flagged for review (${fl.length})`), el("div", { class: "jumps" }, fl.map(jump))) : null,
+      el("p", { class: "small muted" }, "Once submitted you can't come back to this section."),
+      el("div", { class: "row" }, el("button", { class: "btn", type: "button", onclick: () => { reviewing = false; draw(); } }, icon("back"), "Back to questions"), submit));
   }
 
   async function submitSection(timeUp, quiet) {
@@ -189,6 +230,7 @@ export async function mockPlayer({ id }, q, alive) {
       if (!ok) return;
     }
     clearInterval(timerId);
+    reviewing = false;
     flush();
     await Promise.allSettled([...saveQueue.values()]);
     try {
@@ -250,8 +292,38 @@ export async function mockResults({ id }) {
   if (sc.range) { band.style.left = pos(sc.range[0]); band.style.width = `calc(${pos(sc.range[1])} - ${pos(sc.range[0])})`; }
   if (sc.estimate != null) pt.style.left = pos(sc.estimate);
   const right = (r.sections || []).reduce((a, s) => a + s.correct, 0), of = (r.sections || []).reduce((a, s) => a + s.of, 0);
-  const wrong = (r.review || []).filter((x) => !x.correct);
+  const isNone = (x) => x.your_answer == null || x.your_answer === "" || (Array.isArray(x.your_answer) && !x.your_answer.length);
+  // a blank is not a mistake: only answered-and-wrong questions go to the library and move the plan (coach.py)
+  const wrong = (r.review || []).filter((x) => x.correct === false && !x.withdrawn && !isNone(x));
   const cart = r.cartridge;
+  const missBy = {};
+  wrong.forEach((x) => { missBy[x.skill_name] = (missBy[x.skill_name] || 0) + 1; });
+  const weakest = Object.entries(missBy).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([name]) => ({ name }));
+  // the API sends [id, {name, count, stage}] pairs
+  const patterns = (r.mistake_patterns || []).map((p) => (Array.isArray(p) ? p[1] : p)).filter((p) => p && p.name);
+  const timed = (r.review || []).filter((x) => x.seconds);
+  const ex = EXAMS[cart];
+  const pace = timed.length && ex ? (() => {
+    const mine = Math.round(timed.reduce((a, x) => a + x.seconds, 0) / timed.length), test = Math.round((ex.format.minutes * 60) / ex.format.questions);
+    return { mine, note: mine > test * 1.1 ? `Slower than the ${test} s the real test allows: practise timed sets.` : mine < test * 0.7 ? `Well inside the ${test} s the real test allows: use spare time to re-check.` : `Close to the ${test} s the real test allows.` };
+  })() : null;
+  const groups = [
+    { id: "all", name: "All", test: () => true },
+    { id: "wrong", name: "Wrong", test: (x) => x.correct === false && !isNone(x) },
+    { id: "skipped", name: "Skipped", test: (x) => isNone(x) && !x.withdrawn },
+    { id: "right", name: "Right", test: (x) => x.correct === true },
+  ];
+  let show = wrong.length ? "wrong" : "all";
+  const filters = el("div", { class: "seg", role: "group", "aria-label": "Show questions" });
+  const list = el("div", { class: "stack" });
+  const review = (r.review || []).map((x, i) => ({ x, i }));
+  function draw() {
+    fill(filters, groups.map((g) => el("button", { type: "button", "aria-pressed": String(show === g.id), onclick: () => { show = g.id; draw(); } },
+      g.name, el("span", { class: "n" }, String(review.filter(({ x }) => g.test(x)).length)))));
+    const g = groups.find((y) => y.id === show);
+    const rows = review.filter(({ x }) => g.test(x));
+    fill(list, rows.length ? rows.map(({ x, i }) => reviewItem(x, i, cart)) : el("p", { class: "muted" }, "None here."));
+  }
   fill(main, 
     el("a", { class: "back", href: "/app/mocks" }, icon("back"), "Mock tests"),
     el("section", { class: "score-hero" },
@@ -268,29 +340,43 @@ export async function mockResults({ id }) {
           bar.firstChild.style.width = Math.max(3, (s.correct / (s.of || 1)) * 100) + "%";
           return el("div", { class: "stack", style: null }, el("div", { class: "row-between small" }, el("b", {}, s.name), el("span", { class: "muted" }, `${s.correct}/${s.of}`)), bar);
         }))),
-      el("section", { class: "panel" }, el("div", { class: "panel-head" }, el("h2", {}, "What to do now")),
+      el("section", { class: "panel" }, el("div", { class: "panel-head" }, el("h2", {}, "What this mock changed")),
         el("ul", { class: "plan-list" },
           wrong.length ? el("li", {}, el("a", { class: "plan-item", href: "/app/mistakes" }, el("span", { class: "ic bad" }, icon("mistakes")),
-            el("span", { class: "txt" }, el("b", {}, "Fix your mistakes"), el("span", {}, `${wrong.length} missed question${wrong.length === 1 ? "" : "s"} are now on your list`)), el("span", { class: "go" }, icon("arrow")))) : null,
-          (r.mistake_patterns || []).slice(0, 3).map((m) => el("li", {}, el("div", { class: "plan-item" }, el("span", { class: "ic hl" }, icon("bolt")),
-            el("span", { class: "txt" }, el("b", {}, m.name || m.misconception || "Pattern"), el("span", {}, m.count ? `${m.count} times in this mock` : "Seen in this mock"))))),
-          el("li", {}, el("a", { class: "plan-item", href: "/app/practice" }, el("span", { class: "ic" }, icon("practice")),
-            el("span", { class: "txt" }, el("b", {}, "Targeted practice"), el("span", {}, "Smart sets on your weakest skills")), el("span", { class: "go" }, icon("arrow"))))))),
-    el("section", { class: "stack" }, el("h2", {}, "Review every question"),
-      (r.review || []).map((x, i) => {
-        const none = x.your_answer == null || x.your_answer === "" || (Array.isArray(x.your_answer) && !x.your_answer.length);
-        return el("details", { class: "review-item" },
-          el("summary", {}, el("span", { class: "n " + (x.correct ? "ok" : none ? "skip" : "bad") }, String(i + 1)),
-            el("span", { class: "q1" }, prettyMath(x.question)), el("span", { class: "small muted" }, x.skill_name || "")),
-          el("div", { class: "review-body" },
-            questionBlock({ ...x, difficulty: null }, { meta: false }),
-            x.choices && Object.keys(x.choices).length ? el("ul", { class: "stack" }, Object.entries(x.choices).map(([k, v]) => {
-              const ck = answerKeys(x.correct_answer), mine = [].concat(x.your_answer || []);
-              return el("li", { class: "math" + (ck.includes(k) ? " pill-ok" : mine.includes(k) ? " pill-bad" : "") }, el("b", {}, k + ". "), prettyMath(v), ck.includes(k) ? "  ✓" : mine.includes(k) ? "  (your answer)" : "");
-            })) : null,
-            el("p", {}, el("b", {}, "Your answer: "), none ? "No answer" : String([].concat(x.your_answer).join(", ")), " · ", el("b", {}, "Correct: "), prettyMath(x.correct_answer)),
-            x.why ? el("p", { class: "muted" }, prettyMath(x.why)) : null,
-            solutionDetails(x.solution, x.faster_method),
-            !x.correct ? el("div", { class: "row" }, el("a", { class: "btn btn-primary btn-sm", href: `/app/solve/${encodeURIComponent(x.cartridge || cart)}/${encodeURIComponent(x.id)}?back=${encodeURIComponent(location.pathname)}` }, icon("pencil"), "Fix it step by step")) : null));
-      })));
+            el("span", { class: "txt" }, el("b", {}, `${wrong.length} miss${wrong.length === 1 ? " is" : "es are"} in your mistake library`), el("span", {}, "Each one named, with fresh questions to beat it")), el("span", { class: "go" }, icon("arrow")))) : null,
+          weakest.length ? el("li", {}, el("a", { class: "plan-item", href: "/app/plan" }, el("span", { class: "ic hl" }, icon("plan")),
+            el("span", { class: "txt" }, el("b", {}, "Your study plan moved"), el("span", {}, `${weakest.map((s) => s.name).join(", ")} now rank higher, with these misses as the reason`)), el("span", { class: "go" }, icon("arrow")))) : null,
+          patterns.slice(0, 3).map((m) => el("li", {}, el("div", { class: "plan-item" }, el("span", { class: "ic hl" }, icon("bolt")),
+            el("span", { class: "txt" }, el("b", {}, m.name), el("span", {}, m.count > 1 ? `${m.count} times in this mock` : "Once in this mock"))))),
+          !wrong.length && !weakest.length ? el("li", {}, el("div", { class: "plan-item" }, el("span", { class: "ic ok" }, icon("check")),
+            el("span", { class: "txt" }, el("b", {}, "No answered question was wrong"), el("span", {}, "Blank answers score nothing on the real test, so answer every one next time")))) : null,
+          pace ? el("li", {}, el("div", { class: "plan-item" }, el("span", { class: "ic" }, icon("clock")),
+            el("span", { class: "txt" }, el("b", {}, `About ${pace.mine} s a question`), el("span", {}, pace.note)))) : null))),
+    el("section", { class: "stack" },
+      el("div", { class: "row-between" }, el("h2", {}, "Review every question"), filters),
+      list));
+  draw();
 }
+
+function reviewItem(x, i, cart) {
+  const none = x.your_answer == null || x.your_answer === "" || (Array.isArray(x.your_answer) && !x.your_answer.length);
+  const ask = el("button", { class: "btn btn-sm", type: "button" }, icon("ask"), "Find the wrong step");
+  ask.addEventListener("click", () => { handoffToAsk({ question: x.question }); navigate("/app/ask"); });
+  return el("details", { class: "review-item" },
+    el("summary", {}, el("span", { class: "n " + (x.correct ? "ok" : none ? "skip" : "bad") }, String(i + 1)),
+      el("span", { class: "q1" }, prettyMath(x.question)),
+      el("span", { class: "small muted rv-meta" }, [x.skill_name, x.seconds ? `${Math.round(x.seconds)} s` : null, x.flagged ? "flagged" : null].filter(Boolean).join(" · "))),
+    el("div", { class: "review-body" },
+      questionBlock({ ...x, difficulty: null }, { meta: false }),
+      x.choices && Object.keys(x.choices).length ? el("ul", { class: "stack" }, Object.entries(x.choices).map(([k, v]) => {
+        const ck = answerKeys(x.correct_answer), mine = [].concat(x.your_answer || []);
+        return el("li", { class: "math" + (ck.includes(k) ? " pill-ok" : mine.includes(k) ? " pill-bad" : "") }, el("b", {}, k + ". "), prettyMath(v), ck.includes(k) ? "  ✓" : mine.includes(k) ? "  (your answer)" : "");
+      })) : null,
+      el("p", {}, el("b", {}, "Your answer: "), none ? "No answer" : String([].concat(x.your_answer).join(", ")), " · ", el("b", {}, "Correct: "), prettyMath(x.correct_answer)),
+      x.why ? el("p", { class: "muted" }, prettyMath(x.why)) : null,
+      solutionDetails(x.solution, x.faster_method),
+      !x.correct && !x.withdrawn ? el("div", { class: "row" },
+        el("a", { class: "btn btn-primary btn-sm", href: `/app/solve/${encodeURIComponent(x.cartridge || cart)}/${encodeURIComponent(x.id)}?back=${encodeURIComponent(location.pathname)}` }, icon("pencil"), "Fix it step by step"),
+        ask) : null));
+}
+

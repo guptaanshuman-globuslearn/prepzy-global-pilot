@@ -15,8 +15,11 @@ export const GOAL_TO_CART = { sat: "sat_math", gre: "gre_quant", gmat: "gmat_qua
 
 export const state = {
   me: null,
-  goal: null,
+  goal: null,          // the active goal (the exam the student last planned for): onboarding uses it
+  goals: {},           // every goal, one per exam: { sat: {...}, gre: {...} }
   scales: {},
+  /** The goal for the exam being worked on now, or null. Never another exam's date. */
+  get examGoal() { return this.goals[EXAMS[this.exam].goal] || null; },
   get exam() {
     const e = (this.me && this.me.exam) || localStorage.getItem("pz_exam");
     return EXAMS[e] ? e : "sat_math";
@@ -36,6 +39,7 @@ export async function loadMe() {
 export async function loadGoal() {
   const g = await get("/v1/goals");
   state.goal = g.goal;
+  state.goals = g.by_exam || (g.goal ? { [g.goal.exam]: g.goal } : {});
   state.scales = g.exams || {};
   return g;
 }

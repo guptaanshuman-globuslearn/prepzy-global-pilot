@@ -381,6 +381,20 @@ GOALS_SCHEMA = ("CREATE TABLE IF NOT EXISTS goals (student TEXT PRIMARY KEY, exa
                 "updated TEXT NOT NULL DEFAULT (datetime('now')))")
 
 
+EXAM_GOALS_SCHEMA = ("CREATE TABLE IF NOT EXISTS exam_goals (student TEXT NOT NULL, exam TEXT NOT NULL, target REAL, "
+                     "test_date TEXT, hours_per_week REAL NOT NULL DEFAULT 6, "
+                     "updated TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (student, exam))")
+
+
+def goal_exam(name: str | None) -> str | None:
+    """A goal's exam key ('sat') from either the key itself or a section cartridge on the profile ('sat_math')."""
+    if not name:
+        return None
+    if name in EXAMS:
+        return name
+    return next((k for k, v in EXAMS.items() if name in v["sections"]), None)
+
+
 class GoalError(ValueError):
     pass
 
@@ -390,11 +404,22 @@ class Goals:
         self.db = store
         with self.db.tx() as c:
             c.execute(GOALS_SCHEMA)
+            c.execute(EXAM_GOALS_SCHEMA)       # migration 0040 creates it too; kept here for bare test stores
 
-    def get(self, student: str) -> dict[str, Any] | None:
-        row = self.db.one("SELECT exam, target, test_date, hours_per_week, updated FROM goals WHERE student=?",
-                          (student,))
+    def get(self, student: str, exam: str | None = None) -> dict[str, Any] | None:
+        """The goal for `exam`, or the active goal (the exam the student last set a goal for) when no exam is given.
+        A goal set for one exam never answers for another: a GRE plan never inherits the SAT date."""
+        if exam is None:
+            row = self.db.one("SELECT exam, target, test_date, hours_per_week, updated FROM goals WHERE student=?",
+                              (student,))
+            return dict(row) if row else None
+        row = self.db.one("SELECT exam, target, test_date, hours_per_week, updated FROM exam_goals "
+                          "WHERE student=? AND exam=?", (student, exam))
         return dict(row) if row else None
+
+    def all(self, student: str) -> dict[str, dict[str, Any]]:
+        return {r["exam"]: dict(r) for r in self.db.all(
+            "SELECT exam, target, test_date, hours_per_week, updated FROM exam_goals WHERE student=?", (student,))}
 
     def set(self, student: str, exam: str, target: float | None, test_date: str | None,
             hours_per_week: float, today: date | None = None) -> dict[str, Any]:
@@ -421,6 +446,11 @@ class Goals:
         with self.db.tx() as c:
             c.execute("INSERT INTO goals(student, exam, target, test_date, hours_per_week, updated) "
                       "VALUES (?,?,?,?,?,datetime('now')) ON CONFLICT(student) DO UPDATE SET exam=excluded.exam, "
+                      "target=excluded.target, test_date=excluded.test_date, "
+                      "hours_per_week=excluded.hours_per_week, updated=excluded.updated",
+                      (student, exam, target, test_date, float(hours_per_week)))
+            c.execute("INSERT INTO exam_goals(student, exam, target, test_date, hours_per_week, updated) "
+                      "VALUES (?,?,?,?,?,datetime('now')) ON CONFLICT(student, exam) DO UPDATE SET "
                       "target=excluded.target, test_date=excluded.test_date, "
                       "hours_per_week=excluded.hours_per_week, updated=excluded.updated",
                       (student, exam, target, test_date, float(hours_per_week)))
@@ -520,11 +550,24 @@ class StudyPlanner:
         return out
 
     # -------------------------------------------------- the plan
-    def plan(self, student: str, today: date | None = None, from_learning=None) -> dict[str, Any]:
-        goal = self.goals.get(student)
+    def exam_of(self, student: str) -> str | None:
+        """The exam the student is working on now: the one on their profile, else the one they last set a goal for."""
+        row = self.db.one("SELECT exam FROM accounts WHERE id=?", (student,)) if self._has("accounts") else None
+        ex = goal_exam(row["exam"]) if row is not None else None
+        if ex:
+            return ex
+        g = self.goals.get(student)
+        return g["exam"] if g else None
+
+    def plan(self, student: str, today: date | None = None, from_learning=None,
+             exam: str | None = None) -> dict[str, Any]:
+        exam = goal_exam(exam) or self.exam_of(student)
+        goal = self.goals.get(student, exam) if exam else None
         if goal is None:
-            return {"goal": None, "needs_goal": True,
-                    "message": "Set your exam, target score, test date and weekly hours to get a plan."}
+            return {"goal": None, "needs_goal": True, "exam_id": exam,
+                    "exam": EXAMS[exam]["name"] if exam else None,
+                    "message": (f"Set your {EXAMS[exam]['name']} test date, target score and weekly hours to get a plan."
+                                if exam else "Set your exam, target score, test date and weekly hours to get a plan.")}
         today = today or date.today()
         exam = goal["exam"]
         spec = EXAMS[exam]
@@ -575,7 +618,7 @@ class StudyPlanner:
                                "minutes": {k: round(minutes_week * v) for k, v in split.items()},
                                "focus": week_focus, "full_mock": bool(mock)})
         actions = self.today(student, exam, prio, from_learning)
-        return {"goal": goal, "exam": spec["name"], "current": cur, "pace": pace,
+        return {"goal": goal, "exam": spec["name"], "exam_id": exam, "current": cur, "pace": pace,
                 "days_to_test": max(0, real_days), "test_date_passed": passed,
                 **({"message": "Your test date has passed. Set a new date in your goal to get a plan for your next test; "
                                "until then this is a one-week review."} if passed else {}),

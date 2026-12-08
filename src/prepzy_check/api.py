@@ -606,6 +606,9 @@ def create_app(*, llm: ModelProvider | None = None, reader: PhotoReader | None =
         from prepzy_check.twins import resolve as _twin
         q = cart_.questions.get(qid) or _twin(cart_, qid)
         if q is None:
+            # an extracted question ("x-..."): not a bank item, so it is off-bank evidence, not nothing (coach.py
+            # reads it for the mistake library and the plan)
+            _learn_offbank(student_id, cartridge_id, result, input_mode=input_mode)
             return
         idem = "check:" + (key or result.check_id)
         step = result.first_wrong_step

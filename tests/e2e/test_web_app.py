@@ -150,7 +150,7 @@ def test_sign_in_wrong_password_then_right_one_returns_to_the_page_asked_for(liv
     pg.fill("#password", "longpass1")
     pg.get_by_role("button", name="Sign in").click()
     expect(pg).to_have_url(re.compile(r"/app/mistakes$"))
-    expect(pg.get_by_role("heading", level=1)).to_have_text("Your mistakes")
+    expect(pg.get_by_role("heading", level=1)).to_have_text("Mistake library")
     no_errors(pg, allow=("status of 401",))                         # the wrong password, on purpose
 
 
@@ -209,8 +209,16 @@ def test_mistakes_page_lists_patterns_and_the_fix_loop_opens(live_server, page_f
     pg.get_by_role("button", name="Start a smart set").click()
     answer_wrong_until_solver_offered(pg)
     pg.goto(live_server + "/app/mistakes")
-    expect(pg.get_by_role("heading", name="Fix these next")).to_be_visible()
-    assert "null" not in pg.locator("main").inner_text()
+    expect(pg.get_by_role("heading", level=1)).to_have_text("Mistake library")
+    expect(pg.get_by_role("button", name=re.compile(r"^To fix \d+"))).to_have_attribute("aria-pressed", "true")
+    expect(pg.locator(".lib-card").first).to_contain_text("Found in")
+    expect(pg.get_by_role("heading", name="By kind of mistake")).to_be_visible()
+    text = pg.locator("main").inner_text()
+    assert "null" not in text and "undefined" not in text
+    pg.goto(live_server + "/app/plan")
+    expect(pg.get_by_role("heading", name="What to work on, and why")).to_be_visible()
+    expect(pg.locator(".focus").filter(has_text="open mistake").first).to_be_visible()
+    pg.goto(live_server + "/app/mistakes")
     pg.get_by_role("link", name="Beat it").first.click()
     expect(pg).to_have_url(re.compile(r"/app/mistakes/mk_"))
     expect(pg.get_by_role("button", name="Check answer")).to_be_visible()
@@ -228,8 +236,16 @@ def test_mock_runs_with_a_timer_and_hands_over_to_the_next_module(live_server, p
     expect(pg.get_by_role("timer")).to_have_text(re.compile(r"^\d\d:\d\d$"))
     pg.get_by_role("button", name="Calculator").first.click()
     expect(pg.get_by_text("Calculator").nth(1)).to_be_visible()
+    expect(pg.get_by_text(re.compile(r"0 of \d+ answered"))).to_be_visible()     # the question map
+    pg.get_by_role("button", name="Flag for review").click()
+    expect(pg.get_by_text("Flagged (1)")).to_be_visible()
     pg.get_by_role("button", name="Submit section").first.click()
-    pg.locator(".modal").get_by_role("button", name="Submit section").click()
+    review = pg.locator(".review-screen")
+    expect(review.get_by_role("heading", name="Before you submit")).to_be_visible()
+    review.get_by_role("button", name="1", exact=True).first.click()        # jump back to a question
+    expect(pg.get_by_text("Question 1", exact=True)).to_be_visible()
+    pg.get_by_role("button", name="Submit section").first.click()
+    pg.locator(".review-screen").get_by_role("button", name="Submit section").click()
     expect(pg.get_by_text("Section done. Take a breath.")).to_be_visible()
     expect(pg.get_by_text(re.compile(r"Next: .+section 2 of 2"))).to_be_visible()
     no_errors(pg)

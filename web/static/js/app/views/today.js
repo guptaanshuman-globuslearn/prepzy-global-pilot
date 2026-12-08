@@ -40,8 +40,8 @@ export async function todayView() {
       get("/v1/learning/mistakes", { cartridge: cart }).catch(() => ({ mistakes: [] })),
     ]);
   } catch (e) { errorToast(e); }
-  const goal = state.goal && state.goal.exam === exam.goal ? state.goal : null;
-  const testDate = (goal && goal.test_date) || (state.me && state.me.exam_date) || null;
+  const goal = state.examGoal;
+  const testDate = (goal && goal.test_date) || null;
   const days = daysUntil(testDate);
   const plan = buildPlan({ cart, testDate, hoursPerWeek: goal && goal.hours_per_week });
   const open = (mistakes && mistakes.mistakes || []).filter((m) => m.state !== "mastered");

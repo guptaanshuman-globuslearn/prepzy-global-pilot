@@ -276,6 +276,8 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     concept_model = intelligence.ConceptModel(store, cartridges)
     goals = intelligence.Goals(store)
     planner = intelligence.StudyPlanner(store, cartridges, concept_model, goals)
+    from prepzy_check.coach import Coach
+    coach = Coach(store, cartridges, learning, planner, concepts)
     progress = intelligence.Progress(store, cartridges)
     from prepzy_check import ai_cost as ai_cost_mod
     ai_cost = ai_cost if ai_cost is not None else ai_cost_mod.AICost(store, mailer=mailer)
@@ -1014,9 +1016,14 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
                 "note": "Mastery per concept across every exam you practise, with its 95% interval."}
 
     @r.get("/v1/goals")
-    def get_goal(authorization: str | None = Header(default=None)) -> dict:
+    def get_goal(exam: str | None = None, authorization: str | None = Header(default=None)) -> dict:
+        """`goal` is the active goal (kept for older clients); `current` is the goal for `exam` (default: the exam on
+        the profile) and is null when the student has not planned for that exam yet; `by_exam` holds every goal."""
         s = student_of(authorization)
-        return {"goal": goals.get(s), "exams": {k: {"name": v["name"], "scale": v["scale"]}
+        ex = intelligence.goal_exam(exam) or planner.exam_of(s)
+        return {"goal": goals.get(s), "exam": ex, "current": goals.get(s, ex) if ex else None,
+                "by_exam": goals.all(s),
+                "exams": {k: {"name": v["name"], "scale": v["scale"]}
                                                 for k, v in intelligence.EXAMS.items()}}
 
     @r.put("/v1/goals")
@@ -1031,9 +1038,28 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
         return out
 
     @r.get("/v1/study-plan")
-    def study_plan(authorization: str | None = Header(default=None)) -> dict:
+    def study_plan(exam: str | None = None, authorization: str | None = Header(default=None)) -> dict:
         s = student_of(authorization)
-        return planner.plan(s)
+        return planner.plan(s, exam=exam)
+
+    @r.get("/v1/coach/plan")
+    def coach_plan(cartridge: str, authorization: str | None = Header(default=None)) -> dict:
+        """The study plan for one exam, explained: focus skills chosen from mastery, open mistakes and mock misses,
+        each with the reasons and the path (understand, fix, practise, check). See coach.py."""
+        s = student_of(authorization)
+        cart(cartridge)
+        return coach.plan(s, cartridge)
+
+    @r.get("/v1/coach/library")
+    def coach_library(cartridge: str, authorization: str | None = Header(default=None)) -> dict:
+        """Every mistake pattern on one exam, where it was found, how it was worked on, and the analytics."""
+        s = student_of(authorization)
+        cart(cartridge)
+        try:
+            learning.reconcile(s, limit=50)
+        except Exception:                        # noqa: BLE001 - the library must still load
+            logging.getLogger("prepzy.learning").exception("learning reconcile failed")
+        return coach.library(s, cartridge)
 
     @r.get("/v1/progress")
     def my_progress(exam: str | None = None, authorization: str | None = Header(default=None)) -> dict:
@@ -1210,9 +1236,16 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
     @r.get("/v1/history")
     def history(authorization: str | None = Header(default=None)) -> list[dict]:
         s = student_of(authorization)
-        return [dict(row) for row in store.all(
+        rows = [dict(row) for row in store.all(
             "SELECT id, cartridge, kind, created, finished FROM mocks WHERE student=? "
             "ORDER BY created DESC LIMIT 50", (s,))]
+        # how a finished mock went, so the list says more than "Results" (attempts are stored at submit)
+        for row in rows:
+            if row["finished"]:
+                a = store.one("SELECT COUNT(*) n, SUM(correct) k FROM attempts WHERE student=? AND session=?",
+                              (s, row["id"]))
+                row["answered"], row["right"] = int(a["n"] or 0), int(a["k"] or 0)
+        return rows
 
     # ------------------------------------------------------------ concepts and mastery
     @r.get("/v1/mastery")

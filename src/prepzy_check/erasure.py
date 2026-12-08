@@ -72,6 +72,7 @@ COVERAGE: dict[str, str] = {
     "sso_identities": DELETE,             # provider subject ids linked to the account
     "sso_exchanges": DELETE,              # one-time sign-in hand-off codes
     "goals": DELETE,
+    "exam_goals": DELETE,                 # one goal per exam (migration 0040)
     "assistant_messages": DELETE,         # v0.15 Ask Prepzy chat (30-day retention)                      # v0.15 study goal (exam, target, date, hours)
     "essays": DELETE,                     # v0.15 writing workspace drafts
     "email_verifications": DELETE,        # v0.15 sign-up verification links
