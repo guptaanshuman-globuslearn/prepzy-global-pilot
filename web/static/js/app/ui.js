@@ -155,8 +155,22 @@ function prettyText(s) {
  * `x^2`, `x^-1`, `3^(t + 3)` and `e^{2x}` all become superscripts; brackets are matched, never guessed.
  * Returns an array of strings and <sup> elements, ready to pass to el().
  */
+/** Bank text sometimes carries light LaTeX ("$E_0(1.5)^t$", "\frac{a}{b}"). Make it plain typed maths. A currency
+ *  dollar ("$5", "$ 12") is left alone: only a "$" that opens maths (a letter, bracket or backslash) is a delimiter. */
+const TEX_SYMBOL = { times: "×", cdot: "·", div: "÷", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", pi: "π", theta: "θ",
+  alpha: "α", beta: "β", infty: "∞", pm: "±", approx: "≈", circ: "°", degree: "°", left: "", right: "", quad: " ", ",": " " };
+export function delatex(s) {
+  // an escaped "\$" is a price: hide it from the delimiter pass, then put a plain "$" back
+  let t = String(s ?? "").replace(/\\\$/g, "\u0000").replace(/\$(?=[A-Za-z\\(])([^$\n]*)\$/g, "$1").replace(/\u0000/g, "$");
+  for (let n = 0; n < 4 && /\\(d?frac|sqrt)\{/.test(t); n++) {
+    t = t.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a, b) => `${/^\w+$/.test(a) ? a : `(${a})`}/${/^\w+$/.test(b) ? b : `(${b})`}`)
+      .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)");
+  }
+  return t.replace(/\\([A-Za-z]+|,)/g, (m, w) => (w in TEX_SYMBOL ? TEX_SYMBOL[w] : w)).replace(/\\%/g, "%");
+}
+
 export function prettyMath(s) {
-  const src = String(s ?? "");
+  const src = delatex(s);
   const out = [];
   let buf = "", i = 0;
   while (i < src.length) {
@@ -181,6 +195,17 @@ export function prettyMath(s) {
         buf = "";
         out.push(el("sup", {}, prettyMath(exp)));
         i = j;
+        continue;
+      }
+    }
+    // a subscript only straight after a letter (E_0, x_{n}); underscores in prose ("___") are left alone
+    if (c === "_" && i > 0 && /[A-Za-z]/.test(src[i - 1])) {
+      const m = /^\{([^{}]+)\}|^[A-Za-z0-9]/.exec(src.slice(i + 1));
+      if (m) {
+        if (buf) out.push(prettyText(buf));
+        buf = "";
+        out.push(el("sub", {}, m[1] ?? m[0]));
+        i += 1 + m[0].length;
         continue;
       }
     }

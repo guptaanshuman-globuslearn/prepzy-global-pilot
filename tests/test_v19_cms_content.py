@@ -80,7 +80,7 @@ def _serve(client, h, cart, item_id):
 
 def test_question_to_item_round_trips_every_item_of_every_cartridge():
     carts = load_all(CARTRIDGES, include_unserved=True)
-    assert len(carts) == 13
+    assert set(carts) == {"sat_math", "gre_quant", "gmat_quant"}
     n = 0
     for cart in carts.values():
         manifest = cart.manifest()
@@ -89,17 +89,17 @@ def test_question_to_item_round_trips_every_item_of_every_cartridge():
             assert _question(item, manifest, "rt") == q, (cart.id, q.id)
             assert _question(json.loads(json.dumps(item)), manifest, "rt") == q, (cart.id, q.id)
             n += 1
-    assert n > 7000
+    assert n > 5500
 
 
 def test_author_kind_refined_from_provenance():
     carts = load_all(CARTRIDGES, include_unserved=True)
-    lsat = carts["lsat"].questions
-    assert author_kind(lsat["lsat-lr-17-p03"]) == "helper"          # docs/46: helper-written, no human read
-    assert author_kind(carts["ielts_english"].questions["ielts-lis-t01-q01"]) == "helper"
-    assert author_kind(next(q for q in lsat.values() if "seed" in (q.provenance or {}))) == "template"
-    assert author_kind(carts["gre_quant"].questions["gre-quant-aqua-00469"]) == "human"
     q = carts["sat_math"].questions[ITEM]
+    # docs/46: helper-written prose (a model is named in the provenance), no human read
+    assert author_kind(dataclasses.replace(q, provenance={"source": "original_author", "model": "helper"})) == "helper"
+    sat = carts["sat_math"].questions
+    assert author_kind(next(x for x in sat.values() if "seed" in (x.provenance or {}))) == "template"
+    assert author_kind(carts["gre_quant"].questions["gre-quant-aqua-00469"]) == "human"
     assert author_kind(dataclasses.replace(q, provenance={"source": "original_author", "author_kind": "human"})) == "human"
 
 
@@ -204,7 +204,7 @@ def test_nobody_reviews_or_approves_their_own_revision_admins_included(client, t
 
 
 def test_out_of_scope_cartridges_answer_404(client):
-    _, lh = make_staff(client, "writer", exams=("lsat",))
+    _, lh = make_staff(client, "writer", exams=("gre_quant",))
     _, sh = make_staff(client, "writer", exams=("sat_math",))
     client._h = sh
     item = _item(client)["item"]
@@ -220,7 +220,7 @@ def test_out_of_scope_cartridges_answer_404(client):
     assert client.get(f"/v1/cms/revisions/{rid}", headers=lh).status_code == 404
     assert client.post(f"/v1/cms/revisions/{rid}/comments", headers=lh, json={"body": "hi"}).status_code == 404
     assert client.get("/v1/cms/revisions", headers=lh).json()["total"] == 0
-    assert [e["id"] for e in client.get("/v1/cms/exams", headers=lh).json()["exams"]] == ["lsat"]
+    assert [e["id"] for e in client.get("/v1/cms/exams", headers=lh).json()["exams"]] == ["gre_quant"]
     assert client.get("/v1/cms/items/nope/x", headers=sh).status_code == 404
     assert client.get("/v1/cms/revisions/abc", headers=sh).status_code == 404
 
@@ -253,17 +253,6 @@ def test_validation_blocks_wrong_keys_and_traps_equal_to_the_key(client, team):
     num["answer"] = {"value": "seven"}
     assert "key_not_accepted" in _codes(client.post("/v1/cms/validate", headers=w, json={
         "cartridge": "sat_math", "item_id": "sat-math-fig-pyth_hyp-001", "item": num}).json())[0]
-    # a data-sufficiency key the analysis disproves, and an LSAT key the truth table disproves
-    _, gh = make_staff(client, "writer", exams=("gmat_di", "lsat", "ielts_english"))
-    client._h = gh
-    ds = _item(client, "gmat-ds-001", "gmat_di")["item"]
-    ds["answer"] = {"choice": "B"}
-    assert "ds_key_mismatch" in _codes(client.post("/v1/cms/validate", headers=gh, json={
-        "cartridge": "gmat_di", "item_id": "gmat-ds-001", "item": ds}).json())[0]
-    lg = _item(client, "lsat-gen-cond-7-0001", "lsat")["item"]
-    lg["answer"] = {"choice": "A"}
-    assert "logic_key_unproven" in _codes(client.post("/v1/cms/validate", headers=gh, json={
-        "cartridge": "lsat", "item_id": "lsat-gen-cond-7-0001", "item": lg}).json())[0]
     # schema problems come back as errors, not 500s
     for junk in ({"question": "x"}, [], {**base, "skill": "nope"}, {**base, "exam": "GRE"}):
         v = client.post("/v1/cms/validate", headers=w, json={"cartridge": "sat_math", "item": junk}).json()
@@ -276,24 +265,6 @@ def test_validation_blocks_wrong_keys_and_traps_equal_to_the_key(client, team):
     assert rev.status_code == 200 and not rev.json()["validation"]["ok"]
     r = client.post(f"/v1/cms/revisions/{rev.json()['revision']['id']}/submit", headers=w)
     assert r.status_code == 422 and "trap_equals_answer" in {e["code"] for e in r.json()["validation"]["errors"]}
-
-
-def test_fixed_forms_keep_format_and_place_and_new_items_cannot_join(client):
-    _, h = make_staff(client, "writer", exams=("ielts_english",))
-    client._h = h
-    iid = "ielts-rdg-gt-t01-q40"
-    detail = _item(client, iid, "ielts_english")
-    assert detail["fixed_form"]["form"] == "ielts_gt_reading_full"
-    moved = copy.deepcopy(detail["item"])
-    moved["evidence"]["n"] = 39
-    errors, _ = _codes(client.post("/v1/cms/validate", headers=h, json={
-        "cartridge": "ielts_english", "item_id": iid, "item": moved}).json())
-    assert "fixed_form_position" in errors
-    new = copy.deepcopy(detail["item"])
-    new.pop("id")
-    errors, _ = _codes(client.post("/v1/cms/validate", headers=h, json={"cartridge": "ielts_english",
-                                                                         "item": new}).json())
-    assert "fixed_form_new_item" in errors
 
 
 def test_warnings_need_the_reviewers_acknowledgement(client, team):

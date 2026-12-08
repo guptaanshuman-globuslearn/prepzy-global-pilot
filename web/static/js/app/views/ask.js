@@ -45,20 +45,64 @@ function reset() { clearPhotos(); work = { ...blank(), cart: state.exam }; save(
 export function handoffToAsk({ question = "", photo = null } = {}) { incoming = { question, photo }; }
 
 /* ------------------------------------------------------------------ spoken maths (dictation) */
+// Number words first ("twenty five" -> 25, "three hundred and four" -> 304, "three point five" -> 3.5), then the
+// operators, then tidy-up so it reads like typed working ("5 x" -> "5x", "x ^2" -> "x^2", "√ 16" -> "√16").
+const UNITS = { zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const SCALE = { hundred: 100, thousand: 1000, million: 1e6 };
+const NUMWORD = new RegExp(`\\b(?:${[...Object.keys(UNITS), ...Object.keys(TENS), ...Object.keys(SCALE), "and", "a"].join("|")})\\b`, "i");
+
+function wordsToNumbers(s) {
+  const toks = s.split(/(\s+)/);
+  const out = [];
+  let i = 0;
+  while (i < toks.length) {
+    const w = toks[i].toLowerCase();
+    if (!(w in UNITS || w in TENS)) { out.push(toks[i]); i++; continue; }
+    let total = 0, cur = 0, j = i, last = i;
+    while (j < toks.length) {
+      const t = toks[j].toLowerCase();
+      if (/^\s+$/.test(t)) { j++; continue; }
+      if (t in UNITS) cur += UNITS[t];
+      else if (t in TENS) cur += TENS[t];
+      else if (t === "hundred") cur = (cur || 1) * 100;
+      else if (t === "thousand" || t === "million") { total += (cur || 1) * SCALE[t]; cur = 0; }
+      else if (t === "and" && j + 2 < toks.length && NUMWORD.test(toks[j + 2]) && (toks[j + 2].toLowerCase() in UNITS || toks[j + 2].toLowerCase() in TENS)) { j++; continue; }
+      else break;
+      last = j; j++;
+      // "five five" is two numbers in maths speech unless joined by a scale word: stop after a unit/teen
+      const nxt = toks.slice(j).find((x) => !/^\s+$/.test(x));
+      if (nxt && (t in UNITS) && (nxt.toLowerCase() in UNITS || nxt.toLowerCase() in TENS)) break;
+      if (nxt && (t in TENS) && (nxt.toLowerCase() in TENS)) break;
+    }
+    out.push(String(total + cur));
+    i = last + 1;
+  }
+  return out.join("");
+}
+
 const SPOKEN = [
-  [/\b(new|next) line\b/gi, "\n"], [/\bis equal to\b|\bequals\b|\bequal to\b/gi, "="],
-  [/\bplus\b/gi, "+"], [/\bminus\b/gi, "−"], [/\btimes\b|\bmultiplied by\b/gi, "×"],
+  [/\b(new|next) line\b/gi, "\n"],
+  [/\bis less than or equal to\b|\bless than or equal to\b/gi, "≤"], [/\bis greater than or equal to\b|\bgreater than or equal to\b/gi, "≥"],
+  [/\bis less than\b|\bless than\b/gi, "<"], [/\bis greater than\b|\bgreater than\b/gi, ">"],
+  [/\bis equal to\b|\bequals\b|\bequal to\b|\bis\b(?= (negative |minus )?\d)/gi, "="],
+  [/\bplus\b/gi, "+"], [/\bminus\b|\bnegative\b/gi, "−"], [/\btimes\b|\bmultiplied by\b/gi, "×"],
   [/\bdivided by\b|\bover\b/gi, "/"], [/\bsquared\b/gi, "^2"], [/\bcubed\b/gi, "^3"],
-  [/\bto the power of\b|\bto the\b/gi, "^"], [/\bsquare root of\b|\broot\b/gi, "√"],
-  [/\bopen bracket\b|\bopen paren(thesis)?\b/gi, "("], [/\bclose bracket\b|\bclose paren(thesis)?\b/gi, ")"],
-  [/\bpercent\b/gi, "%"], [/\bpi\b/gi, "π"], [/\bpoint\b/gi, "."],
-  [/\bzero\b/gi, "0"], [/\bone\b/gi, "1"], [/\btwo\b/gi, "2"], [/\bthree\b/gi, "3"], [/\bfour\b/gi, "4"],
-  [/\bfive\b/gi, "5"], [/\bsix\b/gi, "6"], [/\bseven\b/gi, "7"], [/\beight\b/gi, "8"], [/\bnine\b/gi, "9"], [/\bten\b/gi, "10"],
+  [/\bto the power of\b|\bto the\b|\braised to\b/gi, "^"], [/\b(the )?square root of\b/gi, "√"],
+  [/\bopen (bracket|paren(thesis)?)\b/gi, "("], [/\bclose (bracket|paren(thesis)?)\b/gi, ")"],
+  [/\bpercent\b/gi, "%"], [/\bpi\b/gi, "π"],
 ];
 export function spokenToMaths(text) {
-  let s = ` ${text} `;
+  let s = wordsToNumbers(` ${text} `);
+  s = s.replace(/(\d+) point (\d+)/gi, "$1.$2");
   for (const [re, rep] of SPOKEN) s = s.replace(re, rep);
-  return s.replace(/(\d) (?=\d)/g, "$1").replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
+  return s
+    .replace(/(\d) (?=[a-zA-Z](?![a-zA-Z]))/g, "$1")      // 5 x -> 5x (a lone letter, not a word)
+    .replace(/ (?=\^)|(?<=\^) /g, "")                     // x ^ 2 -> x^2
+    .replace(/(√) /g, "$1")                               // √ 16 -> √16
+    .replace(/(^|[=<>≤≥(×/^]\s?)− (?=\d)/g, "$1−")          // "= − 3" -> "= −3": a negative number, not a subtraction
+    .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
 }
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 

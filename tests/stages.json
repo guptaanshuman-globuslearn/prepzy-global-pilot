@@ -7,7 +7,6 @@
   "tests/test_golden_set.py": 18.11,
   "tests/test_password_reset.py": 25.5,
   "tests/test_pwa.py": 17.39,
-  "tests/test_site.py": 10.63,
   "tests/test_v012_data.py": 16.87,
   "tests/test_v08_security.py": 10.47,
   "tests/test_v09_student_app.py": 21.87,

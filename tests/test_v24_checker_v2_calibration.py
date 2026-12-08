@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _rows():
-    return [json.loads(x) for x in (ROOT / "eval/checker/calibration/calibration_v1.jsonl").read_text().splitlines() if x.strip()]
+    return [json.loads(x) for x in (ROOT / "eval/checker/calibration/calibration_v1.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def _upper(k: int, n: int) -> float:
@@ -20,8 +20,8 @@ def _upper(k: int, n: int) -> float:
 def test_the_set_is_90_distinct_judged_rows_matching_the_stored_results():
     rows = _rows()
     assert len(rows) == 90 and len({r["question"] for r in rows}) == 90
-    stored = {json.loads(x)["id"]: json.loads(x) for x in (ROOT / "reports/checker_eval/v2_15_rows.jsonl").read_text().splitlines()}
-    corpus = {json.loads(x)["id"] for p in (ROOT / "eval/checker/corpus").glob("*.jsonl") for x in p.read_text().splitlines()}
+    stored = {json.loads(x)["id"]: json.loads(x) for x in (ROOT / "reports/checker_eval/v2_15_rows.jsonl").read_text(encoding="utf-8").splitlines()}
+    corpus = {json.loads(x)["id"] for p in (ROOT / "eval/checker/corpus").glob("*.jsonl") for x in p.read_text(encoding="utf-8").splitlines()}
     for r in rows:
         assert r["id"] in corpus and stored[r["id"]]["verdict"] == r["checker_verdict"] in ("correct", "incorrect")
         assert stored[r["id"]]["first_wrong_line"] == r["checker_first_wrong_line"]

@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any
 
 RULES_VERSION = "level-2026-11-17.1"
-MATHS = ("sat_math", "gre_quant", "gmat_quant", "gmat_di")
+MATHS = ("sat_math", "gre_quant", "gmat_quant")             # GMAT Data Insights was removed (maths-only cut)
 THRESHOLD_BELOW = 0.10            # brief A2: a bank fails above 10% below exam level
 
 CONCEPTS: dict[str, str] = {

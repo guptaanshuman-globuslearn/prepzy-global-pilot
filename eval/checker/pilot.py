@@ -51,7 +51,7 @@ CURRENT: contextvars.ContextVar = contextvars.ContextVar("pilot_item", default=N
 
 def load_rows() -> list[dict]:
     corpus = ROOT / "eval" / "checker" / "corpus"
-    return [json.loads(x) for p in sorted(corpus.glob("*.jsonl")) for x in p.read_text().splitlines() if x.strip()]
+    return [json.loads(x) for p in sorted(corpus.glob("*.jsonl")) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def sample(rows: list[dict], n: int, seed: int) -> list[dict]:
@@ -260,7 +260,7 @@ def main(argv=None) -> int:
     for m, pr in PRICES.items():
         fg.PRICES[m] = tuple(Decimal(x) for x in pr)
         fg.MAX_OUT.setdefault(m, 6000)
-    spent_before = sum((Decimal(str(json.loads(x)["usd"])) for x in ledger_path.read_text().splitlines()), Decimal(0)) \
+    spent_before = sum((Decimal(str(json.loads(x)["usd"])) for x in ledger_path.read_text(encoding="utf-8").splitlines()), Decimal(0)) \
         if ledger_path.exists() else Decimal(0)
     left = Decimal(a.pilot_cap_usd) - spent_before
     if left <= 0:
@@ -297,7 +297,7 @@ def main(argv=None) -> int:
     summary["mistake_records_suspected_only"] = db.one(
         "SELECT COUNT(*) n FROM mistakes WHERE evidence='suspected'")["n"], db.one(
         "SELECT COUNT(*) n FROM mistakes WHERE evidence!='suspected'")["n"]
-    summary["pilot_ledger_total_usd"] = str(sum((Decimal(str(json.loads(x)["usd"])) for x in ledger_path.read_text().splitlines()),
+    summary["pilot_ledger_total_usd"] = str(sum((Decimal(str(json.loads(x)["usd"])) for x in ledger_path.read_text(encoding="utf-8").splitlines()),
                                                 Decimal(0))) if ledger_path.exists() else "0"
     out = Path(a.out or ROOT / "reports" / "checker_eval" / f"pilot_{a.config.replace('+', '_')}")
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -264,7 +264,7 @@ def main(argv=None) -> int:
                     help="re-score from the stored model replies only: no model call is possible and nothing is spent")
     ap.add_argument("--rows-out", help="also write each row's result (id, label, verdict, reason, trace) as JSONL")
     a = ap.parse_args(argv)
-    rows = [json.loads(x) for p in sorted(Path(a.corpus).glob("*.jsonl")) for x in p.read_text().splitlines()
+    rows = [json.loads(x) for p in sorted(Path(a.corpus).glob("*.jsonl")) for x in p.read_text(encoding="utf-8").splitlines()
             if x.strip()]
     if a.sample:
         import random

@@ -57,7 +57,7 @@ def test_a_session_resumes_and_belongs_only_to_its_student(world):
 
 def test_coming_soon_exams_are_refused(world, monkeypatch):
     client, db, app, account = world
-    monkeypatch.delenv("PREPZY_COMING_SOON", raising=False)
+    monkeypatch.setenv("PREPZY_COMING_SOON", "gmat_quant")     # nothing is coming soon by default: mark one
     _, h = account("soon@example.test")
-    r = client.post("/v1/guided", headers=h, json={"cartridge": "act_math", "question_id": "x"})
+    r = client.post("/v1/guided", headers=h, json={"cartridge": "gmat_quant", "question_id": "x"})
     assert r.status_code == 403 and r.json()["code"] == "coming_soon"

@@ -192,15 +192,16 @@ def _upload(client, h, cartridge="sat_math"):
                        files=[("files", ("p.png", _png(), "image/png"))])
 
 
-@pytest.mark.parametrize("cartridge", ["sat_rw", "lsat", "ielts_english", "gre_verbal", "gmat_di"])
+@pytest.mark.parametrize("cartridge", ["sat_rw", "lsat", "act_math", "gmat_di"])
 def test_only_the_quantitative_sections_accept_handwriting(api, cartridge):
+    """The non-maths sections (and ACT Math) were removed: an upload for one is refused and nothing is stored."""
     client, db, _, sid, h = api
     r = _upload(client, h, cartridge)
-    assert r.status_code == 422 and r.json()["code"] == "exam_not_supported"
+    assert r.status_code == 422
     assert db.one("SELECT COUNT(*) n FROM tx_submissions WHERE student=?", (sid,))["n"] == 0
 
 
-@pytest.mark.parametrize("cartridge", ["sat_math", "act_math", "gre_quant", "gmat_quant"])
+@pytest.mark.parametrize("cartridge", ["sat_math", "gre_quant", "gmat_quant"])
 def test_the_quantitative_sections_do(api, cartridge):
     client, *_, h = api
     assert _upload(client, h, cartridge).status_code == 200

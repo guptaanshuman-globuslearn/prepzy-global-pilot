@@ -112,6 +112,13 @@ def restore(dump: Path, url: str) -> None:
 def smoke(url: str, *, min_accounts: int = 1, max_age_hours: float | None = None,
           now: datetime | None = None) -> list[tuple[str, bool, str]]:
     store = Store(url=url, migrate=False)
+    try:          # closed at the end: on Windows an open SQLite file cannot be replaced by the next restore
+        return _smoke(store, min_accounts, max_age_hours, now)
+    finally:
+        store.close()
+
+
+def _smoke(store, min_accounts: int, max_age_hours: float | None, now: datetime | None) -> list[tuple[str, bool, str]]:
     out: list[tuple[str, bool, str]] = []
     s = migrate.status(store)
     bad = {k: s[k] for k in ("pending", "checksum_mismatch", "unknown_applied") if s[k]}

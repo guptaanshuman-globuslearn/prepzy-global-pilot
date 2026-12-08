@@ -109,11 +109,11 @@ def main(argv=None):
     ap.add_argument("--ids", help="a file with one row id per line: score only these rows")
     ap.add_argument("--modes", default="cheap,strong,cascade,cascade_mapping,cascade_dissent")
     a = ap.parse_args(argv)
-    rows = [json.loads(x) for p in sorted(sc.CORPUS.glob("*.jsonl")) for x in p.read_text().splitlines() if x.strip()]
+    rows = [json.loads(x) for p in sorted(sc.CORPUS.glob("*.jsonl")) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
     if a.input_type != "all":
         rows = [r for r in rows if r["input_type"] == a.input_type]
     if a.ids:
-        keep = set(Path(a.ids).read_text().split())
+        keep = set(Path(a.ids).read_text(encoding="utf-8").split())
         rows = [r for r in rows if r["id"] in keep]
     rows = rows[:a.limit] if a.limit else rows
     if a.prompt == "v15":

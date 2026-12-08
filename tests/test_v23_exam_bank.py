@@ -21,7 +21,7 @@ def carts():
 
 def _families():
     for path in sorted(p for p in BANK_DIR.glob("*.json") if not p.name.startswith("provenance_")):
-        yield from json.loads(path.read_text())["families"]
+        yield from json.loads(path.read_text(encoding="utf-8"))["families"]
 
 
 def test_every_bank_family_is_verified_confirmed_and_unchanged():
@@ -42,7 +42,7 @@ BAND_MISMATCH = ROOT / "reports" / "level_audit" / "band_mismatch.json"
 
 
 def _known_mismatches() -> set[str]:
-    return {m["name"] for m in json.loads(BAND_MISMATCH.read_text())["mismatches"]} if BAND_MISMATCH.exists() else set()
+    return {m["name"] for m in json.loads(BAND_MISMATCH.read_text(encoding="utf-8"))["mismatches"]} if BAND_MISMATCH.exists() else set()
 
 
 @pytest.fixture(scope="module")
@@ -78,7 +78,7 @@ def test_bank_families_listed_in_band_mismatch_pass_at_their_declared_band(band_
 def test_generated_misconceptions_are_confirmed_and_loaded():
     if not LIBRARY_PATH.exists():
         pytest.skip("no generated misconceptions")
-    for row in json.loads(LIBRARY_PATH.read_text())["misconceptions"]:
+    for row in json.loads(LIBRARY_PATH.read_text(encoding="utf-8"))["misconceptions"]:
         assert row["provenance"]["entry_sha256"] == generated_entry_sha(row)
         assert row["id"] in LIBRARY and "{" not in LIBRARY[row["id"]].why
 
@@ -98,7 +98,7 @@ def test_served_bank_items_are_at_exam_level_with_named_distractors(carts):
             assert row["wrong_options"] == row["mapped_options"], q.id
             assert (q.provenance or {}).get("label") == "model-generated, code-verified"
     assert n > 0
-    ceiling = json.loads(BAND_MISMATCH.read_text())["served_items_below_level_in_listed_families"]
+    ceiling = json.loads(BAND_MISMATCH.read_text(encoding="utf-8"))["served_items_below_level_in_listed_families"]
     assert known_below <= ceiling                       # ratchet: the listed families may not get worse
 
 
@@ -106,7 +106,7 @@ def test_gsm8k_and_level_retirements_do_not_load(carts):
     for cid in ("sat_math", "gre_quant", "gmat_quant"):
         path = ROOT / "cartridges" / cid / "retired" / "level.json"
         if path.exists():
-            retired = set(json.loads(path.read_text())["retired_ids"])
+            retired = set(json.loads(path.read_text(encoding="utf-8"))["retired_ids"])
             assert not retired & set(carts[cid].questions)
 
 

@@ -622,13 +622,7 @@
   ],
   "product_mocks": {
     "sat_math": {"spec": "sat.math", "scale": true},
-    "sat_rw": {"spec": "sat.rw", "scale": false},
-    "act_math": {"spec": "act.math", "scale": true},
     "gre_quant": {"spec": "gre.quant", "scale": true},
-    "gre_verbal": {"spec": "gre.verbal", "scale": false},
-    "gmat_quant": {"spec": "gmat.quant", "scale": true},
-    "gmat_verbal": {"spec": "gmat.verbal", "scale": false},
-    "gmat_di": {"spec": "gmat.di", "scale": true},
-    "lsat": {"spec": "lsat.lr", "scale": false, "partial": "Two Logical Reasoning sections; Reading Comprehension and the intermission are in the full LSAT simulation (lsat_full); no unscored section or Argumentative Writing"}
+    "gmat_quant": {"spec": "gmat.quant", "scale": true}
   }
 }

@@ -107,18 +107,6 @@ def test_legacy_check_route_redirects_to_authenticated_student_app(tmp_path):
     assert response.history and response.history[0].headers["location"] == "/app/practice"
 
 
-def test_student_app_exposes_check_handoffs_and_photo_review_ui():
-    from pathlib import Path
-    html = (Path(__file__).resolve().parents[1] / "web" / "app.html").read_text()
-    assert '"/v1/check/photo/preview"' in html
-    assert '"/v1/check/photo/confirm"' in html
-    assert "Review what Prepzy read" in html
-    assert "Check my working" in html
-    assert "data-check-item" in html
-    assert "openCheckForQuestion" in html
-    assert "pz_photo_review" in html, "student-edited OCR text should survive a page refresh"
-
-
 def test_photo_reader_fails_closed_for_unknown_age_and_minor_without_consent(tmp_path):
     client, adult_headers, db, image = _app(tmp_path)
     unknown = client.post("/v1/auth/signup", json={

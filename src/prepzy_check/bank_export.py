@@ -86,7 +86,7 @@ def export_cartridge(folder: Path) -> tuple[dict, list[dict], list[dict]]:
     for path in files:
         if not path.exists():
             continue
-        rel = str(path.relative_to(folder))
+        rel = path.relative_to(folder).as_posix()           # the same on every OS: the db path tests '/' in it
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue

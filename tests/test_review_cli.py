@@ -66,7 +66,7 @@ def snapshot(work):
 
 
 def rows(path):
-    return [json.loads(x) for x in Path(path).read_text().splitlines() if x.strip()]
+    return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def item(work, item_id):

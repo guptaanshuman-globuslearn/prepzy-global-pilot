@@ -29,7 +29,7 @@ from prepzy_check.transcribe import ingest, pipeline, store, structure
 MAX_VERSIONS = 30                  # confirmations per submission; stops a loop from filling the table
 # Handwriting is read only for the sections whose working the checker proves (the same four as the app's
 # CHECKER_EXAMS and the public site). Verbal and English sections have no working to check.
-SUPPORTED_CARTRIDGES = frozenset({"sat_math", "act_math", "gre_quant", "gmat_quant"})
+SUPPORTED_CARTRIDGES = frozenset({"sat_math", "gre_quant", "gmat_quant"})
 
 
 def enabled(env=None) -> bool:
@@ -135,8 +135,8 @@ def build_router(deps: Deps) -> APIRouter:
         if cartridge not in deps.cartridges:
             raise HTTPException(status_code=422, detail="unknown cartridge")
         if cartridge not in SUPPORTED_CARTRIDGES:
-            raise ApiError(422, "exam_not_supported", "Handwritten working is checked for SAT Math, ACT Math, "
-                           "GRE Quant and GMAT Quant.")
+            raise ApiError(422, "exam_not_supported", "Handwritten working is checked for SAT Math, GRE Quant "
+                           "and GMAT Quant.")
         from prepzy_check import catalog
         if catalog.is_coming_soon(cartridge):
             raise ApiError(403, "coming_soon", "Checking for this exam is coming soon. Maths for the SAT, GRE and "

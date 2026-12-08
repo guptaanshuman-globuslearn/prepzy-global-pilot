@@ -60,7 +60,7 @@ FORMATS: dict[str, list[tuple]] = {
 # same wording in CALC_NOTE (tests/test_b7_b8_mock_tools.py checks both).
 EXTRA_TIME = (1.25, 1.5, 2.0)                  # UX audit A9: allowed extra-time factors for mocks
 CALCULATOR_NOTE: dict[str, str] = {
-    "sat_math": "Basic calculator and a practice graphing panel; the real test has Desmos.",
+    "sat_math": "Basic calculator only. The real test also has the Desmos graphing calculator.",
 }
 # Backlog 2.1: exams whose calculator sections also get the practice graphing panel in the exam player (SAT only:
 # the GRE's calculator is basic and GMAT Quant has none). Desmos is not embedded; that is the owner's licence call.

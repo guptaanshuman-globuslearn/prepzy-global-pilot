@@ -53,34 +53,34 @@ def test_every_token_has_a_default_and_pages_hold_only_tokens():
     for p in pages:
         for key in {k for k in MC.REGISTRY if ("{{COPY:" + k + "}}") in p.read_text(encoding="utf-8")}:
             assert MC.REGISTRY[key].default
-    home = (WEB / "index.html").read_text(encoding="utf-8")
-    for k in ("hero_lede", "final_cta_heading", "final_cta_lede", "footer_tagline"):
-        assert "{{COPY:" + k + "}}" in home
-    rendered = MC.apply_to_text(home)
-    assert "{{COPY:" not in rendered and MC.REGISTRY["final_cta_heading"].default in rendered
-    assert MC.REGISTRY["hero_lede"].default.replace("'", "&#x27;") in rendered
+    # the old home page carried the hero and closing blocks; the legal pages still carry the footer block
+    page = (WEB / "legal" / "terms.html").read_text(encoding="utf-8")
+    assert "{{COPY:footer_tagline}}" in page
+    rendered = MC.apply_to_text(page)
+    assert "{{COPY:" not in rendered and MC.REGISTRY["footer_tagline"].default.replace("'", "&#x27;") in rendered
 
 
 def test_change_needs_a_second_person_then_shows_on_every_page_and_rolls_back(world):
     client, _ = world
     _, ha = make_staff(client, "marketing_editor", ["*"])
     _, hb = make_staff(client, "owner", ["*"])
-    new = "Free daily practice and checks, no card needed."
-    rid = client.post("/v1/cms/marketing-copy/changes", headers=ha, json={"copy": {"final_cta_lede": new}, "reason": "shorter"}).json()["id"]
-    assert MC.get("final_cta_lede") == MC.REGISTRY["final_cta_lede"].default            # nothing live yet
+    new = "Type your working and see the first wrong line."
+    rid = client.post("/v1/cms/marketing-copy/changes", headers=ha, json={"copy": {"footer_tagline": new}, "reason": "shorter"}).json()["id"]
+    assert MC.get("footer_tagline") == MC.REGISTRY["footer_tagline"].default            # nothing live yet
     assert client.post(f"/v1/cms/changes/{rid}/decide", headers=ha, json={"decision": "approve"}).status_code == 403
     d = client.post(f"/v1/cms/changes/{rid}/decide", headers=hb, json={"decision": "approve"})
     assert d.status_code == 200 and d.json()["status"] == "applied", d.text
-    assert new in site_routes.render_page("index.html")
-    footer_pages = [p for p in ("index.html", "exams/sat.html", "trust.html") if (WEB / p).exists()]
+    footer_pages = [p for p in ("legal/terms.html", "legal/privacy.html", "404.html") if (WEB / p).exists()]
     assert footer_pages
+    for p in footer_pages:
+        assert new in site_routes.render_page(p), p
     view = client.get("/v1/cms/marketing-copy", headers=hb).json()
-    assert next(b for b in view["blocks"] if b["key"] == "final_cta_lede")["changed"] is True
+    assert next(b for b in view["blocks"] if b["key"] == "footer_tagline")["changed"] is True
     # rollback is a change too
     rb = client.post("/v1/cms/marketing-copy/rollback", headers=ha, json={"reason": "undo"}).json()["id"]
     assert client.post(f"/v1/cms/changes/{rb}/decide", headers=hb, json={"decision": "approve"}).status_code == 200
-    assert MC.get("final_cta_lede") == MC.REGISTRY["final_cta_lede"].default
-    assert new not in site_routes.render_page("index.html")
+    assert MC.get("footer_tagline") == MC.REGISTRY["footer_tagline"].default
+    assert new not in site_routes.render_page("legal/terms.html")
 
 
 def test_contact_email_changes_everywhere(world):
@@ -88,7 +88,7 @@ def test_contact_email_changes_everywhere(world):
     _, ha = make_staff(client, "marketing_editor", ["*"])
     _, hb = make_staff(client, "owner", ["*"])
     assert _publish(client, ha, hb, {"contact_email": "help@prepzy.ai"}).status_code == 200
-    for page in ("index.html", "trust.html"):
+    for page in ("legal/terms.html", "legal/privacy.html"):
         html = site_routes.render_page(page)
         assert "help@prepzy.ai" in html and "contact@prepzy.ai" not in html
     assert "help@prepzy.ai" in site_routes.render_llms_txt() if hasattr(site_routes, "render_llms_txt") else True

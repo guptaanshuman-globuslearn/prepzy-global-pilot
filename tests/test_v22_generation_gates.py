@@ -105,7 +105,7 @@ def test_every_saved_family_still_passes_the_code_gates(carts):
     """The file's hash proves it was not edited by accident; this proves the content itself (Session 2 review)."""
     from prepzy_check.family_spec import FAMILIES_DIR
     for path in sorted(Path(FAMILIES_DIR).glob("*.json")):
-        for raw in json.loads(path.read_text())["families"]:
+        for raw in json.loads(path.read_text(encoding="utf-8"))["families"]:
             r = verify({k: v for k, v in raw.items() if k != "provenance"}, carts, seeds=25)
             assert r["ok"], (raw["name"], r["errors"])
 
@@ -113,7 +113,7 @@ def test_every_saved_family_still_passes_the_code_gates(carts):
 def test_every_saved_family_is_verified_and_labelled(carts):
     from prepzy_check.family_spec import FAMILIES_DIR
     for path in sorted(Path(FAMILIES_DIR).glob("*.json")):
-        for raw in json.loads(path.read_text())["families"]:
+        for raw in json.loads(path.read_text(encoding="utf-8"))["families"]:
             p = raw["provenance"]
             assert p["source"] == "model-generated, code-verified" and p["confirmation_independent"] is True
             assert p["drafter"] != p["confirmer"] and p["spec_sha256"] == spec_sha(raw)

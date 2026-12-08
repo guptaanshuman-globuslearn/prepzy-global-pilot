@@ -12,7 +12,7 @@ CORPUS = ROOT / "eval" / "checker" / "corpus"
 
 
 def test_corpus_rows_are_labelled_by_construction():
-    rows = [json.loads(x) for p in CORPUS.glob("*.jsonl") for x in p.read_text().splitlines() if x.strip()]
+    rows = [json.loads(x) for p in CORPUS.glob("*.jsonl") for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
     if not rows:
         pytest.skip("no corpus built")
     for r in rows:

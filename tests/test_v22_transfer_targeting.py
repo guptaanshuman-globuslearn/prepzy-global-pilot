@@ -31,7 +31,7 @@ def _at_transfer(L, carts, cid, mis):
 
 # the four counterexamples the dev(7) review reproduced (each once got a transfer question testing another error)
 CASES = [("sat_math", "lin.move_term_keeps_sign"), ("gre_quant", "pctchg.new_as_base"),
-         ("gmat_quant", "mean.total_from_wrong_count"), ("gmat_di", "ds.combined_too_early")]
+         ("gmat_quant", "mean.total_from_wrong_count")]
 
 
 @pytest.mark.parametrize("cid, mis", CASES)

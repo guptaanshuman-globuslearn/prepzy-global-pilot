@@ -25,27 +25,26 @@ def _item(client, cid="sat_math"):
 
 
 def test_family_of_and_settings_validation():
-    assert [family_of(x) for x in ("sat_math", "sat_full", "ielts_academic", "toefl_english", "lsat", "x")] == \
-        ["sat", "sat", "ielts", "toefl", "lsat", None]
+    assert [family_of(x) for x in ("sat_math", "sat_full", "gre_quant", "gmat_quant", "lsat", "ielts_academic", "x")] \
+        == ["sat", "sat", "gre", "gmat", None, None, None]
     ps = PlatformSettings(Store(":memory:"))
-    assert ps.disabled() == () and ps.is_open("gmat_di")
+    assert ps.disabled() == () and ps.is_open("gmat_quant")
     ps.update({"disabled_exams": ["gmat"]}, "st")
-    assert not ps.is_open("gmat_di") and ps.is_open("gre_quant")
-    for bad in ({"disabled_exams": ["nope"]}, {"x": 1}, {"admin_override": "yes"},
-                {"disabled_exams": ["sat", "act", "gre", "gmat", "lsat", "ielts", "toefl"]}):
+    assert not ps.is_open("gmat_quant") and ps.is_open("gre_quant")
+    for bad in ({"disabled_exams": ["nope"]}, {"disabled_exams": ["lsat"]}, {"x": 1}, {"admin_override": "yes"},
+                {"disabled_exams": ["sat", "gre", "gmat"]}):
         with pytest.raises(PlatformError):
             ps.update(bad, "st")
 
 
-def test_disabling_an_exam_reaches_the_app_and_the_site(client):
+def test_disabling_an_exam_reaches_the_app(client):
+    # the old marketing exam hubs (/exams/{slug}) and /home now redirect to the landing page, which is a static file
     _, admin = make_staff(client, "admin", ("*",))
     _, writer = make_staff(client, "writer", ("*",))
     assert client.put("/v1/cms/ai/platform", json={"disabled_exams": ["gmat"]}, headers={**writer, **CSRF}).status_code == 403
     r = client.put("/v1/cms/ai/platform", json={"disabled_exams": ["gmat"]}, headers={**admin, **CSRF})
     assert r.status_code == 200 and [e["enabled"] for e in r.json()["exams"] if e["id"] == "gmat"] == [False]
     assert client.get("/v1/platform").json()["disabled_exams"] == ["gmat"]
-    assert client.get("/exams/gmat").status_code == 404 and client.get("/exams/sat").status_code == 200
-    assert 'data-off="gmat"' in client.get("/home").text
     tok = client.post("/v1/auth/signup", json={"name": "A", "email": "a@example.com", "password": "correct horse 42",
                                                "birth_year": 2000, "country": "IN"}).json()["token"]
     h = {"Authorization": f"Bearer {tok}"}
@@ -56,7 +55,9 @@ def test_disabling_an_exam_reaches_the_app_and_the_site(client):
                        headers=h).status_code == 200
     assert client.post("/v1/mocks?cartridge=gmat_quant", headers=h).status_code == 403
     client.put("/v1/cms/ai/platform", json={"disabled_exams": []}, headers={**admin, **CSRF})
-    assert client.get("/exams/gmat").status_code == 200 and "data-off" not in client.get("/home").text
+    assert client.get("/v1/platform").json()["disabled_exams"] == []
+    assert client.post("/v1/practice/sessions", json={"cartridge": "gmat_quant", "mode": "adaptive", "length": 5},
+                       headers=h).status_code == 200
 
 
 def test_admin_override_and_bulk_approve(client):

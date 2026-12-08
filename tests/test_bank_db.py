@@ -103,8 +103,8 @@ def test_import_is_idempotent_and_dry_run_writes_nothing(env, tmp_path):
     # change one item in the source, export, dry run, then real import
     folder = env["folder"]
     p = folder / "generated" / "g.jsonl"
-    p.write_text(p.read_text().replace("What is the value", "What is the value") + json.dumps(
-        {**json.loads(p.read_text().splitlines()[1]), "id": "u-3"}) + "\n")
+    p.write_text(p.read_text(encoding="utf-8").replace("What is the value", "What is the value") + json.dumps(
+        {**json.loads(p.read_text(encoding="utf-8").splitlines()[1]), "id": "u-3"}) + "\n", encoding="utf-8")
     bank_export.export_all(env["root"], tmp_path / "pkg2", generated_at="2026-11-21")
     dry = bank_db.import_package(db, tmp_path / "pkg2", dry_run=True)
     assert dry["cartridges"]["sat_math"]["items"]["insert"] == 1 and dry["hash_recorded"] is False
@@ -112,13 +112,13 @@ def test_import_is_idempotent_and_dry_run_writes_nothing(env, tmp_path):
     real = bank_db.import_package(db, tmp_path / "pkg2")
     assert real["cartridges"]["sat_math"]["items"]["insert"] == 1 and real["hash_recorded"]
     assert db.execute("SELECT count(*) FROM bank_item")[0][0] == n + 1
-    assert db.meta("bank_hash") == json.loads((tmp_path / "pkg2/manifest.json").read_text())["bank_hash"]
+    assert db.meta("bank_hash") == json.loads((tmp_path / "pkg2/manifest.json").read_text(encoding="utf-8"))["bank_hash"]
     db.close()
 
 
 def test_stale_rows_need_prune_and_block_the_hash(env, tmp_path):
     p = env["folder"] / "generated" / "g.jsonl"
-    p.write_text("\n".join(p.read_text().splitlines()[:2]) + "\n")             # drop d-1 and r-1 from the files
+    p.write_text("\n".join(p.read_text(encoding="utf-8").splitlines()[:2]) + "\n", encoding="utf-8")   # drop d-1 and r-1 from the files
     bank_export.export_all(env["root"], tmp_path / "pkg2", generated_at="2026-11-21")
     db = bank_db.BankDB(env["url"])
     old = db.meta("bank_hash")

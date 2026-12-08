@@ -18,8 +18,7 @@ FAMILIES = [
     ("POST", "/v1/practice/sessions"), ("POST", "/v1/practice/sessions/x/answer"), ("GET", "/v1/next-question"),
     ("POST", "/v1/mocks"), ("POST", "/v1/mocks/x/answer"), ("POST", "/v1/check"), ("POST", "/v1/check/photo"),
     ("POST", "/v1/check/photo/preview"), ("POST", "/v1/transcriptions"), ("GET", "/v1/learning/mistakes"),
-    ("POST", "/v1/learning/mistakes/x/answer"), ("POST", "/v1/assistant/chat"), ("POST", "/v1/tutor/start"),
-    ("POST", "/v1/writing/essays"), ("POST", "/v1/english/score"), ("POST", "/v1/billing/checkout"),
+    ("POST", "/v1/learning/mistakes/x/answer"), ("POST", "/v1/billing/checkout"),
     ("GET", "/v1/notifications"), ("GET", "/v1/goals"), ("GET", "/v1/plan"), ("GET", "/v1/study-plan"),
     ("GET", "/v1/memory"), ("POST", "/v1/custom-tests"), ("POST", "/v1/guided"), ("GET", "/v1/dashboard"),
     ("GET", "/v1/history"), ("POST", "/v1/items/report"), ("PUT", "/v1/notifications/preferences"),
@@ -76,8 +75,7 @@ def test_every_student_route_is_gated_or_explicitly_allowed(client):
         assert (r.path in gated) != allowed, r.path
     # the families named in the brief really are behind the gate
     for p in ("/v1/practice/sessions", "/v1/mocks", "/v1/check", "/v1/check/photo", "/v1/transcriptions",
-              "/v1/learning/mistakes", "/v1/assistant/chat", "/v1/tutor/start", "/v1/writing/essays",
-              "/v1/billing/checkout", "/v1/notifications", "/v1/goals", "/v1/plan", "/v1/memory",
+              "/v1/learning/mistakes", "/v1/billing/checkout", "/v1/notifications", "/v1/goals", "/v1/plan", "/v1/memory",
               "/v1/custom-tests", "/v1/guided"):
         assert p in gated, p
 

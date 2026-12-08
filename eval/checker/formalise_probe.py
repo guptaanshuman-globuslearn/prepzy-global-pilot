@@ -25,7 +25,7 @@ LEDGER = fg.REPORTS / "spend_checker_v2_coverage.jsonl"       # `--ledger NAME` 
 
 
 def ledger_total() -> Decimal:
-    return sum((Decimal(str(json.loads(x)["usd"])) for x in LEDGER.read_text().splitlines() if x.strip()), Decimal(0)) \
+    return sum((Decimal(str(json.loads(x)["usd"])) for x in LEDGER.read_text(encoding="utf-8").splitlines() if x.strip()), Decimal(0)) \
         if LEDGER.exists() else Decimal(0)
 
 
@@ -47,7 +47,7 @@ def main(argv=None) -> int:
     left = Decimal(a.job_cap_usd) - ledger_total()
     spend = fg.Spend(left, LEDGER)
     clients = {m: fg.Client(m, spend, fg.REPORTS / "cache") for m in a.models}
-    rows = [json.loads(x) for p in sorted(CORPUS.glob("*.jsonl")) for x in p.read_text().splitlines() if x.strip()]
+    rows = [json.loads(x) for p in sorted(CORPUS.glob("*.jsonl")) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
     qs = {r["question"]: Fraction(r["key"]) for r in rows}
     from concurrent.futures import ThreadPoolExecutor
 

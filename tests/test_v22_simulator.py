@@ -75,7 +75,7 @@ def test_report_totals_are_consistent(report):
 
 def test_the_script_writes_the_report(sim, tmp_path):
     out = tmp_path / "simulator.json"
-    assert sim.main(["--out", str(out), "--only", "gmat_di"]) == 0
+    assert sim.main(["--out", str(out), "--only", "gmat_quant"]) == 0
     data = json.loads(out.read_text())
-    assert data["pairs"] and all(k.startswith("gmat_di:") for k in data["pairs"])
+    assert data["pairs"] and all(k.startswith("gmat_quant:") for k in data["pairs"])
     assert data["totals"]["pairs"] == len(data["pairs"])

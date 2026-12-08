@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import itertools
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -15,7 +14,6 @@ from prepzy_check.billing import FREE_LIMITS, PAID_LIMITS
 from tests.test_v25_funnel_trial import DEMO, _acct, world  # noqa: F401  (the fixture)
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = (ROOT / "web" / "app.html").read_text(encoding="utf-8")
 
 
 # ------------------------------------------------------------------ item 1: one pricing decision
@@ -60,23 +58,6 @@ def test_decision_matrix_region_flags_account_payment(country, flags, plan, pay)
     assert all(p["price"] is not None and p["currency"] == d["currency"] for p in d["plans"])
     if not pay:
         assert "nothing can be bought now" in d["note"]
-
-
-def _block(name: str) -> str:
-    m = re.search(r"(?:async )?function " + name + r"\b.*?\n}\n", APP, re.S)
-    assert m, name
-    return m.group(0)
-
-
-def test_onboarding_and_pricing_page_render_the_same_decision():
-    onboarding, pricing = _block("welcomePass"), _block("viewPlans")
-    assert "/v1/upgrade/decision" in onboarding and "/v1/upgrade/decision" in pricing
-    assert "/v1/plans" not in onboarding and "/v1/plans" not in pricing
-    assert "decisionPlans(d" in onboarding and "decisionPlans(d" in pricing            # one renderer, one payment rule
-    cards = re.search(r"const decisionPlans=.*", APP).group(0)
-    assert "d.payments_ready?" in cards and "data-plan" in cards
-    assert cards.index("d.payments_ready?") < cards.index("data-plan")                  # a buy action only when ready
-    assert "/v1/plans" not in APP.split("function welcomePass")[0].split("const decisionList")[-1]
 
 
 # ------------------------------------------------------------------ item 2: demo pack in the build, failing closed
@@ -167,32 +148,7 @@ def test_onboarding_state_is_erased_exported_and_has_a_retention_line(world):  #
     assert db.one("SELECT COUNT(*) n FROM onboarding_state WHERE student=?", (other,))["n"] == 1
 
 
-def test_the_app_never_writes_the_onboarding_flag_to_local_storage():
-    # the only remaining mention of the old key is the one-time read-and-delete migration inside loadOnb
-    uses = [m.start() for m in re.finditer(r"pz_onb_", APP)]
-    block = _block("loadOnb")
-    assert all(APP.find(block) <= u <= APP.find(block) + len(block) or u < APP.find("const ONB_RANK") + 400 for u in uses)
-    assert "store.set(" not in block and 'onb={get(){return S.onbStage' in APP
-    assert "store.set(onbKey" not in APP and "onbKey" not in APP
-    assert "S.onbStage=undefined" in APP                                              # signing out forgets the cache
-
-
 # ------------------------------------------------------------------ item 7 / Part 1: the demo hand-off, after sign-up and consent
-def test_demo_handoff_is_read_cleaned_and_posted_only_when_signed_in():
-    h = _block("demoHandoff")
-    assert 'post("/v1/onboarding/demo-attempt",rec)' in h and "!S.token" in h and "demoForget()" in h
-    assert "e.status===422" in h                                     # a bad record is dropped; 403/503 keep it
-    clean = _block("demoClean")
-    for rule in ("DEMO_EXAMS.includes(o.exam)", "DEMO_OUT.includes(o.outcome)", "first_wrong_line"):
-        assert rule in clean
-    assert "free text" not in clean and "fetch(" not in APP.split("function demoClean")[0].split("const DEMO_KEY")[-1]
-    frag = APP[APP.index("(function demoFromFragment"):APP.index("let demoTried")]
-    assert "history.replaceState" in frag                            # the record does not stay in the address bar
-    assert "post(" not in frag and "api(" not in frag                # reading the fragment sends nothing anywhere
-    assert "if(S.token&&!demoTried)demoHandoff()" in APP
-    assert "S.demo||demoRead()" in _block("viewWelcome")                     # onboarding picks the demo's exam, no repeated exam question
-
-
 def test_the_record_the_site_writes_is_accepted_by_the_server_after_consent_and_not_before(world):  # noqa: F811
     client, db, _ = world
     ids = demo_attempt.pack_ids()

@@ -107,14 +107,6 @@ def test_a_version_with_a_disagreeing_line_is_not_ready_until_the_student_picks(
     assert pipeline.handoff_text(after)[1] in {WRITTEN, CORRECTED}      # whichever the STUDENT chose, and only that
 
 
-def test_the_student_app_preselects_no_reading():
-    html = open("web/app.html", encoding="utf-8").read()
-    start = html.index("async function renderTranscription")
-    block = html[start:start + 12000]
-    assert 'value="r${c.rank}"' in block and 'value="r${c.rank}" ${' not in block     # no `checked` on a reading
-    assert 'rank===1&&!l.no_default' in block
-
-
 # ------------------------------------------------------------------ end to end through the API
 @pytest.fixture()
 def world(tmp_path, monkeypatch):

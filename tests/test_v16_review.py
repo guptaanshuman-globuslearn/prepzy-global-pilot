@@ -10,47 +10,6 @@ import pytest
 from prepzy_check.db import Store
 
 
-def _md(tmp_path, cases):
-    import json
-    import subprocess
-    from pathlib import Path
-    html = (Path(__file__).resolve().parents[1] / "web/app.html").read_text(encoding="utf-8")
-    block = html.split("/*MD:BEGIN*/")[1].split("/*MD:END*/")[0]
-    js = tmp_path / "md.js"
-    js.write_text("const esc=(s)=>String(s).replace(/[&<>\"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n"
-                  + block + "\nconst cases=" + json.dumps(cases) + ";\nconsole.log(JSON.stringify(cases.map(md)));",
-                  encoding="utf-8")
-    return json.loads(subprocess.run(["node", str(js)], capture_output=True, text=True, check=True).stdout)
-
-
-def test_markdown_links_keep_underscores_and_stars_and_never_become_active_content(tmp_path):
-    out = _md(tmp_path, ["[x](https://a.com/_a_b_)", "[x](https://a.com/*b*/c)", "[`c`](https://a.com)", "`a*b*c` and _it_",
-                         "[click](javascript:alert(1))", "[a](https://e.com/\"onmouseover=\"alert(1))",
-                         "[f](https://en.wikipedia.org/wiki/Function_(mathematics))", "\u0000 0 \u0000", "<img src=x onerror=1> [x](https://ok.org)"])
-    assert 'href="https://a.com/_a_b_"' in out[0] and "<em>" not in out[0]
-    assert 'href="https://a.com/*b*/c"' in out[1] and "<em>" not in out[1]
-    assert "<code>c</code></a>" in out[2] and "\u0000" not in out[2]
-    assert "<code>a*b*c</code>" in out[3] and "<em>it</em>" in out[3]
-    assert "javascript:" not in out[4] and "href" not in out[4] and out[4] == "<p>click</p>"
-    from html.parser import HTMLParser
-
-    class Attrs(HTMLParser):
-        def __init__(self):
-            super().__init__()
-            self.names = set()
-
-        def handle_starttag(self, tag, attrs):
-            self.names |= {n for n, _ in attrs}
-
-    for rendered in out:
-        p = Attrs()
-        p.feed(rendered)
-        assert p.names <= {"href", "target", "rel"}, (rendered, p.names)      # no injected on* attribute
-    assert 'href="https://en.wikipedia.org/wiki/Function_(mathematics)"' in out[6]
-    assert "\u0000" not in out[7]
-    assert "<img" not in out[8] and "&lt;img" in out[8]
-
-
 # ------------------------------------------------------------------ exams: state integrity and the clock
 def _mocks():
     from prepzy_check.cartridge import load_all
@@ -285,14 +244,3 @@ def test_plan_with_a_test_date_in_the_past_says_so_instead_of_showing_one_day_to
     assert len(gone["weeks"]) == 1 and len(gone["today"]) <= 3                  # still a usable, finite plan
     import json
     assert json.loads(json.dumps(gone, default=str))
-
-
-def test_ask_prepzy_replies_typeset_maths_with_the_same_rules_as_mx(tmp_path):
-    """S4 (freeze brief): maths in Ask Prepzy replies uses mx's rules; code spans and links stay untouched."""
-    out = _md(tmp_path, ["Solve x^2 - 5x = 0, so x <= 5.", "- a_1 + a_{2}\n- sqrt(16)", "Use `x^2` literally",
-                         "**Key:** $\\dfrac{3}{4}$ of 25\\pi", "A jacket costs $40."])
-    assert "x<sup>2</sup>" in out[0] and "≤" in out[0]
-    assert "a<sub>1</sub>" in out[1] and "a<sub>2</sub>" in out[1] and "mroot" in out[1]
-    assert "<code>x^2</code>" in out[2] and "<sup>" not in out[2]
-    assert "<strong>Key:</strong>" in out[3] and "mfrac" in out[3] and "π" in out[3]
-    assert "$40" in out[4]

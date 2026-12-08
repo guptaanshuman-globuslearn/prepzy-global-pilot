@@ -105,7 +105,7 @@ class Tick:
 
 # dev(7) review P0.1: mastery needs a transfer question that tests the SAME misconception from a different family.
 # Baseline of patterns that have one (learning_metrics.transfer_coverage); it may only go up as content is added.
-TARGETED_TRANSFER_FLOOR = {"sat_math": 61, "gre_quant": 54, "gmat_quant": 23, "gmat_di": 3}
+TARGETED_TRANSFER_FLOOR = {"sat_math": 61, "gre_quant": 54, "gmat_quant": 23}
 # Session 2 target: EVERY diagnosed pair has a targeted transfer, except these named gaps, each with its reason. A gap
 # not on this list fails the build; closing one means deleting its line. "Different kind" is judged by an independent
 # model (same calculation re-worded is rejected), which is why some pairs stayed open after six drafting rounds.
@@ -119,9 +119,6 @@ NAMED_GAPS = {
     "gre_quant:probability:prob.part_over_part": _REWORDED,
     "gre_quant:word_problems_arithmetic:work.added_times": _REWORDED,
     "gre_quant:word_problems_arithmetic:work.averaged_times": _REWORDED,
-    **{f"gmat_di:di_msr:di.msr.{m}": "multi-source tables are not in the spec format; no generator family"
-       for m in ("complement", "miscount", "missed_condition", "missed_source", "order_of_operations",
-                 "wrong_quantity")},
 }
 
 
@@ -178,7 +175,7 @@ def test_the_full_loop_reaches_mastery_only_through_a_targeted_transfer(carts, c
 
 def test_every_diagnosed_pair_has_a_targeted_transfer_except_the_named_gaps(carts):
     from prepzy_check.learning_metrics import transfer_coverage
-    got = {f"{cid}:{g}" for cid, v in transfer_coverage(carts, [*MATH, "gmat_di"]).items() for g in v["gaps"]}
+    got = {f"{cid}:{g}" for cid, v in transfer_coverage(carts, MATH).items() for g in v["gaps"]}
     # Round 3: misconceptions proposed with the exam-level bank (gen.*) exist in one family each, so they have no
     # transfer family yet; such a pattern honestly stops at "fixed on fresh questions" (never "mastered"). They are
     # a named category, reported by learning_metrics, not a silent gap.
@@ -186,7 +183,7 @@ def test_every_diagnosed_pair_has_a_targeted_transfer_except_the_named_gaps(cart
     assert got <= set(NAMED_GAPS), sorted(got - set(NAMED_GAPS))
 
 
-@pytest.mark.parametrize("cid", [*MATH, "gmat_di"])
+@pytest.mark.parametrize("cid", MATH)
 def test_targeted_transfer_coverage_never_shrinks(carts, cid):
     from prepzy_check.learning_metrics import transfer_coverage
     got = transfer_coverage(carts, [cid])[cid]

@@ -99,25 +99,24 @@ def audit_question(q: Question, cart, content_errors: dict[str, list[str]], seen
 
 
 def typeset_leftovers(cart) -> dict[str, list[str]]:
-    """Run the student page's own mx() over every question, choice and solution line; anything still looking like LaTeX is a defect."""
+    """Run the student app's own delatex() (web/static/js/app/ui.js, used by prettyMath on every question, choice and
+    solution line) over the bank; anything still looking like LaTeX after it is a defect the student would see."""
     import shutil
     import subprocess
     if shutil.which("node") is None:
         return {}
-    html = (ROOT / "web" / "app.html").read_text(encoding="utf-8")
-    esc = re.search(r"const esc=\(t\)=>[^\n]*", html).group(0)
-    i = html.index("function mx(t){")
-    j = html.index('/* "Talk it through"', i)
-    k = html.index("function mxE(x){")                     # mx's rules live in mxE inside the MD block (S4)
-    rules = html[k:html.index("function mdInline(", k)]
+    ui = (ROOT / "web" / "static" / "js" / "app" / "ui.js").read_text(encoding="utf-8")
+    start = ui.index("const TEX_SYMBOL")
+    end = ui.index("export function prettyMath(")
+    code = ui[start:end].replace("export function delatex", "function delatex")
     jobs = [(q.id, w, t) for q in cart.questions.values() for w, t in _texts(q)]
-    js = esc + "\n" + rules + "\n" + html[i:j] + "\nconst J=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(J.map(mx)));"
-    out = subprocess.run(["node", "-e", js], input=json.dumps([t for _, _, t in jobs]), capture_output=True, text=True, timeout=120, check=True)
+    js = code + "\nconst J=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(J.map(delatex)));"
+    out = subprocess.run(["node", "-e", js], input=json.dumps([t for _, _, t in jobs]), capture_output=True, text=True,
+                         timeout=120, check=True, encoding="utf-8")
     bad: dict[str, list[str]] = defaultdict(list)
     for (qid, where, _), rendered in zip(jobs, json.loads(out.stdout)):
-        plain = re.sub(r"&(?:amp|quot|#x27|lt|gt);", "", rendered)
-        # a currency dollar sign is fine; a dollar sign that opens something containing a backslash, ^ or _ is raw LaTeX
-        if re.search(r"\\[A-Za-z]+|\^\{|_\{|\$[^$]{0,80}[\\^_]|[{}]", plain):
+        # prettyMath draws x^{..} and E_0 / x_{n} itself; a command, a maths dollar or an unhandled subscript group is raw
+        if re.search(r"\\[A-Za-z$]|(?<![A-Za-z])_\{|\$(?=[A-Za-z\\(])", rendered):
             bad[qid].append(f"raw_markup_after_typesetting:{where}")
     return bad
 

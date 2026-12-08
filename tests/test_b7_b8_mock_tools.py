@@ -5,8 +5,9 @@ from pathlib import Path
 
 from prepzy_check.mocks import CALCULATOR_NOTE, FORMATS
 
-APP = (Path(__file__).resolve().parents[1] / "web" / "app.html").read_text(encoding="utf-8")
-SAT_NOTE = "Basic calculator and a practice graphing panel; the real test has Desmos."
+PLAYER = (Path(__file__).resolve().parents[1] / "web" / "static" / "js" / "app" / "views" / "mocks.js").read_text(
+    encoding="utf-8")
+SAT_NOTE = "Basic calculator only. The real test also has the Desmos graphing calculator."
 
 
 def _tools(cid):
@@ -28,12 +29,10 @@ def test_b8_sat_math_has_calculator_and_reference_sheet():
 
 def test_b7_sat_calculator_note_is_honest_and_matches_the_app():
     assert CALCULATOR_NOTE["sat_math"] == SAT_NOTE
-    m = re.search(r"const CALC_NOTE=\{sat_math:\"([^\"]+)\"\}", APP)
-    assert m and m.group(1) == SAT_NOTE
     # claims rules: never say our calculator is the same as, equivalent to or like the official one
     assert not re.search(r"equivalent|same as|identical|just like|official calculator", SAT_NOTE, re.I)
-    # the exam player no longer offers a bare "Practice calculator" for SAT without the note
-    assert "calcNote?esc(calcNote)" in APP and "P.calcNote?esc(P.calcNote)" in APP
+    # the exam player shows the note the server sends next to the calculator (it holds no copy of its own)
+    assert "sec.calculator_note" in PLAYER
 
 
 def test_b7_view_carries_the_note_for_sat_only(tmp_path):

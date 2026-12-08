@@ -85,7 +85,7 @@ def test_retire_needs_a_second_human_and_applies_through_the_serving_overlay(cli
     a, ha = make_staff(client, "content_lead", [CART])
     b, hb = make_staff(client, "content_lead", [CART])
     _, hw = make_staff(client, "writer", [CART])
-    _, hx = make_staff(client, "content_lead", ["lsat"])
+    _, hx = make_staff(client, "content_lead", ["gre_quant"])
     items = ids(client, 3)
     body = {"kind": "retire", "cartridge": CART, "items": items, "reason": "below level"}
     assert client.post("/v1/cms/changes", headers=hw, json=body).status_code == 403
@@ -161,42 +161,6 @@ def test_change_routes_fail_closed_without_a_staff_session(client):
 
 
 # ------------------------------------------------------------------------------------------------ settings registry
-def test_marketing_chat_settings_fail_closed_by_default_and_are_bounded(client):
-    _, ho = make_staff(client, "owner", ["*"])
-    _, hl = make_staff(client, "content_lead", [CART])
-    _, han = make_staff(client, "analyst", ["*"])
-    _, hw = make_staff(client, "writer", [CART])
-    s = CmsSettings(db(client))
-    assert s.get("marketing_chat.enabled") is False
-    assert s.get("marketing_chat.daily_message_limit") == 10 and s.get("marketing_chat.daily_spend_cap_usd") == 2.0
-    view = client.get("/v1/cms/settings", headers=han).json()
-    mc = {x["key"]: x for x in view["settings"] if x["group"] == "Marketing chat"}
-    assert set(mc) == {"marketing_chat.enabled", "marketing_chat.daily_message_limit", "marketing_chat.daily_spend_cap_usd"}
-    assert not any(x["editable"] for x in view["settings"])                      # the analyst reads, never writes
-    assert client.get("/v1/cms/settings", headers=hw).status_code == 403
-    assert client.put("/v1/cms/settings", headers=han, json={"marketing_chat.enabled": True}).status_code == 403
-    assert client.put("/v1/cms/settings", headers=hw, json={"marketing_chat.enabled": True}).status_code == 403
-    for bad in ({"marketing_chat.enabled": "yes"}, {"marketing_chat.enabled": 1}, {"marketing_chat.daily_message_limit": 201},
-                {"marketing_chat.daily_message_limit": -1}, {"marketing_chat.daily_message_limit": 5.5},
-                {"marketing_chat.daily_message_limit": True}, {"marketing_chat.daily_spend_cap_usd": 100.01},
-                {"nope": 1}, {}):
-        assert client.put("/v1/cms/settings", headers=ho, json=bad).status_code == 422, bad
-    nan = client.put("/v1/cms/settings", headers=ho, content='{"marketing_chat.daily_spend_cap_usd": NaN}')
-    assert nan.status_code == 422
-    assert s.get("marketing_chat.enabled") is False
-    r = client.put("/v1/cms/settings", headers=hl, json={"marketing_chat.enabled": True,
-                                                         "marketing_chat.daily_message_limit": 25,
-                                                         "marketing_chat.daily_spend_cap_usd": 5})
-    assert r.status_code == 200, r.text
-    fresh = CmsSettings(db(client))                                              # another process / module
-    assert fresh.get("marketing_chat.enabled") is True and fresh.get("marketing_chat.daily_message_limit") == 25
-    assert fresh.get("marketing_chat.daily_spend_cap_usd") == 5.0
-    audit = db(client).one("SELECT detail FROM cms_audit WHERE action='settings.update'")["detail"]
-    assert json.loads(audit)["marketing_chat.enabled"] == {"from": False, "to": True}
-    with pytest.raises(SettingsError):
-        fresh.get("marketing_chat.typo")
-
-
 def test_a_new_module_registers_a_setting_and_it_appears_without_touching_the_page(client):
     s = Setting("test_hook.cap", "Hook cap", "int", 3, group="Test hook", minimum=1, maximum=9)
     try:
@@ -226,7 +190,7 @@ def test_unreadable_settings_store_returns_defaults():
         def one(self, *a, **k):
             raise RuntimeError("db down")
     s = CmsSettings(Broken())
-    assert s.get("marketing_chat.enabled") is False and s.get("marketing_chat.daily_message_limit") == 10
+    assert s.get("upgrade.prompts_enabled") is True and s.get("upgrade.prompt_min_days") == 7
 
 
 # ------------------------------------------------------------------------------------------------ control room
@@ -241,10 +205,9 @@ def test_control_room_by_role_and_no_student_data(client):
     assert d.status_code == 200, d.text
     S = d.json()["sections"]
     assert S["ai_spend"]["caps"]["daily"]["state"] in ("ok", "alert", "reached")
-    assert set(S["flags"]["flags"]) >= {"transcription_v2", "checker_v2", "assistant"}
+    assert set(S["flags"]["flags"]) >= {"transcription_v2", "checker_v2"}
     assert S["people"]["signups_7d"] == 1
-    assert S["chat"]["marketing_chat_on"] is False
-    assert set(S["limits"]["by_kind"]) >= {"assistant", "check"}
+    assert set(S["limits"]["by_kind"]) >= {"check"}
     assert d.json()["not_built"] and any("lifecycle" in x for x in d.json()["not_built"])
     assert "ctl-private" not in d.text
     assert client.get("/v1/cms/control", headers=ho).status_code == 200
@@ -361,15 +324,3 @@ def test_staff_changes_are_audited_with_actor_and_before_after(client):
     assert "role writer->reviewer" in rows["staff.update"]["detail"] and sid in rows["staff.update"]["detail"]
     # nobody changes their own access
     assert client.put(f"/v1/cms/staff/{ao.id}", headers=ho, json={"active": False}).status_code == 403
-
-
-def test_flags_limits_and_site_chat_changes_audit_before_and_after(client):
-    ao, ho = make_staff(client, "owner", ["*"])
-    r = client.put("/v1/cms/ai/limits", headers=ho, json={"free": {"checker": 3}})
-    assert r.status_code in (200, 422), r.text
-    r = client.put("/v1/cms/ai/site-chat", headers=ho, json={"enabled": True})
-    assert r.status_code == 200, r.text
-    d = json.loads(db(client).one("SELECT detail FROM cms_audit WHERE action='site_chat.update'")["detail"])
-    assert d["before"]["enabled"] is False and d["after"]["enabled"] is True and d["request"] == {"enabled": True}
-    if r.status_code == 200:
-        assert db(client).one("SELECT staff_id FROM cms_audit WHERE action='site_chat.update'")["staff_id"] == ao.id

@@ -97,7 +97,7 @@ def test_real_corpus_replay_keeps_the_zero_error_bar_on_a_sample():
     no wrong verdict is allowed (the full 6,650-row figures are in docs/59 and need the reply cache)."""
     from pathlib import Path
     root = Path(__file__).resolve().parents[1] / "eval" / "checker" / "corpus"
-    rows = [json.loads(x) for p in sorted(root.glob("*.jsonl")) for x in p.read_text().splitlines() if x.strip()]
+    rows = [json.loads(x) for p in sorted(root.glob("*.jsonl")) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
     if not rows:
         return
     bad = 0

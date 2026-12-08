@@ -315,13 +315,11 @@ def test_trig_look_alikes_abstain(hand, q):
 # ---------------------------------------------------------------- functions
 def test_function_composition_and_evaluation(hand, off):
     q = "If f(x) = 2x + 1 and g(x) = x^2 - 3, what is g(f(2))? (A) 22 (B) 3 (C) 25 (D) 2"
-    assert key(hand, "act_math", q) == ("functions", "A")
-    r = off.check(CheckRequest(cartridge="act_math", question_text=q, working_text="Answer: B"))
+    assert key(hand, "sat_math", q) == ("nonlinear_functions", "A")
+    r = off.check(CheckRequest(cartridge="sat_math", question_text=q, working_text="Answer: B"))
     assert r.verdict == "incorrect" and r.misconception == "func.composed_backwards"
-    assert key(hand, "act_math", "If f(x) = 3x² − 2x + 1, what is f(−2)? (A) 17 (B) 9 (C) 7 "
-                                 "(D) 13") == ("functions", "A")
-    assert key(hand, "sat_math", "If f(x) = 2x + 1 and g(x) = x^2 - 3, what is g(f(2))? (A) 22 "
-                                 "(B) 3 (C) 25 (D) 2") == ("nonlinear_functions", "A")
+    assert key(hand, "sat_math", "If f(x) = 3x² − 2x + 1, what is f(−2)? (A) 17 (B) 9 (C) 7 "
+                                 "(D) 13") == ("nonlinear_functions", "A")
 
 
 @pytest.mark.parametrize("q", [
@@ -332,7 +330,7 @@ def test_function_composition_and_evaluation(hand, off):
     "If f(x) = 1/x, what is f(0)? (A) 0 (B) 1",
 ])
 def test_function_look_alikes_abstain(hand, q):
-    assert abstains(hand, "act_math", q)
+    assert abstains(hand, "sat_math", q)
 
 
 # ---------------------------------------------------------------- slope / integer inequality
@@ -400,62 +398,6 @@ def test_factor_look_alikes_abstain(hand, q):
     assert abstains(hand, "gre_quant", q)
 
 
-# ---------------------------------------------------------------- LSAT conditional logic
-LR = " If the statements above are true, which of the following must also be true?"
-
-
-def test_conditional_logic_must_be_true(hand, off):
-    q = ("If the shop opens early, then the baker arrives at six. In fact, the baker does not "
-         "arrive at six." + LR + " (A) The shop opens early. (B) The shop does not open early. "
-         "(C) The baker arrives at six. (D) Either the shop opens early or the baker arrives at "
-         "six. (E) The bus is late.")
-    assert key(hand, "lsat", q) == ("conditional_reasoning", "B")
-    # "it is possible that ..." is an existence claim: it is keyed only when every clause is
-    # read exactly from the scenario lexicon (logic_scenes.py), where each atom is written
-    # affirmed and denied, so no hidden link between two clauses can exist
-    q = ("The town library extends its evening hours only if the council raises the library "
-         "budget. In fact, the council raises the library budget." + LR + " (A) It is possible "
-         "that the town library does not extend its evening hours. (B) The town library extends "
-         "its evening hours. (C) The council does not raise the library budget. (D) Student "
-         "visits increase. (E) The town library does not extend its evening hours.")
-    assert key(hand, "lsat", q) == ("conditional_reasoning", "A")
-    r = off.check(CheckRequest(cartridge="lsat", question_text=q, working_text="Answer: B"))
-    assert r.verdict == "incorrect" and r.misconception == "lsat.necessary_sufficient_swap"
-    # the same shape in unknown vocabulary abstains: "the park is open" and "the gates are
-    # unlocked" could be linked in ways the code cannot see, so "possible" cannot be proven
-    q2 = ("The park is open only if the gates are unlocked. In fact, the gates are unlocked." + LR
-          + " (A) It is possible that the park is not open. (B) The park is open. (C) The gates "
-          "are not unlocked. (D) The rain stops. (E) The park is not open.")
-    assert abstains(hand, "lsat", q2)
-    # a double negative reads as a positive
-    q = ("If the vote is postponed, then the quorum is not met. In fact, the quorum is not not "
-         "met." + LR + " (A) The vote is postponed. (B) The vote is not postponed. (C) The quorum "
-         "is not met. (D) The members are travelling. (E) It is possible that the vote is "
-         "postponed.")
-    assert key(hand, "lsat", q) == ("conditional_reasoning", "B")
-
-
-@pytest.mark.parametrize("q", [
-    # a quantified premise is not propositional
-    "Some shops open early. If a shop opens early, then the baker arrives at six." + LR +
-    " (A) The shop opens early. (B) The shop does not open early. (C) A. (D) B.",
-    # asks what must be FALSE
-    "If the shop opens early, then the baker arrives at six. In fact, the baker arrives at six. "
-    "If the statements above are true, which of the following must be false? (A) The shop opens "
-    "early. (B) The shop does not open early. (C) X. (D) Y.",
-    # an option outside the logic the code can read
-    "If the shop opens early, then the baker arrives at six. In fact, the baker arrives at six."
-    + LR + " (A) The shop opens early. (B) Most shops open early. (C) The baker arrives at six. "
-    "(D) The shop does not open early.",
-    # two options follow
-    "If the shop opens early, then the baker arrives at six. In fact, the shop opens early." + LR
-    + " (A) The shop opens early. (B) The baker arrives at six. (C) The bus is late. (D) The "
-    "shop does not open early.",
-])
-def test_conditional_logic_look_alikes_abstain(hand, q):
-    assert abstains(hand, "lsat", q)
-
-
 # ---------------------------------------------------------------- sum / product of roots
 def test_root_sums_are_on_by_default(hand):
     q = "What is the sum of the solutions of x² − 5x + 6 = 0?"
@@ -491,30 +433,12 @@ def test_root_sum_look_alikes_abstain(hand, q):
     assert abstains(hand, "gre_quant", q)
 
 
-def test_no_lsat_text_contains_a_double_negative():
-    # v0.13 gate track found "The quorum is not not met." in LSAT options. The LSAT track's
-    # logic.py now writes every atom affirmed AND denied (logic_scenes.py), so no code negates
-    # a clause; this checks the generated text itself, over every template.
-    from prepzy_check.templates import generate
-    items, _ = generate("lsat", per_template=150, seed=1)
-    texts = [i["question"] for i in items] + [v for i in items for v in i["choices"].values()]
-    assert not any(" not not " in t.lower() for t in texts)
-
-
-def test_lsat_templates_reach_300_distinct_items():
-    # the release gate's 1% bound needs ~300 clean (one per item) LSAT cases
-    from prepzy_check.templates import generate
-    items, cases = generate("lsat", per_template=150, seed=1)
-    assert len({i["question"] for i in items}) >= 300
-    assert sum(c.kind == "clean" for c in cases) >= 300
-
-
 def test_pythagorean_templates_have_enough_variety():
     from prepzy_check.templates import TRIPLES, generate
     assert all(a * a + b * b == c * c and c <= 150 for a, b, c in TRIPLES)
     assert len(TRIPLES) == 178 and (3, 4, 5) in TRIPLES and (4, 3, 5) in TRIPLES
-    items, _ = generate("act_math", per_template=150, seed=1)
-    assert sum(i["template"] == "act_math:pyth" for i in items) == 150
+    items, _ = generate("sat_math", per_template=150, seed=1)
+    assert sum(i["template"] == "sat_math:pyth" for i in items) == 150
 
 
 def test_choosing_a_root_is_not_called_a_mistake(off):
@@ -541,39 +465,11 @@ def test_sat_advanced_math_templates_have_enough_variety():
     assert len(clean) >= 300
 
 
-def test_act_function_evaluation_template(hand, off):
-    from prepzy_check.templates import generate
-    items, _ = generate("act_math", per_template=150, seed=1)
-    feval = [i for i in items if i["template"] == "act_math:feval"]
-    assert len(feval) == 150
-    q = "If f(x) = 3x² − 4x − 8, what is f(−5)? (A) -63 (B) 87 (C) 47 (D) 90"
-    assert key(hand, "act_math", q) == ("functions", "B")
-    r = off.check(CheckRequest(cartridge="act_math", question_text=q, working_text="Answer: A"))
-    assert r.verdict == "incorrect" and r.misconception == "func.negative_squared"
-
-
-def test_second_data_sufficiency_template(hand):
-    from prepzy_check.templates import generate
-    items, cases = generate("gmat_di", per_template=150, seed=1)
-    assert sum(i["template"] == "gmat_di:dsy" for i in items) == 150
-    assert sum(c.kind == "clean" for c in cases) >= 300
-    for item in items[-20:]:
-        q = OffBankResolver().resolve(hand["gmat_di"], item["question"]).question
-        assert q is not None and q.answer == item["answer"]
-
-
 # ---------------------------------------------------------------- agreement with code-built keys
 COVERED = {"sat_math:markup", "sat_math:ratio", "sat_math:prob", "sat_math:slope",
            "sat_math:ineq", "sat_math:circle", "sat_math:trig", "gre_quant:qc",
            "gre_quant:factors", "gre_quant:rem", "gre_quant:median", "gre_quant:succ",
-           "gre_quant:circle", "gmat_quant:rem", "gmat_quant:ratio", "act_math:fog",
-           "act_math:feval", "lsat:cond", "lsat:chain", "lsat:trans", "lsat:equiv",
-           "lsat:nsid", "lsat:nsrel"}
-# Not in COVERED (partly abstain, see test_lsat_argument_forms_never_get_a_wrong_key):
-#   lsat:flaw, lsat:parallel. Their key is an argument FAMILY (converse, inverse, ...), which
-#   is defined on the arrow as written. "Unless A, B" can be written as not A -> B or as its
-#   contrapositive not B -> A; when the two readings give different families the extractor
-#   abstains instead of guessing which reading the item's author meant.
+           "gre_quant:circle", "gmat_quant:rem", "gmat_quant:ratio"}
 
 
 def test_extracted_keys_agree_with_template_keys(hand):
@@ -602,22 +498,6 @@ def test_unknown_exponent_is_attributed_to_exponents(hand):
     # an ordinary quadratic is still a quadratic
     assert key(hand, "sat_math", "What is the positive solution to x^2 - 4x - 21 = 0?") == (
         "quadratics", "7")
-
-
-def test_lsat_argument_forms_never_get_a_wrong_key(hand):
-    from prepzy_check.benchmark import _question_text
-    from prepzy_check.templates import generate
-    items, _ = generate("lsat", per_template=60, seed=31)
-    resolver = OffBankResolver()
-    for name, floor in (("lsat:flaw", 0.7), ("lsat:parallel", 0.5)):
-        mine = [i for i in items if i["template"] == name]
-        keyed = 0
-        for item in mine:
-            q = resolver.resolve(hand["lsat"], _question_text(item)).question
-            if q is not None:
-                assert q.answer == item["answer"] and q.skill == item["skill"], item["question"]
-                keyed += 1
-        assert keyed >= floor * len(mine), (name, keyed, len(mine))
 
 
 def test_a_solved_value_with_a_free_symbol_abstains_instead_of_raising(hand):

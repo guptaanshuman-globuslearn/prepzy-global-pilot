@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from prepzy_check import reports as R
 from prepzy_check.api import create_app
-from prepzy_check.cms_allocation import NAMED_SAMPLE, norm_due, sample
+from prepzy_check.cms_allocation import norm_due, sample
 from prepzy_check.cms_common import author_kind, content_hash
 from prepzy_check.db import Store
 from prepzy_check.skill_profile import ProfileStore
@@ -83,7 +83,7 @@ def set_pull_time(client, iid, at, cart=CART):
 def test_pull_and_restore_rule(client):
     lead, h = make_staff(client, "approver", [CART])
     _, hw = make_staff(client, "writer", [CART])
-    _, hl = make_staff(client, "approver", ["lsat"])
+    _, hl = make_staff(client, "approver", ["gmat_quant"])
     iid = ids(client)[3]
     body = {"cartridge": CART, "item_id": iid, "reason": "key looks wrong"}
     assert client.post("/v1/cms/serving/pull", headers=hw, json=body).status_code == 403
@@ -144,7 +144,7 @@ def test_pull_and_restore_rule(client):
 # ---------------------------------------------------------------------------------------------- reports
 def test_reports_grouped_by_item_without_student_ids(client):
     _, hr = make_staff(client, "reviewer", [CART])
-    _, hl = make_staff(client, "reviewer", ["lsat"])
+    _, hl = make_staff(client, "reviewer", ["gmat_quant"])
     a, b = ids(client)[0], ids(client)[1]
     sids = []
     for i in range(2):
@@ -224,7 +224,7 @@ def batch_items(r):
 
 
 def test_batch_filters(client):
-    _, h = make_staff(client, "approver", [CART, "ielts_english"])
+    _, h = make_staff(client, "approver", [CART, "gre_quant"])
     all_ids = ids(client)
     skill = q(client, all_ids[0]).skill
     want = [i for i in all_ids if q(client, i).skill == skill]
@@ -250,11 +250,11 @@ def test_batch_filters(client):
     r = batch(client, h, filter={"item_ids": [all_ids[30], all_ids[40]]})
     assert batch_items(r) == [all_ids[40]] and r.json()["skipped_existing"] == [f"{CART}/{all_ids[30]}"]
     assert batch(client, h, filter={"item_ids": [all_ids[40]]}).status_code == 422
-    # helper-written IELTS items by author_kind
-    r = client.post("/v1/cms/batches", headers=h, json={"name": "i", "kind": "fix", "cartridge": "ielts_english",
-                                                        "filter": {"author_kind": "helper", "max_items": 500}})
-    helper = [i for i in ids(client, "ielts_english") if author_kind(q(client, i, "ielts_english")) == "helper"]
-    assert batch_items(r) == helper and len(helper) >= 200     # depends on the author_kind rule (cms_common)
+    # by author_kind on the second cartridge in scope: generated items are 'template' (cms_common)
+    r = client.post("/v1/cms/batches", headers=h, json={"name": "i", "kind": "fix", "cartridge": "gre_quant",
+                                                        "filter": {"author_kind": "template", "max_items": 50}})
+    tpl = [i for i in ids(client, "gre_quant") if author_kind(q(client, i, "gre_quant")) == "template"]
+    assert batch_items(r) == tpl[:50] and len(tpl) >= 50
     # validation, all after the staff gate
     for bad in ({"filter": {"item_ids": ["nope"]}}, {"filter": {"colour": "red"}}, {"filter": {"sample_pct": 0}},
                 {"filter": {"sample_pct": 101}}, {"filter": {"seed": 3}}, {"filter": {"author_kind": "robot"}},
@@ -262,7 +262,7 @@ def test_batch_filters(client):
                 {"strategy": "round_robin"}, {"strategy": "unassigned", "assignees": ["stf_1"]},
                 {"kind": "write", "filter": {}}, {"filter": {"count": 3}}, {"filter": {"skill": "no.such.skill"}}):
         assert batch(client, h, **bad).status_code == 422, bad
-    assert batch(client, h, cartridge="lsat").status_code == 404
+    assert batch(client, h, cartridge="gmat_quant").status_code == 404
     assert batch(client, h, cartridge="nope").status_code == 404
     _, hr = make_staff(client, "reviewer", [CART])
     assert batch(client, hr).status_code == 403
@@ -305,7 +305,7 @@ def test_round_robin_and_assignee_checks(client):
     r1, _ = make_staff(client, "reviewer", [CART])
     r2, _ = make_staff(client, "reviewer", ["*"])
     w, _ = make_staff(client, "writer", [CART])
-    rl, _ = make_staff(client, "reviewer", ["lsat"])
+    rl, _ = make_staff(client, "reviewer", ["gmat_quant"])
     six = ids(client)[:6]
     r = batch(client, h, filter={"item_ids": six}, assignees=[r1.id, r2.id], due="2030-01-31")
     assert r.status_code == 200
@@ -328,7 +328,7 @@ def test_round_robin_and_assignee_checks(client):
     assert one.status_code == 200 and len(one.json()["tasks"]) == 2
     assert client.get("/v1/cms/batches/999", headers=h).status_code == 404
     assert client.get("/v1/cms/batches/abc", headers=h).status_code == 404
-    _, hl = make_staff(client, "approver", ["lsat"])
+    _, hl = make_staff(client, "approver", ["gmat_quant"])
     assert client.get(f"/v1/cms/batches/{r.json()['id']}", headers=hl).status_code == 404
     assert client.get("/v1/cms/batches", headers=hl).json()["batches"] == []
     assert norm_due("2030-01-31T08:15") == "2030-01-31 08:15:00"
@@ -339,7 +339,7 @@ def test_claim_release_skip_reassign(client):
     r1, h1 = make_staff(client, "reviewer", [CART])
     r2, h2 = make_staff(client, "reviewer", [CART])
     w, hw = make_staff(client, "writer", [CART])
-    _, hl = make_staff(client, "reviewer", ["lsat"])
+    _, hl = make_staff(client, "reviewer", ["gmat_quant"])
     r = batch(client, h, filter={"item_ids": ids(client)[:3]}, strategy="unassigned")
     t1, t2, t3 = [t["id"] for t in r.json()["tasks"]]
     # the unassigned review tasks are visible to reviewers (claimable) but not to the writer
@@ -379,7 +379,7 @@ def test_claim_release_skip_reassign(client):
     assert client.post(f"/v1/cms/work/{t3}/skip", headers=h).status_code == 200
     assert client.get("/v1/cms/work", headers=h1, params={"status": "nope"}).status_code == 422
     assert client.get("/v1/cms/work", headers=h1, params={"mine": "maybe"}).status_code == 422
-    assert client.get("/v1/cms/work", headers=h1, params={"cartridge": "lsat"}).status_code == 404
+    assert client.get("/v1/cms/work", headers=h1, params={"cartridge": "gmat_quant"}).status_code == 404
     assert any(row["action"] == "work.claim" for row in client.get("/v1/cms/audit", headers=h).json()["rows"])
 
 
@@ -397,44 +397,6 @@ def test_due_dates_and_overdue(client):
     assert len(dash["overdue_tasks"]) == 2
     rdash = client.get("/v1/cms/dashboard", headers=h1).json()
     assert [t["overdue"] for t in rdash["my_tasks"]] == [True, True, False, False]
-
-
-def test_human_review_sample_preset(client):
-    _, h = make_staff(client, "admin")
-    r1, _ = make_staff(client, "reviewer", ["*"])
-    r = client.post("/v1/cms/batches/presets/human-review-sample", headers=h, json={"seed": 7})
-    assert r.status_code == 200, r.text
-    got = [(t["cartridge"], t["item_id"]) for t in r.json()["tasks"]]
-    carts = client.app.state.cartridges
-    named = [x for x in NAMED_SAMPLE if x[1] in carts[x[0]].questions]
-    assert len(named) == len(NAMED_SAMPLE) == 13
-    assert got[:13] == named
-    helper = sorted((c, i) for c in carts for i, qq in carts[c].questions.items() if author_kind(qq) == "helper")
-    named_helper = [x for x in named if x in set(helper)]
-    assert len(got) == math.ceil(len(helper) * 0.2) + len(named) - len(named_helper)
-    assert all(x in set(helper) for x in got[13:]) and got[13:] == sorted(got[13:])
-    assert r.json()["kind"] == "review" and r.json()["filter"]["seed"] == 7
-    assert r.json()["filter"]["preset"] == "human_review_sample"
-    # reproducible: close the tasks, run again with the same seed, get the same items
-    with db(client).tx() as c:
-        c.execute("UPDATE review_assignments SET status='done'")
-    again = client.post("/v1/cms/batches/presets/human-review-sample", headers=h, json={"seed": 7})
-    assert [(t["cartridge"], t["item_id"]) for t in again.json()["tasks"]] == got
-    with db(client).tx() as c:
-        c.execute("UPDATE review_assignments SET status='done'")
-    # one cartridge, round robin
-    r = client.post("/v1/cms/batches/presets/human-review-sample", headers=h,
-                    json={"cartridge": "ielts_english", "seed": 7, "assignees": [r1.id], "pct": 10})
-    items = [t["item_id"] for t in r.json()["tasks"]]
-    named = [i for c, i in NAMED_SAMPLE if c == "ielts_english"]
-    helper = [i for i in ids(client, "ielts_english") if author_kind(q(client, i, "ielts_english")) == "helper"]
-    want = len(named) + math.ceil(len(helper) * 10 / 100) - len([i for i in named if i in helper])
-    assert items[:4] == named and len(items) == want
-    assert {t["assignee"] for t in r.json()["tasks"]} == {r1.id}
-    _, hl = make_staff(client, "approver", ["lsat"])
-    assert client.post("/v1/cms/batches/presets/human-review-sample", headers=hl,
-                       json={"cartridge": "ielts_english"}).status_code == 404
-    assert client.post("/v1/cms/batches/presets/human-review-sample", headers=h, json={"pct": 0}).status_code == 422
 
 
 # ---------------------------------------------------------------------------------------------- callbacks
@@ -509,7 +471,7 @@ def test_dashboards_by_role_and_scope(client):
     revision(client, w.id, "published", published_at="2026-11-01 00:00:00")
     mine_in_review = revision(client, rv.id, "in_review", submitted_at="2026-11-01 00:00:00")
     other_in_review = revision(client, w.id, "in_review", submitted_at="2026-11-02 00:00:00")
-    lsat_in_review = revision(client, w.id, "in_review", cart="lsat")
+    lsat_in_review = revision(client, w.id, "in_review", cart="gmat_quant")
     revision(client, w.id, "reviewed", reviewed_at="2026-11-03 00:00:00")
     verdict_row(client, ids(client)[0], "pass", reviewer=rv.id)
     verdict_row(client, ids(client)[1], "fail", reviewer=rv.id)
@@ -579,11 +541,11 @@ def test_team_and_audit_scoping(client):
     ap, ha = make_staff(client, "approver", [CART])
     ad, hd = make_staff(client, "admin")
     w, _ = make_staff(client, "writer", [CART])
-    wl, _ = make_staff(client, "writer", ["lsat"])
+    wl, _ = make_staff(client, "writer", ["gmat_quant"])
     rs, _ = make_staff(client, "reviewer", ["*"])
     _, hr = make_staff(client, "reviewer", [CART])
     revision(client, w.id, "draft")
-    revision(client, w.id, "draft", cart="lsat")
+    revision(client, w.id, "draft", cart="gmat_quant")
     t = client.get("/v1/cms/team", headers=ha).json()
     seen = {s["id"] for s in t["staff"]}
     assert {ap.id, ad.id, w.id, rs.id} <= seen and wl.id not in seen
@@ -599,13 +561,13 @@ def test_team_and_audit_scoping(client):
 
     auth = client.app.state.cms.auth
     auth.audit(ad.id, "x.sat", CART, "i1")
-    auth.audit(ad.id, "x.lsat", "lsat", "i2")
+    auth.audit(ad.id, "x.lsat", "gmat_quant", "i2")
     a = client.get("/v1/cms/audit", headers=ha).json()
     assert {r["cartridge"] for r in a["rows"]} == {CART} and a["rows"][0]["action"] == "x.sat"
     a = client.get("/v1/cms/audit", headers=hd).json()
     assert {"x.sat", "x.lsat", "staff.create"} <= {r["action"] for r in a["rows"]}
-    assert client.get("/v1/cms/audit", headers=ha, params={"cartridge": "lsat"}).status_code == 404
-    a = client.get("/v1/cms/audit", headers=hd, params={"cartridge": "lsat", "staff": ad.id}).json()
+    assert client.get("/v1/cms/audit", headers=ha, params={"cartridge": "gmat_quant"}).status_code == 404
+    a = client.get("/v1/cms/audit", headers=hd, params={"cartridge": "gmat_quant", "staff": ad.id}).json()
     assert [r["action"] for r in a["rows"]] == ["x.lsat"] and a["total"] == 1
     p = client.get("/v1/cms/audit", headers=hd, params={"per_page": 1}).json()
     assert len(p["rows"]) == 1 and p["total"] > 1
@@ -634,7 +596,7 @@ def test_every_allocation_route_gates_before_reading_the_body(client):
 def test_dashboard_is_fast_on_the_full_bank(client):
     _, hd = make_staff(client, "admin")
     n = sum(len(c.questions) for c in client.app.state.cartridges.values())
-    assert n > 6000      # served items (the gate holds back the rest)
+    assert n > 3500      # served items of the three maths banks (the gate holds back the rest)
     t0 = time.perf_counter()
     assert client.get("/v1/cms/dashboard", headers=hd).status_code == 200                # cold: hashes every item
     cold = time.perf_counter() - t0

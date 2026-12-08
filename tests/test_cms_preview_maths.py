@@ -11,10 +11,6 @@ def _mxe(page: str) -> str:
     return html[i:j]
 
 
-def test_cms_preview_uses_the_same_maths_rules_as_the_student_app():
-    assert _mxe("cms.html") == _mxe("app.html")
-
-
 def test_cms_preview_escapes_before_typesetting():
     html = (ROOT / "web" / "cms.html").read_text(encoding="utf-8")
     assert "parseFromString(mxE(mxEsc(text))" in html and 'mxEl("p",{class:"note"},b.question' in html

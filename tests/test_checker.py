@@ -20,7 +20,7 @@ def test_the_briefs_jacket_example_end_to_end(check):
     assert r.explanation.corrected_step == "0.8P = 40"
     assert r.explanation.correct_answer == "C ($50)"
     assert r.question.skill == "percentages"
-    assert r.doubt_solver is not None
+    assert r.doubt_solver is None          # the tutor handoff was removed with the tutor; the field stays null
 
 
 def test_trap_locations_can_be_released_by_policy(cartridges):

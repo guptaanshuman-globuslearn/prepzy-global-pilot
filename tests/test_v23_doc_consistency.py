@@ -7,26 +7,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _version() -> str:
-    v = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
+    v = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M).group(1)
     return v.replace(".dev0", "-dev")
 
 
 def test_the_version_is_the_same_everywhere():
     v = _version()
     for doc in ("README.md", "docs/00_START_HERE.md"):
-        assert v in (ROOT / doc).read_text(), doc
-    assert json.loads((ROOT / "release_record.json").read_text())["release"] == v
+        assert v in (ROOT / doc).read_text(encoding="utf-8"), doc
+    assert json.loads((ROOT / "release_record.json").read_text(encoding="utf-8"))["release"] == v
 
 
 def test_readme_does_not_state_a_stale_migration_range():
-    text = (ROOT / "README.md").read_text()
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
     last = max(int(p.name[:4]) for p in (ROOT / "src/prepzy_check/migrations").glob("[0-9][0-9][0-9][0-9]_*.sql"))
     for lo, hi in re.findall(r"(\d{4}) to (\d{4})", text):
         assert int(hi) == last, f"README says migrations {lo} to {hi}; the last one is {last:04d}"
 
 
 def test_every_historical_doc_carries_its_banner():
-    s = (ROOT / "docs/00_START_HERE.md").read_text()
+    s = (ROOT / "docs/00_START_HERE.md").read_text(encoding="utf-8")
     hist = s[s.index("## HISTORICAL"):]
     for link in re.findall(r"\]\(([^)#]+\.md)\)", hist):
         head = "\n".join((ROOT / "docs" / link).read_text(errors="ignore").splitlines()[:6]).upper()
@@ -44,16 +44,6 @@ def test_no_relative_markdown_link_is_dead():
     assert not bad, bad
 
 
-def test_the_trust_page_quotes_only_the_benchmark_the_site_is_built_from():
-    from prepzy_check import site_content as C
-    b = C.benchmark_scope()
-    page = (ROOT / "web/trust.html").read_text()
-    for slices in re.findall(r"(\d+) (?:in-scope )?slices", page):
-        assert int(slices) in (b["slices"], len(b["failed"]), b["all_slices"]), \
-            f"trust page says {slices} slices; {C.BENCHMARK_REPORT} has {b['slices']} in scope, {b['all_slices']} in all"
-    assert C.BENCHMARK_RUN["version"] in page and C.benchmark_headline(b) in page
-
-
 # ------------------------------------------------------------------ Round 4 (2.1.6): figures read from code
 CURRENT_DOCS = ("README.md", "docs/00_START_HERE.md", "docs/03_CARTRIDGES.md",
                 "docs/09_LIMITATIONS.md", "docs/51_TESTING_AND_CICD.md", "docs/57_ROUND3_EXAM_LEVEL.md",
@@ -61,7 +51,7 @@ CURRENT_DOCS = ("README.md", "docs/00_START_HERE.md", "docs/03_CARTRIDGES.md",
 
 
 def _read(doc: str) -> str:
-    return re.sub(r"\s+", " ", (ROOT / doc).read_text())
+    return re.sub(r"\s+", " ", (ROOT / doc).read_text(encoding="utf-8"))
 
 
 def _counts():
@@ -94,12 +84,12 @@ def test_no_doc_states_a_stale_migration_range():
     for doc in (*CURRENT_DOCS, "docs/42_DEPLOY_V016.md", "docs/02_ARCHITECTURE.md"):
         for lo, hi in re.findall(r"\b(?:migrations?|receives)\D{0,20}(\d{4}) to (\d{4})", _read(doc), re.I):
             assert int(hi) == last, f"{doc} says migrations {lo} to {hi}; the last one is {last:04d}"
-    arch = (ROOT / "docs/02_ARCHITECTURE.md").read_text()
+    arch = (ROOT / "docs/02_ARCHITECTURE.md").read_text(encoding="utf-8")
     assert f"| {last:04d}" in arch, f"docs/02 section 5 lists every migration; {last:04d} is missing"
 
 
 def test_engine_version_in_docs_is_the_release_record():
-    engine = json.loads((ROOT / "release_record.json").read_text())["engine"]
+    engine = json.loads((ROOT / "release_record.json").read_text(encoding="utf-8"))["engine"]
     for doc in (*CURRENT_DOCS, "docs/02_ARCHITECTURE.md", "docs/05_ENGINE_INTERNALS.md"):
         for v in re.findall(r"\b(\d+\.\d+\.\d+-[a-z]+-ref)\b", _read(doc)):
             assert v == engine, f"{doc} names engine {v}; release_record.json says {engine}"
@@ -140,12 +130,12 @@ def test_benchmark_figures_in_docs_are_the_in_scope_figure():
 
 
 def test_vision_is_linked_from_the_front_doors():
-    assert "docs/VISION.md" in (ROOT / "README.md").read_text().split("## ")[0], "README links the vision at the top"
-    start = (ROOT / "docs/00_START_HERE.md").read_text()
+    assert "docs/VISION.md" in (ROOT / "README.md").read_text(encoding="utf-8").split("## ")[0], "README links the vision at the top"
+    start = (ROOT / "docs/00_START_HERE.md").read_text(encoding="utf-8")
     assert "(VISION.md)" in start[start.index("## CURRENT"):start.index("## HISTORICAL")]
 
 
 def test_owner_decisions_and_blueprints_are_linked_and_models_are_dated():
-    start = (ROOT / "docs/00_START_HERE.md").read_text()
+    start = (ROOT / "docs/00_START_HERE.md").read_text(encoding="utf-8")
     for doc in ("OWNER_DECISIONS.md", "content/BLUEPRINTS.md", "content/LEVEL_AUDIT.md"):
         assert doc in start

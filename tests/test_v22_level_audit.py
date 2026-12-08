@@ -10,7 +10,7 @@ from prepzy_check import level_audit as la
 from prepzy_check.cartridge import load_all
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = json.loads((ROOT / "reports/level_audit/baseline.json").read_text())
+BASE = json.loads((ROOT / "reports/level_audit/baseline.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")

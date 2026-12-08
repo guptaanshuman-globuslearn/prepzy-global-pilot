@@ -48,7 +48,7 @@ def test_review_queue_is_never_served(tmp_path):
     carts = load_all(ROOT / "cartridges", include_unserved=True)
     # v0.14: code-verified AQuA items are approved into imported/ and are served; nothing still in review/ is
     queued = {json.loads(x)["id"] for ex in ("gre_quant", "gmat_quant")
-              for x in (ROOT / f"cartridges/{ex}/review/aqua_rat.jsonl").read_text().splitlines() if x.strip()}
+              for x in (ROOT / f"cartridges/{ex}/review/aqua_rat.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()}
     served = {q for c in carts.values() for q in c.questions if "-aqua-" in q}
     assert not (served & queued)
     assert (ROOT / "cartridges/gre_quant/review/aqua_rat.jsonl").exists()

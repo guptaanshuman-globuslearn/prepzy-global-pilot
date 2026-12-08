@@ -22,12 +22,17 @@ def _bank_rows() -> dict[str, list[dict]]:
     return rows
 
 
+# Examples in the spec for item types of the exams removed in the maths-only cut (SAT R&W, GMAT Data Insights and
+# Verbal, GRE Verbal, IELTS, TOEFL): their banks are gone, so they can no longer be checked against a bank row.
+REMOVED_EXAMPLE_PREFIXES = ("sat-rw-", "gmat-ds-", "gmat-v-", "gre-rc-", "gre-tc-", "ielts-", "toefl-")
+
+
 def test_every_example_in_the_spec_is_an_unchanged_bank_row():
     rows = _bank_rows()
     blocks = re.findall(r"```json\n(.*?)\n```", SPEC.read_text(encoding="utf-8"), re.S)
     examples = [json.loads(b) for b in blocks]
-    examples = [e for e in examples if "id" in e]
-    assert len(examples) >= 20
+    examples = [e for e in examples if "id" in e and not e["id"].startswith(REMOVED_EXAMPLE_PREFIXES)]
+    assert len(examples) >= 8
     for e in examples:
         assert e in rows.get(e["id"], []), f"{e['id']} differs from the bank"
 
@@ -39,21 +44,20 @@ def _run(batch: Path, exam: str) -> subprocess.CompletedProcess:
 
 
 def test_validate_ingest_accepts_a_clean_row_and_rejects_a_broken_one(tmp_path):
-    good = _bank_rows()["gmat-v-crl-01"][0]
-    ok = {**copy.deepcopy(good), "id": "gmat-v-ext-0001", "review_status": "draft"}
+    good = _bank_rows()["sat-alg-001"][0]
+    ok = {**copy.deepcopy(good), "id": "sat-alg-ext-0001", "review_status": "draft"}
     bad = copy.deepcopy(ok)
-    bad["id"] = "gmat-v-ext-0002"
-    letter = next(iter(bad["evidence"]["keys"]))
-    bad["evidence"]["keys"][letter]["spans"] = ["a span that is not in the argument"]
+    bad["id"] = "sat-alg-ext-0002"
+    bad["traps"][0]["answer"] = bad["answer"]["choice"]          # a trap equal to the key
     dup = {**copy.deepcopy(good)}                       # same id as a bank row
     f = tmp_path / "batch.jsonl"
     f.write_text("\n".join(json.dumps(x) for x in (ok, bad, dup)) + "\n", encoding="utf-8")
-    res = _run(f, "gmat_verbal")
+    res = _run(f, "sat_math")
     assert res.returncode == 1
-    assert "gmat-v-ext-0001" not in res.stdout
-    assert "gmat-v-ext-0002: rejected" in res.stdout
+    assert "sat-alg-ext-0001" not in res.stdout
+    assert "sat-alg-ext-0002: ERROR trap_equals_answer" in res.stdout
     assert "duplicate id" in res.stdout
     f.write_text(json.dumps(ok) + "\n", encoding="utf-8")
-    clean = _run(f, "gmat_verbal")
+    clean = _run(f, "sat_math")
     assert clean.returncode == 0, clean.stdout + clean.stderr
     assert "1 clean, 0 with problems" in clean.stdout

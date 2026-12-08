@@ -292,7 +292,7 @@ HOSTILE_STEMS = [
 ]
 
 
-@pytest.mark.parametrize("cartridge", ["sat_math", "gre_quant", "lsat", "gmat_quant", "sat_rw"])
+@pytest.mark.parametrize("cartridge", ["sat_math", "gre_quant", "gmat_quant"])
 def test_check_survives_hostile_off_bank_questions(client, cartridge):
     h = {"Authorization": f"Bearer {_signup(client, f'stem-{cartridge}@example.com')}"}
     statuses = set()

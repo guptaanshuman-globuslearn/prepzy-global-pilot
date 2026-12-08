@@ -67,13 +67,13 @@ def test_cms_item_page_shows_the_held_back_banner_and_no_edit_actions():
 # ------------------------------------------------------------------------------------------------ preview figures
 def test_cms_preview_draws_figures_and_tables_without_innerhtml():
     html = (ROOT / "web" / "cms.html").read_text(encoding="utf-8")
-    app = (ROOT / "web" / "app.html").read_text(encoding="utf-8")
+    app = (ROOT / "web" / "static" / "js" / "app" / "ui.js").read_text(encoding="utf-8")     # the student app's figures
     i, j = html.index("const FIG_SRC="), html.index("function previewView(p){")
     block = html[i:j]
     assert "innerHTML" not in block and "insertAdjacentHTML" not in block and "DOMParser" not in block
     # the same image allow-list as the student app: this server or a data: image, never a remote URL
     assert r"(data:image\/(png|jpeg|gif|webp|svg\+xml);base64,|\/[^\/])" in block
-    assert r"(data:image\/(png|jpeg|gif|webp|svg\+xml);base64,|\/[^\/])" in app
+    assert r"(data:image\/(png|jpeg|gif|webp|svg\+xml);base64,|\/[^/])" in app
     assert "stimExtras(b.stimulus)" in html
     assert "figure.fig img{" in html                       # sized by the stylesheet: the CMS CSP forbids style attributes
 

@@ -8,9 +8,7 @@ from prepzy_check.cartridge import CartridgeError, load_cartridge
 
 
 def test_both_cartridges_load_and_cover_every_area_and_format(cartridges):
-    assert set(cartridges) == {"sat_math", "gre_quant", "gmat_quant", "gmat_di", "act_math",
-                               "toefl_english", "sat_rw", "gre_verbal", "act_english", "gmat_verbal", "ielts_english", "lsat",
-                               "act_science"}
+    assert set(cartridges) == {"sat_math", "gre_quant", "gmat_quant"}
     for cartridge in cartridges.values():
         areas = {q.content_area for q in cartridge.questions.values()}
         formats = {q.answer_format for q in cartridge.questions.values()}

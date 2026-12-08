@@ -27,7 +27,7 @@ CACHE_TAG = "v1-live-2026-11-18.1"
 
 
 def corpus_rows() -> list[dict]:
-    return [json.loads(x) for p in sorted(CORPUS.glob("*.jsonl")) for x in p.read_text().splitlines() if x.strip()]
+    return [json.loads(x) for p in sorted(CORPUS.glob("*.jsonl")) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 class _Payload:
