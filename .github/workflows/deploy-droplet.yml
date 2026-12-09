@@ -1,0 +1,112 @@
+# Continuous deployment to the DigitalOcean Droplet that serves app.global.prepzy.ai (deploy/README.md).
+#
+#   automatic  every push to main, once the CI workflow on that commit has passed
+#   manual     Actions > "Deploy to Droplet" > Run workflow, with any branch, tag or commit (also a rollback:
+#              run it with the previous release tag)
+#
+# The job only logs in over SSH and runs deploy/deploy.sh on the server, so the server keeps doing what it already
+# does by hand: fetch, build, production config check, backup, migrate, restart, health check. If deploy.sh fails
+# the old containers keep serving and the job fails.
+#
+# Repository > Settings > Secrets and variables > Actions > Secrets (environment `production` or repository):
+#   DROPLET_HOST            168.144.0.223 (or a DNS name for the Droplet)
+#   DROPLET_USER            deploy
+#   DROPLET_SSH_KEY         the private key whose .pub is in /home/deploy/.ssh/authorized_keys (whole file)
+#   DROPLET_SSH_PASSPHRASE  only if that key has a passphrase; leave unset for a key without one
+#   DROPLET_KNOWN_HOSTS     output of `ssh-keyscan -t ed25519 <host>`, checked once by hand (pins the server's key)
+# Optional repository variable:
+#   PRODUCTION_BASE_URL     default https://app.global.prepzy.ai
+# The Droplet's firewall must allow SSH from GitHub's runners (or use a self-hosted runner) for this to connect.
+name: Deploy to Droplet
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit to deploy"
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+# One deployment at a time, never cancelled half-way.
+concurrency:
+  group: deploy-droplet
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.event.workflow_run.head_sha }}
+    # automatic runs only for a successful CI on a push to main (not for pull requests targeting main)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_BASE_URL || 'https://app.global.prepzy.ai' }}
+    env:
+      REF: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.event.workflow_run.head_sha }}
+      BASE_URL: ${{ vars.PRODUCTION_BASE_URL || 'https://app.global.prepzy.ai' }}
+    steps:
+      - name: check the secrets are set
+        env:
+          HOST: ${{ secrets.DROPLET_HOST }}
+          KEY: ${{ secrets.DROPLET_SSH_KEY }}
+          KNOWN: ${{ secrets.DROPLET_KNOWN_HOSTS }}
+        run: |
+          missing=""
+          [ -n "$HOST" ]  || missing="$missing DROPLET_HOST"
+          [ -n "$KEY" ]   || missing="$missing DROPLET_SSH_KEY"
+          [ -n "$KNOWN" ] || missing="$missing DROPLET_KNOWN_HOSTS"
+          if [ -n "$missing" ]; then echo "::error::missing secrets:$missing (see the header of this workflow)"; exit 1; fi
+          # only letters, digits and . _ / - in the ref: it is passed to a remote shell
+          echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]+$' || { echo "::error::unexpected characters in ref"; exit 1; }
+
+      - name: load the deploy key
+        env:
+          KEY: ${{ secrets.DROPLET_SSH_KEY }}
+          PASSPHRASE: ${{ secrets.DROPLET_SSH_PASSPHRASE }}
+          KNOWN: ${{ secrets.DROPLET_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          eval "$(ssh-agent -s)" >/dev/null
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+          if [ -n "$PASSPHRASE" ]; then
+            # ssh-add reads the passphrase from SSH_ASKPASS; nothing is echoed to the log
+            printf '#!/bin/sh\nprintf "%%s\\n" "$DEPLOY_KEY_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
+            DEPLOY_KEY_PASSPHRASE="$PASSPHRASE" SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=none \
+              ssh-add ~/.ssh/deploy_key </dev/null
+          else
+            ssh-add ~/.ssh/deploy_key
+          fi
+          rm -f ~/.ssh/deploy_key ~/.ssh/askpass
+
+      - name: run deploy/deploy.sh on the Droplet
+        env:
+          HOST: ${{ secrets.DROPLET_HOST }}
+          USER_NAME: ${{ secrets.DROPLET_USER || 'deploy' }}
+        run: |
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "$USER_NAME@$HOST" "/opt/prepzy/app/deploy/deploy.sh '$REF'"
+
+      - name: public health check
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "$BASE_URL/readyz" >/dev/null; then echo "ready: $BASE_URL"; curl -fsS "$BASE_URL/healthz"; echo; exit 0; fi
+            sleep 3
+          done
+          echo "::error::$BASE_URL/readyz did not answer after the deploy"; exit 1
+
+      - name: forget the key
+        if: always()
+        run: ssh-add -D 2>/dev/null || true; ssh-agent -k >/dev/null 2>&1 || true

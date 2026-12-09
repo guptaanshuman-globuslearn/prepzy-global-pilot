@@ -118,3 +118,20 @@ deploy/deploy.sh <previous-tag>                         # code rollback; migrati
 ```
 Handwriting trouble: CMS > Feature flags > `transcription_v2` > Paused. Database restore: `docs/ROLLBACK_PLAN.md`
 (owner's go-ahead needed).
+
+## Automatic deploys (GitHub Actions)
+
+`.github/workflows/deploy-droplet.yml` runs `deploy/deploy.sh <commit>` on this server over SSH after every push to
+`main` whose CI passes, and on demand (Actions > "Deploy to Droplet" > Run workflow, with any branch, tag or commit;
+run it with the previous tag to roll back). One-time setup, in the repository's Settings > Secrets and variables >
+Actions (secrets, best in an environment named `production`):
+
+| Secret | Value |
+|---|---|
+| `DROPLET_HOST` | `168.144.0.223` |
+| `DROPLET_USER` | `deploy` |
+| `DROPLET_SSH_KEY` | a private key whose `.pub` is in `/home/deploy/.ssh/authorized_keys`; use a key made only for CI |
+| `DROPLET_SSH_PASSPHRASE` | only if that key has one |
+| `DROPLET_KNOWN_HOSTS` | `ssh-keyscan -t ed25519 168.144.0.223`, compared once with the server's own fingerprint |
+
+The Cloud Firewall must let GitHub's runners reach port 22 (or run the job on a self-hosted runner).
