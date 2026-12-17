@@ -11,6 +11,10 @@ from __future__ import annotations
 import re
 
 _SIMPLE = [
+    # what a reader wraps round maths, never maths itself: display delimiters, stack environments, alignment
+    (r"\\begin\s*\{[a-z*]+\}(\s*\{[lcr|]*\})?|\\end\s*\{[a-z*]+\}", " "),
+    (r"\\\[|\\\]|\\\(|\\\)|(?<!\\)\$\$?", " "), (r"\\\\", " "), (r"(?<!\\)&", " "), (r"\\&", "&"),
+    (r"\\leqslant", "≤"), (r"\\geqslant", "≥"), (r"\\neq(?![a-z])", "≠"),
     (r"\\left|\\right|\\displaystyle|\\!|\\,|\\;|\\:|\\quad|\\qquad", " "),
     (r"\\times", "×"), (r"\\cdot", "×"), (r"\\div", "÷"), (r"\\pm", "±"),
     (r"\\leq?(?![a-z])", "≤"), (r"\\geq?(?![a-z])", "≥"), (r"\\neq?(?![a-z])", "≠"),

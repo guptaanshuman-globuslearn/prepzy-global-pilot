@@ -892,7 +892,7 @@ def load_qc() -> list[dict]:
 def materialise(carts: dict | None = None, per_family: int = bank_gen.ITEMS_PER_FAMILY) -> dict:
     """GRE only. Spec families: bank_gen.materialise restricted to gre_quant (its output is deterministic, so the
     existing exam2026 rows do not change). QC families: cartridges/gre_quant/generated/seedgre_qc2026.jsonl."""
-    from prepzy_check import family_spec, level_audit
+    from prepzy_check import family_spec
     from prepzy_check.cartridge import load_all
     carts = carts or load_all(str(ROOT / "cartridges"), include_generated=False, include_unserved=True)
     out = {}

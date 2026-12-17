@@ -64,7 +64,7 @@ class SignUp(BaseModel):
     birth_year: int | None = Field(default=None, ge=1940, le=2025)
     guardian_email: str | None = Field(default=None, max_length=254)
     accept_terms: bool = False          # Session 1: the Terms and Privacy checkbox (required unless PREPZY_REQUIRE_TERMS=0)
-    research_consent: bool = False      # optional, off unless ticked
+    research_consent: bool | None = None  # optional, off unless ticked; None = the box was not shown, so nothing is recorded
 
 
 class LegalChoice(BaseModel):
@@ -394,8 +394,9 @@ def build_router(cartridges: dict[str, Cartridge], store: Store, profiles: Profi
             for doc in consent.LEGAL_VERSIONS:
                 consent.record_acceptance(store, out["student_id"], doc, True, "signup_checkbox")
         adult = body.birth_year is not None and not consent.possibly_minor(body.birth_year)
-        consent.record_acceptance(store, out["student_id"], "research", legal["research_consent"] and adult,
-                                  "signup_checkbox")      # a possible minor's tick is never recorded as a yes
+        if legal["research_consent"] is not None:     # only a choice the student was shown is recorded
+            consent.record_acceptance(store, out["student_id"], "research", bool(legal["research_consent"]) and adult,
+                                      "signup_checkbox")      # a possible minor's tick is never recorded as a yes
         analytics.safe(out["student_id"], "signup", {"method": "password"})
         funnel.safe(out["student_id"], "signup", {"method": "password"})
         try:      # a confirmation link, in the background: the student is already in and never waits for it

@@ -520,7 +520,9 @@ class Checker:
         result = CheckResult(
             check_id=uuid.uuid4().hex[:12],
             verdict=verdict,
-            headline=_headline(verdict, step, answer, len(mistakes)),
+            headline=(STEPS_FOLLOW_NO_KEY if verdict == "needs_review" and step is None and not mistakes
+                      and answer.status == "no_key" and outcome is not None and outcome.verdict == "no_error"
+                      else _headline(verdict, step, answer, len(mistakes))),
             question=ref,
             lines=self._lines(read, outcome, mapping, mistakes, possible, keys.true_lines),
             student_answer=student.raw or None,
@@ -688,7 +690,7 @@ class Checker:
                                                              trap, else "take another look"
         4. final answer right                             -> correct
         5. no key (question not in the cartridge):
-             engine proved every line                     -> correct (working is valid)
+             engine proved every line                     -> needs_review (working valid, answer unconfirmed)
              engine suspects a line                       -> needs_review, "take another look"
         6. otherwise                                      -> no_answer / needs_review
         """
@@ -818,8 +820,11 @@ class Checker:
 
         if answer.status == "no_key":
             if engine_status == "no_error":
-                trace.append("decision: no key, every line proven by the engine")
-                return "correct", None
+                # Every line follows from the one before, but with no key nothing confirms the final answer is what
+                # the question asks for (a value left unsimplified, the wrong quantity). Not released as "correct"
+                # (pilot technical notes, Dec 14, item 3).
+                trace.append("decision: no key; every line proven by the engine, final answer not confirmed")
+                return "needs_review", None
             if engine_error is not None:
                 line = mapping[engine_error.step_index]
                 trace.append(f"decision: no key; engine suspects line {line + 1}")
@@ -932,6 +937,10 @@ def _is_root_selection(previous: Any, current: Any) -> bool:
         return all(any(sp.simplify(a - b) == 0 for b in before) for a in now)
     except Exception:
         return False
+
+
+STEPS_FOLLOW_NO_KEY = ("Every line follows from the one before. This question is not in our bank, so we could not "
+                       "confirm your final answer: check it gives exactly what the question asks for.")
 
 
 def _headline(verdict: str, step: FirstWrongStep | None, answer: AnswerCheck,

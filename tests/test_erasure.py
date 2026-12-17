@@ -23,7 +23,7 @@ def _make(tmp_path, monkeypatch):
 
 def _student(client, email):
     r = client.post("/v1/auth/signup", json={"email": email, "password": "longpass1",
-                                             "country": "US", "exam": "sat_math"}).json()
+                                             "country": "US", "exam": "sat_math", "accept_terms": True}).json()
     return r["student_id"], {"Authorization": "Bearer " + r["token"]}
 
 

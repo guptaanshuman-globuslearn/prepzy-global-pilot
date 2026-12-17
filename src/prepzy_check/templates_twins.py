@@ -231,7 +231,7 @@ def hypotenuse_as_leg(rng):
             q = (f"In right triangle {P}{Q}{R}, angle {R} is a right angle, angle {P} measures 30°, and the hypotenuse "
                  f"{P}{Q} has length {h}. What is the length of side {P}{R}?")
             key = _rad(s, 3)
-            sol = [f"In a 30°-60°-90° triangle the sides are s, s√3 and 2s, with 2s the hypotenuse.",
+            sol = ["In a 30°-60°-90° triangle the sides are s, s√3 and 2s, with 2s the hypotenuse.",
                    f"2s = {h}, so s = {s}", f"{P}{R} is opposite the 60° angle at {Q}: {P}{R} = s√3 = {key}"]
             traps = [("gen.triangles.hypotenuse_used_as_leg", _rad(h, 3),
                       f"{h} is the hypotenuse (2s), not the short leg s: s = {s}.", f"{P}{R} = {s}√3 = {key}")]
@@ -240,7 +240,7 @@ def hypotenuse_as_leg(rng):
             q = (f"In right triangle {P}{Q}{R}, angle {R} is a right angle, angle {P} measures 30°, and the hypotenuse "
                  f"{P}{Q} has length {h}. What is the length of side {Q}{R}?")
             key = str(s)
-            sol = [f"In a 30°-60°-90° triangle the side opposite 30° is half the hypotenuse.", f"{Q}{R} = {h}/2 = {s}"]
+            sol = ["In a 30°-60°-90° triangle the side opposite 30° is half the hypotenuse.", f"{Q}{R} = {h}/2 = {s}"]
             wrong = _rad(h // 3, 3) if h % 3 == 0 else f"{h}√3/3"          # {h}/√3, as if {h} were s√3
             traps = [("gen.triangles.hypotenuse_used_as_leg", wrong,
                       f"{h} was treated as the long leg s√3; it is the hypotenuse 2s.", f"{Q}{R} = {h}/2 = {s}")]

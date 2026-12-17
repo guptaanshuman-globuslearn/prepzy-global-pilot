@@ -57,7 +57,7 @@ def journey(client, h) -> dict:
     _ok(client.get(f"/v1/practice/sessions/{sid}/summary", headers=h))
 
     # typed step check -> tutor thread (AI cost metering) -> learning remediation
-    chk = _ok(client.post("/v1/check", headers=h, json={"cartridge": CART, "question_id": "sat-psd-001",
+    _ok(client.post("/v1/check", headers=h, json={"cartridge": CART, "question_id": "sat-psd-001",
                                                         "working": "20% of 40 = 8\n40 + 8 = 48\nAnswer: B"})).json()
     _ok(client.post("/v1/guided", headers=h, json={"cartridge": CART, "question_id": first or "sat-alg-001"}), 200, 404, 409)
     mistakes = client.get("/v1/learning/mistakes", params={"cartridge": CART}, headers=h).json().get("mistakes", [])

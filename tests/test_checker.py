@@ -102,7 +102,9 @@ def test_question_not_in_the_cartridge_is_checked_without_a_key(check):
     r = check("sat_math", None, "2x + 4 = 10", "2x = 6", "x = 3",
               question_text="Solve 2x + 4 = 10 for the unknown number please")
     assert r.question.matched_by == "none"
-    assert r.verdict == "correct"            # every line proven by the engine
+    # every line proven by the engine, but with no key the final answer is not confirmed, so it is not "correct"
+    assert r.verdict == "needs_review" and r.first_wrong_step is None
+    assert r.headline.startswith("Every line follows") and not any(ln.status == "wrong" for ln in r.lines)
     r = check("sat_math", None, "2x + 4 = 10", "2x = 14", "x = 7",
               question_text="Solve 2x + 4 = 10 for the unknown number please")
     # Round 4: without a key a line read as false is held ("take another look"), never released as a verdict

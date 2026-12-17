@@ -132,20 +132,24 @@ function micButton(target, { multiline = true, onChange } = {}) {
 }
 
 /* ------------------------------------------------------------------ photos */
+const READABLE = /^image\/(jpeg|png|webp|gif)$/;
 async function shrink(file) {
-  // phones take 4-12 MB photos; 2000 px is plenty to read handwriting and keeps the upload quick
+  // phones take 4-12 MB photos; 2000 px is plenty to read handwriting and keeps the upload quick.
+  // A format the reader can't take (HEIC on Windows, say) is converted here when the browser can decode it;
+  // when it can't, null: the caller says so instead of dropping the file quietly.
   try {
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
-    if (k === 1 && file.size < 2.5e6) return file;
+    if (k === 1 && file.size < 2.5e6 && READABLE.test(file.type)) return file;
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
     c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
     const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.88));
-    return blob ? new File([blob], "photo.jpg", { type: "image/jpeg" }) : file;
-  } catch { return file; }
+    return blob ? new File([blob], "photo.jpg", { type: "image/jpeg" }) : READABLE.test(file.type) ? file : null;
+  } catch { return READABLE.test(file.type) ? file : null; }
 }
-const asPhoto = async (f) => { const s = await shrink(f); return { file: s, url: URL.createObjectURL(s) }; };
+const UNREADABLE = "That file can't be read. Use a JPG or PNG photo or a screenshot (PDFs and HEIC photos aren't supported yet).";
+const asPhoto = async (f) => { const s = await shrink(f); return s ? { file: s, url: URL.createObjectURL(s) } : null; };
 
 /* ------------------------------------------------------------------ small pieces */
 const splitLines = (t) => String(t || "").split("\n").map((s) => s.trim()).filter(Boolean);
@@ -180,14 +184,17 @@ function steps(current) {
 }
 
 /** The working, line by line, with the proof marks; the wrong line can open a rewrite box under it. */
-function markedLines(lines, statuses, wrong, fixBox) {
+// soft: the flagged line is "take another look" (nothing proved it wrong), so it is amber with a "?", never a red cross
+function markedLines(lines, statuses, wrong, fixBox, soft = false) {
   return el("ol", { class: "wl" }, lines.flatMap((t, i) => {
     const n = i + 1, isWrong = wrong === n, after = wrong != null && n > wrong;
     const st = statuses ? statuses[i] : null;
-    const row = el("li", { class: isWrong ? "bad" : after ? "after" : st === "ok" ? "ok" : "" },
+    const look = (isWrong && soft) || (!isWrong && !after && st === "look_again");
+    const row = el("li", { class: look ? "look" : isWrong ? "bad" : after ? "after" : st === "ok" ? "ok" : "" },
       el("span", { class: "ln" }, String(n)),
       el("span", { class: "m math" }, prettyMath(t)),
-      isWrong ? el("span", { class: "wmk bad", "aria-label": "first wrong line" }, icon("x"))
+      look ? el("span", { class: "wmk look", "aria-label": "take another look" }, "?")
+        : isWrong ? el("span", { class: "wmk bad", "aria-label": "first wrong line" }, icon("x"))
         : !after && st === "ok" ? el("span", { class: "wmk ok", "aria-label": "holds up" }, icon("check"))   : el("span", { class: "wmk" }));
     if (after && fixBox) return [];
     return isWrong && fixBox ? [row, el("li", { class: "fixrow" }, fixBox)] : [row];
@@ -243,8 +250,23 @@ export async function askView() {
       qThumbs.hidden = !qPhoto; wThumbs.hidden = !wPhotos.length;
       w.box.classList.toggle("has-photos", wPhotos.length > 0);
     };
-    const setQ = async (fs) => { const f = fs.find((x) => x.type.startsWith("image/")); if (!f) return; if (qPhoto) URL.revokeObjectURL(qPhoto.url); qPhoto = await asPhoto(f); paintThumbs(); };
-    const addW = async (fs) => { for (const f of fs.filter((x) => x.type.startsWith("image/")).slice(0, MAX_PAGES - wPhotos.length)) wPhotos.push(await asPhoto(f)); paintThumbs(); };
+    // photos are resized in the background; "Find my mistake" waits for that instead of saying nothing was added
+    let intake = Promise.resolve();
+    const queue = (job) => { intake = intake.then(job, job); return intake; };
+    const setQ = (fs) => queue(async () => {
+      if (!fs.length) return;
+      const ph = await asPhoto(fs[0]);
+      if (!ph) { toast(UNREADABLE, "bad"); return; }
+      if (qPhoto) URL.revokeObjectURL(qPhoto.url);
+      qPhoto = ph; paintThumbs();
+    });
+    const addW = (fs) => queue(async () => {
+      let bad = 0;
+      if (fs.length > MAX_PAGES - wPhotos.length) toast(`Up to ${MAX_PAGES} pages at a time.`, "bad");
+      for (const f of fs.slice(0, Math.max(0, MAX_PAGES - wPhotos.length))) { const ph = await asPhoto(f); if (ph) wPhotos.push(ph); else bad++; }
+      if (bad) toast(UNREADABLE, "bad");
+      paintThumbs();
+    });
     const qIn = pick(false, null, setQ), wIn = pick(true, null, addW), wCam = pick(false, "environment", addW);
     // the writing pad: a page written with a stylus, finger or mouse is read like a photo, and stays editable
     async function writePage(i = -1) {
@@ -267,6 +289,7 @@ export async function askView() {
 
     go.addEventListener("click", () => busy(go, async () => {
       keep();
+      await intake;
       const question = q.value.trim(), lines = splitLines(w.ta.value);
       if (!question && !qPhoto) { toast("Add the question first: type it or add a photo.", "bad"); q.focus(); return; }
       if (!lines.length && !wPhotos.length) { toast("Add your working: type your steps, write them or add a photo of your page.", "bad"); w.ta.focus(); return; }
@@ -374,6 +397,7 @@ export async function askView() {
     const r = last.r, fw = r.first_wrong_step, ex = r.explanation || {};
     const q = r.question || {};
     const solved = work.stage === "solved", fixing = work.stage === "fixing";
+    const soft = fixing && fw.basis === "look_again";      // nothing proved the line wrong: ask, don't mark
     const statuses = (r.lines || []).map((l) => l.status);
 
     // the rewrite box sits right under the wrong line
@@ -386,6 +410,8 @@ export async function askView() {
       again.addEventListener("click", () => busy(again, async () => {
         const fixLines = splitLines(ed.ta.value);
         if (!fixLines.length) { toast(`Rewrite line ${from} first.`, "bad"); return; }
+        // nothing changed: the same working gets the same answer, so don't spend a check on it
+        if (fixLines.join("\n") === last.lines.slice(from - 1).join("\n")) { toast(`Nothing has changed yet. Rewrite line ${from} first.`, "bad"); return; }
         await check(last.lines.slice(0, from - 1).concat(fixLines));
       }));
       ed.ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); again.click(); } });
@@ -404,6 +430,12 @@ export async function askView() {
         el("p", {}, work.attempts.length > 1
           ? `You found and fixed it yourself${work.attempts.length > 2 ? ` in ${work.attempts.length - 1} tries` : ""}. That is what makes it stick.`
           : r.headline || "Nothing to fix here."));
+    } else if (soft) {
+      verdict = el("section", { class: "verdict look" },
+        el("p", { class: "v-h" }, el("span", { class: "dot" }, "?"), `Take another look at line ${fw.line_number}.`),
+        el("p", { class: "v-why" }, fw.reason || r.headline),
+        fw.evidence ? el("p", { class: "v-ev" }, el("b", {}, "Check it yourself: "), fw.evidence) : null,
+        q.skill_name ? el("div", { class: "row" }, el("span", { class: "pill" }, q.skill_name)) : null);
     } else if (fixing) {
       verdict = el("section", { class: "verdict bad" },
         el("p", { class: "v-h" }, el("span", { class: "dot" }, icon("x")), `Line ${fw.line_number} is where it goes wrong.`),
@@ -416,7 +448,9 @@ export async function askView() {
     } else {
       verdict = el("section", { class: "verdict" },
         el("p", { class: "v-h" }, el("span", { class: "dot" }, icon("flag")), r.headline || "I couldn't prove a line wrong."),
-        el("p", {}, "I won't guess. If your answer doesn't match, check each step again, or open the full solution below."),
+        el("p", {}, r.answer_status === "no_key" && !statuses.includes("wrong") && statuses.includes("ok")
+          ? "Make sure your last line is in the form the question wants, for example simplified or with the denominator rationalised."
+          : "I won't guess. If your answer doesn't match, check each step again, or open the full solution below."),
         (r.notes || []).slice(0, 2).map((n) => el("p", { class: "small muted" }, n)));
     }
 
@@ -426,12 +460,12 @@ export async function askView() {
       el("div", { class: "paper-w" },
         el("div", { class: "row-between" }, el("span", { class: "label-k" }, "Your working"),
           work.attempts.length > 1 ? el("span", { class: "small muted" }, `Attempt ${work.attempts.length}`) : null),
-        markedLines(last.lines, statuses, fixing ? fw.line_number : null, fixBox)));
+        markedLines(last.lines, statuses, fixing ? fw.line_number : null, fixBox, soft)));
 
     // help ladder: take as little as you need
     const rungs = [
       { id: "hint", label: "Hint", sub: "A nudge, not the answer", ic: "bulb", body: fw && fw.hint },
-      { id: "why", label: "Why is it wrong?", sub: "What went wrong in that step", ic: "ask", body: ex.what_went_wrong },
+      { id: "why", label: soft ? "What to look at" : "Why is it wrong?", sub: soft ? "What to check in that step" : "What went wrong in that step", ic: "ask", body: ex.what_went_wrong },
       { id: "step", label: "Show the right step", sub: fw ? `What line ${fw.line_number} should be` : "The corrected step", ic: "edit", body: ex.corrected_step, math: true },
       { id: "sol", label: "Full solution", sub: ex.correct_answer ? "Every step, and the answer" : "Every step", ic: "book", list: ex.full_solution, answer: ex.correct_answer },
     ].filter((g) => g.body || (g.list && g.list.length));

@@ -800,7 +800,7 @@ def quad_symmetric(letters):
                 break
         q = f"If x + y = {S} and xy = {P}, what is the value of {expr}?"
         why = {"dq.quad.square_without_cross": f"The cross term was dropped: {expr} is not simply the square of x + y.",
-               "dq.quad.cross_once": f"The middle term of the expansion has a coefficient that was used incorrectly.",
+               "dq.quad.cross_once": "The middle term of the expansion has a coefficient that was used incorrectly.",
                "dq.quad.wrong_identity": f"The wrong identity was used: the sign or coefficient of the xy term does not match {expr}."}
         traps = [(m, num(v), why[m], f"{ident} = {ans}") for m, v in wrong]
         sol = [f"Use the identity: {ident}", f"= {ans}"]
@@ -968,7 +968,7 @@ def rem_factors(letters):
                          ("dq.factors.condition_not_removed", math.prod(e[p] - req[p] + 1 if req[p] == 0 else e[p] + 1 - 0 for p in ps) + 0)]
                 ask = f"How many positive factors of n are multiples of {d}?"
                 prod_line = " × ".join(f"({e[p]} − {req[p]} + 1)" for p in ps)
-                pred = lambda x: all(x[p] >= req[p] for p in ps)  # noqa: E731
+                pred = lambda x, req=req, ps=ps: all(x[p] >= req[p] for p in ps)  # noqa: E731
                 given = f"cnt = {' * '.join(f'({e[p]} - {req[p]} + 1)' for p in ps)}"
             elif kind == "sq":
                 ans = math.prod(e[p] // 2 + 1 for p in ps)
@@ -976,7 +976,7 @@ def rem_factors(letters):
                          ("dq.factors.counted_all", math.prod(e[p] for p in ps))]
                 ask = "How many of the positive factors of n are perfect squares?"
                 prod_line = " × ".join(f"({e[p]}//2 + 1)" for p in ps).replace("//", "÷")
-                pred = lambda x: all(x[p] % 2 == 0 for p in ps)  # noqa: E731
+                pred = lambda x, ps=ps: all(x[p] % 2 == 0 for p in ps)  # noqa: E731
                 given = f"cnt = {' * '.join(f'({e[p] // 2} + 1)' for p in ps)}"
             else:
                 odd = [p for p in ps if p != 2]
@@ -1060,7 +1060,7 @@ def exp_unify(letters):
                     f"{C}^({_lin(p3, q3)}) = {c}^({_lin(u * p3, u * q3)})"),
                  _t("dq.exp.sign_slip_collecting", vals[4], f"A sign was reversed on the constant {s * q1} when the exponents were collected.",
                     f"{_lin(s * p1 + t * p2, s * q1 + t * q2)} = {_lin(u * p3, u * q3)}")]
-        e1, e2, e3 = _lin(s * p1, s * q1), _lin(t * p2, t * q2), _lin(u * p3, u * q3)
+        e3 = _lin(u * p3, u * q3)
         sol = [f"Write every base as a power of {c}: {A} = {c}^{s}, {B} = {c}^{t}, {C} = {c}^{u}",
                f"Left side exponent: {s}({_lin(p1, q1)}) + {t}({_lin(p2, q2)}) = {_lin(s * p1 + t * p2, s * q1 + t * q2)}",
                f"Right side exponent: {u}({_lin(p3, q3)}) = {e3}",
@@ -1236,8 +1236,8 @@ def work_three(letters):
              f"take {r} days. How many days would the three of them take working together?")
         traps = [_t("dq.work.forgot_halving", int(vals[1]), f"1/{p} + 1/{q_} + 1/{r} counts every worker twice; its reciprocal {T // 2} is half of the true time {T}.",
                     f"2/(1/{p} + 1/{q_} + 1/{r}) = {T}"),
-                 _t("dq.work.pair_time_averaged", int(vals[2]), f"The three pair times were averaged; rates add, times do not.", f"2/(1/{p} + 1/{q_} + 1/{r}) = {T}"),
-                 _t("dq.work.doubled", int(vals[3]), f"The sum of pair rates was divided by 2 on the wrong side: the three-person rate is half the sum, so the time is double the reciprocal.",
+                 _t("dq.work.pair_time_averaged", int(vals[2]), "The three pair times were averaged; rates add, times do not.", f"2/(1/{p} + 1/{q_} + 1/{r}) = {T}"),
+                 _t("dq.work.doubled", int(vals[3]), "The sum of pair rates was divided by 2 on the wrong side: the three-person rate is half the sum, so the time is double the reciprocal.",
                     f"rate = (1/{p} + 1/{q_} + 1/{r})/2 = 1/{T}"),
                  _t("dq.work.average_of_times", int(vals[4]), f"{2 * p * q_}/({p}+{q_}) treats A+B and B+C as single workers; the pair rates share B.",
                     f"2/(1/{p} + 1/{q_} + 1/{r}) = {T}")]
@@ -1341,7 +1341,7 @@ def ratio_change(letters):
             if max(c, d) > 15 or (c, d) == (a, b):
                 continue
 
-            def tot(num_, den_, kk, mm, sg=1):
+            def tot(num_, den_, kk, mm, sg=1, a=a, b=b):
                 # (a n - sg*kk)/(b n + sg*mm) = c/d  ->  n = (sg*kk*d + sg*mm*c) / (a d - b c)
                 dd = a * den_ - b * num_
                 return F(sg * (kk * den_ + mm * num_), dd) if dd else None
@@ -1391,7 +1391,7 @@ def mix_percent(letters):
             if not q_ < r < 100:
                 continue
 
-            def solve(P, Q, W100, V_extra):
+            def solve(P, Q, W100, V_extra, r=r, s=s, w=w):
                 # P*x + Q*s + W100*w = r (x + s + V_extra)
                 dd = P - r
                 return F(r * (s + V_extra) - Q * s - W100 * w, dd) if dd else None

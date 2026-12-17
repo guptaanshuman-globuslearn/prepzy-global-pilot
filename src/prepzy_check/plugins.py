@@ -154,24 +154,45 @@ class TranscriptReader:
                 UsageLog(calls=[ModelUsage(provider="transcript", role="reader")]))
 
 
-_ARRAY = re.compile(r"^\\begin\{(array|aligned|gathered|align\*?|gather\*?)\}(\{[lcr|]*\})?(.*)\\end\{\1\}$", re.S)
+_ARRAY = re.compile(r"\\begin\{(array|aligned|gathered|align\*?|gather\*?|cases)\}(\{[lcr|]*\})?(.*?)\\end\{\1\}", re.S)
+_DISPLAY = re.compile(r"^(?:\\\[(.*)\\\]|\\\((.*)\\\)|\$\$(.*)\$\$|\$(.*)\$)$", re.S)
+
+
+def _unwrap(text: str) -> str:
+    """Drop the display delimiters a reader puts round a line (\\[ \\], \\( \\), $$ $$, $ $)."""
+    t = text.strip()
+    while True:
+        m = _DISPLAY.match(t)
+        if not m:
+            return t
+        t = next(g for g in m.groups() if g is not None).strip()
 
 
 def _split_arrays(lines: list[dict]) -> list[dict]:
-    """A line Mathpix returns as an equation stack (\\begin{array} ... \\\\ ... \\end{array}) becomes one line per
-    row. The rows keep the stack's confidence; the stack's box is not divided (a row's own position is unknown,
-    so it gets none rather than a guessed one)."""
+    """A line Mathpix returns as an equation stack (\\begin{array} ... \\\\ ... \\end{array}, bare or inside
+    \\[ \\]) becomes one line per row; text before or after the stack on the same line is a row of its own. The
+    rows keep the stack's confidence; the stack's box is not divided (a row's own position is unknown, so it
+    gets none rather than a guessed one)."""
     out = []
     for ln in lines:
-        m = _ARRAY.match(str(ln.get("text", "")).strip())
-        if not m:
-            out.append(ln)
+        text = _unwrap(str(ln.get("text", "")))
+        if not _ARRAY.search(text):
+            out.append({**ln, "text": text} if text != str(ln.get("text", "")) else ln)
             continue
-        for row in re.split(r"\\\\", m.group(3)):
-            row = row.replace("&", "").strip()
+        rows, pos = [], 0
+        for m in _ARRAY.finditer(text):
+            rows.append(text[pos:m.start()])
+            rows.extend(re.split(r"\\\\(?:\[[^\]]*\])?", m.group(3)))
+            pos = m.end()
+        rows.append(text[pos:])
+        for row in rows:
+            row = _unwrap(row.replace("&", "").strip())
             if row:
                 out.append({**ln, "text": row, "cnt": None})
     return out
+
+
+_RELATION = re.compile(r"=|<|>|\\le|\\ge|\\ne|≤|≥|≠")
 
 
 def _mathpix_rows(words: list) -> list[dict]:
@@ -207,6 +228,17 @@ def _mathpix_rows(words: list) -> list[dict]:
             rows.append({"items": [it], "y0": it["y0"], "y1": it["y1"]})
     out = []
     for row in rows:
+        # two items that each state a relation are two steps, even when they sit close enough to share a row
+        # (pilot technical notes, Dec 14: "3x + 5 = 20" and "3x = 15" came back as one line): one row each,
+        # left to right when side by side, top to bottom otherwise
+        steps = [i for i in row["items"] if _RELATION.search(i["text"])]
+        if len(steps) > 1 and len(steps) == len(row["items"]):
+            h = max(1.0, row["y1"] - row["y0"])
+            side = all(abs((a["y0"] + a["y1"]) - (b["y0"] + b["y1"])) / 2 < 0.25 * h for a in steps for b in steps)
+            for it in sorted(steps, key=(lambda i: i["x0"]) if side else (lambda i: (i["y0"] + i["y1"]) / 2)):
+                out.append({"text": it["text"], "confidence": it["conf"],
+                            "cnt": [[it["x0"], it["y0"]], [it["x1"], it["y0"]], [it["x1"], it["y1"]], [it["x0"], it["y1"]]]})
+            continue
         row["items"].sort(key=lambda i: i["x0"])
         x0, x1 = min(i["x0"] for i in row["items"]), max(i["x1"] for i in row["items"])
         out.append({"text": " ".join(i["text"] for i in row["items"]),
@@ -319,7 +351,7 @@ class MathpixReader:
                                         f"{info.get('id', 'error') if isinstance(info, dict) else 'error'}")
                 calls.append(ModelUsage(provider="mathpix", role="reader",
                                         latency_ms=int(1000 * (time.monotonic() - t0)), page=page))
-                lines = (_mathpix_rows(data["word_data"]) if data.get("word_data") else
+                lines = (_split_arrays(_mathpix_rows(data["word_data"])) if data.get("word_data") else
                          _split_arrays([ln for ln in data.get("line_data") or [] if isinstance(ln, dict)
                                         and ln.get("included", True)
                                         and ln.get("type") not in {"diagram", "chart", "table", "figure"}

@@ -38,7 +38,6 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response
 
 from prepzy_check import marketing_copy as MC, site_content as C
-from prepzy_check.billing import FREE_LIMITS, PAID_LIMITS, PLANS
 
 WEB = Path(__file__).resolve().parents[2] / "web"
 ROOT = WEB.parent

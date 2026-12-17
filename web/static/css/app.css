@@ -906,3 +906,9 @@ body.app{background:var(--paper)}
 .score-hero .big{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(4.2rem,10vw,6.6rem)}
 /* plan hero sits on paper now: the date label reads in pen, not in highlighter */
 .ph-main .k{color:var(--pen)}
+/* "take another look": nothing proved the line wrong, so amber and a "?", never the red cross */
+.verdict.look{background:linear-gradient(180deg,#fff8e6,#fff 70%);box-shadow:0 0 0 1px rgba(178,94,0,.16),0 6px 20px -12px rgba(178,94,0,.28)}
+.verdict.look .dot{background:#b25e00;color:#fff;font-weight:700}
+.wl .wmk.look{background:#b25e00;color:#fff;font-size:.78rem;font-weight:700}
+.wl li.look{background:#fff8e6}
+.wl li.look .m{color:#7a4100}

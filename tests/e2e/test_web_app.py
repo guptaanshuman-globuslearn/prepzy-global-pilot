@@ -107,6 +107,11 @@ def test_sign_up_onboarding_and_the_first_plan(live_server, page_for):
     pg.fill("#email", f"web{int(time.time() * 1000)}@example.test")
     pg.fill("#password", PW)
     pg.get_by_role("button", name="Create account").click()
+    expect(pg.get_by_role("alert")).to_contain_text("Terms")            # the Terms box is a real, required tick
+    expect(pg).to_have_url(re.compile(r"/signup$"))
+    pg.check("#accept-terms")
+    expect(pg.locator("#research")).not_to_be_checked()                 # research is optional and off by default
+    pg.get_by_role("button", name="Create account").click()
     expect(pg).to_have_url(re.compile(r"/app/welcome$"))
     pg.get_by_role("radio", name="SAT Math").click()
     pg.get_by_role("button", name="Continue").click()
@@ -133,6 +138,7 @@ def test_sign_up_refuses_a_weak_password_and_a_taken_email(live_server, page_for
     pg.get_by_role("button", name="Create account").click()
     expect(pg).to_have_url(re.compile(r"/signup$"))
     pg.fill("#password", PW)
+    pg.check("#accept-terms")
     pg.get_by_role("button", name="Create account").click()
     expect(pg.get_by_role("alert").filter(has_text=re.compile("already an account|Sign in", re.I))).to_be_visible()
     expect(pg).to_have_url(re.compile(r"/signup$"))

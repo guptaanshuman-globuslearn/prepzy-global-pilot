@@ -101,14 +101,20 @@ export async function signupView(params, q) {
     pwHint.textContent = !pw.input.value ? "At least 8 characters." : pw.input.value.length < 8 ? `${8 - pw.input.value.length} more character${8 - pw.input.value.length === 1 ? "" : "s"}` : ["", "Weak", "OK", "Good", "Strong"][s] + " password";
   });
   const alert = alertBox();
+  // a real box for the Terms (recorded as "signup_checkbox"), and research as its own, optional box, unticked
+  const terms = el("input", { type: "checkbox", id: "accept-terms" });
+  const research = el("input", { type: "checkbox", id: "research" });
   const submit = el("button", { class: "btn btn-primary btn-lg btn-block", type: "submit", dataset: { busyLabel: "Creating your account…" } }, "Create account");
   const form = el("form", { class: "auth-form", novalidate: true },
     el("div", {}, el("h1", {}, "Start learning"), el("p", { class: "sub" }, "Free to start. Set up takes two minutes.")),
     await googleBlock("Continue with Google"),
-    alert, name.node, email.node, pw.node, submit,
-    el("p", { class: "legal-line" }, "By creating an account you agree to the ",
+    alert, name.node, email.node, pw.node,
+    el("label", { class: "check", for: "accept-terms" }, terms, el("span", {}, "I agree to the ",
       el("a", { href: "/legal/terms", target: "_blank", rel: "noopener" }, "Terms"), " and ",
-      el("a", { href: "/legal/privacy", target: "_blank", rel: "noopener" }, "Privacy Policy"), "."),
+      el("a", { href: "/legal/privacy", target: "_blank", rel: "noopener" }, "Privacy Policy"), ".")),
+    el("label", { class: "check", for: "research" }, research, el("span", { class: "small muted" },
+      "Optional: Prepzy may use my working, without my name, to improve how it checks maths (adults only; change it any time in Settings).")),
+    submit,
     el("p", { class: "auth-switch" }, "Already have an account? ", el("a", { href: "/signin" }, "Sign in")));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -119,10 +125,11 @@ export async function signupView(params, q) {
     email.error(EMAIL_RE.test(em) ? "" : "Enter a valid email address."); ok = ok && EMAIL_RE.test(em);
     pw.error(p.length >= 8 ? "" : "Use at least 8 characters."); ok = ok && p.length >= 8;
     if (!ok) return form.querySelector("[aria-invalid=true]")?.focus();
+    if (!terms.checked) { showAlert(alert, "Please tick the box to accept the Terms and Privacy Policy."); return terms.focus(); }
     busy(submit, async () => {
       try {
         const exam = sessionStorage.getItem("pz_exam_pick") || "";
-        const out = await post("/v1/auth/signup", { name: n, email: em, password: p, exam, accept_terms: true }, { auth: false });
+        const out = await post("/v1/auth/signup", { name: n, email: em, password: p, exam, accept_terms: true, research_consent: research.checked }, { auth: false });
         if (out && out.token) return afterAuth(out);
         // a server still in "verify" mode answers 202 and emails a link instead
         showAlert(alert, (out && out.message) || "Check your inbox to finish creating your account.", "ok");

@@ -27,7 +27,12 @@ def test_signup_needs_the_terms_box_and_records_each_document(client):
     legal = client.get("/v1/me", headers=h).json()["legal"]
     assert legal["required"] == [] and legal["research"] is False          # research is off unless ticked
     rows = client.app.state.student_db.all("SELECT document, version, accepted, method FROM legal_acceptance")
-    assert {(r["document"], r["accepted"]) for r in rows} == {("terms", 1), ("privacy", 1), ("research", 0)}
+    # research was not asked, so no answer is recorded for it (pilot technical notes, Dec 14, item 6)
+    assert {(r["document"], r["accepted"]) for r in rows} == {("terms", 1), ("privacy", 1)}
+    r = _signup(client, "shown@example.test", accept_terms=True, research_consent=False)
+    rows = client.app.state.student_db.all("SELECT document, accepted FROM legal_acceptance WHERE student = ?",
+                                           (r.json()["student_id"],))
+    assert ("research", 0) in {(x["document"], x["accepted"]) for x in rows}
 
 
 def test_a_new_version_asks_again_and_research_can_be_switched(client, monkeypatch):
